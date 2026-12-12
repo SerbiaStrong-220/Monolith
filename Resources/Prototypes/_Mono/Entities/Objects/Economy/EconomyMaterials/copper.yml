@@ -74,7 +74,7 @@
 
 - type: stack
   id: Copper
-  name: materials-copper # Exodus-FixYAML
+  name: materials-copper # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: copper }
   spawn: SheetCopper1
   maxCount: 100

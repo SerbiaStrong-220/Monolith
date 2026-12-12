@@ -26,13 +26,13 @@ namespace Content.Server.Turrets;
 
 public sealed partial class DeployableTurretSystem : SharedDeployableTurretSystem
 {
-    [Dependency] private HTNSystem _htn = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAppearanceSystem _appearance = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private DeviceNetworkSystem _deviceNetwork = default!; // Exodus: generated dependency injection.
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
-    [Dependency] private BatteryWeaponFireModesSystem _turretfiremode = default!; // Exodus: generated dependency injection.
-    [Dependency] private TurretTargetSettingsSystem _turretaccess = default!; // Exodus: generated dependency injection.
+    [Dependency] private HTNSystem _htn = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAppearanceSystem _appearance = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private DeviceNetworkSystem _deviceNetwork = default!; // SS220: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
+    [Dependency] private BatteryWeaponFireModesSystem _turretfiremode = default!; // SS220: generated dependency injection.
+    [Dependency] private TurretTargetSettingsSystem _turretaccess = default!; // SS220: generated dependency injection.
     public override void Initialize()
     {
         base.Initialize();

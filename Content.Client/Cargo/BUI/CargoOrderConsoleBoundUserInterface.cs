@@ -1,7 +1,7 @@
 using Content.Shared.Cargo;
 using Content.Client.Cargo.UI;
-using Content.Shared._Exodus.Economy; // Exodus current market listing
-using Content.Shared._NF.Bank; // Exodus current market quote
+using Content.Shared._SS220.Economy; // SS220 current market listing
+using Content.Shared._NF.Bank; // SS220 current market quote
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Events;
 using Content.Shared.Cargo.Prototypes;
@@ -37,18 +37,18 @@ namespace Content.Client.Cargo.BUI
         public int OrderCount { get; private set; }
 
         /// <summary>
-        /// Exodus: currently selected catalog product; resale uses the listing id below.
+        /// SS220: currently selected catalog product; resale uses the listing id below.
         /// </summary>
         [ViewVariables]
         private CargoProductPrototype? _product;
 
-        /// <summary>Exodus: listing id sent to server (cargo product id or resale:EntityId).</summary>
+        /// <summary>SS220: listing id sent to server (cargo product id or resale:EntityId).</summary>
         private string? _selectedListingId;
 
-        /// <summary>Exodus: max amount for resale stock orders.</summary>
+        /// <summary>SS220: max amount for resale stock orders.</summary>
         private int? _selectedStockCap;
 
-        private bool _selectedAvailable = true; // Exodus: an unquoted listing cannot be ordered.
+        private bool _selectedAvailable = true; // SS220: an unquoted listing cannot be ordered.
 
         public CargoOrderConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
         {
@@ -72,7 +72,7 @@ namespace Content.Client.Cargo.BUI
                 orderRequester = string.Empty;
 
             _orderMenu = new CargoConsoleOrderMenu();
-            _orderMenu.Amount.IsValid = IsOrderAmountValid; // Exodus: read live stock and capacity.
+            _orderMenu.Amount.IsValid = IsOrderAmountValid; // SS220: read live stock and capacity.
 
             _menu.OnClose += Close;
 
@@ -83,21 +83,21 @@ namespace Content.Client.Cargo.BUI
 
                 description.Clear();
                 description.PushColor(Color.White); // Rich text default color is grey
-                description.AddText(row.Description); // Exodus: the card tooltip also includes its name and price.
+                description.AddText(row.Description); // SS220: the card tooltip also includes its name and price.
 
                 _orderMenu.Description.SetMessage(description);
-                // Exodus-begin: select catalog or resale stock at the current market price.
+                // SS220-begin: select catalog or resale stock at the current market price.
                 _product = row.Product;
                 _selectedListingId = !string.IsNullOrEmpty(row.ListingProductId)
                     ? row.ListingProductId
                     : row.Product?.ID;
                 _selectedStockCap = row.StockQuantity;
-                _selectedAvailable = !row.MainButton.Disabled; // Exodus
+                _selectedAvailable = !row.MainButton.Disabled; // SS220
                 _orderMenu.ProductName.Text = row.ProductName.Text;
                 _orderMenu.PointCost.Text = row.PointCost.Text;
                 _orderMenu.Amount.Value = 1;
                 UpdateOrderAmount();
-                // Exodus-end
+                // SS220-end
 
                 _orderMenu.OpenCentered();
             };
@@ -105,7 +105,7 @@ namespace Content.Client.Cargo.BUI
             _menu.OnOrderCanceled += RemoveOrder;
             _orderMenu.SubmitButton.OnPressed += (_) =>
             {
-                if (AddOrder(orderRequester)) // Exodus: identify the requester automatically without form fields.
+                if (AddOrder(orderRequester)) // SS220: identify the requester automatically without form fields.
                 {
                     _orderMenu.Close();
                 }
@@ -120,7 +120,7 @@ namespace Content.Client.Cargo.BUI
 
             // Categories first so product filter uses the preserved selection
             // (balance/order state updates must not reset the player to "All").
-            _menu.PopulateCategories(); // Exodus: preserve category across UI refresh
+            _menu.PopulateCategories(); // SS220: preserve category across UI refresh
             _menu.PopulateProducts();
             _menu.PopulateOrders(orders);
         }
@@ -138,14 +138,14 @@ namespace Content.Client.Cargo.BUI
 
             AccountName = cState.Name;
 
-            _menu?.SetMarketListings(cState.MarketListings); // Exodus dynamic market
+            _menu?.SetMarketListings(cState.MarketListings); // SS220 dynamic market
             Populate(cState.Orders);
             _menu?.UpdateCargoCapacity(OrderCount, OrderCapacity);
             _menu?.UpdateBankData(AccountName, BankBalance);
-            UpdateSelectedListing(cState.MarketListings); // Exodus: refresh an already open order dialog.
+            UpdateSelectedListing(cState.MarketListings); // SS220: refresh an already open order dialog.
         }
 
-        // Exodus-begin: keep order entry consistent with live market stock and quotes.
+        // SS220-begin: keep order entry consistent with live market stock and quotes.
         private bool IsOrderAmountValid(int amount)
         {
             return _selectedAvailable && amount >= 1 && amount <= OrderCapacity &&
@@ -157,7 +157,7 @@ namespace Content.Client.Cargo.BUI
             if (_orderMenu == null)
                 return;
 
-            // Exodus: keep the full values accessible when the dialog clips long labels.
+            // SS220: keep the full values accessible when the dialog clips long labels.
             _orderMenu.ProductName.ToolTip = _orderMenu.ProductName.Text;
             _orderMenu.PointCost.ToolTip = _orderMenu.PointCost.Text;
 
@@ -216,7 +216,7 @@ namespace Content.Client.Cargo.BUI
             _orderMenu.SubmitButton.Disabled = true;
             _orderMenu.Close();
         }
-        // Exodus-end
+        // SS220-end
 
         protected override void Dispose(bool disposing)
         {
@@ -228,30 +228,30 @@ namespace Content.Client.Cargo.BUI
             _orderMenu?.Dispose();
         }
 
-        private bool AddOrder(string requester) // Exodus: requester comes from the local player's identity.
+        private bool AddOrder(string requester) // SS220: requester comes from the local player's identity.
         {
             var orderAmt = _orderMenu?.Amount.Value ?? 0;
-            if (!IsOrderAmountValid(orderAmt)) // Exodus: do not silently submit a different quantity.
+            if (!IsOrderAmountValid(orderAmt)) // SS220: do not silently submit a different quantity.
             {
                 return false;
             }
 
-            // Exodus-begin: resale listings use their server-issued id.
+            // SS220-begin: resale listings use their server-issued id.
             var productId = _selectedListingId ?? _product?.ID ?? "";
             if (string.IsNullOrEmpty(productId))
                 return false;
-            // Exodus-end
+            // SS220-end
 
             SendMessage(new CargoConsoleAddOrderMessage(
-                requester, // Exodus: preserve order attribution without an editable requester field.
-                string.Empty, // Exodus: the simplified form does not request a reason.
+                requester, // SS220: preserve order attribution without an editable requester field.
+                string.Empty, // SS220: the simplified form does not request a reason.
                 productId,
                 orderAmt));
 
             return true;
         }
 
-        // Exodus-begin: order actions carry their data independently of the card layout.
+        // SS220-begin: order actions carry their data independently of the card layout.
         private void RemoveOrder(CargoOrderData order)
         {
             SendMessage(new CargoConsoleRemoveOrderMessage(order.OrderId));
@@ -264,6 +264,6 @@ namespace Content.Client.Cargo.BUI
 
             SendMessage(new CargoConsoleApproveOrderMessage(order.OrderId, order.TotalPrice));
         }
-        // Exodus-end
+        // SS220-end
     }
 }

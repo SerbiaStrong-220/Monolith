@@ -156,7 +156,7 @@
     - id: BoxReamBright
     - id: BoxPaper #Mono in
     - id: RubberStampCaptain # Frontier
-    - id: DeviceCalculator # Exodus Calculator
+    - id: DeviceCalculator # SS220 Calculator
 
 - type: entity
   id: CrateServiceFaxMachine

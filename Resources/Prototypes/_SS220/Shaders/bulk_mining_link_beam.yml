@@ -1,0 +1,4 @@
+- type: shader
+  id: SS220BulkMiningLinkBeam
+  kind: source
+  path: /Textures/_SS220/Shaders/bulk_mining_link_beam.swsl

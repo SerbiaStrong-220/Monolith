@@ -368,7 +368,7 @@ namespace Content.Server.Lathe
                 {
                     for (var i = 0; i < comp.CurrentRecipe.ResultCount; i++) // mono
                     {
-                        // Exodus: large machines dispense outside their footprint.
+                        // SS220: large machines dispense outside their footprint.
                         var xform = Transform(uid);
                         var result = Spawn(resultProto, xform.Coordinates.Offset(xform.LocalRotation.RotateVec(comp.OutputOffset)));
 
@@ -598,7 +598,7 @@ namespace Content.Server.Lathe
 
             component.FinalTimeMultiplier = component.TimeMultiplier * MathF.Pow(component.PartRatingPrintTimeMultiplier, printTimeRating - 1);
             component.FinalMaterialUseMultiplier = component.MaterialUseMultiplier * MathF.Pow(component.PartRatingMaterialUseMultiplier, materialUseRating - 1);
-            ApplyPartMultiplierOverrides((uid, component), args); // Exodus: configurable part upgrade curves.
+            ApplyPartMultiplierOverrides((uid, component), args); // SS220: configurable part upgrade curves.
             Dirty(uid, component);
         }
 

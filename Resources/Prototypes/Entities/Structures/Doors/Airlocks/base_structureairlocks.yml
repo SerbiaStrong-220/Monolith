@@ -50,7 +50,7 @@
       visible: false
       map: ["enum.ElectrifiedLayers.Sparks"]
   - type: IconSmooth
-    key: walls # Exodus: IconSmooth supports a single key; remove unsupported additionalKeys.
+    key: walls # SS220: IconSmooth supports a single key; remove unsupported additionalKeys.
     mode: NoSprite
   - type: AnimationPlayer
   - type: Physics

@@ -1,14 +1,14 @@
 # these are what actually decides a biome's spread.
 # as of 8/1/2026, these have all been placed on top of the station anchor on Colossus Central.
 # TODO: make an exped prototype & autoplace it on expeditions with a higher priority than 2k
-# Ring definitions (Exodus/Monolith):
+# Ring definitions (SS220/Monolith):
 # - 0-2500m from center: Внутреннее Кольцо (inner ring, static source)
 # - Station GridTerritory zones (influence circles): Среднее Кольцо (middle ring, dynamically provided by spawning BiomeSourceTerritoryMiddle child entities in GridTerritorySystem)
 # - Regular space (outside territories, <40km): Внешний Космос (external space, renamed from outer ring)
 # - >40km: Дальние Рубежи (far reaches / distant borders, layered)
 # - fallback: uncharted/default
 # Static sector sources must have GlobalPvs or the client will not see them past PVS range.
-# Runtime territory sources intentionally do not inherit GlobalPvs. # Exodus - territory biome perf
+# Runtime territory sources intentionally do not inherit GlobalPvs. # SS220 - territory biome perf
 
 - type: entity
   id: BaseBiomeSource
@@ -17,7 +17,7 @@
   - type: GlobalPvs #needed so the client can see these past PVS range
 
 - type: entity
-  id: BaseLocalBiomeSource # Exodus - local source for runtime territory biomes
+  id: BaseLocalBiomeSource # SS220 - local source for runtime territory biomes
   name: base local biome source
 
 - type: entity
@@ -45,7 +45,7 @@
 #   swapDistance: null # infinite
 #   priority: 2500 #should not matter, but big enough to override all the rest
 
-# Exodus-begin: upstream beacon biomes remain unhooked with Exodus world generation.
+# SS220-begin: upstream beacon biomes remain unhooked with SS220 world generation.
 # - type: entity
 #   id: BiomeSourceClusterA
 #   parent: BaseBiomeSource
@@ -65,7 +65,7 @@
 #     id: BiomeWilds
 #     swapDistance: 1200
 #     priority: 500
-# Exodus-end
+# SS220-end
 
 - type: entity
   id: BiomeSourceFarReachesIV
@@ -84,7 +84,7 @@
   components:
   - type: SpaceBiomeSource
     id: BiomeFarReachesIII
-    swapDistance: 78000 # Exodus-nebula-update
+    swapDistance: 78000 # SS220-nebula-update
     priority: 200
 
 - type: entity
@@ -94,7 +94,7 @@
   components:
   - type: SpaceBiomeSource
     id: BiomeFarReachesII
-    swapDistance: 65000 # Exodus-nebula-update
+    swapDistance: 65000 # SS220-nebula-update
     priority: 300
 
 - type: entity
@@ -104,7 +104,7 @@
   components:
   - type: SpaceBiomeSource
     id: BiomeFarReachesI
-    swapDistance: 52500 # Exodus-nebula-update
+    swapDistance: 52500 # SS220-nebula-update
     priority: 400
 
 - type: entity
@@ -114,12 +114,12 @@
   components:
   - type: SpaceBiomeSource
     id: BiomeExternalSpace
-    swapDistance: 45000 # Exodus-nebula-update
+    swapDistance: 45000 # SS220-nebula-update
     priority: 500
 
 - type: entity
   id: BiomeSourceTerritoryMiddle
-  parent: BaseLocalBiomeSource # Exodus - do not globally replicate per-territory sources
+  parent: BaseLocalBiomeSource # SS220 - do not globally replicate per-territory sources
   name: territory middle ring biome source (runtime configured per GridTerritory)
   components:
   - type: SpaceBiomeSource

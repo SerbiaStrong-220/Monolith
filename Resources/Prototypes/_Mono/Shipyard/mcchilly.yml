@@ -10,13 +10,13 @@
   parent: BaseVessel
   name: МакЧилли # Ru-Localization
   description: Небольшой шаттл для продажи мороженого. На случай, когда припекает, лучше всего взять... Кто это писал? # Ru-Localization
-  price: 22732 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999932766 # Exodus: expected-price allowance for randomized contents.
+  price: 22732 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999932766 # SS220: expected-price allowance for randomized contents.
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/mcchilly.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

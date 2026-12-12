@@ -27,7 +27,7 @@
   id: MercenaryPistol
   name: loadout-group-pistol
   minLimit: 0
-  maxLimit: 2 # Exodus 1 > 2
+  maxLimit: 2 # SS220 1 > 2
   loadouts:
   - MercenaryPollockLoadout
   - MercenaryMk58Loadout
@@ -41,10 +41,10 @@
   - MercenaryKukriKnifeLoadout
   - MercenaryThrowingKnifeLoadout
   - MercenaryMacheteLoadout
-  - MercenaryWeaponCrusherDaggerLoadout # Exodus add Crusher Dagger
-  - MercenaryPlasteelArmingSwordEngraveableLoadout # Exodus add Plasteel Arming Sword Engraveable
-  - MercenaryStunbatonLoadout # Exodus add Stunbaton
-  - MercenaryTruncheonLoadout # Exodus add Truncheon
+  - MercenaryWeaponCrusherDaggerLoadout # SS220 add Crusher Dagger
+  - MercenaryPlasteelArmingSwordEngraveableLoadout # SS220 add Plasteel Arming Sword Engraveable
+  - MercenaryStunbatonLoadout # SS220 add Stunbaton
+  - MercenaryTruncheonLoadout # SS220 add Truncheon
   fallbacks:
   - MercenaryPollockLoadout
 

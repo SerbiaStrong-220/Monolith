@@ -266,7 +266,7 @@ namespace Content.Server.Decals
             if (gridId == null)
                 return;
 
-            // Exodus-Start remove only the topmost decal per click instead of wiping the whole tile.
+            // SS220-Start remove only the topmost decal per click instead of wiping the whole tile.
             // Original behaviour removed every decal in range:
             // // remove all decals on the same tile
             // foreach (var (decalId, decal) in GetDecalsInRange(gridId.Value, ev.Coordinates.Position))
@@ -312,7 +312,7 @@ namespace Content.Server.Decals
             }
 
             RemoveDecal(gridId.Value, target.Index);
-            // Exodus-End
+            // SS220-End
         }
 
         protected override void DirtyChunk(EntityUid uid, Vector2i chunkIndices, DecalChunk chunk)

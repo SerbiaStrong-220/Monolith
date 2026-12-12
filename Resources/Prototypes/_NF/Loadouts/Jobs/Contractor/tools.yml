@@ -177,7 +177,7 @@
   inhand:
     - KoboldCubeWrapped
 
-# Exodus-begin add tools
+# SS220-begin add tools
 - type: loadout
   id: ContractorWeaponGrapplingGun
   effects:
@@ -195,4 +195,4 @@
   price: 650
   inhand:
     - ToolboxMechanicalFilled
-# Exodus-end
+# SS220-end

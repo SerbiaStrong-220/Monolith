@@ -20,17 +20,17 @@ using Content.Shared.Mobs;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.NameModifier.EntitySystems;
-using Content.Shared.NightVision; // Exodus upstream PNV
+using Content.Shared.NightVision; // SS220 upstream PNV
 using Content.Shared.Overlays;
-using Content.Shared.Projectiles; // Exodus
+using Content.Shared.Projectiles; // SS220
 using Content.Shared.Radio;
 using Content.Shared.Slippery;
 using Content.Shared.Strip.Components;
 using Content.Shared.Temperature;
 using Content.Shared.Verbs;
-using Content.Shared.Weapons.Melee.Events; // Exodus
+using Content.Shared.Weapons.Melee.Events; // SS220
 using Content.Shared.Weapons.Ranged.Events;
-using Content.Shared.Weapons.Ranged.Systems; // Exodus
+using Content.Shared.Weapons.Ranged.Systems; // SS220
 
 namespace Content.Shared.Inventory;
 
@@ -56,10 +56,10 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, SelfBeforeGunShotEvent>(RelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, SelfBeforeClimbEvent>(RelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, CoefficientQueryEvent>(RelayInventoryEvent);
-        SubscribeLocalEvent<InventoryComponent, AttackedEvent>(RelayInventoryEvent); // Exodus
-        SubscribeLocalEvent<InventoryComponent, MeleeHitEvent>(RelayInventoryEvent); // Exodus
-        SubscribeLocalEvent<InventoryComponent, MobStateChangedEvent>(RelayInventoryEvent); // Exodus
-        SubscribeLocalEvent<InventoryComponent, Content.Shared._Exodus.Stealth.StealthRevealEvent>(RelayInventoryEvent); // Exodus: reveal equipped cloaking devices.
+        SubscribeLocalEvent<InventoryComponent, AttackedEvent>(RelayInventoryEvent); // SS220
+        SubscribeLocalEvent<InventoryComponent, MeleeHitEvent>(RelayInventoryEvent); // SS220
+        SubscribeLocalEvent<InventoryComponent, MobStateChangedEvent>(RelayInventoryEvent); // SS220
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._SS220.Stealth.StealthRevealEvent>(RelayInventoryEvent); // SS220: reveal equipped cloaking devices.
 
         // by-ref events
         SubscribeLocalEvent<InventoryComponent, BeforeDamageChangedEvent>(RefRelayInventoryEvent,
@@ -73,10 +73,10 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, ModifySlowOnDamageSpeedEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, ExtinguishEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, FlashAttemptEvent>(RefRelayInventoryEvent);
-        SubscribeLocalEvent<InventoryComponent, GunShotUserEvent>(RefRelayInventoryEvent); // Exodus
-        SubscribeLocalEvent<InventoryComponent, RefreshNightVisionEvent>(RefRelayInventoryEvent); // Exodus upstream PNV
-        SubscribeLocalEvent<InventoryComponent, ProjectileHitTargetEvent>(RefRelayInventoryEvent); // Exodus
-        SubscribeLocalEvent<InventoryComponent, Content.Shared._Exodus.Virology.VirusAddAttempt>(RefRelayInventoryEvent); // SS220 / Exodus
+        SubscribeLocalEvent<InventoryComponent, GunShotUserEvent>(RefRelayInventoryEvent); // SS220
+        SubscribeLocalEvent<InventoryComponent, RefreshNightVisionEvent>(RefRelayInventoryEvent); // SS220 upstream PNV
+        SubscribeLocalEvent<InventoryComponent, ProjectileHitTargetEvent>(RefRelayInventoryEvent); // SS220
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._SS220.Virology.VirusAddAttempt>(RefRelayInventoryEvent); // SS220
 
         // Eye/vision events
         SubscribeLocalEvent<InventoryComponent, CanSeeAttemptEvent>(RelayInventoryEvent);

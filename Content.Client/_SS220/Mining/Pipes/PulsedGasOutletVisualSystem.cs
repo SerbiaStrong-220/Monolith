@@ -1,0 +1,37 @@
+using Content.Shared._SS220.Mining.Pipes;
+using Robust.Client.GameObjects;
+using Robust.Shared.Timing;
+
+namespace Content.Client._SS220.Mining.Pipes;
+
+/// <summary>Plays baked particle frames locally; the server only synchronizes actual discharge timestamps.</summary>
+public sealed partial class PulsedGasOutletVisualSystem : EntitySystem
+{
+    [Dependency] private SpriteSystem _sprites = default!;
+    [Dependency] private IGameTiming _timing = default!;
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+        var query = EntityQueryEnumerator<PulsedGasOutletComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out var outlet, out var sprite))
+        {
+            var age = outlet.LastPulseTime is { } pulse ? _timing.CurTime - pulse : TimeSpan.MaxValue;
+            var active = age >= TimeSpan.Zero && age < outlet.EffectDuration;
+            Entity<SpriteComponent?> ent = (uid, sprite);
+            _sprites.LayerSetRsiState(ent, PulsedGasOutletVisualLayers.Body, active ? "venting" : "base");
+            _sprites.LayerSetColor(ent, PulsedGasOutletVisualLayers.Indicator,
+                active ? Color.Orange : outlet.Enabled ? Color.LimeGreen : Color.DarkRed);
+            if (!_sprites.TryGetLayer(ent, PulsedGasOutletVisualLayers.Plume, out var plume, true))
+                continue;
+
+            _sprites.LayerSetVisible(plume, active);
+            _sprites.LayerSetAutoAnimated(plume, false);
+            if (active && plume.ActualState is { } state)
+            {
+                var progress = (float)(age.TotalSeconds / outlet.EffectDuration.TotalSeconds);
+                _sprites.LayerSetAnimationTime(plume, progress * state.AnimationLength);
+            }
+        }
+    }
+}

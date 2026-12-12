@@ -20,7 +20,7 @@
   - AbominationCube
   - SpaceCarpCube
   - SpaceTickCube
-  - OwOroachCube # Exodus: restored for the variant without a microbomb.
+  - OwOroachCube # SS220: restored for the variant without a microbomb.
 
 - type: latheRecipePack
   id: SpeciesCubesStatic
@@ -31,17 +31,17 @@
   - GingerbreadCube
   - MothCube
   - DwarfCube
-  # - HarpyCube # Exodus-Removed
-  # - RodentiaCube # Exodus-Removed
+  # - HarpyCube # SS220-Removed
+  # - RodentiaCube # SS220-Removed
   - ReptilianCube
   - VulpkaninCube
   - SlimePersonCube
-  # - YowieCube # Exodus-Removed
+  # - YowieCube # SS220-Removed
   - VoxCube
   - ResomiCube
-  # - GoblinCube # Exodus-Removed
+  # - GoblinCube # SS220-Removed
   - ChitinidCube
 #  - ProtogenCube #mono: retired
-  - TajaranCube # Exodus-Add
-  - KidanCube # Exodus-Add
-  - ArachnidCube # Exodus-Add
+  - TajaranCube # SS220-Add
+  - KidanCube # SS220-Add
+  - ArachnidCube # SS220-Add

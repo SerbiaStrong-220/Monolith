@@ -7,8 +7,8 @@
 # Discord: _starch_
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Blue nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Blue nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: Polaris
@@ -18,12 +18,12 @@
   stations:
     Polaris:
       stationProto: StandardFrontierOutpost
-      # Exodus start - Syndicate-owned territory and NPC target filtering
+      # SS220 start - Syndicate-owned territory and NPC target filtering
       gridComponents:
       - type: NpcFactionMember
         factions:
         - Syndicate
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Биологический центр Полярис' # Ru-Localization

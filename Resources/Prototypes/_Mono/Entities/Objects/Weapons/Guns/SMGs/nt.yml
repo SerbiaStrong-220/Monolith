@@ -1,6 +1,6 @@
 # Corpo War .45 Mag Vector
 - type: entity
-  name: NTSF-HCLM-45 (.45 magnum) # Exodus: preserve main-build display name; upstream mechanics remain.
+  name: NTSF-HCLM-45 (.45 magnum) # SS220: preserve main-build display name; upstream mechanics remain.
   parent: [BaseWeaponRevolver, BaseGunWieldable, BaseFactionGearOtherFactionT3]
   id: WeaponSubMachineGunVectorNtsfHclm
   description: The NTSF Heavy Caliber Light Machinegun. A very high-quality heavy SMG chambered in .45 magnum for use for the Nano Trasen Security Force and NT spec-ops, from the corporate war.

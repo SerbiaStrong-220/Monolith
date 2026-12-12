@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/22/2025 02:21:51
-  entityCount: 811 # Exodus: weapon hardpoints
+  entityCount: 811 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -31,7 +31,7 @@ entities:
   entities:
   - uid: 1
     components:
-    # Exodus: Syndicate hulls require their own SRD; repair drones cannot service them.
+    # SS220: Syndicate hulls require their own SRD; repair drones cannot service them.
     - type: ShipRepairRestrict
       toolWhitelist:
         tags:
@@ -5433,7 +5433,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -6.5,-11.5
       parent: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticLight
   entities:
   - uid: 810
@@ -5494,5 +5494,5 @@ entities:
       rot: -1.5707963267948966 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

@@ -55,7 +55,7 @@
     damage:
       types:
         Piercing: 6
-        Structural: 50 # Exodus: approved upstream spike damage, 350 per burst.
+        Structural: 50 # SS220: approved upstream spike damage, 350 per burst.
 
 - type: entity
   id: ActionLetoferolSpike

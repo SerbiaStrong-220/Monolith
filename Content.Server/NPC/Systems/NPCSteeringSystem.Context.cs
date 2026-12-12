@@ -211,7 +211,7 @@ public sealed partial class NPCSteeringSystem
         // TODO: Consider melee range or the likes.
         else
         {
-            arrived = direction.Length() <= (steering.ObstacleRange ?? SharedInteractionSystem.InteractionRange - 0.05f); // Exodus: configurable obstacle approach distance.
+            arrived = direction.Length() <= (steering.ObstacleRange ?? SharedInteractionSystem.InteractionRange - 0.05f); // SS220: configurable obstacle approach distance.
         }
 
         // Are we in range
@@ -583,7 +583,7 @@ public sealed partial class NPCSteeringSystem
         var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
         var ents = _entSetPool.Get();
         _lookup.GetEntitiesInRange(uid, detectionRadius, ents, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Approximate);
-        var ignoreThrusterObstacles = IsRepairDroneIgnoringThrusters(uid); // Exodus: active thruster sensors are passable to repair drones
+        var ignoreThrusterObstacles = IsRepairDroneIgnoringThrusters(uid); // SS220: active thruster sensors are passable to repair drones
 
         foreach (var ent in ents)
         {

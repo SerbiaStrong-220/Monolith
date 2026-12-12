@@ -10,8 +10,8 @@
   category: Small
   group: Security
   access: Security
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/TSFCM/spica.yml # Exodus
-  addComponents: # Exodus faction-owned shuttle target filtering
+  shuttlePath: /SharedMaps/_SS220/Shuttles/TSFCM/spica.yml # SS220
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC
@@ -25,7 +25,7 @@
 - type: gameMap
   id: Spica
   mapName: 'Спика' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/TSFCM/spica.yml # Exodus
+  mapPath: /SharedMaps/_SS220/Shuttles/TSFCM/spica.yml # SS220
   minPlayers: 0
   stations:
     Spica:

@@ -262,7 +262,7 @@
   components:
   - type: Stack
     lingering: true
-    count: 10 # Exodus borg-medical-recharge
+    count: 10 # SS220 borg-medical-recharge
 
 - type: entity
   parent: BaseHealingItem

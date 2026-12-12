@@ -17,10 +17,10 @@ namespace Content.Client._Shitcode.UserActions.Tabs;
 [GenerateTypedNameReferences]
 public sealed partial class ActionsTabControl : BaseTabControl
 {
-    [Dependency] private EntityManager _entManager = default!; // Exodus: generated dependency injection.
-    [Dependency] private IPrototypeManager _prototypeManager = default!; // Exodus: generated dependency injection.
-    [Dependency] private ISharedPlayerManager _playerManager = default!; // Exodus: generated dependency injection.
-    [Dependency] private IGameTiming _gameTiming = default!; // Exodus: generated dependency injection.
+    [Dependency] private EntityManager _entManager = default!; // SS220: generated dependency injection.
+    [Dependency] private IPrototypeManager _prototypeManager = default!; // SS220: generated dependency injection.
+    [Dependency] private ISharedPlayerManager _playerManager = default!; // SS220: generated dependency injection.
+    [Dependency] private IGameTiming _gameTiming = default!; // SS220: generated dependency injection.
 
     public ActionsTabControl()
     {

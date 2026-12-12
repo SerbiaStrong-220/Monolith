@@ -1,5 +1,5 @@
 using Robust.Shared.Serialization;
-using Content.Shared._Exodus.Shipyard; // Exodus: paid repair snapshot offer.
+using Content.Shared._SS220.Shipyard; // SS220: paid repair snapshot offer.
 
 namespace Content.Shared._NF.Shipyard.BUI;
 
@@ -17,8 +17,8 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
     public readonly string ShipyardName;
     public readonly bool FreeListings;
     public readonly float SellRate;
-    public readonly string? BuyerCompanyId; // Exodus company-fleet
-    public readonly RepairSnapshotQuote? RepairSnapshot; // Exodus: server-authoritative price and snapshot version.
+    public readonly string? BuyerCompanyId; // SS220 company-fleet
+    public readonly RepairSnapshotQuote? RepairSnapshot; // SS220: server-authoritative price and snapshot version.
 
     public ShipyardConsoleInterfaceState(
         int balance,
@@ -31,8 +31,8 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
         string shipyardName,
         bool freeListings,
         float sellRate,
-        string? buyerCompanyId = null, // Exodus company-fleet
-        RepairSnapshotQuote? repairSnapshot = null) // Exodus: paid repair snapshots.
+        string? buyerCompanyId = null, // SS220 company-fleet
+        RepairSnapshotQuote? repairSnapshot = null) // SS220: paid repair snapshots.
     {
         Balance = balance;
         AccessGranted = accessGranted;
@@ -44,7 +44,7 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
         ShipyardName = shipyardName;
         FreeListings = freeListings;
         SellRate = sellRate;
-        BuyerCompanyId = buyerCompanyId; // Exodus company-fleet
-        RepairSnapshot = repairSnapshot; // Exodus
+        BuyerCompanyId = buyerCompanyId; // SS220 company-fleet
+        RepairSnapshot = repairSnapshot; // SS220
     }
 }

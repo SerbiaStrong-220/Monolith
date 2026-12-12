@@ -1,8 +1,8 @@
 using System.Numerics;
-using Content.Shared._Exodus.Mining.AutoMining; // Exodus: receive mining beams through the radar feed.
+using Content.Shared._SS220.Mining.AutoMining; // SS220: receive mining beams through the radar feed.
 using Content.Shared._Mono.Radar;
 using Robust.Shared.Map;
-using Robust.Shared.Localization; // Exodus bluespace-map-blips
+using Robust.Shared.Localization; // SS220 bluespace-map-blips
 using Robust.Shared.Timing;
 
 namespace Content.Client._Mono.Radar;
@@ -18,14 +18,14 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     private static readonly TimeSpan RequestThrottle = TimeSpan.FromMilliseconds(500);
 
     private TimeSpan _lastUpdatedTime;
-    // Exodus-begin nebula-ftl-map
+    // SS220-begin nebula-ftl-map
     private TimeSpan _lastNebulaMapRequestTime = TimeSpan.Zero;
     private MapId _lastNebulaMapRequest = MapId.Nullspace;
     private TimeSpan _lastNebulaMapUpdatedTime;
     private List<BlipNetData> _nebulaMapBlips = new();
     private List<BlipConfig> _nebulaMapConfigPalette = new();
     private readonly List<BlipData> _cachedNebulaMapBlipData = new();
-    // Exodus-end
+    // SS220-end
     private List<BlipNetData> _blips = new();
     private List<MissileVectorNetData> _missiles = new();
     private List<HitscanNetData> _hitscans = new();
@@ -44,7 +44,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
 
     private void HandleReceiveBlips(GiveBlipsEvent ev, EntitySessionEventArgs args)
     {
-        // Exodus-begin nebula-ftl-map
+        // SS220-begin nebula-ftl-map
         if (ev.NebulaOnly && ev.RequestedMapId != null)
         {
             _nebulaMapConfigPalette = ev.ConfigPalette;
@@ -52,7 +52,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             _lastNebulaMapUpdatedTime = _timing.CurTime;
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         _configPalette = ev.ConfigPalette;
         _blips = ev.Blips;
@@ -91,7 +91,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
         RaiseNetworkEvent(ev);
     }
 
-    // Exodus-begin nebula-ftl-map
+    // SS220-begin nebula-ftl-map
     public void RequestNebulaMapBlips(EntityUid console, MapId mapId)
     {
         if (!Exists(console) || mapId == MapId.Nullspace)
@@ -134,8 +134,8 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             var rotation = blip.Rotation;
             EntityUid? maybeGrid = null;
 
-            // Exodus mass-scanner-perf: static map overlays don't need grid lookups.
-            if (config.Shape is not RadarBlipShape.NebulaPolygon and not RadarBlipShape.TerritoryCircle and not RadarBlipShape.SuppressionField) // Exodus hatched-ftl-zones
+            // SS220 mass-scanner-perf: static map overlays don't need grid lookups.
+            if (config.Shape is not RadarBlipShape.NebulaPolygon and not RadarBlipShape.TerritoryCircle and not RadarBlipShape.SuppressionField) // SS220 hatched-ftl-zones
             {
                 var grid = EntityUid.Invalid;
                 // hijack our shape if we're on a grid and we want to do that
@@ -149,7 +149,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
                 maybeGrid = grid != EntityUid.Invalid ? grid : null;
             }
 
-            _cachedBlipData.Add(new(blip.Uid, predictedPos, rotation, maybeGrid, config, blip.Label, blip.MiningBeam)); // Exodus mining radar beams
+            _cachedBlipData.Add(new(blip.Uid, predictedPos, rotation, maybeGrid, config, blip.Label, blip.MiningBeam)); // SS220 mining radar beams
         }
 
         return _cachedBlipData;
@@ -184,8 +184,8 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             var rotation = blip.Rotation;
             EntityUid? maybeGrid = null;
 
-            // Exodus mass-scanner-perf: static map overlays don't need grid lookups.
-            if (config.Shape is not RadarBlipShape.NebulaPolygon and not RadarBlipShape.TerritoryCircle and not RadarBlipShape.SuppressionField) // Exodus hatched-ftl-zones
+            // SS220 mass-scanner-perf: static map overlays don't need grid lookups.
+            if (config.Shape is not RadarBlipShape.NebulaPolygon and not RadarBlipShape.TerritoryCircle and not RadarBlipShape.SuppressionField) // SS220 hatched-ftl-zones
             {
                 var grid = EntityUid.Invalid;
                 if (_map.TryFindGridAt(predictedMap, out grid, out _) && grid != EntityUid.Invalid)
@@ -199,10 +199,10 @@ public sealed partial class RadarBlipsSystem : EntitySystem
                 maybeGrid = grid != EntityUid.Invalid ? grid : null;
             }
 
-            target.Add(new(blip.Uid, predictedPos, rotation, maybeGrid, config, blip.Label, blip.MiningBeam)); // Exodus mining radar beams
+            target.Add(new(blip.Uid, predictedPos, rotation, maybeGrid, config, blip.Label, blip.MiningBeam)); // SS220 mining radar beams
         }
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Gets the missile vectors to be rendered on the radar
@@ -217,7 +217,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
         // populate the cached list instead of allocating a new one each frame
         foreach (var missile in _missiles)
         {
-            // Exodus: tolerate a stale missile-vector packet after its blip is removed.
+            // SS220: tolerate a stale missile-vector packet after its blip is removed.
             BlipNetData tiedBlip = default;
             var foundBlip = false;
             for (var i = 0; i < _blips.Count; i++)
@@ -279,7 +279,7 @@ public record struct BlipData
     EntityUid? GridUid,
     BlipConfig Config,
     LocId? Label,
-    BulkAutoMiningRadarBeam? MiningBeam = null // Exodus: keep beam data on its radar blip, including stale/removal handling.
+    BulkAutoMiningRadarBeam? MiningBeam = null // SS220: keep beam data on its radar blip, including stale/removal handling.
 );
 
 public record struct MissileVectorData

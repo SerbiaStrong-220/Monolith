@@ -33,7 +33,7 @@
 
 - type: stack
   id: MaterialIndustryElectronics
-  name: materials-components-electronics # Exodus-FixYAML
+  name: materials-components-electronics # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-electronics }
   spawn: MaterialIndustryElectronics
   maxCount: 5
@@ -78,7 +78,7 @@
 
 - type: stack
   id: MaterialIndustryElectronicsAdvanced
-  name: materials-components-electronics-advanced # Exodus-FixYAML
+  name: materials-components-electronics-advanced # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-electronics-advanced }
   spawn: MaterialIndustryElectronicsAdvanced
   maxCount: 5
@@ -123,7 +123,7 @@
 
 - type: stack
   id: MaterialIndustryFCS
-  name: materials-components-fcs # Exodus-FixYAML
+  name: materials-components-fcs # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-fcs }
   spawn: MaterialIndustryFCS
   maxCount: 5
@@ -168,7 +168,7 @@
 
 - type: stack
   id: MaterialIndustryMechanical
-  name: materials-components-mechanical # Exodus-FixYAML
+  name: materials-components-mechanical # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-mechanical }
   spawn: MaterialIndustryMechanical
   maxCount: 5
@@ -213,7 +213,7 @@
 
 - type: stack
   id: MaterialIndustryPlates
-  name: materials-components-plates # Exodus-FixYAML
+  name: materials-components-plates # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-plates }
   spawn: MaterialIndustryPlates
   maxCount: 5
@@ -258,7 +258,7 @@
 
 - type: stack
   id: MaterialIndustryRecievers
-  name: materials-components-recievers # Exodus-FixYAML
+  name: materials-components-recievers # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-recievers }
   spawn: MaterialIndustryRecievers
   maxCount: 5
@@ -303,7 +303,7 @@
 
 - type: stack
   id: MaterialIndustrySensors
-  name: materials-components-sensors # Exodus-FixYAML
+  name: materials-components-sensors # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-sensors }
   spawn: MaterialIndustrySensors
   maxCount: 5
@@ -348,7 +348,7 @@
 
 - type: stack
   id: MaterialIndustryShip
-  name: materials-components-ship # Exodus-FixYAML
+  name: materials-components-ship # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-ship }
   spawn: MaterialIndustryShip
   maxCount: 5
@@ -393,7 +393,7 @@
 
 - type: stack
   id: MaterialIndustrySterile
-  name: materials-components-steriles # Exodus-FixYAML
+  name: materials-components-steriles # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/productbrick.rsi, state: preset-steriles }
   spawn: MaterialIndustrySterile
   maxCount: 5

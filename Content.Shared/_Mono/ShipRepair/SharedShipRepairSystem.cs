@@ -35,23 +35,23 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
         base.Initialize();
 
         InitTool();
-        InitRepairPlans(); // Exodus: shared snapshot work planning for autonomous and area repair.
+        InitRepairPlans(); // SS220: shared snapshot work planning for autonomous and area repair.
     }
 
     /// <summary>
     /// Generate snapshot of grid repair data and store on grid.
     /// </summary>
-    // Exodus-begin: build before replacing the active snapshot and invalidate old repair operations.
+    // SS220-begin: build before replacing the active snapshot and invalidate old repair operations.
     public void GenerateRepairData(EntityUid gridUid)
     {
         if (TryCreateRepairData(gridUid, out var snapshot))
             ApplyRepairData((gridUid, EnsureComp<ShipRepairDataComponent>(gridUid)), snapshot);
     }
-    // Exodus-end
+    // SS220-end
 
     public bool TryRepairTileTile(Entity<ShipRepairDataComponent> grid, Vector2i indices)
     {
-        return TryRestoreConnectedTile(grid, indices); // Exodus: prevent isolated tiles from repeatedly splitting off.
+        return TryRestoreConnectedTile(grid, indices); // SS220: prevent isolated tiles from repeatedly splitting off.
     }
 
     protected Vector2i GetRepairChunkIndices(Vector2i gridIndices, int chunkSize)

@@ -8,5 +8,5 @@ public sealed partial class ForceAnchorComponent : Component
 {
     /// <summary>When true, this grid is bedrock-anchored and cannot be released by gameplay systems.</summary>
     [DataField]
-    public bool Bedrock; // Exodus: immutable bedrock anchor.
+    public bool Bedrock; // SS220: immutable bedrock anchor.
 }

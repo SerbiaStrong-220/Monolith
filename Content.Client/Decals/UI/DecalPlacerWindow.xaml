@@ -3,7 +3,7 @@
                MinSize="250 500"
                SetSize="250 500">
     <BoxContainer Orientation="Vertical">
-        <LineEdit Name="Search" PlaceHolder="{Loc entity-spawn-window-search-bar-placeholder}" /> <!--Exodus Locale-->
+        <LineEdit Name="Search" PlaceHolder="{Loc entity-spawn-window-search-bar-placeholder}" /> <!--SS220 Locale-->
         <ScrollContainer VerticalExpand="True">
             <GridContainer Name="Grid" Columns="6">
                 <!-- Decals get added here by code -->
@@ -12,13 +12,13 @@
 
         <BoxContainer Orientation="Vertical">
             <ColorSelectorSliders Name="ColorPicker" IsAlphaVisible="True" />
-            <!-- Exodus-Start toggle the current color settings as a favorite -->
+            <!-- SS220-Start toggle the current color settings as a favorite -->
             <BoxContainer Orientation="Horizontal">
                 <Label Text="{Loc 'decal-placer-window-favorite-label'}" HorizontalExpand="True" />
                 <Button Name="FavoriteButton" Text="{Loc 'decal-placer-window-favorite-off'}" MinWidth="40"
                         ToolTip="{Loc 'decal-placer-window-favorite-tooltip'}" />
             </BoxContainer>
-            <!-- Exodus-End -->
+            <!-- SS220-End -->
             <Button Name="PickerOpen" Text="{Loc 'decal-placer-window-palette'}" />
             <Button Name="EyedropperButton" Text="{Loc 'decal-placer-window-eyedropper'}" />
         </BoxContainer>

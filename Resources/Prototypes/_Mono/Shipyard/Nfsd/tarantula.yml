@@ -8,13 +8,13 @@
   name: Тарантула # Ru-Localization
   description: Живучий шаттл, созданный для затяжных боев на ближней дистанции. Оснащён четырьмя Цербера и двумя Мародёрами, чтобы испепелять корабли противника. # Ru-Localization
   price: 140850
-  minPriceMarkup: 0.996471405 # Exodus: expected-price allowance for randomized contents.
+  minPriceMarkup: 0.996471405 # SS220: expected-price allowance for randomized contents.
   purchasable: false # voucher only
   category: Medium
   group: Security
   access: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/Nfsd/tarantula.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

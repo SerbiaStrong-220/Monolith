@@ -1,20 +1,20 @@
 - type: loadout
   id: MMCRankCS
-  name: Корпоративная охрана # Exodus MMC localization
+  name: Корпоративная охрана # SS220 MMC localization
   components:
   - type: ChatRank
     rank: mmc-security
 
 - type: loadout
   id: MMCRankAS
-  name: Охрана активов # Exodus MMC localization
+  name: Охрана активов # SS220 MMC localization
   components:
   - type: ChatRank
     rank: mmc-asset-security
 
 - type: loadout
   id: MMCRankSAS
-  name: Старший охранник # Exodus MMC localization
+  name: Старший охранник # SS220 MMC localization
   effects:
   - !type:GroupLoadoutEffect
     proto: MMCSeniorSecurity

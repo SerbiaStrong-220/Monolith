@@ -14,7 +14,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IParallaxManager _parallax = default!;
 
-    // Exodus-begin parallax-overrides
+    // SS220-begin parallax-overrides
     private readonly Dictionary<string, ParallaxOverrideRequest> _overrides = new();
 
     private readonly record struct ParallaxOverrideRequest(
@@ -22,7 +22,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
         int Priority,
         float Alpha,
         bool Replace);
-    // Exodus-end
+    // SS220-end
 
     [ValidatePrototypeId<ParallaxPrototype>]
     private const string Fallback = "Default";
@@ -51,13 +51,13 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
             _parallax.LoadParallaxByName(comp.Parallax);
         }
 
-        // Exodus-begin parallax-overrides
+        // SS220-begin parallax-overrides
         foreach (var request in _overrides.Values)
         {
             _parallax.UnloadParallax(request.Parallax);
             _parallax.LoadParallaxByName(request.Parallax);
         }
-        // Exodus-end
+        // SS220-end
     }
 
     public override void Shutdown()
@@ -89,7 +89,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
         return TryComp<ParallaxComponent>(mapUid, out var parallax) ? parallax.Parallax : Fallback;
     }
 
-    // Exodus-begin parallax-overrides
+    // SS220-begin parallax-overrides
     public bool IsParallaxLoaded(ProtoId<ParallaxPrototype> parallax)
     {
         return _parallax.IsLoaded(parallax);
@@ -159,7 +159,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
 
         return found;
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Draws a texture as parallax in the specified world handle.

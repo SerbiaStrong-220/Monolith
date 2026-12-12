@@ -7,15 +7,15 @@
 - type: vessel
   id: Reaver
   parent: BaseVessel
-  name: Вайперы «Ривер» # Exodus Viper localization
-  description: Малый штурмовой и эскортный корабль, заказанный «Вайперами» у стороннего производителя. Разработан недавно и использует современное вооружение с чёрного рынка. # Exodus Viper localization
-  price: 87689 # Exodus: expected ship and contents value; no additional markup.
+  name: Вайперы «Ривер» # SS220 Viper localization
+  description: Малый штурмовой и эскортный корабль, заказанный «Вайперами» у стороннего производителя. Разработан недавно и использует современное вооружение с чёрного рынка. # SS220 Viper localization
+  price: 87689 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Viper
-  access: Viper # Exodus restore-viper-group
-  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/reaver.yml # Exodus: upstream remap, existing vessel settings retained.
+  access: Viper # SS220 restore-viper-group
+  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/reaver.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -27,15 +27,15 @@
 
 - type: gameMap
   id: Reaver
-  mapName: 'Вайперы «Ривер»' # Exodus Viper localization
-  mapPath: /SharedMaps/_Mono/Shuttles/VG/reaver.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapName: 'Вайперы «Ривер»' # SS220 Viper localization
+  mapPath: /SharedMaps/_Mono/Shuttles/VG/reaver.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Reaver:
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Ривер MIL{1}' # Exodus Viper localization
+          mapNameTemplate: 'Ривер MIL{1}' # SS220 Viper localization
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

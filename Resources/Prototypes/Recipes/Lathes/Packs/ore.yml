@@ -38,7 +38,7 @@
   id: AdvancedSmelting
   recipes:
   - SheetPlasteel1
-  - SmeltPlastitanium # Exodus plastitanium smelting
+  - SmeltPlastitanium # SS220 plastitanium smelting
   - SheetUGlass1
   - SheetRUGlass1
   - IriditeSlag # Mono

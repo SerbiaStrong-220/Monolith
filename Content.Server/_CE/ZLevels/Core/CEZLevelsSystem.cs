@@ -29,7 +29,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
     {
         base.Initialize();
 
-        if (!ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         InitView();
@@ -136,7 +136,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 
     public override void Update(float frameTime)
     {
-        if (!ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         base.Update(frameTime);

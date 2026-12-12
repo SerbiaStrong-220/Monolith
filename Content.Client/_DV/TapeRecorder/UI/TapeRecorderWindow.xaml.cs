@@ -11,7 +11,7 @@ namespace Content.Client._DV.TapeRecorder.UI;
 [GenerateTypedNameReferences]
 public sealed partial class TapeRecorderWindow : FancyWindow
 {
-    [Dependency] private IEntityManager _entMan = default!; // Exodus: generated dependency injection.
+    [Dependency] private IEntityManager _entMan = default!; // SS220: generated dependency injection.
 
     public EntityUid Owner;
     private bool _onCooldown;

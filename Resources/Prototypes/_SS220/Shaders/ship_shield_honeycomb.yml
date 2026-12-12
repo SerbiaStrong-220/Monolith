@@ -1,0 +1,4 @@
+- type: shader
+  id: ShipShieldHoneycomb
+  kind: source
+  path: /Textures/_SS220/Shaders/ship_shield_honeycomb.swsl

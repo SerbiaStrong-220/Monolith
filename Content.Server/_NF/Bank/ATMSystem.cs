@@ -65,7 +65,7 @@ public sealed partial class BankSystem
 
         state.Balance = bank.Balance;
         state.Savings = GetEntSavings(player);
-        UpdateDepositBreakdown(player, (uid, component), state); // Exodus corporate ATM commission display
+        UpdateDepositBreakdown(player, (uid, component), state); // SS220 corporate ATM commission display
 
         // check for sufficient funds
         if (bank.Balance < args.Amount)
@@ -88,7 +88,7 @@ public sealed partial class BankSystem
         }
 
         state.Balance = bank.Balance;
-        UpdateDepositBreakdown(player, (uid, component), state); // Exodus corporate ATM commission display
+        UpdateDepositBreakdown(player, (uid, component), state); // SS220 corporate ATM commission display
 
         ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-withdraw-successful"));
         PlayConfirmSound(uid, component);
@@ -125,7 +125,7 @@ public sealed partial class BankSystem
         state.Balance = bank.Balance;
         if (_playerManager.TryGetSessionByEntity(player, out var session))
             state.Savings = _coins.GetMonoCoinsBalance(session.UserId) ?? 0;
-        UpdateDepositBreakdown(player, (uid, component), state); // Exodus corporate ATM commission display
+        UpdateDepositBreakdown(player, (uid, component), state); // SS220 corporate ATM commission display
 
         // validating the cash slot was setup correctly in the yaml
         if (component.CashSlot.ContainerSlot is not BaseContainer cashSlot)
@@ -164,7 +164,7 @@ public sealed partial class BankSystem
             originalDeposit,
             out var companyCommission,
             out var atmFee,
-            out var corporateTax); // Exodus: snapshot corporate territory tax recipients.
+            out var corporateTax); // SS220: snapshot corporate territory tax recipients.
 
         state.Enabled = true;
 
@@ -177,22 +177,22 @@ public sealed partial class BankSystem
             return;
         }
 
-        DepositAtmTaxes((uid, component), originalDeposit, corporateTax); // Exodus: pay the quoted recipients after success.
+        DepositAtmTaxes((uid, component), originalDeposit, corporateTax); // SS220: pay the quoted recipients after success.
 
         ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-deposit-successful"));
         PlayConfirmSound(uid, component);
-        // Exodus-begin corporate ATM commission
+        // SS220-begin corporate ATM commission
         _adminLogger.Add(LogType.ATMUsage,
             LogImpact.Low,
             $"{ToPrettyString(player):actor} deposited {depositAfterFees} into {ToPrettyString(component.Owner)} " +
             $"(gross: {originalDeposit}, ATM fee: {atmFee}, company commission: {companyCommission})");
-        // Exodus-end
+        // SS220-end
 
         state.Deposit = 0;
         state.Balance = bank.Balance;
         if (session != null)
             state.Savings = _coins.GetMonoCoinsBalance(session.UserId) ?? 0;
-        UpdateDepositBreakdown(player, (uid, component), state); // Exodus corporate ATM commission display
+        UpdateDepositBreakdown(player, (uid, component), state); // SS220 corporate ATM commission display
 
         // yeet and delete the stack in the cash slot after success
         _containerSystem.CleanContainer(cashSlot);
@@ -224,7 +224,7 @@ public sealed partial class BankSystem
             else
                 state.Deposit = deposit;
 
-            UpdateDepositBreakdown(player, (uid, component), state); // Exodus corporate ATM commission display
+            UpdateDepositBreakdown(player, (uid, component), state); // SS220 corporate ATM commission display
             _uiSystem.SetUiState(uid, uiComp.Key, state);
         }
     }
@@ -251,7 +251,7 @@ public sealed partial class BankSystem
         state.Savings = GetEntSavings(player);
 
         state.Enabled = true;
-        UpdateDepositBreakdown(player, (uid, component), state); // Exodus corporate ATM commission display
+        UpdateDepositBreakdown(player, (uid, component), state); // SS220 corporate ATM commission display
         _uiSystem.SetUiState(uid, args.UiKey, state);
     }
 

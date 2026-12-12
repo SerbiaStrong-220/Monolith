@@ -228,27 +228,27 @@ namespace Content.Server.Construction
                             if (used.Contains(entity))
                                 continue;
 
-                            // Exodus-begin: entity ingredients consume a single unit of an item stack.
+                            // SS220-begin: entity ingredients consume a single unit of an item stack.
                             if (!_stackItems.TryTakeOne(entity, out var ingredient))
                                 continue;
-                            // Exodus-end
+                            // SS220-end
 
                             // Dump out any stored entities in used entity
-                            if (TryComp<StorageComponent>(ingredient, out var storage)) // Exodus
+                            if (TryComp<StorageComponent>(ingredient, out var storage)) // SS220
                             {
                                 _container.EmptyContainer(storage.Container);
                             }
 
                             if (string.IsNullOrEmpty(arbitraryStep.Store))
                             {
-                                if (!_container.Insert(ingredient, container)) // Exodus
+                                if (!_container.Insert(ingredient, container)) // SS220
                                     continue;
                             }
-                            else if (!_container.Insert(ingredient, GetContainer(arbitraryStep.Store))) // Exodus
+                            else if (!_container.Insert(ingredient, GetContainer(arbitraryStep.Store))) // SS220
                                 continue;
 
                             handled = true;
-                            used.Add(ingredient); // Exodus
+                            used.Add(ingredient); // SS220
                             break;
                         }
 

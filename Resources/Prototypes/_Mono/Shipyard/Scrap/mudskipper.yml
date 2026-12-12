@@ -8,13 +8,13 @@
   parent: BaseVessel
   name: Мурекс # Ru-Localization
   description: Сильно модифицированный шаттл для боевого использования. Внешние слои внутренних отсеков обрушены ради дополнительного слоя брони, интерьер перестроен для установки генератора щитов, а на обшивку теперь установлены четыре Драупнира. # Ru-Localization
-  price: 113268 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999155998 # Exodus: expected-price allowance for randomized contents.
+  price: 113268 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999155998 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Scrap
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Scrapyard/mudskipper.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Scrapyard/mudskipper.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Mudskipper
   mapName: 'Мурекс' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Scrapyard/mudskipper.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Scrapyard/mudskipper.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Mudskipper:

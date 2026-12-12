@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Economy; // Exodus dynamic market
+using Content.Shared._SS220.Economy; // SS220 dynamic market
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Cargo.BUI;
@@ -13,10 +13,10 @@ public sealed class CargoConsoleInterfaceState : BoundUserInterfaceState
     public List<CargoOrderData> Orders;
 
     /// <summary>
-    /// Exodus: live catalog prices + trends from the global sector market.
+    /// SS220: live catalog prices + trends from the global sector market.
     /// Null falls back to static prototype costs on the client; an empty list is an empty catalog.
     /// </summary>
-    public List<CargoMarketListing>? MarketListings; // Exodus dynamic market
+    public List<CargoMarketListing>? MarketListings; // SS220 dynamic market
 
     public CargoConsoleInterfaceState(
         string name,
@@ -24,13 +24,13 @@ public sealed class CargoConsoleInterfaceState : BoundUserInterfaceState
         int capacity,
         int balance,
         List<CargoOrderData> orders,
-        List<CargoMarketListing>? marketListings = null) // Exodus marketListings
+        List<CargoMarketListing>? marketListings = null) // SS220 marketListings
     {
         Name = name;
         Count = count;
         Capacity = capacity;
         Balance = balance;
         Orders = orders;
-        MarketListings = marketListings; // Exodus
+        MarketListings = marketListings; // SS220
     }
 }

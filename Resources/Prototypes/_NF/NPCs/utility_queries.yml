@@ -17,5 +17,5 @@
       curve: !type:BoolCurve
     - !type:TargetInLOSOrCurrentCon
       curve: !type:BoolCurve
-    - !type:TargetVisibleCon # Exodus
+    - !type:TargetVisibleCon # SS220
       curve: !type:BoolCurve

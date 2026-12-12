@@ -9,11 +9,11 @@ using System.Numerics;
 
 namespace Content.Client._Goobstation.Tools;
 
-public sealed partial class WeldingSparksAnimationSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class WeldingSparksAnimationSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private AnimationPlayerSystem _animation = default!; // Exodus: generated dependency injection.
-    [Dependency] private IEyeManager _eyeManager = default!; // Exodus: generated dependency injection.
-    [Dependency] private TransformSystem _transformSystem = default!; // Exodus: generated dependency injection.
+    [Dependency] private AnimationPlayerSystem _animation = default!; // SS220: generated dependency injection.
+    [Dependency] private IEyeManager _eyeManager = default!; // SS220: generated dependency injection.
+    [Dependency] private TransformSystem _transformSystem = default!; // SS220: generated dependency injection.
 
     private const string ANIM_KEY = "WeldAnim";
 

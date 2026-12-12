@@ -20,13 +20,13 @@ using Content.Shared.Interaction;
 using Content.Shared._Mono.ShipGuns;
 using Content.Shared.Examine;
 using Content.Server.Salvage.Expeditions;
-using Content.Server._Exodus.Nebula.Hazards; // Exodus nebula weapon cooldown
+using Content.Server._SS220.Nebula.Hazards; // SS220 nebula weapon cooldown
 
 namespace Content.Server._Mono.FireControl;
 
 public sealed partial class FireControlSystem : EntitySystem
 {
-    private static readonly TimeSpan ConsoleFireDuration = TimeSpan.FromSeconds(0.2); // Exodus fire-control cursor optimization
+    private static readonly TimeSpan ConsoleFireDuration = TimeSpan.FromSeconds(0.2); // SS220 fire-control cursor optimization
 
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private GunSystem _gun = default!;
@@ -34,14 +34,14 @@ public sealed partial class FireControlSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private RotateToFaceSystem _rotateToFace = default!;
-    [Dependency] private NebulaWeaponCooldownSystem _nebulaWeaponCooldown = default!; // Exodus nebula weapon cooldown
+    [Dependency] private NebulaWeaponCooldownSystem _nebulaWeaponCooldown = default!; // SS220 nebula weapon cooldown
     /// <summary>
     /// Dictionary of entities that have visualization enabled
     /// </summary>
     private readonly HashSet<EntityUid> _visualizedEntities = new();
 
     private EntityQuery<SpaceArtilleryComponent> _artilleryQuery;
-    private EntityQuery<AutoShootGunComponent> _autoShootQuery; // Exodus fire-control cursor optimization
+    private EntityQuery<AutoShootGunComponent> _autoShootQuery; // SS220 fire-control cursor optimization
     private EntityQuery<FireControlRotateComponent> _fireRotateQuery;
     private EntityQuery<GunComponent> _gunQuery;
 
@@ -62,10 +62,10 @@ public sealed partial class FireControlSystem : EntitySystem
 
         InitializeConsole();
         InitializeTargetGuided();
-        InitializeUiUpdates(); // Exodus fire-control event-driven UI updates
+        InitializeUiUpdates(); // SS220 fire-control event-driven UI updates
 
         _artilleryQuery = GetEntityQuery<SpaceArtilleryComponent>();
-        _autoShootQuery = GetEntityQuery<AutoShootGunComponent>(); // Exodus fire-control cursor optimization
+        _autoShootQuery = GetEntityQuery<AutoShootGunComponent>(); // SS220 fire-control cursor optimization
         _fireRotateQuery = GetEntityQuery<FireControlRotateComponent>();
         _gunQuery = GetEntityQuery<GunComponent>();
     }
@@ -105,33 +105,33 @@ public sealed partial class FireControlSystem : EntitySystem
 
     private void OnControllablePowerChanged(EntityUid uid, FireControllableComponent component, PowerChangedEvent args)
     {
-        var previousServer = component.ControllingServer; // Exodus fire-control event-driven UI updates
+        var previousServer = component.ControllingServer; // SS220 fire-control event-driven UI updates
 
-        if (args.Powered && Transform(uid).Anchored) // Exodus fire-control event-driven UI updates
+        if (args.Powered && Transform(uid).Anchored) // SS220 fire-control event-driven UI updates
         {
             if (TryRegister(uid, component))
-                QueueServerUiUpdate(component.ControllingServer); // Exodus fire-control event-driven UI updates
+                QueueServerUiUpdate(component.ControllingServer); // SS220 fire-control event-driven UI updates
         }
         else
         {
             Unregister(uid, component);
-            QueueServerUiUpdate(previousServer); // Exodus fire-control event-driven UI updates
+            QueueServerUiUpdate(previousServer); // SS220 fire-control event-driven UI updates
         }
     }
 
     private void OnControllableShutdown(EntityUid uid, FireControllableComponent component, ComponentShutdown args)
     {
-        // Exodus-begin fire-control event-driven UI updates
+        // SS220-begin fire-control event-driven UI updates
         var previousServer = component.ControllingServer;
-        ClearConsoleFireSource(uid, component); // Exodus fire-control cursor optimization
+        ClearConsoleFireSource(uid, component); // SS220 fire-control cursor optimization
         Unregister(uid, component);
         QueueServerUiUpdate(previousServer);
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnControllableParentChanged(EntityUid uid, FireControllableComponent component, ref EntParentChangedMessage args)
     {
-        // Exodus-begin fire-control event-driven UI updates
+        // SS220-begin fire-control event-driven UI updates
         var previousServer = component.ControllingServer;
         var currentGrid = _xform.GetGrid(uid);
 
@@ -152,7 +152,7 @@ public sealed partial class FireControlSystem : EntitySystem
 
         QueueServerUiUpdate(previousServer);
         QueueServerUiUpdate(component.ControllingServer);
-        // Exodus-end
+        // SS220-end
     }
 
     private void Disconnect(EntityUid server, FireControlServerComponent? component = null)
@@ -160,7 +160,7 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!Resolve(server, ref component))
             return;
 
-        var previousGrid = component.ConnectedGrid; // Exodus fire-control event-driven UI updates
+        var previousGrid = component.ConnectedGrid; // SS220 fire-control event-driven UI updates
 
         // Clean up grid connection if it exists
         if (component.ConnectedGrid != null && Exists(component.ConnectedGrid) && TryComp<FireControlGridComponent>(component.ConnectedGrid, out var controlGrid))
@@ -187,7 +187,7 @@ public sealed partial class FireControlSystem : EntitySystem
             if (Exists(console))
             {
                 UnregisterConsole(console);
-                QueueConsoleUiUpdate(console); // Exodus fire-control event-driven UI updates
+                QueueConsoleUiUpdate(console); // SS220 fire-control event-driven UI updates
             }
         }
 
@@ -198,13 +198,13 @@ public sealed partial class FireControlSystem : EntitySystem
         component.UsedProcessingPower = 0;
 
         if (previousGrid is { } grid && !TerminatingOrDeleted(grid))
-            ForceServerReconnectionOnGrid(grid, server); // Exodus fire-control event-driven UI updates
+            ForceServerReconnectionOnGrid(grid, server); // SS220 fire-control event-driven UI updates
     }
 
     public void RefreshControllables(
         EntityUid grid,
         FireControlGridComponent? component = null,
-        EntityUid? immediateConsole = null) // Exodus fire-control event-driven UI updates
+        EntityUid? immediateConsole = null) // SS220 fire-control event-driven UI updates
     {
         if (!Resolve(grid, ref component))
             return;
@@ -229,14 +229,14 @@ public sealed partial class FireControlSystem : EntitySystem
         {
             if (_xform.GetGrid(controllable) == grid
                 && EntityManager.GetComponent<TransformComponent>(controllable).Anchored
-                && _power.IsPowered(controllable)) // Exodus fire-control event-driven UI updates
+                && _power.IsPowered(controllable)) // SS220 fire-control event-driven UI updates
                 TryRegister(controllable, controlComp);
         }
 
         foreach (var console in server.Consoles)
         {
             if (console != immediateConsole)
-                QueueConsoleUiUpdate(console); // Exodus fire-control event-driven UI updates
+                QueueConsoleUiUpdate(console); // SS220 fire-control event-driven UI updates
         }
     }
 
@@ -244,7 +244,7 @@ public sealed partial class FireControlSystem : EntitySystem
     {
         if (!Resolve(server, ref component)
             || !Transform(server).Anchored
-            || !_power.IsPowered(server)) // Exodus fire-control event-driven UI updates
+            || !_power.IsPowered(server)) // SS220 fire-control event-driven UI updates
         {
             return false;
         }
@@ -264,14 +264,14 @@ public sealed partial class FireControlSystem : EntitySystem
             {
                 controlGrid.ControllingServer = null;
             }
-            // Exodus-begin fire-control event-driven UI updates
+            // SS220-begin fire-control event-driven UI updates
             else if (controlGrid.ControllingServer == server)
             {
                 component.ConnectedGrid = grid;
                 RegisterPoweredConsolesOnGrid(grid.Value);
                 return true;
             }
-            // Exodus-end
+            // SS220-end
             else
             {
                 // Valid server already exists, cannot connect
@@ -283,7 +283,7 @@ public sealed partial class FireControlSystem : EntitySystem
         component.ConnectedGrid = grid;
 
         RefreshControllables((EntityUid)grid, controlGrid);
-        RegisterPoweredConsolesOnGrid(grid.Value); // Exodus fire-control event-driven UI updates
+        RegisterPoweredConsolesOnGrid(grid.Value); // SS220 fire-control event-driven UI updates
 
         return true;
     }
@@ -305,7 +305,7 @@ public sealed partial class FireControlSystem : EntitySystem
     {
         if (!Resolve(controllable, ref component)
             || !Transform(controllable).Anchored
-            || !_power.IsPowered(controllable)) // Exodus fire-control event-driven UI updates
+            || !_power.IsPowered(controllable)) // SS220 fire-control event-driven UI updates
         {
             return false;
         }
@@ -409,19 +409,19 @@ public sealed partial class FireControlSystem : EntitySystem
     /// <summary>
     /// Forces all powered servers on a specific grid to attempt reconnection
     /// </summary>
-    public void ForceServerReconnectionOnGrid(EntityUid gridUid, EntityUid? excludedServer = null) // Exodus fire-control event-driven UI updates
+    public void ForceServerReconnectionOnGrid(EntityUid gridUid, EntityUid? excludedServer = null) // SS220 fire-control event-driven UI updates
     {
         var serverQuery = EntityQueryEnumerator<FireControlServerComponent>();
 
         while (serverQuery.MoveNext(out var serverUid, out var serverComponent))
         {
-            if (serverUid == excludedServer || TerminatingOrDeleted(serverUid)) // Exodus fire-control event-driven UI updates
+            if (serverUid == excludedServer || TerminatingOrDeleted(serverUid)) // SS220 fire-control event-driven UI updates
                 continue;
 
             var serverGrid = _xform.GetGrid(serverUid);
-            if (serverGrid == gridUid && TryConnect(serverUid, serverComponent)) // Exodus fire-control event-driven UI updates
+            if (serverGrid == gridUid && TryConnect(serverUid, serverComponent)) // SS220 fire-control event-driven UI updates
             {
-                break; // Exodus fire-control event-driven UI updates
+                break; // SS220 fire-control event-driven UI updates
             }
         }
     }
@@ -448,7 +448,7 @@ public sealed partial class FireControlSystem : EntitySystem
         NetCoordinates coordinates,
         EntityUid user,
         FireControlServerComponent? component = null,
-        EntityUid? firingConsole = null) // Exodus fire-control cursor optimization
+        EntityUid? firingConsole = null) // SS220 fire-control cursor optimization
     {
         if (!Resolve(server, ref component))
             return;
@@ -475,7 +475,7 @@ public sealed partial class FireControlSystem : EntitySystem
                 user,
                 targetCoords,
                 controllable,
-                firingConsole: firingConsole); // Exodus fire-control cursor optimization
+                firingConsole: firingConsole); // SS220 fire-control cursor optimization
 
             artilleryFired |= _artilleryQuery.HasComp(localWeapon) && fired;
         }
@@ -506,7 +506,7 @@ public sealed partial class FireControlSystem : EntitySystem
             }
         }
 
-        QueueServerUiUpdate(server); // Exodus fire-control event-driven UI updates
+        QueueServerUiUpdate(server); // SS220 fire-control event-driven UI updates
     }
 
     private void OnGridSplit(ref GridSplitEvent ev)
@@ -533,7 +533,7 @@ public sealed partial class FireControlSystem : EntitySystem
         EntityCoordinates coords,
         FireControllableComponent? comp = null,
         bool noServer = false,
-        EntityUid? firingConsole = null) // Exodus fire-control cursor optimization
+        EntityUid? firingConsole = null) // SS220 fire-control cursor optimization
     {
         if (!Resolve(weapon, ref comp))
             return false;
@@ -565,7 +565,7 @@ public sealed partial class FireControlSystem : EntitySystem
             return false;
 
         // Set the cooldown for next firing
-        var fireCooldown = _nebulaWeaponCooldown.GetModifiedReloadCooldown(weapon, TimeSpan.FromSeconds(comp.FireCooldown)); // Exodus nebula weapon cooldown
+        var fireCooldown = _nebulaWeaponCooldown.GetModifiedReloadCooldown(weapon, TimeSpan.FromSeconds(comp.FireCooldown)); // SS220 nebula weapon cooldown
         comp.NextFire = _timing.CurTime + fireCooldown;
 
         if (_fireRotateQuery.HasComp(weapon))
@@ -577,7 +577,7 @@ public sealed partial class FireControlSystem : EntitySystem
         // Try to get a gun component and fire the weapon
         if (_gunQuery.TryComp(weapon, out var gun))
         {
-            // Exodus-begin fire-control cursor optimization
+            // SS220-begin fire-control cursor optimization
             if (firingConsole is { } console)
             {
                 comp.ActiveFiringConsole = console;
@@ -590,14 +590,14 @@ public sealed partial class FireControlSystem : EntitySystem
             }
 
             _gun.AttemptShots(user, weapon, gun, coords, ConsoleFireDuration);
-            // Exodus-end
+            // SS220-end
             return true;
         }
 
         return false;
     }
 
-    // Exodus-begin fire-control cursor optimization
+    // SS220-begin fire-control cursor optimization
     private void ClearConsoleFireSource(EntityUid weapon, FireControllableComponent component)
     {
         ResetConsoleFireSource(component);
@@ -609,17 +609,17 @@ public sealed partial class FireControlSystem : EntitySystem
         component.ActiveFiringConsole = null;
         component.ActiveFiringUser = null;
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Checks if a weapon is ready to fire.
     /// </summary>
-    // Exodus-begin faction NPC friendly fire prevention
+    // SS220-begin faction NPC friendly fire prevention
     public bool CanAttemptFire(EntityUid weapon, FireControllableComponent? comp = null, bool noServer = false)
     {
         return Resolve(weapon, ref comp, false) && CanFire(weapon, comp, noServer);
     }
-    // Exodus-end
+    // SS220-end
 
     private bool CanFire(EntityUid weapon, FireControllableComponent comp, bool noServer = false)
     {

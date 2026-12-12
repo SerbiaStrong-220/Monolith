@@ -1,6 +1,6 @@
 - type: palette
   id: ViperGroup
-  name: Вайперы # Exodus Viper localization
+  name: Вайперы # SS220 Viper localization
   colors:
     ViperStandard: "#8C191EFF"
     ViperAlternative: "#B42328FF"

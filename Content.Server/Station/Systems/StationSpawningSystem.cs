@@ -1,4 +1,4 @@
-using Content.Server.Access.Components; // Exodus personalized IDs no longer use their preset.
+using Content.Server.Access.Components; // SS220 personalized IDs no longer use their preset.
 using Content.Server.Access.Systems;
 using Content.Server.Humanoid;
 using Content.Server.IdentityManagement;
@@ -193,7 +193,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             long initialBankBalance = profile!.BankBalance; //Frontier
             initialBankBalance += session == null ? 0l : _coins.GetMonoCoinsBalance(session.UserId) ?? 0l;
             var bankBalance = initialBankBalance; //Frontier
-            Dictionary<SectorBankAccount, int>? loadoutRevenue = null; // Exodus paid loadout recipients
+            Dictionary<SectorBankAccount, int>? loadoutRevenue = null; // SS220 paid loadout recipients
             bool hasBalance = false; // Frontier
 
             // Note: since this is stored per character, we don't have a cached
@@ -229,14 +229,14 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                         EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false);
                         equippedItems.Add(loadoutProto.ID);
 
-                        // Exodus-begin account only for purchased items, excluding free fallbacks.
+                        // SS220-begin account only for purchased items, excluding free fallbacks.
                         if (loadoutProto.Price > 0 && loadoutProto.RevenueAccount is { } recipient)
                         {
                             loadoutRevenue ??= new();
                             loadoutRevenue.TryGetValue(recipient, out var revenue);
                             loadoutRevenue[recipient] = revenue + loadoutProto.Price;
                         }
-                        // Exodus-end
+                        // SS220-end
 
                         // Add support for IPC encryption keys from loadout headsets
                         if (HasComp<EncryptionKeyHolderComponent>(entity.Value))
@@ -305,10 +305,10 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             if (hasBalance)
             {
                 // also spend long-term currency on this
-                // Exodus-begin only credit revenue after a successful payment.
+                // SS220-begin only credit revenue after a successful payment.
                 if (_bank.TryBankWithdraw(session!, prefs!, profile!, (int)(initialBankBalance - bankBalance), out var newBalance, true))
                     DepositLoadoutRevenue(loadoutRevenue);
-                // Exodus-end
+                // SS220-end
             }
             /// End Frontier: overwriting EquipRoleLoadout
         }
@@ -319,7 +319,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         if (profile != null)
         {
             // Frontier: allow pseudonyms
-            var name = GetRoleCharacterName(profile, loadout, roleProto); // Exodus role codenames and dataset fallback.
+            var name = GetRoleCharacterName(profile, loadout, roleProto); // SS220 role codenames and dataset fallback.
             // Janky hack for borgs
             if (TryComp<NameIdentifierComponent>(entity.Value, out var identifier))
             {
@@ -339,7 +339,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         }
 
         DoJobSpecials(job, entity.Value);
-        UpdatePrefixedJobIdentity(entity.Value, prototype, station); // Exodus keep the PDA and ID consistent with the rank prefix.
+        UpdatePrefixedJobIdentity(entity.Value, prototype, station); // SS220 keep the PDA and ID consistent with the rank prefix.
         _identity.QueueIdentityUpdate(entity.Value);
         return entity.Value;
     }
@@ -374,12 +374,12 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         if (!TryComp<IdCardComponent>(cardId, out var card))
             return;
 
-        // Exodus: remove the preset immediately so round-start extended access cannot overwrite the assigned job.
+        // SS220: remove the preset immediately so round-start extended access cannot overwrite the assigned job.
         RemComp<PresetIdCardComponent>(cardId);
 
         _cardSystem.TryChangeFullName(cardId, characterName, card);
         _cardSystem.TryChangeJobTitle(cardId, jobPrototype.LocalizedName, card);
-        _cardSystem.TryChangeJob(cardId, jobPrototype); // Exodus-Salary: Fix IdCardComponent.JobPrototype property
+        _cardSystem.TryChangeJob(cardId, jobPrototype); // SS220-Salary: Fix IdCardComponent.JobPrototype property
 
         if (_prototypeManager.TryIndex(jobPrototype.Icon, out var jobIcon))
             _cardSystem.TryChangeJobIcon(cardId, jobIcon, card);

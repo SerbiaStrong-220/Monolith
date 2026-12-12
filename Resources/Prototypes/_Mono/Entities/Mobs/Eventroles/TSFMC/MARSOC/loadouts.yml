@@ -9,11 +9,11 @@
     outerClothing: ClothingOuterHardsuitM86Mk4
     shoes: ClothingShoesBootsMagAdv
     id: MarsocPDA
-    # Exodus: pocket1 is reserved for the filled species-appropriate tank from ExodusMarsocGhostSurvival.
+    # SS220: pocket1 is reserved for the filled species-appropriate tank from SS220MarsocGhostSurvival.
     pocket2: WeaponPistolMk58
     belt: ClothingBeltWebbingsNormalTSFMC
     neck: ClothingNeckIFFCyan
-    suitstorage: WeaponEnergyHalberdMARSOC # Exodus: carry the halberd on the armor mount.
+    suitstorage: WeaponEnergyHalberdMARSOC # SS220: carry the halberd on the armor mount.
   inhand:
   - WeaponLMGMR8B
   - GunAttachmentGripErebusLAM
@@ -21,14 +21,14 @@
     back:
     - RadioHandheldNF
     - BaseSecurityUplinkRadioDeputy
-    - CrowbarPocket # Exodus: move the crowbar here instead of issuing an empty reserve tank.
+    - CrowbarPocket # SS220: move the crowbar here instead of issuing an empty reserve tank.
     - MedkitCombatFilled
     - MedkitCombatFilled
     - SyringeCaseAltFilled
     - JetpackMiniFilled
     - EnergyShieldNfsd
     - EnergySwordNfsd
-    # Exodus: The bluespace lifeline is installed by the MARSOC ghost role.
+    # SS220: The bluespace lifeline is installed by the MARSOC ghost role.
     - PinpointerUniversal
     belt:
     - Magazine8x65mmSKR

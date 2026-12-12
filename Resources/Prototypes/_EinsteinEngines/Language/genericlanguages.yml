@@ -13,7 +13,7 @@
   id: RobotTalk
   isVisibleLanguage: true
   speech:
-    fontId: Pixelizer # Exodus
+    fontId: Pixelizer # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -27,7 +27,7 @@
   id: DroneTalk
   isVisibleLanguage: true
   speech:
-    fontId: Pixelizer # Exodus
+    fontId: Pixelizer # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -296,7 +296,7 @@
   speech:
     allowRadio: false
     requireSpeech: false
-    color: "#929ef8" # Exodus
+    color: "#929ef8" # SS220
     messageWrapOverrides:
       Speak: chat-sign-language-message-wrap
       Whisper: chat-sign-language-whisper-wrap

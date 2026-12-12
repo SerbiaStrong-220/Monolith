@@ -5,8 +5,8 @@
   save: false
   abstract: true
   components:
-  - type: Genome # Exodus: dehydration still acts through existing lungs.
-    initialMutations: [GeneticPredatoryBite, GeneticThirst] # Exodus
+  - type: Genome # SS220: dehydration still acts through existing lungs.
+    initialMutations: [GeneticPredatoryBite, GeneticThirst] # SS220
   - type: HumanoidAppearance
     species: Feroxi
     hideLayersOnEquip:
@@ -16,7 +16,7 @@
   - type: Inventory
     speciesId: feroxi
   - type: Thirst
-    # Exodus: increased water consumption is supplied by GeneticThirst.
+    # SS220: increased water consumption is supplied by GeneticThirst.
   - type: Icon
     sprite: _DV/Mobs/Species/Feroxi/parts.rsi
     state: full
@@ -91,7 +91,7 @@
     animation: WeaponArcBite
     damage:
       types:
-        Blunt: 5 # Exodus: GeneticPredatoryBite supplies the piercing bite.
+        Blunt: 5 # SS220: GeneticPredatoryBite supplies the piercing bite.
   - type: Perishable
   - type: Damageable
     damageModifierSet: Feroxi

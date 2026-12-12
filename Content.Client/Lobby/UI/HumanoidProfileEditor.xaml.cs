@@ -38,8 +38,8 @@ using Robust.Shared.Utility;
 using Direction = Robust.Shared.Maths.Direction;
 using Content.Client._Mono.Company;
 using Content.Client._Mono.MonoCoins;
-using Content.Client._Exodus.Bank;
-using Content.Client._Exodus.Bank.UI;
+using Content.Client._SS220.Bank;
+using Content.Client._SS220.Bank.UI;
 
 namespace Content.Client.Lobby.UI
 {
@@ -66,12 +66,12 @@ namespace Content.Client.Lobby.UI
         // One at a time.
         private LoadoutWindow? _loadoutWindow;
 
-        // Exodus-Start
+        // SS220-Start
         // Savings transfer window + managers.
         private SavingsWindow? _savingsWindow;
         private readonly MonoCoinsManager _monoCoins;
         private readonly SavingsTransferManager _savingsTransfer;
-        // Exodus-End
+        // SS220-End
 
         private bool _exporting;
         private bool _imaging;
@@ -132,8 +132,8 @@ namespace Content.Client.Lobby.UI
             JobRequirementsManager requirements,
             MarkingManager markings,
             CompanyManager manager, // Mono
-            MonoCoinsManager monoCoins, // Exodus
-            SavingsTransferManager savingsTransfer) // Exodus
+            MonoCoinsManager monoCoins, // SS220
+            SavingsTransferManager savingsTransfer) // SS220
         {
             RobustXamlLoader.Load(this);
             _sawmill = logManager.GetSawmill("profile.editor");
@@ -182,14 +182,14 @@ namespace Content.Client.Lobby.UI
                 Save?.Invoke();
             };
 
-            // Exodus-Start
+            // SS220-Start
             _monoCoins = monoCoins;
             _savingsTransfer = savingsTransfer;
             _savingsTransfer.BankBalanceUpdated += OnSavingsBankBalanceUpdated;
             _monoCoins.BalanceUpdated += OnSavingsAccountBalanceUpdated;
             SavingsButton.OnPressed += _ => OpenSavingsWindow();
             UpdateSavingsButtonIcon(_monoCoins.GetLastKnownBalance());
-            // Exodus-End
+            // SS220-End
 
             #region Left
 
@@ -484,7 +484,7 @@ namespace Content.Client.Lobby.UI
                         ? Loc.GetString(companies[args.Id].Description)
                         : "N/A"); // Only if there's a description. If not, then set to N/A.
 
-                    UpdateCompanyImage(companies[args.Id]); // Exodus side-selection banners
+                    UpdateCompanyImage(companies[args.Id]); // SS220 side-selection banners
 
                     // Get the current profile for comparison
                     var oldCompany = Profile?.Company;
@@ -1343,7 +1343,7 @@ namespace Content.Client.Lobby.UI
                     icon.Texture = jobIcon.Icon.Frame0();
                     selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides);
 
-                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?)_preferencesManager.Preferences?.SelectedCharacter, out var reason, checkEntryPrice: false)) // Exodus check funds at entry, allow editing priorities now.
+                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?)_preferencesManager.Preferences?.SelectedCharacter, out var reason, checkEntryPrice: false)) // SS220 check funds at entry, allow editing priorities now.
                     {
                         selector.LockRequirements(reason);
                     }
@@ -1422,7 +1422,7 @@ namespace Content.Client.Lobby.UI
                     jobContainer.AddChild(selector);
                     jobContainer.AddChild(loadoutWindowBtn);
                     category.AddChild(jobContainer);
-                    AddPaidJobPriorityNotice(category, job); // Exodus show the price and automatic charge conditions beside role priorities.
+                    AddPaidJobPriorityNotice(category, job); // SS220 show the price and automatic charge conditions beside role priorities.
                 }
             }
 
@@ -1443,7 +1443,7 @@ namespace Content.Client.Lobby.UI
 
             _loadoutWindow = new LoadoutWindow(Profile, roleLoadout, roleLoadoutProto, _playerManager.LocalSession, collection)
             {
-                Title = Loc.GetString(jobProto?.ID + "-loadout"), // Exodus-Localization
+                Title = Loc.GetString(jobProto?.ID + "-loadout"), // SS220-Localization
             };
 
             // Refresh the buttons etc.
@@ -1584,7 +1584,7 @@ namespace Content.Client.Lobby.UI
                     Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
                     break;
                 }
-                // Exodus-Kidans-Start
+                // SS220-Kidans-Start
                 case HumanoidSkinColor.KidanChitin:
                 {
                     if (!RgbSkinColorContainer.Visible)
@@ -1599,13 +1599,13 @@ namespace Content.Client.Lobby.UI
                     Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
                     break;
                 }
-                // Exodus-Kidans-End
+                // SS220-Kidans-End
             }
 
             ReloadProfilePreview();
         }
 
-        // Exodus-Start
+        // SS220-Start
         // Savings transfer window.
         private void OpenSavingsWindow()
         {
@@ -1661,7 +1661,7 @@ namespace Content.Client.Lobby.UI
             RefreshSavingsWindow();
         }
 
-        // Exodus: cash.rsi denomination thresholds mapped to states, highest first.
+        // SS220: cash.rsi denomination thresholds mapped to states, highest first.
         private static readonly (long Threshold, string State)[] SavingsCashStates =
         {
             (250000, "cash_250000"),
@@ -1690,7 +1690,7 @@ namespace Content.Client.Lobby.UI
 
             SavingsIcon.Texture = new SpriteSpecifier.Rsi(new ResPath("_NF/Objects/Economy/cash.rsi"), state).Frame0();
         }
-        // Exodus-End
+        // SS220-End
 
         protected override void Dispose(bool disposing)
         {
@@ -1701,12 +1701,12 @@ namespace Content.Client.Lobby.UI
             _loadoutWindow?.Dispose();
             _loadoutWindow = null;
 
-            // Exodus-Start
+            // SS220-Start
             _savingsTransfer.BankBalanceUpdated -= OnSavingsBankBalanceUpdated;
             _monoCoins.BalanceUpdated -= OnSavingsAccountBalanceUpdated;
             _savingsWindow?.Dispose();
             _savingsWindow = null;
-            // Exodus-End
+            // SS220-End
         }
 
         protected override void EnteredTree()
@@ -1972,7 +1972,7 @@ namespace Content.Client.Lobby.UI
                         break;
                     }
                 // Goobstation Section End - Tajaran
-                // Exodus-Kidans-Start
+                // SS220-Kidans-Start
                 case HumanoidSkinColor.KidanChitin:
                     {
                         if (!RgbSkinColorContainer.Visible)
@@ -1985,7 +1985,7 @@ namespace Content.Client.Lobby.UI
 
                         break;
                     }
-                // Exodus-Kidans-End
+                // SS220-Kidans-End
             }
 
         }
@@ -2305,7 +2305,7 @@ namespace Content.Client.Lobby.UI
                     ? Loc.GetString(companies[i].Description)
                     : "N/A"); // Only if there's a description. If not, then set to N/A.
 
-                UpdateCompanyImage(companies[i]); // Exodus side-selection banners
+                UpdateCompanyImage(companies[i]); // SS220 side-selection banners
 
                 found = true;
                 break;

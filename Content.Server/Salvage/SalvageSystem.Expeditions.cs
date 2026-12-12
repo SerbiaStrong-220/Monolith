@@ -72,7 +72,7 @@ public sealed partial class SalvageSystem
         args.State = new SalvageExpeditionComponentState()
         {
             Stage = component.Stage,
-            EndTime = component.EndTime, // Exodus-add-exp-time-to-pda
+            EndTime = component.EndTime, // SS220-add-exp-time-to-pda
         };
     }
 

@@ -8,7 +8,7 @@ using Robust.Shared.Network;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.ViewNotes)]
-public sealed partial class OpenAdminNotesCommand : LocalizedCommands // Exodus: generated dependency injection.
+public sealed partial class OpenAdminNotesCommand : LocalizedCommands // SS220: generated dependency injection.
 {
     [Dependency] private IAdminNotesManager _adminNotes = default!;
     [Dependency] private IPlayerLocator _locator = default!;

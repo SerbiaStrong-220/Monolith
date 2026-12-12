@@ -1,4 +1,4 @@
-# Exodus-begin keep clockwork entity prototypes enabled
+# SS220-begin keep clockwork entity prototypes enabled
 - type: entity
   id: ClockworkWindow
   name: clockwork window
@@ -158,4 +158,4 @@
   - type: Construction
     graph: WindowDiagonal
     node: clockworkWindowDiagonal
-# Exodus-end
+# SS220-end

@@ -261,8 +261,8 @@ public sealed partial class BanPanel : DefaultWindow
     {
         HasBanFlag = newFlag;
         SubmitButton.Visible = HasBanFlag;
-        ModulateSelfOverride = HasBanFlag ? null : Color.Red; // Exodus correct permission feedback
-        UpdateSubmitEnabled(); // Exodus
+        ModulateSelfOverride = HasBanFlag ? null : Color.Red; // SS220 correct permission feedback
+        UpdateSubmitEnabled(); // SS220
     }
 
     public void UpdatePlayerData(string playerName)
@@ -296,9 +296,9 @@ public sealed partial class BanPanel : DefaultWindow
     private void OnMinutesChanged(LineEdit.LineEditEventArgs args)
     {
         TimeLine.Text = args.Text;
-        if (!double.TryParse(args.Text, out var result) || !double.IsFinite(result) || result < 0) // Exodus validate chat ban duration
+        if (!double.TryParse(args.Text, out var result) || !double.IsFinite(result) || result < 0) // SS220 validate chat ban duration
         {
-            ExpiresLabel.Text = Loc.GetString("chat-ban-invalid-duration"); // Exodus
+            ExpiresLabel.Text = Loc.GetString("chat-ban-invalid-duration"); // SS220
             ErrorLevel |= ErrorLevelEnum.Minutes;
             TimeLine.ModulateSelfOverride = Color.Red;
             UpdateSubmitEnabled();
@@ -330,7 +330,7 @@ public sealed partial class BanPanel : DefaultWindow
 
     private void UpdateExpiresLabel()
     {
-        // Exodus-begin reject overflow and fractions that would silently become permanent.
+        // SS220-begin reject overflow and fractions that would silently become permanent.
         var valid = TryGetBanMinutes(out var minutes);
         ErrorLevel = valid ? ErrorLevel & ~ErrorLevelEnum.Minutes : ErrorLevel | ErrorLevelEnum.Minutes;
         TimeLine.ModulateSelfOverride = valid ? null : Color.Red;
@@ -340,7 +340,7 @@ public sealed partial class BanPanel : DefaultWindow
             ExpiresLabel.Text = Loc.GetString("chat-ban-invalid-duration");
             return;
         }
-        // Exodus-end
+        // SS220-end
         ExpiresLabel.Text = minutes == 0
             ? $"{Loc.GetString("admin-note-editor-expiry-label")} {Loc.GetString("server-ban-string-never")}"
             : $"{Loc.GetString("admin-note-editor-expiry-label")} {DateTime.Now + TimeSpan.FromMinutes(minutes):yyyy/MM/dd HH:mm:ss}";
@@ -443,7 +443,7 @@ public sealed partial class BanPanel : DefaultWindow
 
     private void UpdateSubmitEnabled()
     {
-        SubmitButton.Disabled = ErrorLevel != ErrorLevelEnum.None || _chatBanBusy || !HasBanFlag; // Exodus chat ban submission guard
+        SubmitButton.Disabled = ErrorLevel != ErrorLevelEnum.None || _chatBanBusy || !HasBanFlag; // SS220 chat ban submission guard
     }
 
     private void OnPlayerNameChanged()
@@ -476,7 +476,7 @@ public sealed partial class BanPanel : DefaultWindow
 
     private void SubmitButtonOnOnPressed(BaseButton.ButtonEventArgs obj)
     {
-        // Exodus-begin prevent repeated requests while a chat ban is being committed.
+        // SS220-begin prevent repeated requests while a chat ban is being committed.
         if (_chatBanBusy || !HasBanFlag)
             return;
         if (!TryGetBanMinutes(out _) || TypeOption.SelectedId == (int)Types.Chats && GetSelectedChats().Length == 0)
@@ -485,7 +485,7 @@ public sealed partial class BanPanel : DefaultWindow
                 Tabs.CurrentTab = (int)TabNumbers.Chats;
             return;
         }
-        // Exodus-end
+        // SS220-end
         ProtoId<JobPrototype>[]? jobRoles = null;
         ProtoId<AntagPrototype>[]? antagRoles = null;
         if (TypeOption.SelectedId == (int) Types.Role)
@@ -549,7 +549,7 @@ public sealed partial class BanPanel : DefaultWindow
         var useLastHwid = HwidCheckbox.Pressed && LastConnCheckbox.Pressed && Hwid is null;
         var severity = (NoteSeverity) SeverityOption.SelectedId;
         var erase = EraseCheckbox.Pressed;
-        // SS220-begin chat bans; Exodus validates duration before converting to uint.
+        // SS220-begin chat bans; SS220 validates duration before converting to uint.
         if (!TryGetBanMinutes(out var minutes))
             return;
         var chats = GetSelectedChats();

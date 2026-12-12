@@ -10,7 +10,7 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
 {
     [Dependency] private IEntityManager _entManager = default!;
     private InteractionSystem _interaction = default!;
-    private NPCCombatSystem _npcCombat = default!; // Exodus
+    private NPCCombatSystem _npcCombat = default!; // SS220
     // Mono
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<RequireProjectileTargetComponent> _requireTargetQuery;
@@ -29,16 +29,16 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
     [DataField]
     public CollisionGroup BulletMask = CollisionGroup.Impassable | CollisionGroup.BulletImpassable;
 
-    // Exodus-begin upstream turret LOS support
+    // SS220-begin upstream turret LOS support
     [DataField("opaqueKey")]
     public bool UseOpaqueForLOSChecksKey;
-    // Exodus-end
+    // SS220-end
 
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
         _interaction = sysManager.GetEntitySystem<InteractionSystem>();
-        _npcCombat = _entManager.System<NPCCombatSystem>(); // Exodus
+        _npcCombat = _entManager.System<NPCCombatSystem>(); // SS220
         // Mono
         _physicsQuery = _entManager.GetEntityQuery<PhysicsComponent>();
         _requireTargetQuery = _entManager.GetEntityQuery<RequireProjectileTargetComponent>();
@@ -52,7 +52,7 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
             return false;
 
         var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
-        // Exodus: opaque-only turret LOS still retains projectile collision and friendly-fire safeguards.
+        // SS220: opaque-only turret LOS still retains projectile collision and friendly-fire safeguards.
         var obstructedMask = UseOpaqueForLOSChecksKey ? CollisionGroup.Opaque : ObstructedMask;
         return _interaction.InRangeUnobstructed(owner, target, range, obstructedMask, predicate: (EntityUid entity) =>
         {

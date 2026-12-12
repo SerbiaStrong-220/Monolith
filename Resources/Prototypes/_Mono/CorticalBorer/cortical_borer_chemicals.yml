@@ -49,7 +49,7 @@
   cost: 10
   reagent: DexalinPlus
 
-# - type: borerChemical # Exodus
+# - type: borerChemical # SS220
 #   id: borerHeartbreakerToxin
 #   cost: 10
 #   reagent: HeartbreakerToxin

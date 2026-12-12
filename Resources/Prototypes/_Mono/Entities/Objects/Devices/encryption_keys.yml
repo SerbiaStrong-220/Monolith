@@ -5,7 +5,7 @@
   description: An encryption key for the USSP tactical-level communications channel.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Ussp
     defaultChannel: Ussp
   - type: Item
@@ -23,7 +23,7 @@
   description: An encryption key for the USSP command channel. Due to USSP higher-level networking being defunct, it instead provides access to tactical command.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Ussp
     defaultChannel: Ussp
   - type: Item
@@ -41,7 +41,7 @@
   description: An encryption key used by officers in the vanguard. # Mono
   components:
     - type: EncryptionKey
-      channels: # Exodus
+      channels: # SS220
         - channel: VanguardCommand
       defaultChannel: VanguardCommand
     - type: Sprite
@@ -56,7 +56,7 @@
   id: EncryptionKeyStationMasterSR
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Engineering
       canSpeak: false
     - channel: Medical
@@ -67,7 +67,7 @@
     - channel: Supply
       canSpeak: false
     - channel: Traffic
-    defaultChannel: Security # Exodus
+    defaultChannel: Security # SS220
 
  # Diplomacy with faction heads, seperated from master key to allow toggling off
 - type: entity
@@ -77,7 +77,7 @@
   description: A direct communications channel to the heads of the sector's warring states.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Command
     - channel: VanguardCommand
     #- Nfsd #Deliberately excluded: You don't command them
@@ -91,7 +91,7 @@
   description: An encryption key for the Viper Group tactical-level communications channel.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Viper
     defaultChannel: Viper
   - type: Item
@@ -109,7 +109,7 @@
   description: A worn encryption key for Freeport communications, allowing the varied groups of Freeport to engage in diplomacy or yell insults, likely the latter.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Freeport
     defaultChannel: Freeport
   - type: Item
@@ -127,7 +127,7 @@
   description: An encryption key for Mieyo corporate communications.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Mieyo
     defaultChannel: Mieyo
   - type: Item
@@ -145,7 +145,7 @@
   description: An encryption key for Mieyo command communications.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: MieyoCommand
     defaultChannel: MieyoCommand
   - type: Item

@@ -1,4 +1,4 @@
-# Exodus: retained localized inventory slot display names marked Ru-Localization below.
+# SS220: retained localized inventory slot display names marked Ru-Localization below.
 - type: inventoryTemplate
   id: arachnid
   slots:
@@ -34,8 +34,8 @@
       slotFlags: NECK
       uiWindowPos: 0,3
       strippingWindowPos: 0,1
-      displayName: inventory-slot-neck # Exodus: localized slot
-    # Exodus-begin localized upstream extra neck slots
+      displayName: inventory-slot-neck # SS220: localized slot
+    # SS220-begin localized upstream extra neck slots
     - name: neck2
       slotTexture: neck
       slotFlags: NECK
@@ -48,7 +48,7 @@
       uiWindowPos: 3,5
       strippingWindowPos: 3,5
       displayName: inventory-slot-neck # Ru-Localization
-    # Exodus-end
+    # SS220-end
     - name: mask
       slotTexture: mask
       slotFlags: MASK
@@ -94,7 +94,7 @@
       uiWindowPos: 0,4
       strippingWindowPos: 0,3
       displayName: inventory-slot-pocket-3 # Ru-Localization
-      # Exodus fix arachnid damage modify
+      # SS220 fix arachnid damage modify
       # remove OUTERCLOTHING double
     - name: pocket1
       slotTexture: pocket
@@ -163,7 +163,7 @@
       slotTexture: wallet
       slotFlags: WALLET
       stripTime: 6
-      uiWindowPos: 1,0 # Exodus-Position-Fix
+      uiWindowPos: 1,0 # SS220-Position-Fix
       strippingWindowPos: 3,5
       dependsOn: jumpsuit
       displayName: inventory-slot-wallet # Ru-Localization

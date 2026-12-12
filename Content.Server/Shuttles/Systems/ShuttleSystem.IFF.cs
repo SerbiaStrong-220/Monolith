@@ -1,5 +1,5 @@
 using Content.Server.Shuttles.Components;
-using Content.Shared.Database; // Exodus IFF admin logs
+using Content.Shared.Database; // SS220 IFF admin logs
 using Content.Shared.CCVar;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
@@ -76,10 +76,10 @@ public sealed partial class ShuttleSystem
             return;
         }
 
-        // Exodus-begin IFF admin logs
+        // SS220-begin IFF admin logs
         if (!TrySetIFFFlagVisibility(uid, xform.GridUid.Value, args.Actor, IFFFlags.HideLabel, args.Show, "IFF label"))
             return;
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnIFFShowVessel(EntityUid uid, IFFConsoleComponent component, IFFShowVesselMessage args)
@@ -90,13 +90,13 @@ public sealed partial class ShuttleSystem
             return;
         }
 
-        // Exodus-begin IFF admin logs
+        // SS220-begin IFF admin logs
         if (!TrySetIFFFlagVisibility(uid, xform.GridUid.Value, args.Actor, IFFFlags.Hide, args.Show, "vessel IFF visibility"))
             return;
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus-begin IFF admin logs
+    // SS220-begin IFF admin logs
     private bool TrySetIFFFlagVisibility(EntityUid consoleUid, EntityUid gridUid, EntityUid actorUid, IFFFlags flag, bool show, string label)
     {
         if (show)
@@ -125,7 +125,7 @@ public sealed partial class ShuttleSystem
         _logger.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(actorUid):player} disabled {label} for {ToPrettyString(gridUid):grid} via {ToPrettyString(consoleUid):console}");
         return true;
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnIFFConsoleAnchor(EntityUid uid, IFFConsoleComponent component, ref AnchorStateChangedEvent args)
     {

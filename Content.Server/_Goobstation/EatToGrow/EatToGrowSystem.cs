@@ -10,10 +10,10 @@ using Content.Shared.Sprite;
 namespace Content.Server._Goobstation.EatToGrow;
 
 
-public sealed partial class EatToGrowSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class EatToGrowSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private AppearanceSystem _appearance = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedPhysicsSystem _physics = default!; // Exodus: generated dependency injection.
+    [Dependency] private AppearanceSystem _appearance = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedPhysicsSystem _physics = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

@@ -68,10 +68,10 @@ namespace Content.Server.Body.Components
         [DataField("groups")]
         public List<MetabolismGroupEntry>? MetabolismGroups = default!;
 
-        // Exodus-GlobalMetabolizerModifier-Start
+        // SS220-GlobalMetabolizerModifier-Start
         [DataField]
         public FixedPoint2 MetabolismRateModifier = 1.0;
-        // Exodus-GlobalMetabolizerModifier-End
+        // SS220-GlobalMetabolizerModifier-End
     }
 
     /// <summary>

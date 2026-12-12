@@ -1,0 +1,26 @@
+- type: technology
+  id: BluespaceRapidPartExchange
+  name: research-technology-bluespace-rped
+  entityIcon: BluespaceRPED
+  discipline: Industrial
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - BluespaceRPED
+  - BorgModuleBluespaceRPED
+  technologyPrerequisites:
+  - ConstructionBags
+  position: -3, 18
+
+- type: technology
+  id: SS220BiohazardControl
+  name: research-technology-ss220-biohazard-control
+  entityIcon: SS220BiohazardSprayer
+  discipline: Industrial
+  tier: 3
+  cost: 100000
+  recipeUnlocks:
+  - SS220BiohazardSprayer
+  technologyPrerequisites:
+  - BluespaceRapidPartExchange
+  position: -3, 19

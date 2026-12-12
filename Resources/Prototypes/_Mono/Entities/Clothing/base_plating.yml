@@ -17,7 +17,7 @@
         showEnts: False
         occludes: True
         ents: []
-      item: !type:ContainerSlot {} # Exodus
+      item: !type:ContainerSlot {} # SS220
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:

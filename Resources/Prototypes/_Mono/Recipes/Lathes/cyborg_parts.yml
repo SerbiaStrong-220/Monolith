@@ -1,7 +1,7 @@
 # Cyborg Intrinsic Parts for crafting Faction Cyborgs
-# Exodus-begin faction-borg-endoskeletons
+# SS220-begin faction-borg-endoskeletons
 - type: latheRecipe
-  parent: BaseRoboticsRecipe # Exodus faction-borg-endoskeletons
+  parent: BaseRoboticsRecipe # SS220 faction-borg-endoskeletons
   id: BorgIFFPDV
   result: BorgIFFPDV
   completetime: 3
@@ -16,7 +16,7 @@
     Diamond: 100
 
 - type: latheRecipe
-  parent: BaseRoboticsRecipe # Exodus faction-borg-endoskeletons
+  parent: BaseRoboticsRecipe # SS220 faction-borg-endoskeletons
   id: BorgIFFTSF
   result: BorgIFFTSF
   completetime: 3
@@ -29,7 +29,7 @@
     Silver: 2000
     Bluespace: 100
     Diamond: 100
-# Exodus-end
+# SS220-end
 
 - type: latheRecipe
   id: Intellicard

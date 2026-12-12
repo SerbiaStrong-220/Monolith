@@ -1,0 +1,33 @@
+# Fixed resource fields for NFDefault. The parent prototypes keep Monolith's debris,
+# wreck and drone tables unchanged; SS220 only relocates their chunk bounds.
+- type: spaceBiome
+  id: SS220ClusterA
+  parent: MonoClusterA
+  minX: -52
+  maxX: -41
+  minY: 191
+  maxY: 205
+
+- type: spaceBiome
+  id: SS220WildsCore
+  parent: MonoWildsCore
+  minX: 73
+  maxX: 77
+  minY: -262
+  maxY: -254
+
+- type: spaceBiome
+  id: SS220Wilds
+  parent: MonoWilds
+  minX: 69
+  maxX: 81
+  minY: -266
+  maxY: -250
+
+- type: spaceBiome
+  id: SS220WildsOutskirts
+  parent: MonoWildsOutskirts
+  minX: 61
+  maxX: 89
+  minY: -274
+  maxY: -242

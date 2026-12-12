@@ -115,7 +115,7 @@ public abstract partial class SharedCorticalBorerSystem : EntitySystem
         if (!_container.TryRemoveFromContainer(uid))
             return false;
 
-        EndControl(ent); // Exodus: Fix borer taking soul of player when ejected while control
+        EndControl(ent); // SS220: Fix borer taking soul of player when ejected while control
 
         // close all the UIs that relate to host
         if (TryComp<UserInterfaceComponent>(ent, out var uic))
@@ -161,7 +161,7 @@ public abstract partial class SharedCorticalBorerSystem : EntitySystem
         var spawnedEgg = Spawn(egg, coordinates);
     }
 
-    public abstract void EndControl(Entity<CorticalBorerComponent> worm); // Exodus: Make server-side EndControl callable from Shared
+    public abstract void EndControl(Entity<CorticalBorerComponent> worm); // SS220: Make server-side EndControl callable from Shared
 }
 
 public sealed class InfestHostAttempt : CancellableEntityEventArgs

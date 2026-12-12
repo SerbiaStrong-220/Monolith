@@ -11,22 +11,22 @@
   - Reptilian # Monolith changes inside
   - SlimePerson
   - Vox
-  # - Goblin # Frontier # Exodus-Removed
+  # - Goblin # Frontier # SS220-Removed
   - Vulpkanin # DeltaV
-  # - Harpy # DeltaV # Exodus-Removed
-  - Felinid # DeltaV # Exodus-restore
-  # - Oni # DeltaV # Exodus-Removed
-  - Chitinid # DeltaV # Exodus-restore
-  - Kidan # Exodus: Kidan species guide.
-  - Resomi # Floof # Exodus-restore
-  # - Protogen # Mono # Exodus-Removed
+  # - Harpy # DeltaV # SS220-Removed
+  - Felinid # DeltaV # SS220-restore
+  # - Oni # DeltaV # SS220-Removed
+  - Chitinid # DeltaV # SS220-restore
+  - Kidan # SS220: Kidan species guide.
+  - Resomi # Floof # SS220-restore
+  # - Protogen # Mono # SS220-Removed
   - IPC # EE
-  # - Rodentia # DeltaV # Exodus-Removed
+  # - Rodentia # DeltaV # SS220-Removed
   - Tajaran # Goobstation
-  - Hydrakin # Monolith/Obelisk # Exodus-restore
+  - Hydrakin # Monolith/Obelisk # SS220-restore
   - Feroxi
   - Flight # CE
-  - ExodusUnavailableSpecies # Exodus: species available only through ghost roles or events.
+  - SS220UnavailableSpecies # SS220: species available only through ghost roles or events.
 
 - type: guideEntry
   id: Arachnid
@@ -68,10 +68,10 @@
   name: species-name-vox
   text: "/ServerInfo/Guidebook/Mobs/Vox.xml"
 
-- type: guideEntry # Exodus-restore
+- type: guideEntry # SS220-restore
   id: Resomi
   name: species-name-resomi
-  text: "/ServerInfo/_Exodus/Guidebook/Mobs/Resomi.xml"
+  text: "/ServerInfo/_SS220/Guidebook/Mobs/Resomi.xml"
 
 # - type: guideEntry
 #   id: Protogen
@@ -88,7 +88,7 @@
   name: species-name-tajaran
   text: "/ServerInfo/Guidebook/Mobs/Tajaran.xml"
 
-- type: guideEntry # Exodus-restore
+- type: guideEntry # SS220-restore
   id: Hydrakin
   name: species-name-hydrakin
-  text: "/ServerInfo/_Exodus/Guidebook/Mobs/Hydrakin.xml"
+  text: "/ServerInfo/_SS220/Guidebook/Mobs/Hydrakin.xml"

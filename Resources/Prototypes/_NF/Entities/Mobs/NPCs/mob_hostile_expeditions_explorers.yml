@@ -6,7 +6,7 @@
   - MobNonHumanHostileBase
   - MobHumanoidInvetory
   - NFMobRestrictions
-  id: MobExplorerBaseT1 # Exodus-Exp-Balance
+  id: MobExplorerBaseT1 # SS220-Exp-Balance
   components:
   - type: NpcFactionMember
     factions:
@@ -14,14 +14,14 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-  # Exodus-Exp-Balance-start
+  # SS220-Exp-Balance-start
       150: Critical
       200: Dead 
   - type: SlowOnDamage
     speedModifierThresholds:
       110: 0.7
       130: 0.5
-  # Exodus-Exp-Balance-end
+  # SS220-Exp-Balance-end
   - type: DamageStateVisuals
     rotate: true
   - type: RotationVisuals
@@ -65,7 +65,7 @@
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
 
-# Exodus-Exp-Balance-start
+# SS220-Exp-Balance-start
 - type: entity
   name: explorer
   abstract: true
@@ -116,7 +116,7 @@
     speedModifierThresholds:
       300: 0.7
       320: 0.5
-# Exodus-Exp-Balance-end
+# SS220-Exp-Balance-end
 
 
 # Variations
@@ -124,7 +124,7 @@
 - type: entity
   name: looter
   parent:
-  - MobExplorerBaseT1 # Exodus-Exp-Balance
+  - MobExplorerBaseT1 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   id: MobExplorerMeleeT1
   description: Armed with a trusty pickaxe and greed, every group needs its grunts.
@@ -189,7 +189,7 @@
 - type: entity
   name: scrapper
   parent:
-  - MobExplorerBaseT1 # Exodus-Exp-Balance
+  - MobExplorerBaseT1 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   id: MobExplorerRangedT1
   description: Proto-kinetic accelerator in one hand, flashlight in the other, beer in the belly. That's how you explore.
@@ -269,7 +269,7 @@
 - type: entity
   name: scavenger
   parent:
-  - MobExplorerBaseT2 # Exodus-Exp-Balance
+  - MobExplorerBaseT2 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   id: MobExplorerMeleeT2
   description: A looter that scavenged enough coins to afford some decent equipment.
@@ -316,7 +316,7 @@
 - type: entity
   name: salvager
   parent:
-  - MobExplorerBaseT2 # Exodus-Exp-Balance
+  - MobExplorerBaseT2 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   id: MobExplorerRangedT2
   description: Sawn-off proto-kinetic accelerator in one hand, crusher dagger in the other, magm-ale both in the belly and in the hardsuit's boots.
@@ -374,7 +374,7 @@
 - type: entity
   name: miner
   parent:
-  - MobExplorerBaseT3 # Exodus-Exp-Balance
+  - MobExplorerBaseT3 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   id: MobExplorerMeleeT3
   description: Drilling in the name of... drilling. No rock formation can withstand the power of dual-wielded mining drills - good thing you aren't a rock.
@@ -427,7 +427,7 @@
 - type: entity
   name: explorer
   parent:
-  - MobExplorerBaseT3 # Exodus-Exp-Balance
+  - MobExplorerBaseT3 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   id: MobExplorerRangedT3
   description: Veteran scrappers, these salvagers are wealthy enough to explore abandoned ruins for the adrenaline rush and adventure alone.
@@ -486,7 +486,7 @@
   name: hauler
   categories: [ HideSpawnMenu ]
   parent:
-  - MobExplorerBaseT4 # Exodus-Exp-Balance 
+  - MobExplorerBaseT4 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   #- MobLaserReflect # Added to prevent laser abuse from players
   id: MobExplorerHauler
@@ -518,11 +518,11 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      300: Dead # Exodus-Exp-Balance
+      300: Dead # SS220-Exp-Balance
   - type: SlowOnDamage
     speedModifierThresholds:
-      220: 0.7 # Exodus-Exp-Balance
-      260: 0.5 # Exodus-Exp-Balance
+      220: 0.7 # SS220-Exp-Balance
+      260: 0.5 # SS220-Exp-Balance
   - type: Stamina
     critThreshold: 600
   - type: Destructible
@@ -571,7 +571,7 @@
   name: explorer captain
   parent:
   - MobHostileBossBase
-  - MobExplorerBaseT4 # Exodus-Exp-Balance
+  - MobExplorerBaseT4 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   - NFMobBossRestrictions
   id: MobExplorerBoss
@@ -579,7 +579,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Reflect # Emulating holopickaxe to a degree
-    reflectProb: 0.4 # Exodus-Exp-Balance
+    reflectProb: 0.4 # SS220-Exp-Balance
   - type: Loadout
     prototypes:
     - MobHumanoidExplorerGearBoss
@@ -612,7 +612,7 @@
   - type: PointLight
     radius: 7
     energy: 3
-# Exodus-Exp-Balance start
+# SS220-Exp-Balance start
 #  - type: MobThresholds
 #    thresholds:
 #      120: Critical
@@ -621,7 +621,7 @@
 #    speedModifierThresholds:
 #      60: 0.7
 #      80: 0.5
-# Exodus-Exp-Balance end
+# SS220-Exp-Balance end
   - type: MeleeWeapon
     hidden: true
     attackRate: 2
@@ -635,7 +635,7 @@
       params:
         variation: 0.250
         volume: -10
-  # Exodus-Exp-Balance-start
+  # SS220-Exp-Balance-start
   #- type: GhostRole
   #  allowMovement: true
   #  name: ghost-role-information-explorer-captain-dungeon-name
@@ -646,7 +646,7 @@
   #  mindRoles:
   #  - MindRoleGhostRoleTeamAntagonist
   #- type: GhostTakeoverAvailable
-  # Exodus-Exp-Balance-end
+  # SS220-Exp-Balance-end
   - type: ActionGun
     action: ActionSeismicCharge
     gunProto: SeismicChargeGun

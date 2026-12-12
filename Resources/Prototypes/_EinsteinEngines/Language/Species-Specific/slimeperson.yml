@@ -4,8 +4,8 @@
   id: Bubblish
   isVisibleLanguage: true
   speech:
-    color: "#21a7cd" # Exodus
-    fontId: "Testo" # Exodus
+    color: "#21a7cd" # SS220
+    fontId: "Testo" # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1

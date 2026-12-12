@@ -35,7 +35,7 @@
 - type: entity
   parent: BaseBlueprintExpedition
   id: NFBlueprintAmmoBox357_magnumUranium
-  name: uranium .45 magnum ammo blueprint # Exodus: preserve main-build terminology; upstream IDs remain .357.
+  name: uranium .45 magnum ammo blueprint # SS220: preserve main-build terminology; upstream IDs remain .357.
   description: A blueprint with a schematic of an uranium .45 magnum ammo. It can be inserted into an autolathe or a techfab.
   components:
   - type: Blueprint
@@ -87,7 +87,7 @@
 - type: entity
   parent: BaseBlueprintExpedition
   id: NFBlueprintAmmoBox357_magnumIncendiary
-  name: incendiary .45 magnum ammo blueprint # Exodus: preserve main-build terminology; upstream IDs remain .357.
+  name: incendiary .45 magnum ammo blueprint # SS220: preserve main-build terminology; upstream IDs remain .357.
   description: A blueprint with a schematic of an incendiary .45 magnum ammo. It can be inserted into an autolathe or a techfab.
   components:
   - type: Blueprint

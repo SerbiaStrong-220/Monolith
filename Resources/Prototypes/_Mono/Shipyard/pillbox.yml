@@ -3,13 +3,13 @@
   parent: BaseVessel
   name: Пилюля # Ru-Localization
   description: Модифицированная версия шаттла Вынос, превращённый из уютного ресторанчика в передвижную аптеку и бар, со всем необходимым для химика, желающего сбывать свои товары. Солнечные панели сняты, а генератор заменён на термоядерный реактор. # Ru-Localization
-  price: 104908 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999741733 # Exodus: expected-price allowance for randomized contents.
+  price: 104908 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999741733 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/pillbox.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/pillbox.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -21,7 +21,7 @@
 - type: gameMap
   id: Pillbox
   mapName: 'Пилюля' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/pillbox.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/pillbox.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Pillbox:

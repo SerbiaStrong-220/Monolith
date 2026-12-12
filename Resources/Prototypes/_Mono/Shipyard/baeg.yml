@@ -14,7 +14,7 @@
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/baeg.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

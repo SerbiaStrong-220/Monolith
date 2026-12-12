@@ -1,4 +1,0 @@
-- type: shader
-  id: CombatStimulant
-  kind: source
-  path: "/Textures/_Exodus/Shaders/combat_stimulant.swsl"

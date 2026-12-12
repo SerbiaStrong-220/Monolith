@@ -7,17 +7,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Radio.Components;
-using Content.Server.PowerCell; // Exodus ai-remote-power-check
-using Content.Shared.PowerCell.Components; // Exodus ai-remote-power-check
-using Content.Server.Chat.Managers; // Exodus ai-remote-power-check
+using Content.Server.PowerCell; // SS220 ai-remote-power-check
+using Content.Shared.PowerCell.Components; // SS220 ai-remote-power-check
+using Content.Server.Chat.Managers; // SS220 ai-remote-power-check
 using Content.Server.Silicons.Laws;
 using Content.Shared._CorvaxNext.Silicons.Borgs;
 using Content.Shared._CorvaxNext.Silicons.Borgs.Components;
 using Content.Shared.Actions;
-using Content.Shared.Chat; // Exodus ai-remote-power-check
-using Content.Shared.IdentityManagement; // Exodus ai-remote-power-check
+using Content.Shared.Chat; // SS220 ai-remote-power-check
+using Content.Shared.IdentityManagement; // SS220 ai-remote-power-check
 using Content.Shared.Mind;
-using Content.Shared.PowerCell; // Exodus ai-remote-power-check
+using Content.Shared.PowerCell; // SS220 ai-remote-power-check
 using Content.Shared.Silicons.Laws.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.StationAi;
@@ -37,8 +37,8 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private UserInterfaceSystem _userInterface = default!;
     [Dependency] private SharedTransformSystem _xformSystem = default!;
-    [Dependency] private PowerCellSystem _powerCell = default!; // Exodus ai-remote-power-check
-    [Dependency] private IChatManager _chatManager = default!; // Exodus ai-remote-power-check
+    [Dependency] private PowerCellSystem _powerCell = default!; // SS220 ai-remote-power-check
+    [Dependency] private IChatManager _chatManager = default!; // SS220 ai-remote-power-check
 
     [Dependency] private IMapManager _map = default!; // Mono
 
@@ -101,7 +101,7 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private void OnReturnMindIntoAi(Entity<AiRemoteControllerComponent> entity, ref ReturnMindIntoAiEvent args) =>
         ReturnMindIntoAi(entity);
 
-    // Exodus-begin ai-remote-power-check
+    // SS220-begin ai-remote-power-check
     private bool HasRemotePower(EntityUid entity, out string? failMessage)
     {
         failMessage = null;
@@ -135,11 +135,11 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         _chatManager.ChatMessageToOne(ChatChannel.Server, msg, wrappedMessage, default, false, actor.PlayerSession.Channel);
     }
-    // Exodus-end
+    // SS220-end
 
     public void AiTakeControl(EntityUid ai, EntityUid entity)
     {
-        if (!HasComp<ActorComponent>(ai) || !_mind.TryGetMind(ai, out var mindId, out var mind)) // Exodus: remote control requires an attached player.
+        if (!HasComp<ActorComponent>(ai) || !_mind.TryGetMind(ai, out var mindId, out var mind)) // SS220: remote control requires an attached player.
             return;
 
         if (_mind.TryGetMind(entity, out _, out _))
@@ -151,21 +151,21 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (!TryComp<AiRemoteControllerComponent>(entity, out var aiRemoteComp))
             return;
 
-        // Exodus-begin remote-ai-reconnection
+        // SS220-begin remote-ai-reconnection
         var isOnAiGrid = _map.TryFindGridAt(Transform(ai).MapPosition, out var grid, out var _) &&
                          Transform(entity).GridUid == grid;
 
         if (!isOnAiGrid && aiRemoteComp.LastControllerMind != mindId)
             return;
-        // Exodus-end
+        // SS220-end
 
-        // Exodus-begin ai-remote-power-check
+        // SS220-begin ai-remote-power-check
         if (!HasRemotePower(entity, out var failMessage))
         {
             SendAiRemoteChat(ai, failMessage!, entity);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         if (TryComp(entity, out IntrinsicRadioTransmitterComponent? transmitter))
         {
@@ -183,15 +183,15 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
                 activeRadio.Channels = [.. stationAiActiveRadio.Channels];
         }
 
-        // Exodus-begin: reserve the AI before transferring its mind to the remote body.
+        // SS220-begin: reserve the AI before transferring its mind to the remote body.
         aiRemoteComp.AiHolder = ai;
         aiRemoteComp.LinkedMind = mindId;
-        aiRemoteComp.LastControllerMind = mindId; // Exodus remote-ai-reconnection
+        aiRemoteComp.LastControllerMind = mindId; // SS220 remote-ai-reconnection
 
         stationAiHeldComp.CurrentConnectedEntity = entity;
 
         _mind.ControlMob(ai, entity);
-        // Exodus-end
+        // SS220-end
 
         if (!_stationAiSystem.TryGetCore(ai, out var stationAiCore))
             return;
@@ -206,10 +206,10 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (args.Handled || !TryComp<ActorComponent>(args.Performer, out var actor))
             return;
 
-        // Exodus-begin remote-ai-reconnection
+        // SS220-begin remote-ai-reconnection
         if (!_mind.TryGetMind(uid, out var mindId, out _))
             return;
-        // Exodus-end
+        // SS220-end
 
         args.Handled = true;
 
@@ -221,10 +221,10 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         while (query.MoveNext(out var queryUid, out var comp))
         {
-            // Exodus-begin remote-ai-reconnection
+            // SS220-begin remote-ai-reconnection
             if (Transform(queryUid).GridUid != aiGrid && comp.LastControllerMind != mindId)
                 continue;
-            // Exodus-end
+            // SS220-end
 
             var data = new RemoteDevicesData
             {

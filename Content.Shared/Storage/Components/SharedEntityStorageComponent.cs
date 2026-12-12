@@ -50,13 +50,13 @@ public abstract partial class SharedEntityStorageComponent : Component
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public bool OpenOnMove = true;
 
-    // Exodus-begin: allow machines to reserve normal activation for their UI.
+    // SS220-begin: allow machines to reserve normal activation for their UI.
     /// <summary>
     /// Whether normal activation toggles the storage. Context-menu verbs remain available when false.
     /// </summary>
     [DataField]
     public bool OpenOnActivate = true;
-    // Exodus-end
+    // SS220-end
 
     //The offset for where items are emptied/vacuumed for the EntityStorage.
     [DataField, ViewVariables(VVAccess.ReadWrite)]
@@ -143,7 +143,7 @@ public abstract partial class SharedEntityStorageComponent : Component
 [Serializable, NetSerializable]
 public sealed class EntityStorageComponentState : ComponentState
 {
-    public bool OpenOnActivate; // Exodus: synchronize activation behavior for client prediction.
+    public bool OpenOnActivate; // SS220: synchronize activation behavior for client prediction.
 
     public bool Open;
 
@@ -157,9 +157,9 @@ public sealed class EntityStorageComponentState : ComponentState
 
     public TimeSpan NextInternalOpenAttempt;
 
-    public EntityStorageComponentState(bool open, int capacity, bool isCollidableWhenOpen, bool openOnMove, float enteringRange, TimeSpan nextInternalOpenAttempt, bool openOnActivate) // Exodus: include activation behavior.
+    public EntityStorageComponentState(bool open, int capacity, bool isCollidableWhenOpen, bool openOnMove, float enteringRange, TimeSpan nextInternalOpenAttempt, bool openOnActivate) // SS220: include activation behavior.
     {
-        OpenOnActivate = openOnActivate; // Exodus
+        OpenOnActivate = openOnActivate; // SS220
         Open = open;
         Capacity = capacity;
         IsCollidableWhenOpen = isCollidableWhenOpen;

@@ -189,11 +189,11 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 300
-# Exodus-shield-swap-fix-start
+# SS220-shield-swap-fix-start
   - type: Anchorable 
     flags:
     - None
-# Exodus-shield-swap-fix-end
+# SS220-shield-swap-fix-end
 
 - type: entity
   id: ShieldGeneratorPOIBio
@@ -311,11 +311,11 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 300
-# Exodus-shield-swap-fix-start
+# SS220-shield-swap-fix-start
   - type: Anchorable 
     flags:
     - None
-# Exodus-shield-swap-fix-end
+# SS220-shield-swap-fix-end
 
 # High-End
 - type: entity
@@ -517,6 +517,6 @@
   - type: ShipRepairable
     repairTime: 20
     repairCost: 125
-  - type: StaticPrice # Exodus-Price-Rebalance
+  - type: StaticPrice # SS220-Price-Rebalance
     price: 1099
 

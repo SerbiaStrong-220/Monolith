@@ -45,10 +45,10 @@ public abstract partial class SharedStationAiSystem
         }
 
         args.Title = $"{Name(args.ForActor)} ({Loc.GetString(JobNameLocId)})";
-        // Exodus-begin ai-rename
+        // SS220-begin ai-rename
         if (TryGetCore(args.ForActor, out var core))
             args.Title = $"{Name(core.Owner)} ({Loc.GetString(JobNameLocId)})";
-        // Exodus-end
+        // SS220-end
         args.Handled = true;
     }
 

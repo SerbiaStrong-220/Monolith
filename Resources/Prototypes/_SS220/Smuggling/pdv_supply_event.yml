@@ -1,0 +1,26 @@
+- type: entity
+  parent: BluespaceSyndicateFTLInterception
+  id: BluespaceSS220PdvSupply
+  components:
+  - type: StationEvent
+    startAnnouncement: ss220-pdv-supply-start
+    warningAnnouncement: ss220-pdv-supply-warning
+    endAnnouncement: ss220-pdv-supply-end
+  - type: BluespaceErrorRule
+    groups:
+      grid: !type:GridSpawnGroup
+        nameLoc:
+        - ss220-pdv-supply-name
+        minimumDistance: 15000
+        maximumDistance: 25000
+        nameWarp: true
+        hideWarp: false
+        addComponents:
+        - type: IFF
+          color: "#9c8245"
+        - type: NpcFactionMember
+          factions:
+          - PirateNF
+        - type: LinkedLifecycleGridParent
+        paths:
+        - /Maps/_SS220/Events/pdv_supply.yml

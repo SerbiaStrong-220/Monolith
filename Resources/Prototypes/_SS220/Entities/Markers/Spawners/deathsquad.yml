@@ -1,0 +1,13 @@
+- type: entity
+  id: RandomHumanoidSpawnerSS220DeathSquad
+  name: ABADDON operative
+  suffix: SS220, ERTRole, Death Squad
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Hardsuits/deathsquad.rsi
+    state: icon
+  - type: RandomSpawner
+    prototypes:
+    - MobHumanSS220DeathSquad
+    chance: 1
+    offset: 0

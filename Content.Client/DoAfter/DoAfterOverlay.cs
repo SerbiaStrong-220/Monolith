@@ -115,7 +115,7 @@ public sealed class DoAfterOverlay : Overlay
             var offset = 0f;
 
             var isInContainer = _container.IsEntityOrParentInContainer(uid, meta, xform);
-            // Exodus: share sprite bounds between the entity's active progress bars.
+            // SS220: share sprite bounds between the entity's active progress bars.
             var spriteBounds = _sprite.GetLocalBounds((uid, sprite));
 
             foreach (var doAfter in comp.DoAfters.Values)
@@ -124,7 +124,7 @@ public sealed class DoAfterOverlay : Overlay
                 var maxAlpha = 1f;
                 if (doAfter.Args.Hidden || isInContainer)
                 {
-                    if (uid != localEnt && localEnt != doAfter.Args.ShowTo) // Exodus: preserve explicitly granted visibility.
+                    if (uid != localEnt && localEnt != doAfter.Args.ShowTo) // SS220: preserve explicitly granted visibility.
                         continue;
 
                     // Hints to the local player that this do-after is not visible to other players.

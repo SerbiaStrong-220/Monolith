@@ -1,4 +1,4 @@
-using Content.Server._Exodus.Economy; // Exodus market appraisal
+using Content.Server._SS220.Economy; // SS220 market appraisal
 using Content.Server.Cargo.Systems;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
@@ -7,7 +7,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Content.Shared.Timing;
 using Content.Shared.Cargo.Components;
-using Content.Shared.IdentityManagement; // Exodus identity-aware appraisal history
+using Content.Shared.IdentityManagement; // SS220 identity-aware appraisal history
 
 namespace Content.Server.CartridgeLoader.Cartridges;
 
@@ -16,7 +16,7 @@ public sealed partial class AppraisalCartridgeSystem : EntitySystem
     [Dependency] private CargoSystem _bountySystem = default!;
     [Dependency] private CartridgeLoaderSystem? _cartridgeLoaderSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
-    // Exodus: prices come from the completed scanner event, without a second appraisal.
+    // SS220: prices come from the completed scanner event, without a second appraisal.
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
 
@@ -24,7 +24,7 @@ public sealed partial class AppraisalCartridgeSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<AppraisalCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<CartridgeLoaderComponent, PriceGunAppraisedEvent>(OnPriceGunAppraised); // Exodus reuse scan result
+        SubscribeLocalEvent<CartridgeLoaderComponent, PriceGunAppraisedEvent>(OnPriceGunAppraised); // SS220 reuse scan result
         SubscribeLocalEvent<AppraisalCartridgeComponent, CartridgeActivatedEvent>(OnCartridgeActivated);
         SubscribeLocalEvent<AppraisalCartridgeComponent, CartridgeDeactivatedEvent>(OnCartridgeDeactivated);
     }
@@ -34,7 +34,7 @@ public sealed partial class AppraisalCartridgeSystem : EntitySystem
     // the functionality in there, rather than adding a PriceGunComponent to the PDA itself, but getting
     // that passthrough to work is not a straightforward thing.
 
-    // Exodus: both clicks and utility verbs now record the completed price gun result in history.
+    // SS220: both clicks and utility verbs now record the completed price gun result in history.
 
     // Doing this on cartridge activation and deactivation rather than install and remove so that the price
     // gun functionality is only there when the program is active.
@@ -52,7 +52,7 @@ public sealed partial class AppraisalCartridgeSystem : EntitySystem
         RemComp<UseDelayComponent>(parent);
     }
 
-    // Exodus-begin: only successful, throttled scans enter history; the price is calculated once.
+    // SS220-begin: only successful, throttled scans enter history; the price is calculated once.
     private void OnPriceGunAppraised(Entity<CartridgeLoaderComponent> ent, ref PriceGunAppraisedEvent args)
     {
         if (ent.Comp.ActiveProgram is not { } program ||
@@ -70,7 +70,7 @@ public sealed partial class AppraisalCartridgeSystem : EntitySystem
             args.Price.ToString("0.00")));
         UpdateUiState(program, ent.Owner, component);
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// This gets called when the ui fragment needs to be updated for the first time after activating

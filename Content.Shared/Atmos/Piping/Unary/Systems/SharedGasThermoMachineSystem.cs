@@ -6,7 +6,7 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared.Atmos.Piping.Unary.Systems;
 
-public abstract partial class SharedGasThermoMachineSystem : EntitySystem // Exodus: generated dependency injection.
+public abstract partial class SharedGasThermoMachineSystem : EntitySystem // SS220: generated dependency injection.
 {
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedPowerReceiverSystem _receiver = default!;

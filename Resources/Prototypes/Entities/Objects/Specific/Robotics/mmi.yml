@@ -79,10 +79,10 @@
 
 - type: entity
   parent: BaseItem
-  # Exodus-begin: share the brain without the manually toggled ghost role.
+  # SS220-begin: share the brain without the manually toggled ghost role.
   id: BasePositronicBrain
   abstract: true
-  # Exodus-end
+  # SS220-end
   name: positronic brain
   description: An artificial brain capable of spontaneous neural activity.
   components:
@@ -93,7 +93,7 @@
         map: ["base"]
     - type: Input
       context: human
-    # Exodus: ToggleableGhostRole belongs to PositronicBrain below, not the shared base.
+    # SS220: ToggleableGhostRole belongs to PositronicBrain below, not the shared base.
     - type: Organ
       slotId: posbrain
     - type: Brain
@@ -149,7 +149,7 @@
       - RobotTalk
     - type: RetroMonitorView # Mono
 
-# Exodus-begin: ordinary positronic brains still require manual activation.
+# SS220-begin: ordinary positronic brains still require manual activation.
 - type: entity
   parent: BasePositronicBrain
   id: PositronicBrain
@@ -169,4 +169,4 @@
     stopSearchVerbText: positronic-brain-stop-searching-verb-text
     stopSearchVerbPopup: positronic-brain-stopped-searching
     job: Borg
-# Exodus-end
+# SS220-end

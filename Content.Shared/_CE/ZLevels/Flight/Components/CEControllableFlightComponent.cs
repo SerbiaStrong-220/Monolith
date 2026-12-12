@@ -15,7 +15,7 @@ namespace Content.Shared._CE.ZLevels.Flight.Components;
  Access(typeof(CESharedZFlightSystem))]
 public sealed partial class CEControllableFlightComponent : Component
 {
-    // Exodus-begin controllable-flight-action-flags
+    // SS220-begin controllable-flight-action-flags
     [DataField]
     public bool AddUpAction = true;
 
@@ -24,7 +24,7 @@ public sealed partial class CEControllableFlightComponent : Component
 
     [DataField]
     public bool AddToggleAction = true;
-    // Exodus-end
+    // SS220-end
 
     [DataField]
     public EntProtoId UpActionProto = "CEActionZFlightUp";

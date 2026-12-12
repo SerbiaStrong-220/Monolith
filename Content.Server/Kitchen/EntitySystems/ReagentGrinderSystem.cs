@@ -109,13 +109,13 @@ namespace Content.Server.Kitchen.EntitySystems
 
                     if (TryComp<StackComponent>(item, out var stack))
                     {
-                        // Exodus-begin: count whole units that fit, without rounding up or overflowing a large stack.
+                        // SS220-begin: count whole units that fit, without rounding up or overflowing a large stack.
                         if (solution.Volume <= 0 || stack.Count <= 0)
                             continue;
 
                         var fitsCount = Math.Min(stack.Count,
                             containerSolution.AvailableVolume.Value / solution.Volume.Value);
-                        // Exodus-end
+                        // SS220-end
                         if (fitsCount <= 0)
                             continue;
 
@@ -123,12 +123,12 @@ namespace Content.Server.Kitchen.EntitySystems
                         // Otherwise we'll actually change the volume of the remaining stack too
                         var scaledSolution = new Solution(solution);
                         scaledSolution.ScaleSolution(fitsCount);
-                        // Exodus-begin: consume the units only after their solution has been accepted.
+                        // SS220-begin: consume the units only after their solution has been accepted.
                         if (!_solutionContainersSystem.TryAddSolution(containerSoln.Value, scaledSolution))
                             continue;
                         _stackSystem.SetCount(item, stack.Count - fitsCount); // Setting to 0 will QueueDel
                         continue;
-                        // Exodus-end
+                        // SS220-end
                     }
                     else
                     {

@@ -217,7 +217,7 @@
 - type: entity
   parent: AirlockShuttleSyndicate
   id: AirlockExternalShuttleViperLocked
-  suffix: Внешний, Стыковочный, Вайперы, Закрыто # Exodus Viper localization
+  suffix: Внешний, Стыковочный, Вайперы, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -226,7 +226,7 @@
 - type: entity
   parent: AirlockGlassShuttleSyndicate
   id: AirlockExternalGlassShuttleViperLocked
-  suffix: Вайперы, Закрыто, Стеклянный # Exodus Viper localization
+  suffix: Вайперы, Закрыто, Стеклянный # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -235,7 +235,7 @@
 - type: entity
   parent: AirlockShuttleNfsd
   id: AirlockExternalShuttleMieyoLocked
-  suffix: Внешний, Стыковочный, ММС, Закрыто # Exodus MMC localization
+  suffix: Внешний, Стыковочный, ММС, Закрыто # SS220 MMC localization
   components:
   - type: ContainerFill
     containers:
@@ -244,7 +244,7 @@
 - type: entity
   parent: AirlockGlassShuttleNfsd
   id: AirlockExternalGlassShuttleMieyoLocked
-  suffix: Внешний, Стыковочный, ММС, Закрыто, Стеклянный # Exodus MMC localization
+  suffix: Внешний, Стыковочный, ММС, Закрыто, Стеклянный # SS220 MMC localization
   components:
   - type: ContainerFill
     containers:
@@ -253,7 +253,7 @@
 - type: entity
   parent: AirlockExternalShuttleMieyoLocked
   id: AirlockExternalShuttleMieyoLockedOutpost
-  suffix: ТОЛЬКО АВАНПОСТ, Внешний, Стыковочный, ММС, Закрыто # Exodus MMC localization
+  suffix: ТОЛЬКО АВАНПОСТ, Внешний, Стыковочный, ММС, Закрыто # SS220 MMC localization
   components:
   - type: Destructible # Mono - buff docking port health
     thresholds:
@@ -271,7 +271,7 @@
 - type: entity
   parent: AirlockExternalGlassShuttleMieyoLocked
   id: AirlockExternalGlassShuttleMieyoLockedOutpost
-  suffix: ТОЛЬКО АВАНПОСТ, Внешний, Стыковочный, ММС, Закрыто, Стеклянный # Exodus MMC localization
+  suffix: ТОЛЬКО АВАНПОСТ, Внешний, Стыковочный, ММС, Закрыто, Стеклянный # SS220 MMC localization
   components:
   - type: Destructible # Mono - buff docking port health
     thresholds:

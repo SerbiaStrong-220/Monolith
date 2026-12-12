@@ -36,7 +36,7 @@
     - MonoRogueVouchersDynamic
     - MonoRogueMiscDynamic
     - MonoRogueGearDynamic
-    - MonoRogueGearProDynamic # Exodus: restore production unlocked by advanced PDV equipment research.
+    - MonoRogueGearProDynamic # SS220: restore production unlocked by advanced PDV equipment research.
     # TSF start
     - MonoTSFWeaponsDynamicMelee
     - MonoTSFWeaponsDynamicRanged
@@ -60,10 +60,10 @@
     - ResearchedExplosives
     - SecurityEquipment
     - SmartGun
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -84,7 +84,7 @@
   abstract: true
   name: lathe
   components:
-  - type: OreSiloClient # Exodus: allow all assembler variants to connect to a resource silo.
+  - type: OreSiloClient # SS220: allow all assembler variants to connect to a resource silo.
   - type: ItemSlots
     slots:
       beaker_slot:
@@ -107,7 +107,7 @@
     - entity_storage
   - type: EntityStorage
     capacity: 75
-    openOnActivate: false # Exodus: click opens production UI; context-menu verbs handle ingredient storage.
+    openOnActivate: false # SS220: click opens production UI; context-menu verbs handle ingredient storage.
   - type: ExtendDescription
     descriptionList:
     - description: Insert components for recipes by placing them on top of the lathe, then "open / close" inside its right-click menu.
@@ -165,10 +165,10 @@
     - ResearchedExplosives
     - SecurityEquipment
     - SmartGun
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -230,10 +230,10 @@
     - ResearchedExplosives
     - SecurityEquipment
     - SmartGun
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -336,7 +336,7 @@
     - MonoCentrifugeProcessingStatic
     dynamicPacks:
     - MonoUraniumProcessing
-    - CompanyDmeDynamic # Exodus company-fleet
+    - CompanyDmeDynamic # SS220 company-fleet
   - type: MaterialStorage
     whitelist:
       tags:

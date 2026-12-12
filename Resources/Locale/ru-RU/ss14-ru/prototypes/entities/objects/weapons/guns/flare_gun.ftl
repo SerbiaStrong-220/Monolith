@@ -1,4 +1,4 @@
-# Exodus: accepts signal flares rather than shotgun shells.
+# SS220: accepts signal flares rather than shotgun shells.
 ent-WeaponFlareGun = сигнальный пистолет
     .desc = Компактный однозарядный пистолет для запуска сигнальных фальшфейеров.
 ent-WeaponFlareGunSecurity = сигнальное ружьё

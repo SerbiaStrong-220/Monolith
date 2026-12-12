@@ -31,7 +31,7 @@ public sealed partial class StationJobsSystem : EntitySystem
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private IEntityManager _entityManager = default!;
 
-    // Exodus: manual staffing limits are configured per job; there is no global vacancy cap.
+    // SS220: manual staffing limits are configured per job; there is no global vacancy cap.
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -173,10 +173,10 @@ public sealed partial class StationJobsSystem : EntitySystem
             case false:
                 if (!createSlot)
                     return false;
-                // Exodus-begin: jobs without a configured maximum are not capped at ten vacancies.
+                // SS220-begin: jobs without a configured maximum are not capped at ten vacancies.
                 stationJobs.TotalJobs += amount;
                 jobList[jobPrototypeId] = amount;
-                // Exodus-end
+                // SS220-end
                 UpdateJobsAvailable();
                 return true;
             case true:
@@ -185,10 +185,10 @@ public sealed partial class StationJobsSystem : EntitySystem
                     return true;
 
                 // Would remove more jobs than we have available.
-                if ((long) avail + amount < 0 && !clamp) // Exodus: avoid integer overflow.
+                if ((long) avail + amount < 0 && !clamp) // SS220: avoid integer overflow.
                     return false;
 
-                // Exodus: preserve nonnegative vacancies without a gameplay cap or integer overflow.
+                // SS220: preserve nonnegative vacancies without a gameplay cap or integer overflow.
                 jobList[jobPrototypeId] = (int) Math.Clamp((long) avail + amount, 0, int.MaxValue);
                 stationJobs.TotalJobs = jobList.Values.Select(x => x ?? 0).Sum();
                 UpdateJobsAvailable();
@@ -252,7 +252,7 @@ public sealed partial class StationJobsSystem : EntitySystem
         if (amount < 0)
             throw new ArgumentException("Tried to set a job to have a negative number of slots!", nameof(amount));
 
-        // Exodus: use the requested amount without an implicit vacancy cap.
+        // SS220: use the requested amount without an implicit vacancy cap.
         var jobList = stationJobs.JobList;
 
         switch (jobList.ContainsKey(jobPrototypeId))
@@ -260,14 +260,14 @@ public sealed partial class StationJobsSystem : EntitySystem
             case false:
                 if (!createSlot)
                     return false;
-                stationJobs.TotalJobs += amount; // Exodus: no implicit vacancy cap.
-                jobList[jobPrototypeId] = amount; // Exodus: no implicit vacancy cap.
+                stationJobs.TotalJobs += amount; // SS220: no implicit vacancy cap.
+                jobList[jobPrototypeId] = amount; // SS220: no implicit vacancy cap.
                 UpdateJobsAvailable();
                 return true;
             case true:
-                stationJobs.TotalJobs += amount - (jobList[jobPrototypeId] ?? 0); // Exodus: no implicit vacancy cap.
+                stationJobs.TotalJobs += amount - (jobList[jobPrototypeId] ?? 0); // SS220: no implicit vacancy cap.
 
-                jobList[jobPrototypeId] = amount; // Exodus: no implicit vacancy cap.
+                jobList[jobPrototypeId] = amount; // SS220: no implicit vacancy cap.
                 UpdateJobsAvailable();
                 return true;
         }

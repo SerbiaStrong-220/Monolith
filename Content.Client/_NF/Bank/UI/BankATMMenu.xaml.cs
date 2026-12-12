@@ -29,7 +29,7 @@ public sealed partial class BankATMMenu : FancyWindow
         SavingsLabel.Text = BankSystemExtensions.ToSpesoString(savings);
     }
 
-    // Exodus-begin corporate ATM commission display
+    // SS220-begin corporate ATM commission display
     public void SetDeposit(
         int amount,
         int sectorDeposit,
@@ -53,7 +53,7 @@ public sealed partial class BankATMMenu : FancyWindow
             CompanyCommissionLabel.Text = Loc.GetString("bank-atm-menu-cash-error");
         }
     }
-    // Exodus-end
+    // SS220-end
 
     public void SetEnabled(bool enabled)
     {

@@ -1,0 +1,151 @@
+- type: entityTable
+  id: SS220T3ShipsTable
+  table: !type:AllSelector
+    children:
+    - id: UnknownShuttleAzimuth
+    - id: UnknownShuttleStratostar
+
+- type: entity
+  id: SS220T3ShipsScheduler
+  parent: BaseGameRule
+  components:
+  - type: BasicStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: SS220T3ShipsTable
+    minimumTimeUntilFirstEvent: 7200 # 2 hours
+    minMaxEventTiming:
+      min: 3600 # fixed 60 minutes between attempts
+      max: 3600
+
+- type: entity
+  id: SS220T3ShipsSchedulerSlow
+  parent: BaseGameRule
+  components:
+  - type: BasicStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: SS220T3ShipsTable
+    minimumTimeUntilFirstEvent: 16200 # 4.5 hours — MonoMixed only
+    minMaxEventTiming:
+      min: 3600
+      max: 3600
+
+- type: entity
+  parent: BaseRandomShuttleRule
+  id: UnknownShuttleAzimuth
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-ai-cruiser-detected
+    startAudio:
+      path: /Audio/_SS220/Asakim/Announcements/azimuth.ogg
+    weight: 1.5
+    maxOccurrences: 1
+  - type: GameRule
+    minPlayers: 40
+  - type: LoadMapRule
+    gridPath: /Maps/_SS220/ShuttleEvent/azimuth.yml
+  - type: GameRuleRequirements
+    requirements:
+    - !type:JobGameRuleRequirement
+      department: Combatant
+      minDepartmentPlayers: 6
+    - !type:MindWhitelistedPlayersRequirement
+      minPlayers: 1
+      whitelist:
+        mindRoles: [ AsakimRole ]
+
+- type: entity
+  parent: BaseRandomShuttleRule
+  id: UnknownShuttleAzimuthApoc
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-ai-cruiser-detected
+    startAudio:
+      path: /Audio/_SS220/Asakim/Announcements/azimuth.ogg
+    weight: 5
+    maxOccurrences: 2
+  - type: GameRule
+    minPlayers: 35
+  - type: LoadMapRule
+    gridPath: /Maps/_SS220/ShuttleEvent/azimuth.yml
+  - type: GameRuleRequirements
+    requirements:
+    - !type:JobGameRuleRequirement
+      department: Combatant
+      minDepartmentPlayers: 6
+    - !type:MindWhitelistedPlayersRequirement
+      minPlayers: 1
+      whitelist:
+        mindRoles: [ AsakimRole ]
+
+- type: entity
+  parent: BaseRandomShuttleRule
+  id: UnknownShuttleStratostar
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-ai-cruiser-detected
+    startAudio:
+      path: /Audio/_SS220/Asakim/Announcements/azimuth.ogg
+    weight: 1.5
+    maxOccurrences: 1
+  - type: GameRule
+    minPlayers: 40
+  - type: LoadMapRule
+    gridPath: /Maps/_SS220/ShuttleEvent/stratostar.yml
+  - type: GameRuleRequirements
+    requirements:
+    - !type:JobGameRuleRequirement
+      department: Combatant
+      minDepartmentPlayers: 6
+    - !type:MindWhitelistedPlayersRequirement
+      minPlayers: 1
+      whitelist:
+        mindRoles: [ AsakimRole ]
+
+- type: entity
+  parent: BaseRandomShuttleRule
+  id: UnknownShuttleStratostarApoc
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-ai-cruiser-detected
+    startAudio:
+      path: /Audio/_SS220/Asakim/Announcements/azimuth.ogg
+    weight: 5
+    maxOccurrences: 2
+  - type: GameRule
+    minPlayers: 35
+  - type: LoadMapRule
+    gridPath: /Maps/_SS220/ShuttleEvent/stratostar.yml
+  - type: GameRuleRequirements
+    requirements:
+    - !type:JobGameRuleRequirement
+      department: Combatant
+      minDepartmentPlayers: 6
+    - !type:MindWhitelistedPlayersRequirement
+      minPlayers: 1
+      whitelist:
+        mindRoles: [ AsakimRole ]
+
+- type: entity
+  parent: BaseRandomShuttleRule
+  id: UnknownShuttleHorizont
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-ai-horizont-detected
+    startAudio:
+      path: /Audio/Misc/delta_alt.ogg
+    announceSender: chat-manager-sender-announcement
+    weight: 1.5
+    maxOccurrences: 1
+  - type: GameRule
+    minPlayers: 40
+  - type: LoadMapRule
+    gridPath: /Maps/_SS220/ShuttleEvent/horizont.yml
+  - type: GameRuleRequirements
+    requirements:
+    - !type:JobGameRuleRequirement
+      department: Combatant
+      minDepartmentPlayers: 6
+    - !type:MindWhitelistedPlayersRequirement
+      minPlayers: 1
+      whitelist:
+        mindRoles: [ AsakimRole ]

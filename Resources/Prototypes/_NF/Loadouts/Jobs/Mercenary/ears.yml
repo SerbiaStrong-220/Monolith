@@ -10,7 +10,7 @@
   equipment:
     ears: ClothingHeadsetSecurityCommon
 
-# Exodus: for medics only
+# SS220: for medics only
 # - type: loadout
 #   id: MercenaryClothingHeadsetBrigmedicCommon
 #   price: 0 # Mono

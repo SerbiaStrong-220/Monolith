@@ -170,7 +170,7 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
 
     private async Task<SharedAdminNote?> GetAdminRemark(int id, NoteType type)
     {
-        var note = type switch // Exodus validate note type after database lookup
+        var note = type switch // SS220 validate note type after database lookup
         {
             NoteType.Note => (await _db.GetAdminNote(id))?.ToShared(),
             NoteType.Watchlist => (await _db.GetAdminWatchlist(id))?.ToShared(),
@@ -178,7 +178,7 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
             NoteType.ServerBan or NoteType.RoleBan or NoteType.ChatBan => (await _db.GetBanAsNoteAsync(id))?.ToShared(), // SS220 chat bans
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown note type")
         };
-        return note?.NoteType == type ? note : null; // Exodus prevent forged note types from bypassing chat ban permissions
+        return note?.NoteType == type ? note : null; // SS220 prevent forged note types from bypassing chat ban permissions
     }
 
     public async Task DeleteAdminRemark(int noteId, NoteType type, ICommonSession deletedBy)
@@ -216,12 +216,12 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
 
     public async Task ModifyAdminRemark(int noteId, NoteType type, ICommonSession editedBy, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime)
     {
-        // Exodus-begin chat ban edits require moderation permission as well as note editing permission.
+        // SS220-begin chat ban edits require moderation permission as well as note editing permission.
         if (type == NoteType.ChatBan && (!_admins.HasAdminFlag(editedBy, AdminFlags.Ban) ||
-            string.IsNullOrWhiteSpace(message) || message.Length > Content.Shared.Database._Exodus.Chat.ChatBanLimits.MaxReasonLength ||
+            string.IsNullOrWhiteSpace(message) || message.Length > Content.Shared.Database._SS220.Chat.ChatBanLimits.MaxReasonLength ||
             severity is null || !Enum.IsDefined(severity.Value)))
             return;
-        // Exodus-end
+        // SS220-end
         message = message.Trim();
 
         var note = await GetAdminRemark(noteId, type);
@@ -289,13 +289,13 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
             case NoteType.ServerBan or NoteType.RoleBan or NoteType.ChatBan: // SS220 chat bans
                 if (severity is null)
                     throw new ArgumentException("Severity cannot be null for a ban", nameof(severity));
-                // Exodus-begin recheck after asynchronous lookup and reject invalid chat ban dates.
+                // SS220-begin recheck after asynchronous lookup and reject invalid chat ban dates.
                 if (type == NoteType.ChatBan && (!_admins.HasAdminFlag(editedBy, AdminFlags.Ban) ||
-                    expiryTime <= note.CreatedAt || expiryTime - note.CreatedAt > TimeSpan.FromMinutes(Content.Shared.Database._Exodus.Chat.ChatBanLimits.MaxDurationMinutes)))
+                    expiryTime <= note.CreatedAt || expiryTime - note.CreatedAt > TimeSpan.FromMinutes(Content.Shared.Database._SS220.Chat.ChatBanLimits.MaxDurationMinutes)))
                     return;
-                // Exodus-end
+                // SS220-end
                 await _db.EditBan(noteId, message, severity.Value, expiryTime, editedBy.UserId, editedAt);
-                if (type == NoteType.ChatBan) // Exodus apply edits to connected players immediately
+                if (type == NoteType.ChatBan) // SS220 apply edits to connected players immediately
                     await _chatBans.RefreshChatBanAsync(noteId);
                 break;
             default:

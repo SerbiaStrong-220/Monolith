@@ -1,0 +1,38 @@
+- type: vessel
+  id: Scout
+  parent: BaseVessel
+  name: Скаут
+  description: Компактный разведывательный шаттл, спроектированный для исследования туманностей. Четыре 30-мм турели RAC, модуль БСС, генератор щита. Оснащён медицинским отсеком и плазменным z-пинч реактором для автономного исследования.
+  price: 101216 # SS220: expected ship and contents value; no additional markup.
+  category: Small
+  group: Shipyard
+  shuttlePath: /SharedMaps/_SS220/Shuttles/scout.yml
+  addComponents:
+  - type: NpcFactionMember # SS220 NanoTrasen faction
+    factions:
+    - NanoTrasen
+  guidebookPage: Null
+  class:
+  - Pursuit
+  engine:
+  - Plasma
+
+- type: gameMap
+  id: Scout
+  mapName: 'Скаут'
+  mapPath: /SharedMaps/_SS220/Shuttles/scout.yml
+  minPlayers: 0
+  stations:
+    Scout:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Скаут{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

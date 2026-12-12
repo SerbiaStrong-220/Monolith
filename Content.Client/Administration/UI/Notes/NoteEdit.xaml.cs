@@ -39,7 +39,7 @@ public sealed partial class NoteEdit : FancyWindow
         IsCreating = note is null;
         CanCreate = canCreate;
         CanEdit = canEdit;
-        InitializeChatBanEdit(note); // Exodus chat ban permissions and validation
+        InitializeChatBanEdit(note); // SS220 chat ban permissions and validation
 
         ResetSubmitButton();
 
@@ -228,7 +228,7 @@ public sealed partial class NoteEdit : FancyWindow
 
     private void OnSubmitButtonPressed(BaseButton.ButtonEventArgs args)
     {
-        if (!ParseExpiryTime() || !ValidateChatBanEdit()) // Exodus chat ban validation
+        if (!ParseExpiryTime() || !ValidateChatBanEdit()) // SS220 chat ban validation
             return;
         if (DeleteResetOn is null)
         {
@@ -302,14 +302,14 @@ public sealed partial class NoteEdit : FancyWindow
             return true;
         }
 
-        // Exodus-begin the existing editor displays an absolute date when opening a chat ban.
+        // SS220-begin the existing editor displays an absolute date when opening a chat ban.
         if (_chatBanCreatedAt != null && !uint.TryParse(ExpiryLineEdit.Text, out _) &&
             DateTime.TryParse(ExpiryLineEdit.Text, out var absoluteExpiry))
         {
             ExpiryTime = absoluteExpiry.ToUniversalTime();
             return ValidateChatBanEdit();
         }
-        // Exodus-end
+        // SS220-end
         if (string.IsNullOrWhiteSpace(ExpiryLineEdit.Text) || !uint.TryParse(ExpiryLineEdit.Text, out var inputInt))
         {
             ExpiryLineEdit.ModulateSelfOverride = Color.Red;
@@ -327,7 +327,7 @@ public sealed partial class NoteEdit : FancyWindow
             (int) Multipliers.Centuries => TimeSpan.FromDays(36525).TotalMinutes,
             _ => throw new ArgumentOutOfRangeException(nameof(ExpiryLengthDropdown.SelectedId), "Multiplier out of range :(")
         };
-        // Exodus-begin avoid date overflow from malformed or excessively long durations.
+        // SS220-begin avoid date overflow from malformed or excessively long durations.
         var minutes = inputInt * mult;
         if (minutes >= (DateTime.MaxValue - DateTime.UtcNow).TotalMinutes)
         {
@@ -335,7 +335,7 @@ public sealed partial class NoteEdit : FancyWindow
             return false;
         }
         ExpiryTime = DateTime.UtcNow.AddMinutes(minutes);
-        // Exodus-end
+        // SS220-end
         ExpiryLineEdit.ModulateSelfOverride = null;
         return true;
     }

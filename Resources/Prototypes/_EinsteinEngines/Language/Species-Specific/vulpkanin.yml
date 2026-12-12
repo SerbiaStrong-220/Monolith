@@ -4,8 +4,8 @@
   id: Canilunzt
   isVisibleLanguage: true
   speech:
-    color: "#ec5b16" # Exodus
-    fontId: "Futurespore" # Exodus
+    color: "#ec5b16" # SS220
+    fontId: "Futurespore" # SS220
     fontSize: 14
   obfuscation:
     !type:SyllableObfuscation

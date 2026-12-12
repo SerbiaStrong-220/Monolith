@@ -22,7 +22,7 @@ namespace Content.Replay.Menu;
 /// <summary>
 /// Main menu screen for selecting and loading replays.
 /// </summary>
-public sealed partial class ReplayMainScreen : State // Exodus: generated dependency injection.
+public sealed partial class ReplayMainScreen : State // SS220: generated dependency injection.
 {
     [Dependency] private IResourceManager _resMan = default!;
     [Dependency] private IComponentFactory _factory = default!;

@@ -5,12 +5,12 @@
   parent: BaseVesselAntag
   name: BT-Y Metis
   description: A tiny, hit and run missile corvette armed with 2x "Vanquisher" missile swarm racks, some PD cannons and a flare launcher to ward off missiles.
-  price: 119440 # Exodus: expected ship and contents value; no additional markup.
+  price: 119440 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: BlackMarket
   access: Pirate
   shuttlePath: /SharedMaps/_Mono/Shuttles/BlackMarket/metis.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF

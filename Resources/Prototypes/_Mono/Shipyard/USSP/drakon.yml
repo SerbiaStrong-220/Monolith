@@ -5,12 +5,12 @@
   parent: BaseVesselUSSPAntag
   name: Дракон # Ru-Localization
   description: Быстрый боевой шаттл с довольно опасным баллистическим арсеналом орудий. # Ru-Localization
-  price: 103917 # Exodus: expected ship and contents value; no additional markup.
+  price: 103917 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Ussp
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
-  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/drakon.yml # Exodus: upstream remap, existing vessel settings retained. # Exodus
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
+  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/drakon.yml # SS220: upstream remap, existing vessel settings retained. # SS220
   guidebookPage: Null
   class:
   - Pursuit
@@ -21,7 +21,7 @@
 - type: gameMap
   id: Drakon
   mapName: 'Дракон' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/USSP/drakon.yml # Exodus: upstream remap, existing vessel settings retained. # Exodus
+  mapPath: /SharedMaps/_Mono/Shuttles/USSP/drakon.yml # SS220: upstream remap, existing vessel settings retained. # SS220
   minPlayers: 0
   stations:
     Drakon:
@@ -32,9 +32,9 @@
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
-        # Exodus-begin disable-ussp-faction
+        # SS220-begin disable-ussp-faction
         # - type: StationJobs
         #   availableJobs:
         #    USSPSergeant: [ 0, 0 ]
         #    USSPRifleman: [ 0, 0 ]
-        # Exodus-end
+        # SS220-end

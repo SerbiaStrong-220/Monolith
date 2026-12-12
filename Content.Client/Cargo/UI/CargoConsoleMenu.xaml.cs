@@ -1,8 +1,8 @@
-// Exodus: redesigned cargo order terminal — sidebar categories + dual-pane layout
+// SS220: redesigned cargo order terminal — sidebar categories + dual-pane layout
 using System.Linq;
-using Content.Client._Exodus.Economy.UI;
+using Content.Client._SS220.Economy.UI;
 using Content.Client.UserInterface.Controls;
-using Content.Shared._Exodus.Economy;
+using Content.Shared._SS220.Economy;
 using Content.Shared._NF.Bank;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
@@ -475,7 +475,7 @@ namespace Content.Client.Cargo.UI
                 }
                 else
                 {
-                    row.Approve.Disabled = order.TotalPrice == null; // Exodus: only approve an authoritative quote.
+                    row.Approve.Disabled = order.TotalPrice == null; // SS220: only approve an authoritative quote.
                     row.Approve.OnPressed += _ => OnOrderApproved?.Invoke(order);
                     Requests.AddChild(row);
                 }

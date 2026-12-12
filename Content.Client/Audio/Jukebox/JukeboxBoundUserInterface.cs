@@ -46,7 +46,7 @@ public sealed partial class JukeboxBoundUserInterface : BoundUserInterface
 
         _menu.SetTime += SetTime;
 
-        _menu.SetGain += SetGain; // Exodus Volume slider to jukebox
+        _menu.SetGain += SetGain; // SS220 Volume slider to jukebox
 
         PopulateMusic();
         Reload();
@@ -61,7 +61,7 @@ public sealed partial class JukeboxBoundUserInterface : BoundUserInterface
             return;
 
         _menu.SetAudioStream(jukebox.AudioStream);
-        _menu.SetGainValue(jukebox.Gain); // Exodus Volume slider to jukebox
+        _menu.SetGainValue(jukebox.Gain); // SS220 Volume slider to jukebox
 
         if (_protoManager.TryIndex(jukebox.SelectedSongId, out var songProto))
         {
@@ -74,7 +74,7 @@ public sealed partial class JukeboxBoundUserInterface : BoundUserInterface
         }
     }
 
-    // Exodus-begin add category to songs
+    // SS220-begin add category to songs
     public void PopulateMusic()
     {
         if (_menu == null || !EntMan.TryGetComponent<JukeboxComponent>(Owner, out var jukebox))
@@ -92,7 +92,7 @@ public sealed partial class JukeboxBoundUserInterface : BoundUserInterface
             .Where(song => song.SongCategory == jukebox.PlayerCategory);
         _menu.Populate(songs);
     }
-    // Exodus-end
+    // SS220-end
 
     public void SelectSong(ProtoId<JukeboxPrototype> songid)
     {
@@ -118,11 +118,11 @@ public sealed partial class JukeboxBoundUserInterface : BoundUserInterface
         SendMessage(new JukeboxSetTimeMessage(sentTime));
     }
 
-    // Exodus-begin Volume slider to jukebox
+    // SS220-begin Volume slider to jukebox
     private void SetGain(float gain)
     {
         SendMessage(new JukeboxSetGainMessage(gain));
     }
-    // Exodus-end
+    // SS220-end
 }
 

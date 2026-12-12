@@ -122,7 +122,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
         var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
 
         if (_doNearbyPlayerCheck
-            && (!_entManager.TryGetComponent<HTNComponent>(owner, out var htn) || htn.SleepWithoutPlayers)) // Exodus: persistent NPCs also pathfind without observers.
+            && (!_entManager.TryGetComponent<HTNComponent>(owner, out var htn) || htn.SleepWithoutPlayers)) // SS220: persistent NPCs also pathfind without observers.
         {
             var pos = _transform.GetWorldPosition(owner);
             var nearest = _steering.GetNearestPlayerEntity(pos);

@@ -11,7 +11,7 @@ public sealed class MarketConsoleBoundUserInterface : BoundUserInterface
 {
     private MarketMenu? _menu;
 
-    private int? _expectedPrice; // Exodus: total received with the most recent valid cart quote.
+    private int? _expectedPrice; // SS220: total received with the most recent valid cart quote.
 
     [ViewVariables]
     public int BankBalance { get; private set; }
@@ -23,7 +23,7 @@ public sealed class MarketConsoleBoundUserInterface : BoundUserInterface
         base.Open();
 
         _menu = new MarketMenu();
-        _menu.OnClose += Close; // Exodus: closing the persistent cart also closes its server UI session.
+        _menu.OnClose += Close; // SS220: closing the persistent cart also closes its server UI session.
         _menu.OnAddToCart1 += args => AddToCart(args, 1);
         _menu.OnAddToCart5 += args => AddToCart(args, 5);
         _menu.OnAddToCart10 += args => AddToCart(args, 10);
@@ -42,12 +42,12 @@ public sealed class MarketConsoleBoundUserInterface : BoundUserInterface
         if (state is not MarketConsoleInterfaceState uiState)
             return;
 
-        // Exodus-begin: use the exact server quote and reject overflowing or unavailable totals.
+        // SS220-begin: use the exact server quote and reject overflowing or unavailable totals.
         var total = (long) uiState.CartBalance + uiState.TransactionCost;
         _expectedPrice = uiState.Enabled && uiState.CanPurchase && total >= 0 && total <= int.MaxValue
             ? (int) total
             : null;
-        // Exodus-end
+        // SS220-end
 
         if (_menu == null)
             return;
@@ -78,12 +78,12 @@ public sealed class MarketConsoleBoundUserInterface : BoundUserInterface
 
     private void PurchaseCrate(ButtonEventArgs args)
     {
-        // Exodus-begin: keep the cart open so a changed quote can be displayed before retrying.
+        // SS220-begin: keep the cart open so a changed quote can be displayed before retrying.
         if (_expectedPrice is not { } expectedPrice)
             return;
 
         SendMessage(new MarketPurchaseMessage(expectedPrice));
-        // Exodus-end
+        // SS220-end
     }
 
     protected override void Dispose(bool disposing)

@@ -54,7 +54,7 @@ public sealed partial class HolosignSystem : EntitySystem
         var xform = Transform(holoUid);
 
         if (!xform.Anchored)
-            if (component.IsAnchoredOnSpawn) // Exodus is-anchored-on-spawn
+            if (component.IsAnchoredOnSpawn) // SS220 is-anchored-on-spawn
                 _transform.AnchorEntity(holoUid, xform); // anchor to prevent any tempering with (don't know what could even interact with it)
 
         args.Handled = true;

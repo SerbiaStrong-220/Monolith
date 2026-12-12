@@ -10,13 +10,13 @@
   parent: BaseVessel
   name: Медикус #medisus # Ru-Localization
   description: Надёжный медицинский шаттл, оснащённый криокапсулой, ботаническим отсеком, химической лабораторией и рабочим местом для парамедиков. # Ru-Localization
-  price: 113071 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.998487175 # Exodus: expected-price allowance for randomized contents.
+  price: 113071 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.998487175 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Medical
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null
@@ -30,7 +30,7 @@
 - type: gameMap
   id: Medicus
   mapName: 'Медикус' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Medicus:

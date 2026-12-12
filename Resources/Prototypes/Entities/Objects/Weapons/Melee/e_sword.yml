@@ -107,7 +107,7 @@
   - type: Tag  # Mono
     tags:
     - EnergySword
-    - EnergySwordSingle # Exodus: ingredient for a double-bladed energy sword.
+    - EnergySwordSingle # SS220: ingredient for a double-bladed energy sword.
   - type: Reflect
     reflectProb: 0.5
     reflects:
@@ -312,7 +312,7 @@
   id: EnergySwordDouble
   description: A variant of the classic Energy Sword with blades on both ends.
   components:
-  - type: Construction # Exodus: assembled from two single-bladed energy swords.
+  - type: Construction # SS220: assembled from two single-bladed energy swords.
     graph: EnergySwordDouble
     node: doubleSword
   - type: ItemToggle

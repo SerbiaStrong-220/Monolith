@@ -5,7 +5,7 @@
   description: whiskey echo... what's next?
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Common
     - channel: Command
     - channel: Engineering

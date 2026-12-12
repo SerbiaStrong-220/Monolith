@@ -156,7 +156,7 @@
     pack: CondimentInventory
     offState: off
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/condiments.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/condiments.rsi  # SS220-Resprite
     drawdepth: SmallObjects
     layers:
     - state: "off"
@@ -228,7 +228,7 @@
   - type: SpeakOnUIClosed
     pack: BoozeOMatGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/boozeomat.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/boozeomat.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -262,7 +262,7 @@
   - type: SpeakOnUIClosed
     pack: BruiseOMatGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/bruiseomat.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/bruiseomat.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -292,7 +292,7 @@
     ejectState: eject-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/cart.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cart.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -325,7 +325,7 @@
   - type: SpeakOnUIClosed
     pack: ChefvendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/chefvend.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/chefvend.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -361,7 +361,7 @@
   - type: SpeakOnUIClosed
     pack: CigaretteMachineGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/cigs.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cigs.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -388,7 +388,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/clothing.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/clothing.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -419,7 +419,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/winterdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/winterdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: [ "enum.VendingMachineVisualLayers.Base" ]
@@ -457,7 +457,7 @@
   - type: SpeakOnUIClosed
     pack: HotDrinksMachineGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/coffee.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/coffee.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -496,7 +496,7 @@
   - type: SpeakOnUIClosed
     pack: RobustSoftdrinksGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/cola.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cola.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -516,7 +516,7 @@
   suffix: Black
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/cola-black.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cola-black.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -537,7 +537,7 @@
   description: It vends cola, in space.
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/cola-red.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cola-red.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -560,7 +560,7 @@
   - type: VendingMachine
     pack: SpaceUpInventory
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/spaceup.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/spaceup.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -582,7 +582,7 @@
   - type: VendingMachine
     pack: SodaInventory
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/soda.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/soda.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -605,7 +605,7 @@
   - type: VendingMachine
     pack: StarkistInventory
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/starkist.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/starkist.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -639,7 +639,7 @@
   - type: Advertise
     pack: RobustSoftdrinksAds
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/shamblersjuice.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/shamblersjuice.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -675,7 +675,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/pwrgame.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/pwrgame.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -711,7 +711,7 @@
   - type: SpeakOnUIClosed
     pack: DrGibbGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/gib.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/gib.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -732,7 +732,7 @@
   description: Popular with the administration.
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/smite.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/smite.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: [ "enum.VendingMachineVisualLayers.Base" ]
@@ -778,7 +778,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/dinnerware.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/dinnerware.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -812,7 +812,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/magivend.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/magivend.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -845,7 +845,7 @@
   - type: SpeakOnUIClosed
     pack: DiscountDansGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/discount.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/discount.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -873,7 +873,7 @@
     ejectState: eject-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/engivend.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/engivend.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -906,7 +906,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/medical.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/medical.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -943,7 +943,7 @@
   - type: SpeakOnUIClosed
     pack: NutriMaxGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/nutri.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/nutri.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -977,7 +977,7 @@
   - type: SpeakOnUIClosed
     pack: SecTechGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/sec.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/sec.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1014,7 +1014,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/seeds.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/seeds.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1059,7 +1059,7 @@
   - type: SpeakOnUIClosed
     pack: GetmoreChocolateCorpGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/snack.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/snack.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1089,7 +1089,7 @@
     ejectState: eject-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/sustenance.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/sustenance.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1109,7 +1109,7 @@
   suffix: Blue
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/snack-blue.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/snack-blue.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1129,7 +1129,7 @@
   suffix: Orange
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/snack-orange.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/snack-orange.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1149,7 +1149,7 @@
   suffix: Green
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/snack-green.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/snack-green.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1169,7 +1169,7 @@
   suffix: Teal
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/snack-teal.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/snack-teal.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1204,7 +1204,7 @@
   - type: SpeakOnUIClosed
     pack: BodaGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/sovietsoda.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/sovietsoda.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1237,7 +1237,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/theater.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/theater.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1272,7 +1272,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/vendomat.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/vendomat.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1304,7 +1304,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/robotics.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/robotics.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1337,7 +1337,7 @@
     ejectState: eject-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/youtool.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/youtool.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1369,7 +1369,7 @@
   - type: SpeakOnUIClosed
     pack: GoodCleanFunGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/games.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/games.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1402,7 +1402,7 @@
   - type: SpeakOnUIClosed
     pack: ChangGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/changs.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/changs.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1429,7 +1429,7 @@
     normalState: normal-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/mining.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/mining.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1469,7 +1469,7 @@
   - type: SpeakOnUIClosed
     pack: DonutGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/donut.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/donut.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1519,7 +1519,7 @@
     normalState: normal-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/wallmed.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/wallmed.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1558,7 +1558,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/hydrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/hydrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1590,7 +1590,7 @@
   - type: SpeakOnUIClosed
     pack: LawDrobeGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/lawdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/lawdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1616,7 +1616,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/secdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/secdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1648,7 +1648,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/bardrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/bardrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1670,7 +1670,7 @@
     normalState: normal-unshaded
     denyState: deny-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/chapdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/chapdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1695,13 +1695,13 @@
     offState: off
     brokenState: broken
     normalState: normal-unshaded
-    denyState: deny-unshaded # Exodus-Resprite
+    denyState: deny-unshaded # SS220-Resprite
   - type: Advertise
     pack: CargoDrobeAds
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/cargodrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cargodrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1733,7 +1733,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/medidrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/medidrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1759,7 +1759,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/chemdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/chemdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1785,7 +1785,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/curadrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/curadrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1813,7 +1813,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/atmosdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/atmosdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1845,7 +1845,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/engidrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/engidrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1877,7 +1877,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/chefdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/chefdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1903,7 +1903,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/detdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/detdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1929,7 +1929,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/janidrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/janidrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1961,7 +1961,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/scidrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/scidrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -1987,7 +1987,7 @@
   - type: SpeakOnUIClosed
     pack: SyndieDrobeGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/syndiedrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/syndiedrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2019,7 +2019,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/robodrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/robodrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2045,7 +2045,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/genedrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/genedrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2071,7 +2071,7 @@
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/virodrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/virodrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2093,7 +2093,7 @@
     brokenState: broken
     normalState: normal-unshaded
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/centdrobe.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/centdrobe.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2127,7 +2127,7 @@
     soundVend: /Audio/Items/bikehorn.ogg
     initialStockQuality: 1.0 # Nobody knows how Honk does it, but their vending machines always seem well-stocked...
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/happyhonk.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/happyhonk.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2172,7 +2172,7 @@
     energy: 1.3 # reduced energy since the color is pure white
     color: "#FFFFFF"
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/pride.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/pride.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -2228,7 +2228,7 @@
     denyState: deny
     ejectDelay: 0.6 #Mono
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/chemvend.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/chemvend.rsi  # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]

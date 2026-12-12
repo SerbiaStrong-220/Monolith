@@ -51,7 +51,7 @@
 
         - to: TableBlack
           steps:
-            - material: Steel # Exodus: match the material returned by deconstruction.
+            - material: Steel # SS220: match the material returned by deconstruction.
               amount: 1
               doAfter: 1
 
@@ -65,7 +65,7 @@
 
         - to: TableReinforcedBlack
           steps:
-            - material: Plasteel # Exodus: construction must consume the refunded material.
+            - material: Plasteel # SS220: construction must consume the refunded material.
               amount: 1
               doAfter: 1
             - tool: Welding
@@ -85,7 +85,7 @@
 
         - to: TableReinforcedGlassBlack
           steps:
-            - material: ReinforcedGlass # Exodus: construction must consume the refunded material.
+            - material: ReinforcedGlass # SS220: construction must consume the refunded material.
               amount: 1
               doAfter: 1
 

@@ -5,7 +5,7 @@
   id: MobLetoferolHorror
   name: chimera fleshbeast
   components:
-  # Exodus-begin 1x1 radar marker, independent of player control.
+  # SS220-begin 1x1 radar marker, independent of player control.
   - type: RadarBlip
     requireNoGrid: false
     visibleFromOtherGrids: true
@@ -14,7 +14,7 @@
       shape: Square
       bounds: "-0.5,-0.5,0.5,0.5"
       respectZoom: true
-  # Exodus-end
+  # SS220-end
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.7
     baseSprintSpeed : 4.85
@@ -57,7 +57,7 @@
     damage:
       types:
         Slash: 16
-        Structural: 350 # Exodus: approved upstream structural melee damage.
+        Structural: 350 # SS220: approved upstream structural melee damage.
   - type: Clumsy
     clumsyDefaultCheck: 1
     gunShootFailDamage:
@@ -69,13 +69,13 @@
     - ActionSpawnBiomassTile
     - ActionSpawnBiomassWall
     - ActionSpawnLetoferolBeast
-    - ActionGrowChimeraCore # Exodus - player-built territory core.
-  # Exodus-begin territorial hive construction, including inherited ghost-role reinforcements.
+    - ActionGrowChimeraCore # SS220 - player-built territory core.
+  # SS220-begin territorial hive construction, including inherited ghost-role reinforcements.
   - type: GrowTerritoryCore
-    core: ExodusChimeraCore
+    core: SS220ChimeraCore
     growDelay: 60
     requireRepairIntegrity: false
-  # Exodus-end
+  # SS220-end
   #- type: ActionGun
   #  action: ActionLetoferolSpike
   #  gunProto: LetoferolSpikeGun
@@ -92,14 +92,14 @@
     rules: ghost-role-information-chimera-rules
     raffle:
       settings: default
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # requirements:
     # - !type:OverallPlaytimeRequirement
     #   time: 180000 # 50 hrs
     requirements:
     - !type:OverallPlaytimeRequirement
-      time: 3600 # Exodus: 1 hour of overall playtime.
-     # Exodus-Rework-Time-Roles-End
+      time: 3600 # SS220: 1 hour of overall playtime.
+     # SS220-Rework-Time-Roles-End
   - type: GhostTakeoverAvailable
 
 - type: entity

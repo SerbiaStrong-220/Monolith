@@ -21,7 +21,7 @@ public sealed partial class AdminLogsEui : BaseEui
         LogsWindow = new AdminLogsWindow();
         LogsWindow.OnClose += OnCloseWindow;
         LogsControl = LogsWindow.Logs;
-        InitializeLogExport(); // Exodus: keep export lifetime independent of the log window.
+        InitializeLogExport(); // SS220: keep export lifetime independent of the log window.
 
         LogsControl.LogSearch.OnTextEntered += _ => RequestLogs();
         LogsControl.RefreshButton.OnPressed += _ => RequestLogs();
@@ -41,19 +41,19 @@ public sealed partial class AdminLogsEui : BaseEui
 
     private void OnRequestClosed(WindowRequestClosedEventArgs args)
     {
-        CloseLogExport(); // Exodus: cancel pending file operations immediately when the pop-out closes.
+        CloseLogExport(); // SS220: cancel pending file operations immediately when the pop-out closes.
         SendMessage(new CloseEuiMessage());
     }
 
     private void OnCloseWindow()
     {
-        // Exodus-begin: close the export only when the whole EUI is closed, not when moving to a pop-out.
+        // SS220-begin: close the export only when the whole EUI is closed, not when moving to a pop-out.
         if (ClydeWindow == null)
         {
             CloseLogExport();
             SendMessage(new CloseEuiMessage());
         }
-        // Exodus-end
+        // SS220-end
     }
 
     private void RequestLogs()
@@ -116,7 +116,7 @@ public sealed partial class AdminLogsEui : BaseEui
     public override void HandleState(EuiStateBase state)
     {
         var s = (AdminLogsEuiState) state;
-        _logExport.SetPermission(s.CanExportRoundLogs); // Exodus: revoke local export access immediately.
+        _logExport.SetPermission(s.CanExportRoundLogs); // SS220: revoke local export access immediately.
 
         if (s.IsLoading)
         {
@@ -141,10 +141,10 @@ public sealed partial class AdminLogsEui : BaseEui
     {
         base.HandleMessage(msg);
 
-        // Exodus-begin: export chunks have their own bounded stream and do not populate log labels.
+        // SS220-begin: export chunks have their own bounded stream and do not populate log labels.
         if (HandleLogExportMessage(msg))
             return;
-        // Exodus-end
+        // SS220-end
 
         switch (msg)
         {
@@ -182,7 +182,7 @@ public sealed partial class AdminLogsEui : BaseEui
     public override void Closed()
     {
         base.Closed();
-        CloseLogExport(); // Exodus: cancel and clean up even when the server closes the EUI.
+        CloseLogExport(); // SS220: cancel and clean up even when the server closes the EUI.
 
         if (ClydeWindow != null)
         {

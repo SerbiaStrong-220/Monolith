@@ -56,8 +56,8 @@
 # Todo: Add/Change to PDV - Mono
 - type: npcFaction
   id: PirateNF
-  name: npc-faction-name-pirate-nf # Exodus - faction AI radar label
-  coreControlName: npc-faction-core-control-name-pirate-nf # Exodus - faction AI radar label
+  name: npc-faction-name-pirate-nf # SS220 - faction AI radar label
+  coreControlName: npc-faction-core-control-name-pirate-nf # SS220 - faction AI radar label
   neutral:
   - MD
   - Cat
@@ -88,8 +88,8 @@
 
 - type: npcFaction
   id: SiliconsExpeditionNF
-  friendly: # Exodus-asakim-fix
-  -  AsakimDefenceForces # Exodus-asakim-fix
+  friendly: # SS220-asakim-fix
+  -  AsakimDefenceForces # SS220-asakim-fix
   defaultHostile: true
 
 - type: npcFaction
@@ -114,13 +114,13 @@
 
 # Mono edit end.
 
-# Exodus-asakim-fix-start 
+# SS220-asakim-fix-start
 - type: npcFaction
   id: AsakimDefenceForces
-  name: npc-faction-name-asakim-defence-forces # Exodus - faction AI radar label
-  coreControlName: npc-faction-core-control-name-asakim-defence-forces # Exodus - faction AI radar label
+  name: npc-faction-name-asakim-defence-forces # SS220 - faction AI radar label
+  coreControlName: npc-faction-core-control-name-asakim-defence-forces # SS220 - faction AI radar label
   friendly:
   - SiliconsExpeditionNF
   defaultHostile: true
 
-# Exodus-asakim-end
+# SS220-asakim-end

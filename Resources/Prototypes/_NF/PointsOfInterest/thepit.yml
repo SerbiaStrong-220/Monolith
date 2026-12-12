@@ -12,28 +12,28 @@
   id: ThePit
   parent: [BasePOI, BaseRepairablePOI]
   name: "Бойцовская Яма" # Ru-Localization
-  minimumDistance: 11000 # Exodus-nebula-update
-  maximumDistance: 20000 # Exodus-nebula-update
+  minimumDistance: 11000 # SS220-nebula-update
+  maximumDistance: 20000 # SS220-nebula-update
   spawnGroup: Arena
-  gridPath: /Maps/_Exodus/POI/arena.yml # Exodus
+  gridPath: /Maps/_SS220/POI/arena.yml # SS220
   addComponents:
   - type: SolarPoweredGrid
     trackOnInit: true
     doNotCull: true
-  # Exodus: anti-chimera towers are reserved for Colossus Central.
+  # SS220: anti-chimera towers are reserved for Colossus Central.
 
 - type: gameMap
   id: ThePit
   mapName: "Бойцовская Яма" # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/arena.yml # Exodus
+  mapPath: /Maps/_SS220/POI/arena.yml # SS220
   minPlayers: 0
   stations:
     ThePit:
       stationProto: DeadDropFrontierOutpost
-      # Exodus start - Territory for The Pit
+      # SS220 start - Territory for The Pit
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: "Бойцовская Яма" # Ru-Localization

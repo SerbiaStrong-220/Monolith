@@ -70,7 +70,7 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
     [Dependency] private StationSystem _station = default!;
 
     private readonly Dictionary<NetUserId, StoredBody?> _storedBodies = new();
-    private readonly Dictionary<EntityUid, CryoSleepEui> _openEuis = new(); // Exodus: body -> its open accept EUI, so it can be closed server-side.
+    private readonly Dictionary<EntityUid, CryoSleepEui> _openEuis = new(); // SS220: body -> its open accept EUI, so it can be closed server-side.
     private EntityUid? _storageMap;
 
     public override void Initialize()
@@ -85,7 +85,7 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
         SubscribeLocalEvent<CryoSleepComponent, DestructionEventArgs>((e,c,_) => EjectBody(e, c));
         SubscribeLocalEvent<CryoSleepComponent, CryoStoreDoAfterEvent>(OnAutoCryoSleep);
         SubscribeLocalEvent<CryoSleepComponent, DragDropTargetEvent>(OnEntityDragDropped);
-        SubscribeLocalEvent<CryoSleepComponent, EntRemovedFromContainerMessage>(OnBodyRemoved); // Exodus
+        SubscribeLocalEvent<CryoSleepComponent, EntRemovedFromContainerMessage>(OnBodyRemoved); // SS220
         SubscribeLocalEvent<RoundEndedEvent>(OnRoundEnded);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<RoleAddedEvent>(OnRoleAdded);
@@ -250,12 +250,12 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
 
         if (success && session != null)
         {
-            // Exodus-Start
+            // SS220-Start
             //_euiManager.OpenEui(new CryoSleepEui(toInsert.Value,  cryopod, this), session);
             var eui = new CryoSleepEui(toInsert.Value, cryopod, this);
             _euiManager.OpenEui(eui, session);
             _openEuis[toInsert.Value] = eui;
-            // Exodus-End
+            // SS220-End
         }
 
         if (success)
@@ -511,7 +511,7 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
         return component.BodyContainer.ContainedEntity != null;
     }
 
-    // Exodus-Start
+    // SS220-Start
     public void AcceptCryoSleep(EntityUid body, EntityUid cryopod)
     {
         if (TryComp<CryoSleepComponent>(cryopod, out var cryo)
@@ -529,12 +529,12 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
         if (_openEuis.Remove(args.Entity, out var eui))
             eui.Close();
     }
-    // Exodus-End
+    // SS220-End
 
     private void OnRoundEnded(RoundEndedEvent args)
     {
         _storedBodies.Clear();
-        _openEuis.Clear(); // Exodus
+        _openEuis.Clear(); // SS220
     }
 
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)

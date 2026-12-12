@@ -81,7 +81,7 @@ public sealed class TraitorRuleTest
         TraitorRuleComponent traitorRule = null;
         await server.WaitPost(() =>
         {
-            var gameRuleEnt = ticker.ForceAddGameRule(TraitorGameRuleProtoId); // Exodus
+            var gameRuleEnt = ticker.ForceAddGameRule(TraitorGameRuleProtoId); // SS220
             Assert.That(entMan.TryGetComponent<TraitorRuleComponent>(gameRuleEnt, out traitorRule));
 
             // Ready up

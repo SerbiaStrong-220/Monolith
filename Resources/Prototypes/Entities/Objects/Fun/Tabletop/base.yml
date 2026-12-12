@@ -19,7 +19,7 @@
   parent: [BaseItem, RecyclableItemPlasticTiny] # Frontier: added RecyclableItemPlasticTiny
   abstract: true
   components:
-  - type: CleanupImmune # Exodus-add
+  - type: CleanupImmune # SS220-add
   - type: TabletopDraggable
   - type: Sprite
     noRot: true

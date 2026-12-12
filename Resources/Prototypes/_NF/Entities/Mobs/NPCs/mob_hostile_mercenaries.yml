@@ -8,7 +8,7 @@
   - MobHumanoidInvetorySimplified
   - MobHumanoidHostileAISimpleRanged
   - NFMobRestrictions
-  id: MobMercenaryBaseT1 # Exodus-Exp-Balance
+  id: MobMercenaryBaseT1 # SS220-Exp-Balance
   description: A mercenary, merc, soldier of fortune, hired gun, dog of war.
   components:
   - type: Damageable
@@ -19,8 +19,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      130: Critical # Exodus-Exp-Balance
-      180: Dead # Exodus-Exp-Balance
+      130: Critical # SS220-Exp-Balance
+      180: Dead # SS220-Exp-Balance
   - type: SlowOnDamage
     speedModifierThresholds:
       60: 0.7
@@ -64,7 +64,7 @@
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
 
-# Exodus-Exp-Balance-start
+# SS220-Exp-Balance-start
 - type: entity
   name: mercenary
   abstract: true
@@ -106,15 +106,15 @@
       0: Alive
       160: Critical
       210: Dead
-# Exodus-Exp-Balance-end 
+# SS220-Exp-Balance-end
 
 # Variations
 ## Tier 1
 - type: entity
   name: mercenary soldier
   parent:
-  - MobLaserReflect # Exodus-Exp-Balance reflecting shield u know
-  - MobMercenaryBaseT1 # Exodus-Exp-Balance
+  - MobLaserReflect # SS220-Exp-Balance reflecting shield u know
+  - MobMercenaryBaseT1 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   id: MobMercenarySoldierKnife
   description: Low-ranking soldiers armed with a variety of surplus weapons.
@@ -158,7 +158,7 @@
 
 - type: entity
   name: mercenary soldier
-  parent: MobMercenaryBaseT1 # Exodus-Exp-Balance
+  parent: MobMercenaryBaseT1 # SS220-Exp-Balance
   id: MobMercenarySoldierPistol
   description: Low-ranking soldiers armed with a variety of surplus weapons.
   categories: [ HideSpawnMenu ]
@@ -200,7 +200,7 @@
 
 - type: entity
   name: mercenary soldier
-  parent: MobMercenaryBaseT1 # Exodus-Exp-Balance
+  parent: MobMercenaryBaseT1 # SS220-Exp-Balance
   id: MobMercenarySoldierNovalite # No mosin: novalite rifle now
   description: Low-ranking soldiers armed with a variety of surplus weapons.
   categories: [ HideSpawnMenu ]
@@ -246,8 +246,8 @@
 - type: entity
   name: mercenary breacher
   parent:
-  - MobLaserReflect # Exodus-Exp-Balance reflecting shield u know
-  - MobMercenaryBaseT2 # Exodus-Exp-Balance
+  - MobLaserReflect # SS220-Exp-Balance reflecting shield u know
+  - MobMercenaryBaseT2 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   id: MobMercenaryBreacherMachete
   description: Shock troopers that specialize in using the element of surprise and swift, aggressive action to achieve their objectives.
@@ -292,7 +292,7 @@
 
 - type: entity
   name: mercenary breacher
-  parent: MobMercenaryBaseT2 # Exodus-Exp-Balance
+  parent: MobMercenaryBaseT2 # SS220-Exp-Balance
   id: MobMercenarySoldierRevolver
   description: Shock troopers that specialize in using the element of surprise and swift, aggressive action to achieve their objectives.
   categories: [ HideSpawnMenu ]
@@ -338,7 +338,7 @@
 
 - type: entity
   name: mercenary breacher
-  parent: MobMercenaryBaseT2 # Exodus-Exp-Balance
+  parent: MobMercenaryBaseT2 # SS220-Exp-Balance
   id: MobMercenaryBreacherShotgun
   description: Shock troopers that specialize in using the element of surprise and swift, aggressive action to achieve their objectives.
   categories: [ HideSpawnMenu ]
@@ -387,7 +387,7 @@
 ## Tier 3
 - type: entity
   name: mercenary paramedic
-  parent: MobMercenaryBaseT3 # Exodus-Exp-Balance
+  parent: MobMercenaryBaseT3 # SS220-Exp-Balance
   id: MobMercenarySpecialistMedic
   description: Experienced mercenaries, specialists are practised and proficient in combat or support roles, possibly both.
   categories: [ HideSpawnMenu ]
@@ -449,7 +449,7 @@
 
 - type: entity
   name: mercenary ranger
-  parent: MobMercenaryBaseT3 # Exodus-Exp-Balance
+  parent: MobMercenaryBaseT3 # SS220-Exp-Balance
   id: MobMercenarySpecialistAssault
   categories: [ HideSpawnMenu ]
   components:
@@ -500,7 +500,7 @@
 ## Tier 4 - Boss
 - type: entity
   name: mercenary captain
-  parent: [ MobMercenaryBaseT4, NFMobBossRestrictions ] # Exodus-Exp-Balance
+  parent: [ MobMercenaryBaseT4, NFMobBossRestrictions ] # SS220-Exp-Balance
   id: MobMercenaryCaptain
   description: The leaders of these bands of brigands, a mercenary captain is both cruel and lethally effective. Exercise caution.
   categories: [ HideSpawnMenu ]

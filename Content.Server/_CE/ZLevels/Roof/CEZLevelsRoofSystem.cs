@@ -16,7 +16,7 @@ public sealed partial class CEZLevelsRoofSystem : CESharedZLevelsRoofSystem
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         InitMaps();

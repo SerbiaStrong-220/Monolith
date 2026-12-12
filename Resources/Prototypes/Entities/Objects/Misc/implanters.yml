@@ -49,15 +49,15 @@
       - TrackingImplant # Moved Down, This is the TSFMC Tracker - Mono
       - FreelanceTrackingImplant # Mono
       - UsspTrackingImplant # Mono
-      # Exodus-Implants-Start
+      # SS220-Implants-Start
       - StimulantsImplant
       - CombatImplant
-      - VirusImmunityImplant # SS220 / Exodus: immunity ends when the implant is extracted.
-      - MedicalTrackingImplantBasic # Exodus medical service tiers
-      - MedicalTrackingImplantSilver # Exodus medical service tiers
-      - MedicalTrackingImplantGold # Exodus medical service tiers
-      - MedicalTrackingImplantPlatinum # Exodus medical service tiers
-      # Exodus-Implants-End
+      - VirusImmunityImplant # SS220: immunity ends when the implant is extracted.
+      - MedicalTrackingImplantBasic # SS220 medical service tiers
+      - MedicalTrackingImplantSilver # SS220 medical service tiers
+      - MedicalTrackingImplantGold # SS220 medical service tiers
+      - MedicalTrackingImplantPlatinum # SS220 medical service tiers
+      # SS220-Implants-End
       deimplantFailureDamage:
         types:
 #          Cellular: 5 # 50->5 - Mono

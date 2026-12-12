@@ -56,7 +56,7 @@ public sealed partial class MaterialDisplay : PanelContainer
         var sheets = (float)volume / sheetVolume;
         var maxEjectableSheets = (int)MathF.Floor(sheets);
 
-        // Exodus - Inflect material units by amount.
+        // SS220 - Inflect material units by amount.
         var unit = Loc.GetString(matProto.Unit, ("amount", sheets));
         var amountText = Loc.GetString("lathe-menu-material-amount", ("amount", sheets), ("unit", unit));
         var name = Loc.GetString(matProto.Name);

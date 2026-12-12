@@ -1,7 +1,7 @@
-<!-- Exodus: compact order form with quantity selection, scrollable details and a fixed submit area. -->
+<!-- SS220: compact order form with quantity selection, scrollable details and a fixed submit area. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:market="clr-namespace:Content.Client._Exodus.Economy.UI"
+                      xmlns:market="clr-namespace:Content.Client._SS220.Economy.UI"
                       SetSize="520 440"
                       MinSize="440 360"
                       Title="{Loc 'cargo-console-order-menu-title'}">
@@ -30,7 +30,7 @@
                     </BoxContainer>
                 </market:MarketTerminalPanel>
 
-                <!-- Exodus: the initial unit estimate may differ from the full sequential order quote. -->
+                <!-- SS220: the initial unit estimate may differ from the full sequential order quote. -->
                 <market:MarketTerminalPanel Deep="True" HorizontalExpand="True">
                     <BoxContainer Orientation="Vertical" Margin="12 8" SeparationOverride="4">
                         <RichTextLabel Text="{Loc 'cargo-console-order-menu-estimated-unit-price'}"
@@ -58,7 +58,7 @@
             </BoxContainer>
         </ScrollContainer>
 
-        <!-- Exodus: precise quotes are supplied by the server in the order queue. -->
+        <!-- SS220: precise quotes are supplied by the server in the order queue. -->
         <market:MarketTerminalPanel Deep="True" HorizontalExpand="True">
             <BoxContainer Orientation="Vertical" Margin="12 10" SeparationOverride="8">
                 <RichTextLabel Text="{Loc 'cargo-console-order-menu-quote-notice'}"

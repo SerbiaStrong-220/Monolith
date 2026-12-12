@@ -1,5 +1,5 @@
 using Content.Server._NF.CrateMachine;
-using Content.Server._Exodus.Economy; // Exodus bounded dynamic market prices
+using Content.Server._SS220.Economy; // SS220 bounded dynamic market prices
 using Content.Server._NF.Market.Components;
 using Content.Server._NF.Market.Extensions;
 using Content.Shared._NF.Market;
@@ -55,7 +55,7 @@ public sealed partial class MarketSystem
         if (!TryComp<BankAccountComponent>(player, out var bankAccount))
             return;
 
-        TrySpawnCrate(crateMachineUid, player, consoleUid, component, consoleComponent, marketMod, bankAccount, args.ExpectedPrice); // Exodus: bind payment to the displayed quote.
+        TrySpawnCrate(crateMachineUid, player, consoleUid, component, consoleComponent, marketMod, bankAccount, args.ExpectedPrice); // SS220: bind payment to the displayed quote.
     }
 
     private void TrySpawnCrate(EntityUid crateMachineUid,
@@ -65,29 +65,29 @@ public sealed partial class MarketSystem
         MarketConsoleComponent consoleComponent,
         float marketMod,
         BankAccountComponent playerBank,
-        int? expectedPrice) // Exodus
+        int? expectedPrice) // SS220
     {
-        if (consoleComponent.CartDataList.Count == 0 || // Exodus: reject stale purchases after a successful checkout.
+        if (consoleComponent.CartDataList.Count == 0 || // SS220: reject stale purchases after a successful checkout.
             !TryComp<MarketItemSpawnerComponent>(crateMachineUid, out var itemSpawner))
             return;
 
-        // Exodus-begin: a cart contains intentions; another station may have bought these units.
+        // SS220-begin: a cart contains intentions; another station may have bought these units.
         if (!TryGetCartStock((consoleUid, consoleComponent), out var liveCart))
         {
             _popup.PopupEntity(Loc.GetString("market-purchase-stock-changed"), consoleUid, player);
             RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
-        // Exodus: one sequential walk for cost + working factors; commit only after payment.
+        // SS220: one sequential walk for cost + working factors; commit only after payment.
         // TransactionCost is the crate/machine fee shown in UI (cartBalance + cratecost).
-        // Exodus: quote the cart and the actual delivery crate as one purchase.
+        // SS220: quote the cart and the actual delivery crate as one purchase.
         if (!TryQuoteMarketCart(liveCart, marketMod, component.CratePrototype,
                 consoleComponent.TransactionCost, out var quote, out _))
         {
             _popup.PopupEntity(Loc.GetString("market-purchase-unavailable"), consoleUid, player);
-            RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent); // Exodus: invalidate the old payable quote.
+            RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent); // SS220: invalidate the old payable quote.
             return;
         }
 
@@ -101,19 +101,19 @@ public sealed partial class MarketSystem
         if (playerBank.Balance < spawnCost)
             return;
 
-        // Exodus-begin: validate and take the complete basket on the server thread before payment.
+        // SS220-begin: validate and take the complete basket on the server thread before payment.
         if (!_marketInventory.TryTakeStock(liveCart, out var reserved))
         {
             _popup.PopupEntity(Loc.GetString("market-purchase-stock-changed"), consoleUid, player);
             RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         // Withdraw spesos from player
         if (!_bankSystem.TryBankWithdraw(player, spawnCost))
         {
-            // Exodus: payment failure returns exactly the units that were taken, without a taxable refund.
+            // SS220: payment failure returns exactly the units that were taken, without a taxable refund.
             foreach (var entry in reserved)
             {
                 if (!_marketInventory.TryAddStock(entry.Prototype, entry.Quantity, entry.Price, entry.StackPrototype))
@@ -125,15 +125,15 @@ public sealed partial class MarketSystem
             return;
         }
 
-        // Exodus: commit buy pressure only after successful payment (same tx as quoted cart cost).
-        _dynamicMarket.CommitTransaction(quote.Transaction); // Exodus: paid composition, including the crate.
+        // SS220: commit buy pressure only after successful payment (same tx as quoted cart cost).
+        _dynamicMarket.CommitTransaction(quote.Transaction); // SS220: paid composition, including the crate.
 
         _audio.PlayPredicted(consoleComponent.SuccessSound, consoleUid, null, AudioParams.Default.WithMaxDistance(5f));
 
-        itemSpawner.ItemsToSpawn = reserved; // Exodus: deliver the detached stock actually consumed by this payment.
+        itemSpawner.ItemsToSpawn = reserved; // SS220: deliver the detached stock actually consumed by this payment.
         consoleComponent.CartDataList = [];
         _crateMachine.OpenFor(crateMachineUid, component);
-        RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent); // Exodus: publish the empty cart and remaining balance after checkout.
+        RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent); // SS220: publish the empty cart and remaining balance after checkout.
     }
 
     private void SpawnCrateItems(List<MarketData> spawnList, EntityUid targetCrate)
@@ -154,7 +154,7 @@ public sealed partial class MarketSystem
                 // Spawn the requested quantity of non-stackable items
                 for (int i = 0; i < data.Quantity; i++)
                 {
-                    var spawn = Spawn(data.Prototype); // Exodus: initialize structures away from the grid before packing.
+                    var spawn = Spawn(data.Prototype); // SS220: initialize structures away from the grid before packing.
                     _crateMachine.InsertIntoCrate(spawn, targetCrate);
                 }
             }

@@ -24,11 +24,11 @@ public sealed partial class XAEPortalSystem : BaseXAESystem<XAEPortalComponent>
     /// <inheritdoc />
     protected override void OnActivated(Entity<XAEPortalComponent> ent, ref XenoArtifactNodeActivatedEvent args)
     {
-        // Exodus - XenoArch - Start
+        // SS220 - XenoArch - Start
         var artifactXform = Transform(ent);
         var map = artifactXform.MapID;
         var artifactCoordinates = artifactXform.Coordinates;
-        // Exodus - XenoArch - End
+        // SS220 - XenoArch - End
         var validMinds = new ValueList<EntityUid>();
         var mindQuery = EntityQueryEnumerator<MindContainerComponent, MobStateComponent, TransformComponent, MetaDataComponent>();
         while (mindQuery.MoveNext(out var uid, out var mc, out _, out var xform, out var meta))
@@ -37,7 +37,7 @@ public sealed partial class XAEPortalSystem : BaseXAESystem<XAEPortalComponent>
             if (mc.HasMind
                 && !_container.IsEntityOrParentInContainer(uid, meta: meta, xform: xform)
                 && xform.MapID == map
-                && _transform.InRange(artifactCoordinates, xform.Coordinates, ent.Comp.MaxSwapDistance)) // Exodus - XenoArch
+                && _transform.InRange(artifactCoordinates, xform.Coordinates, ent.Comp.MaxSwapDistance)) // SS220 - XenoArch
             {
                 validMinds.Add(uid);
             }

@@ -160,13 +160,13 @@
   earnPointModifier: 1.6
   description: anomaly-behavior-invisibility
   components:
-#Exodus-RefactorStealthSystem-Begin
+#SS220-RefactorStealthSystem-Begin
   - type: InstantStealth
     stealth:
       maxVisibility: 1.2
       passiveVisibilityRate: -0.37
       movementVisibilityRate: 0.20
-#Exodus-RefactorStealthSystem-End
+#SS220-RefactorStealthSystem-End
 
 # Complex Effects
 
@@ -218,10 +218,10 @@
     rangeMin: 1
     rangeMax: 1
     effect: PuddleSparkle
-#Exodus-RefactorStealthSystem-Begin
+#SS220-RefactorStealthSystem-Begin
   - type: InstantStealth
     stealth:
       maxVisibility: 1.2
       passiveVisibilityRate: -0.37
       movementVisibilityRate: 0.20
-#Exodus-RefactorStealthSystem-End
+#SS220-RefactorStealthSystem-End

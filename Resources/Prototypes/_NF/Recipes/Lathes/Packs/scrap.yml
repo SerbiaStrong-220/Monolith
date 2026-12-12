@@ -2,7 +2,7 @@
   id: NFScrapStatic
   recipes:
   - SmeltScrap
-  - ScrapSheetPlastitanium1 # Exodus plastitanium recycling
+  - ScrapSheetPlastitanium1 # SS220 plastitanium recycling
   - ScrapShipRepairDeviceAmmo
   - ScrapPartRodMetal1
   - ScrapSheetSteel1

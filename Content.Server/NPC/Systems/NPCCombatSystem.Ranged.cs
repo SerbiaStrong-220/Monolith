@@ -22,7 +22,7 @@ public sealed partial class NPCCombatSystem
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedLaserPointerSystem _pointer = default!; // Goobstation
     [Dependency] private DestructibleSystem _destructible = default!;
-    [Dependency] private NpcFactionSystem _faction = default!; // Exodus
+    [Dependency] private NpcFactionSystem _faction = default!; // SS220
 
     private EntityQuery<CombatModeComponent> _combatQuery;
     private EntityQuery<NPCSteeringComponent> _steeringQuery;
@@ -161,10 +161,10 @@ public sealed partial class NPCCombatSystem
             if (comp.LOSAccumulator < 0f)
             {
                 comp.LOSAccumulator += UnoccludedCooldown;
-                // Exodus: upstream opaque LOS cannot bypass bullet collision or friendly-fire checks.
+                // SS220: upstream opaque LOS cannot bypass bullet collision or friendly-fire checks.
                 var obstructedMask = comp.UseOpaqueForLOSChecks ? CollisionGroup.Opaque : comp.ObstructedMask;
                 comp.TargetInLOS = InRangeGoodTarget((gunUid, gun), uid, comp.Target, distance, comp.ShotsThreshold, obstructedMask, comp.BulletMask) // Mono
-                    && IsNoEnemyInLOS(uid, comp.BulletMask, comp.Target, distance); // Exodus
+                    && IsNoEnemyInLOS(uid, comp.BulletMask, comp.Target, distance); // SS220
             }
 
             if (!comp.TargetInLOS)
@@ -273,14 +273,14 @@ public sealed partial class NPCCombatSystem
         }
     }
 
-    // Exodus-Start
+    // SS220-Start
     public bool IsNoEnemyInLOS(EntityUid uid, CollisionGroup bulletMask, EntityUid target, float distance)
     {
         return _interaction.InRangeUnobstructed(uid, target, distance, bulletMask,
                 (ent) => _requireTargetQuery.TryComp(ent, out var req) && req.Active // if mob requires targeting it can be ignored
                         || !_faction.IsEntityFriendly(uid, ent)); // if mob doesn't requires targeting then we check to not hurt friendly mob
     }
-    // Exodus-End
+    // SS220-End
 
     // Mono
     public bool InRangeGoodTarget(Entity<GunComponent?> gun, EntityUid source, EntityUid target, float distance, float shotsThreshold, CollisionGroup obstructedMask = CollisionGroup.Opaque, CollisionGroup bulletMask = CollisionGroup.Impassable | CollisionGroup.BulletImpassable)
@@ -303,7 +303,7 @@ public sealed partial class NPCCombatSystem
                 if (_requireTargetQuery.HasComponent(uid)) // requires targeting so it won't collide
                     return true;
 
-                if (!Transform(uid).Anchored) // Exodus: unanchored is ignored
+                if (!Transform(uid).Anchored) // SS220: unanchored is ignored
                     return true;
 
                 // do not consider living things for shoot-through

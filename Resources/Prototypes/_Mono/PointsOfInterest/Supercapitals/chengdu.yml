@@ -4,7 +4,7 @@
 
 # Notes: Wow.
 
-# Exodus-begin: keep the map for manual review without registering it as a normal POI.
+# SS220-begin: keep the map for manual review without registering it as a normal POI.
 # - type: pointOfInterest
 #   id: Chengdu
 #   parent: [BaseMobilePOI, BaseRepairablePOI]
@@ -19,9 +19,9 @@
 #     color: "#047abd"
 #     flags: [HideLabel]
 #     readOnly: false
-# Exodus-end
+# SS220-end
 
-# Exodus-begin: keep game map disabled
+# SS220-begin: keep game map disabled
 # - type: gameMap
 #   id: Chengdu
 #   mapName: 'TSFN Chengdu'
@@ -58,4 +58,4 @@
 #           messageSet: Nfsd
 #         - type: StationDeadDropHintExempt
 #
-# Exodus-end
+# SS220-end

@@ -4,7 +4,7 @@
   description: job-description-pirate-first-mate
   playTimeTracker: JobPirateFirstMate
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 180000 # 50 hours # mono
     # - !type:RoleTimeRequirement
@@ -13,7 +13,7 @@
     - !type:DepartmentTimeRequirement
       department: Antag
       time: 72000 # 20 hours
-    # Exodus-Rework-Time-Roles-End
+    # SS220-Rework-Time-Roles-End
   #whitelisted: true # mono - comment out
   startingGear: PirateFirstMateNFGear
   alwaysUseSpawner: true
@@ -37,9 +37,9 @@
     - type: NpcFactionMember
       factions:
       - PirateNF
-    - type: SpecialSectorStationRecord # Exodus
+    - type: SpecialSectorStationRecord # SS220
       recordGeneration: NoRecord
-    - type: ChatRank # Exodus upstream chat prefix
+    - type: ChatRank # SS220 upstream chat prefix
       rank: pdv-asvaran
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]

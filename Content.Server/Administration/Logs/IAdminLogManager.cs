@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Threading.Tasks;
-using System.Threading; // Exodus log export
-using Content.Server._Exodus.Administration.LogExport; // Exodus log export
+using System.Threading; // SS220 log export
+using Content.Server._SS220.Administration.LogExport; // SS220 log export
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Shared.Administration.Logs;
@@ -27,8 +27,8 @@ public interface IAdminLogManager : ISharedAdminLogManager
     Task<Round> CurrentRound();
     Task<int> CountLogs(int round);
 
-    // Exodus-begin: bounded round snapshots for full log exports.
+    // SS220-begin: bounded round snapshots for full log exports.
     Task<AdminLogExportSnapshot?> CreateExportSnapshotAsync(int roundId, CancellationToken cancel = default);
     Task<IReadOnlyList<SharedAdminLog>> ReadExportPageAsync(AdminLogExportSnapshot snapshot, int offset, int afterId, int limit, CancellationToken cancel = default);
-    // Exodus-end
+    // SS220-end
 }

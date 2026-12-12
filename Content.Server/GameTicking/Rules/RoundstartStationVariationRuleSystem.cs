@@ -26,7 +26,7 @@ public sealed partial class RoundstartStationVariationRuleSystem : GameRuleSyste
         var spawns = EntitySpawnCollection.GetSpawns(component.Rules, _random);
         foreach (var rule in spawns)
         {
-            GameTicker.TryAddGameRule(rule); // Exodus
+            GameTicker.TryAddGameRule(rule); // SS220
         }
     }
 

@@ -36,7 +36,7 @@ frontier-lobby-nfsd-description =
     - Сообщить о преступлениях
     - Сдать контрабанду
 frontier-lobby-pirate-subtext = Передовая оперативная база Авангарда Династии Фаэтон.
-# Exodus: civilian contractor option in the PDV lobby description.
+# SS220: civilian contractor option in the PDV lobby description.
 frontier-lobby-pirate-description =
     Это главная база, где собираются силы Династии Фаэтон. Здесь ты можешь:
     - Вступить в ряды Династии Фаэтон

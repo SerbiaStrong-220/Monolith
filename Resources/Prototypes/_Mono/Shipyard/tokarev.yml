@@ -12,9 +12,9 @@
   price: 120000
   category: Large
   group: Medical
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/tokarev.yml # Exodus-Tweak
+  shuttlePath: /SharedMaps/_SS220/Shuttles/tokarev.yml # SS220-Tweak
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Tokarev
   mapName: 'Токарев' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/tokarev.yml # Exodus-Tweak
+  mapPath: /SharedMaps/_SS220/Shuttles/tokarev.yml # SS220-Tweak
   minPlayers: 0
   stations:
     Tokarev:

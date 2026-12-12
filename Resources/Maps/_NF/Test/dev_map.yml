@@ -10456,7 +10456,7 @@ entities:
     - type: Transform
       pos: -0.11783123,4.753312
       parent: 179
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticMedium
   entities:
   - uid: 1620
@@ -10466,5 +10466,5 @@ entities:
       rot: 3.141592653589793 rad
       parent: 179
       anchored: true
-# Exodus-end
+# SS220-end
 ...

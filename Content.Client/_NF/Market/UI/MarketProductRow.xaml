@@ -54,7 +54,7 @@
                        MaxWidth="250"
                        HorizontalExpand="True" />
             </BoxContainer>
-            <!-- Exodus: dynamic market trend -->
+            <!-- SS220: dynamic market trend -->
             <Label Name="Trend"
                    Access="Public"
                    Align="Right"

@@ -39,7 +39,7 @@
     containers:
       key_slots:
       - EncryptionKeyStationMaster
-      - EncryptionKeyCommon # Exodus tsfmc-commander-common-radio
+      - EncryptionKeyCommon # SS220 tsfmc-commander-common-radio
   - type: Sprite
     sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
   - type: Clothing

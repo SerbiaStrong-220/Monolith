@@ -1,4 +1,4 @@
-// Exodus-MiningScannerRefactor | Just give to entity "MiningScannerComponent" and it will work as needed
+// SS220-MiningScannerRefactor | Just give to entity "MiningScannerComponent" and it will work as needed
 // using Robust.Shared.Audio;
 // using Robust.Shared.GameStates;
 // using Content.Shared.Mining;

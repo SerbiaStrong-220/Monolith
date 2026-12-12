@@ -1,5 +1,5 @@
 - type: entity
-  parent: MobAsakimWarrior # Exodus-asakim-lobby
+  parent: MobAsakimWarrior # SS220-asakim-lobby
   id: MobAsakimGhostrole
   name: asakim warrior
   suffix: Asakim
@@ -8,8 +8,8 @@
     name: ghost-role-information-asakim-name
     description: ghost-role-information-asakim-description
     rules: ghost-role-information-asakim-rules
-    job: AsakimWarrior # Exodus: count ghost-role warriors as combatants.
-    mindRoles: # Exodus-asakim-mind-role
+    job: AsakimWarrior # SS220: count ghost-role warriors as combatants.
+    mindRoles: # SS220-asakim-mind-role
     - MindRoleGhostRoleNeutral
     - MindRoleAsakim
     raffle:
@@ -18,5 +18,5 @@
     - !type:OverallPlaytimeRequirement
       time: 180000 # 50 hrs
   - type: GhostTakeoverAvailable
-  - type: NeedsActivation # Exodus: preserve food, water and chemical reserves until first possession.
-  # Exodus-asakim-suit-radio: Remnants radio moved to the Asakim hardsuit.
+  - type: NeedsActivation # SS220: preserve food, water and chemical reserves until first possession.
+  # SS220-asakim-suit-radio: Remnants radio moved to the Asakim hardsuit.

@@ -14,12 +14,12 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._Goobstation.PairedExtendable.Systems;
 
-public sealed partial class MantisBladesSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class MantisBladesSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private SharedActionsSystem _actions = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedPopupSystem _popup = default!; // Exodus: generated dependency injection.
-    [Dependency] private PairedExtendableSystem _pairedExtendable = default!; // Exodus: generated dependency injection.
+    [Dependency] private SharedActionsSystem _actions = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedPopupSystem _popup = default!; // SS220: generated dependency injection.
+    [Dependency] private PairedExtendableSystem _pairedExtendable = default!; // SS220: generated dependency injection.
     public override void Initialize()
     {
         base.Initialize();

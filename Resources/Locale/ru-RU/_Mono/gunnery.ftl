@@ -11,7 +11,7 @@ gunnery-select-ballistic = Баллистические
 gunnery-select-energy = Энергетические
 gunnery-select-missiles = Ракетные
 
-# Exodus-begin shield health
+# SS220-begin shield health
 gunnery-shield-status-label = Статус щита:
 gunnery-shield-health-label = Прочность щита:
 gunnery-shield-health = { $health }%
@@ -23,4 +23,4 @@ gunnery-shield-recharging = Восстановление
 gunnery-shield-offline = Отключён
 gunnery-shield-overload = Перегрузка
 gunnery-shield-recovery-label = Осталось { $time } сек.
-# Exodus-end
+# SS220-end

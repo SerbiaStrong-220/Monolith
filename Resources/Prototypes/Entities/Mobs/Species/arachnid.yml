@@ -12,12 +12,12 @@
     species: Arachnid
   - type: Hunger
   - type: Thirst
-  # Exodus-begin: native web glands and immunity to web slowdown.
+  # SS220-begin: native web glands and immunity to web slowdown.
   - type: Genome
     initialMutations: [GeneticWeb]
-  # Exodus: web immunity and silk production belong to GeneticWeb.
-  # Exodus-end
-  # Exodus: silk production is supplied by the native gene.
+  # SS220: web immunity and silk production belong to GeneticWeb.
+  # SS220-end
+  # SS220: silk production is supplied by the native gene.
   - type: Tag
     tags:
     - CanPilot

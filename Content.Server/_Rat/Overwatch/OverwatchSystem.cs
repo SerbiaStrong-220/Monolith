@@ -27,7 +27,7 @@ namespace Content.Server._Rat.Overwatch;
 /// <summary>
 /// Система для управления Overwatch.
 /// </summary>
-public sealed partial class OverwatchSystem : EntitySystem // Exodus: generated dependency injection and jammer integration.
+public sealed partial class OverwatchSystem : EntitySystem // SS220: generated dependency injection and jammer integration.
 {
     /// <summary>
     /// Интервал инвалидации кэша в секундах.
@@ -95,7 +95,7 @@ public sealed partial class OverwatchSystem : EntitySystem // Exodus: generated 
         SubscribeLocalEvent<CompanyComponent, ComponentShutdown>(OnFactionComponentShutdown);
         SubscribeLocalEvent<SquadComponent, ComponentInit>(OnSquadComponentInit);
         SubscribeLocalEvent<SquadComponent, ComponentShutdown>(OnSquadComponentShutdown);
-        InitializeJammers(); // Exodus
+        InitializeJammers(); // SS220
 
         Subs.BuiEvents<OverwatchConsoleComponent>(OverwatchUiKey.Key, subs =>
         {
@@ -690,7 +690,7 @@ public sealed partial class OverwatchSystem : EntitySystem // Exodus: generated 
         var query = EntityQueryEnumerator<CompanyComponent>();
         while (query.MoveNext(out var uid, out var factionComp))
         {
-            if (factionComp.CompanyName == faction && !HasComp<ShuttleComponent>(uid) && !IsOverwatchJammed(uid)) // Exodus
+            if (factionComp.CompanyName == faction && !HasComp<ShuttleComponent>(uid) && !IsOverwatchJammed(uid)) // SS220
                 members.Add(uid);
         }
 
@@ -767,7 +767,7 @@ public sealed partial class OverwatchSystem : EntitySystem // Exodus: generated 
     /// </summary>
     private bool IsValidCameraTarget(EntityUid target)
     {
-        return !IsOverwatchJammed(target) && HasWearableCamera(target); // Exodus: stale UI requests cannot bypass jamming.
+        return !IsOverwatchJammed(target) && HasWearableCamera(target); // SS220: stale UI requests cannot bypass jamming.
     }
 
     /// <summary>

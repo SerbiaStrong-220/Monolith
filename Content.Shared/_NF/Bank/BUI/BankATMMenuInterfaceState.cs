@@ -25,7 +25,7 @@ public sealed class BankATMMenuInterfaceState : BoundUserInterfaceState
     /// </summary>
     public int Deposit;
 
-    // Exodus-begin corporate ATM commission display
+    // SS220-begin corporate ATM commission display
     /// <summary>
     /// Amount credited to the character's sector account after all fees and savings deductions.
     /// </summary>
@@ -45,7 +45,7 @@ public sealed class BankATMMenuInterfaceState : BoundUserInterfaceState
     /// Fee charged according to the character's company.
     /// </summary>
     public int CompanyCommission;
-    // Exodus-end
+    // SS220-end
 
     public BankATMMenuInterfaceState(int balance, long savings, bool enabled, int deposit)
     {

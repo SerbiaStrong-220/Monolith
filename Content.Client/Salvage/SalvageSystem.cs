@@ -24,7 +24,7 @@ public sealed partial class SalvageSystem : SharedSalvageSystem
             return;
 
         component.Stage = state.Stage;
-        component.EndTime = state.EndTime; // Exodus-add-exp-time-to-pda
+        component.EndTime = state.EndTime; // SS220-add-exp-time-to-pda
 
         if (component.Stage >= ExpeditionStage.MusicCountdown)
         {

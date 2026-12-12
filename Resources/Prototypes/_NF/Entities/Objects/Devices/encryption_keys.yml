@@ -5,7 +5,7 @@
   description: An encryption key for the shortband channel. Limited to a 750 meters range.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Traffic
     defaultChannel: Traffic
   - type: Item
@@ -24,7 +24,7 @@
   description: An encryption key for the TSFMC channel.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Nfsd
     defaultChannel: Nfsd
   - type: Item
@@ -45,7 +45,7 @@
   description: An encryption key for coordinating medical dispatch.
   components:
   - type: EncryptionKey
-    channels: # Exodus
+    channels: # SS220
     - channel: Medical
     - channel: Command
     defaultChannel: Medical

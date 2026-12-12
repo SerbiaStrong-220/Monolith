@@ -15,12 +15,12 @@ using System.Text;
 
 namespace Content.Server._DV.TapeRecorder;
 
-public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem // Exodus: generated dependency injection.
+public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem // SS220: generated dependency injection.
 {
-    [Dependency] private ChatSystem _chat = default!; // Exodus: generated dependency injection.
-    [Dependency] private HandsSystem _hands = default!; // Exodus: generated dependency injection.
-    [Dependency] private IPrototypeManager _proto = default!; // Exodus: generated dependency injection.
-    [Dependency] private PaperSystem _paper = default!; // Exodus: generated dependency injection.
+    [Dependency] private ChatSystem _chat = default!; // SS220: generated dependency injection.
+    [Dependency] private HandsSystem _hands = default!; // SS220: generated dependency injection.
+    [Dependency] private IPrototypeManager _proto = default!; // SS220: generated dependency injection.
+    [Dependency] private PaperSystem _paper = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

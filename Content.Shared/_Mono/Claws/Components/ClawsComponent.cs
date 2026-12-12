@@ -6,14 +6,14 @@ namespace Content.Shared._Mono.Claws.Components;
 /// <summary>
 /// This is claw component used for <see cref="SharedClawsSystem"/> System.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)] // Exodus: apply claw effects after client state arrives.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)] // SS220: apply claw effects after client state arrives.
 public sealed partial class ClawsComponent : Component
 {
     [DataField, AutoNetworkedField]
     public ProtoId<ClawPrototype> ClawStage;
 
     [DataField, AutoNetworkedField]
-    public Dictionary<int, ProtoId<ClawPrototype>> Claws = new(); // Exodus: safe until the first network state arrives.
+    public Dictionary<int, ProtoId<ClawPrototype>> Claws = new(); // SS220: safe until the first network state arrives.
 
     [DataField]
     public LocId? ClawGrowthNotification;
@@ -27,11 +27,11 @@ public sealed partial class ClawsComponent : Component
     [DataField]
     public TimeSpan DeclawItemHoldTimer = TimeSpan.Zero;
 
-    // Exodus-begin: restore only settings owned by this claw component on removal.
+    // SS220-begin: restore only settings owned by this claw component on removal.
     public bool OriginalWideSwing;
     public bool OriginalAltDisarm;
     public float? OriginalSpread;
     public Content.Shared._DV.Weapons.Ranged.Components.PlayerAccuracyModifierComponent? AppliedAccuracy;
     public bool CapturedMelee;
-    // Exodus-end
+    // SS220-end
 }

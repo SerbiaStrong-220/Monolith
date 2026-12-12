@@ -1,4 +1,4 @@
-# Exodus: retained Russian silicon name pools marked Ru-Localization below.
+# SS220: retained Russian silicon name pools marked Ru-Localization below.
 - type: dataset
   id: MonoPDVBorgNameset
   values:
@@ -149,7 +149,7 @@
     - ActionSurvCameraLights
     - ActionAIViewLaws
     - ActionOpenRemoteDevicesMenu # Corvax-Next-AiRemoteControl
-    - ActionAiRename # Exodus ai-rename
+    - ActionAiRename # SS220 ai-rename
   - type: UserInterface
     interfaces:
       enum.RadarConsoleUiKey.Key:
@@ -175,7 +175,7 @@
   - type: ShowJobIcons
   - type: AdvancedPilot # can use both gunnery and shuttle console even on capitals
   - type: RetroMonitorView
-  - type: TTS # Exodus SS220-silicon-tts-fix
+  - type: TTS # SS220 SS220-silicon-tts-fix
     randomVoicesList: Borg
 
 - type: entity
@@ -183,15 +183,15 @@
   parent: BaseFactionBorgChassis
   abstract: true
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for Asakim and ADS cyborg players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for Asakim and ADS cyborg players.
     salary: Silicon
-  - type: GameRuleDepartmentMember # Exodus: include player-controlled Asakim borgs in event requirements.
+  - type: GameRuleDepartmentMember # SS220: include player-controlled Asakim borgs in event requirements.
     departments: [Combatant]
   - type: NpcFactionMember
     factions:
-    # - Syndicate # Exodus-asakim-fix
-    - AsakimDefenceForces # Exodus-asakim-fix
-  - type: NightVision # Exodus: Asakim-tinted borg PNV
+    # - Syndicate # SS220-asakim-fix
+    - AsakimDefenceForces # SS220-asakim-fix
+  - type: NightVision # SS220: Asakim-tinted borg PNV
     phosphorColor: "#FF3DB1"
     lightingColor: "#FFFFFF32"
   - type: Access
@@ -225,7 +225,7 @@
       Unsexed: UnisexSiliconSyndicate
   - type: ShowJobIcons
   - type: SiliconLawProvider
-    laws: AsakimOccupant # Exodus asakim-occupant-laws
+    laws: AsakimOccupant # SS220 asakim-occupant-laws
 
 
 - type: entity
@@ -234,7 +234,7 @@
   name: remnant automated defense system tender
   description: A tender to an automated drone ship, to keep its internal mechanisms intact.
   components:
-  - type: IonStormTarget # Exodus asakim-ion-storm-balance
+  - type: IonStormTarget # SS220 asakim-ion-storm-balance
     chance: 0.1
     randomLawsetChance: 0.125
     removeChance: 0.1
@@ -327,7 +327,7 @@
   parent: BorgChassisRedacted
   suffix: Battery, Module
   components:
-  - type: AsakimTrustedUser # Exodus-asakim-access
+  - type: AsakimTrustedUser # SS220-asakim-access
   - type: ContainerFill
     containers:
       borg_brain:
@@ -335,7 +335,7 @@
       borg_module:
       - BorgModuleOperative
       - BorgModuleRedactedWeapon
-      - BorgModuleAsakimEsword # Exodus-asakim-pinpointer
+      - BorgModuleAsakimEsword # SS220-asakim-pinpointer
       - BorgModuleJetpackADM
       - BorgModuleAdvancedTool
       - BorgModuleConstruction
@@ -366,11 +366,11 @@
     raffle:
       settings: default
     prototype: RedactedBorg
-     # Exodus-Rework-Time-Roles-Start
+     # SS220-Rework-Time-Roles-Start
     requirements:
     - !type:OverallPlaytimeRequirement
       time: 108000 # 30 hrs
-     # Exodus-Rework-Time-Roles-End
+     # SS220-Rework-Time-Roles-End
   - type: GhostTakeoverAvailable
 
 - type: entity
@@ -384,14 +384,14 @@
     rules: ghost-role-information-silicon-rules
     raffle:
       settings: default
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # requirements:
     # - !type:OverallPlaytimeRequirement
     #   time: 180000 # 50 hrs
     requirements:
     - !type:OverallPlaytimeRequirement
       time: 108000 # 30 hrs
-     # Exodus-Rework-Time-Roles-End
+     # SS220-Rework-Time-Roles-End
   - type: GhostTakeoverAvailable
 
 # Remnant AI core
@@ -401,7 +401,7 @@
   parent: PlayerStationAiEmpty
   suffix: Ghost Role, Remnant
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for ADS AI players, including remote borg control.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for ADS AI players, including remote borg control.
     salary: Silicon
   - type: ContainerComp
     proto: AiHeldRedacted
@@ -411,12 +411,12 @@
       station_ai_mind_slot:
       - StationAiBrainRedacted
   - type: Sprite
-    sprite: _Exodus/Mobs/Silicon/station_ai_redacted.rsi # Exodus-Redacted-AI-core-sprite
+    sprite: _SS220/Mobs/Silicon/station_ai_redacted.rsi # SS220-Redacted-AI-core-sprite
     layers:
     - state: base
     - state: ai
       shader: unshaded
-  - type: StationAiCore # Exodus-Redacted-AI-core-sprite
+  - type: StationAiCore # SS220-Redacted-AI-core-sprite
     remoteEntityProto: StationAiHoloRedacted
   - type: Anchorable
 
@@ -425,12 +425,12 @@
   parent: StationAiBrain
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
-  - type: GameRuleDepartmentMember # Exodus: count the player inside the AI core as a combatant.
+  - type: GameRuleDepartmentMember # SS220: count the player inside the AI core as a combatant.
     departments: [Combatant]
-  - type: AsakimTrustedUser # Exodus-asakim-access
+  - type: AsakimTrustedUser # SS220-asakim-access
   - type: Sprite
   - type: SiliconLawProvider
-    laws: AsakimOccupant # Exodus asakim-occupant-laws
+    laws: AsakimOccupant # SS220 asakim-occupant-laws
   - type: GhostRole
     name: ghost-role-information-redacted-core
     description: ghost-role-information-redacted-core-description
@@ -438,11 +438,11 @@
     raffle:
       settings: default
     prototype: RemnantAICore
-     # Exodus-Rework-Time-Roles-Start
+     # SS220-Rework-Time-Roles-Start
     requirements:
     - !type:OverallPlaytimeRequirement
       time: 108000 # 30 hrs
-     # Exodus-Rework-Time-Roles-End
+     # SS220-Rework-Time-Roles-End
   - type: LanguageKnowledge
     speaks:
     - TauCetiBasic
@@ -508,7 +508,7 @@
   parent: PlayerStationAiEmpty
   suffix: Ghost Role, Vessel
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for vessel AI players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for vessel AI players.
     salary: Silicon
   - type: ContainerComp
     proto: AiHeldVessel
@@ -543,14 +543,14 @@
     raffle:
       settings: default
     prototype: VesselAICore
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # requirements:
     # - !type:OverallPlaytimeRequirement
     #   time: 180000 # 50 hrs
     requirements:
     - !type:OverallPlaytimeRequirement
       time: 108000 # 30 hrs
-     # Exodus-Rework-Time-Roles-End
+     # SS220-Rework-Time-Roles-End
   - type: GhostTakeoverAvailable
   - type: RandomMetadata
     nameSegments: [ VesselCoreNameset ]
@@ -588,7 +588,7 @@
   parent: PlayerStationAiEmpty
   suffix: Ghost Role, TSFMC
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for faction AI players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for faction AI players.
     salary: Silicon
   - type: ContainerComp
     proto: AiHeldTSFMC
@@ -610,7 +610,7 @@
   parent: StationAiBrain
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
-  - type: GameRuleDepartmentMember # Exodus: count the player inside the AI core as a combatant.
+  - type: GameRuleDepartmentMember # SS220: count the player inside the AI core as a combatant.
     departments: [Combatant]
   - type: Sprite
   - type: SiliconLawProvider
@@ -622,7 +622,7 @@
     raffle:
       settings: default
     prototype: TSFMCAICore
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # requirements:
     # - !type:OverallPlaytimeRequirement
     #   time: 180000 # 50 hrs
@@ -632,7 +632,7 @@
     requirements:
     - !type:OverallPlaytimeRequirement
       time: 108000 # 30 hrs
-    # Exodus-Rework-Time-Roles-End
+    # SS220-Rework-Time-Roles-End
   - type: GhostTakeoverAvailable
   - type: RandomMetadata
     nameSegments: [ TSFMCCoreNameset ]
@@ -683,7 +683,7 @@
   parent: PlayerStationAiEmpty
   suffix: Ghost Role, PDV
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for faction AI players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for faction AI players.
     salary: Silicon
   - type: ContainerComp
     proto: AiHeldPDV
@@ -705,7 +705,7 @@
   parent: StationAiBrain
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
-  - type: GameRuleDepartmentMember # Exodus: count the player inside the AI core as a combatant.
+  - type: GameRuleDepartmentMember # SS220: count the player inside the AI core as a combatant.
     departments: [Combatant]
   - type: Sprite
   - type: SiliconLawProvider
@@ -717,11 +717,11 @@
     raffle:
       settings: default
     prototype: PDVAICore
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     requirements:
     - !type:OverallPlaytimeRequirement
       time: 108000 # 30 hrs
-     # Exodus-Rework-Time-Roles-End
+     # SS220-Rework-Time-Roles-End
   - type: GhostTakeoverAvailable
   - type: RandomMetadata
     nameSegments: [ PDVCoreNameset ]

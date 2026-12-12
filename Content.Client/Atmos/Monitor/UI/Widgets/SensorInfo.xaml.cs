@@ -17,7 +17,7 @@ public sealed partial class SensorInfo : BoxContainer
 
     private ThresholdControl _pressureThreshold;
     private ThresholdControl _temperatureThreshold;
-    // Exodus: gas rows and the current sensor snapshot are managed in SensorInfo.Exodus.cs.
+    // SS220: gas rows and the current sensor snapshot are managed in SensorInfo.SS220.cs.
     private Button _copySettings => CCopySettings;
 
     public SensorInfo(AtmosSensorData data, string address)
@@ -26,11 +26,11 @@ public sealed partial class SensorInfo : BoxContainer
 
         _address = address;
 
-        SensorAddress.Title = $"{address} : {Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))}"; // Exodus-Localization
+        SensorAddress.Title = $"{address} : {Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))}"; // SS220-Localization
 
         AlarmStateLabel.SetMarkup(Loc.GetString("air-alarm-ui-window-alarm-state-indicator",
                     ("color", AirAlarmWindow.ColorForAlarm(data.AlarmState)),
-                    ("state", Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))))); // Exodus-Localization
+                    ("state", Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))))); // SS220-Localization
         PressureLabel.SetMarkup(Loc.GetString("air-alarm-ui-window-pressure-indicator",
                     ("color", AirAlarmWindow.ColorForThreshold(data.Pressure, data.PressureThreshold)),
                     ("pressure", $"{data.Pressure:0.##}")));
@@ -39,7 +39,7 @@ public sealed partial class SensorInfo : BoxContainer
                 ("tempC", $"{TemperatureHelpers.KelvinToCelsius(data.Temperature):0.#}"),
                 ("temperature", $"{data.Temperature:0.##}")));
 
-        InitializeGasControls(data); // Exodus: tolerate missing gas thresholds.
+        InitializeGasControls(data); // SS220: tolerate missing gas thresholds.
 
         _pressureThreshold = new ThresholdControl(Loc.GetString("air-alarm-ui-thresholds-pressure-title"), data.PressureThreshold, AtmosMonitorThresholdType.Pressure);
         PressureThresholdContainer.AddChild(_pressureThreshold);
@@ -60,17 +60,17 @@ public sealed partial class SensorInfo : BoxContainer
 
         _copySettings.OnPressed += _ =>
         {
-            SensorDataCopied?.Invoke(_data); // Exodus: copy the latest received settings.
+            SensorDataCopied?.Invoke(_data); // SS220: copy the latest received settings.
         };
     }
 
     public void ChangeData(AtmosSensorData data)
     {
-        SensorAddress.Title = $"{_address} : {Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))}"; // Exodus-Localization
+        SensorAddress.Title = $"{_address} : {Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))}"; // SS220-Localization
 
         AlarmStateLabel.SetMarkup(Loc.GetString("air-alarm-ui-window-alarm-state-indicator",
                     ("color", AirAlarmWindow.ColorForAlarm(data.AlarmState)),
-                    ("state", Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))))); // Exodus-Localization
+                    ("state", Loc.GetString("air-alarm-ui-window-alarm-type", ("type", $"{data.AlarmState}"))))); // SS220-Localization
 
         PressureLabel.SetMarkup(Loc.GetString("air-alarm-ui-window-pressure-indicator",
                     ("color", AirAlarmWindow.ColorForThreshold(data.Pressure, data.PressureThreshold)),
@@ -80,7 +80,7 @@ public sealed partial class SensorInfo : BoxContainer
                 ("tempC", $"{TemperatureHelpers.KelvinToCelsius(data.Temperature):0.#}"),
                 ("temperature", $"{data.Temperature:0.##}")));
 
-        UpdateGasData(data); // Exodus: reconcile gas readings and threshold controls.
+        UpdateGasData(data); // SS220: reconcile gas readings and threshold controls.
 
         _pressureThreshold.UpdateThresholdData(data.PressureThreshold, data.Pressure);
         _temperatureThreshold.UpdateThresholdData(data.TemperatureThreshold, data.Temperature);

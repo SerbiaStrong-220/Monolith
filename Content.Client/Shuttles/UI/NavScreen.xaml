@@ -81,7 +81,7 @@
                                Align="Right"
                                FontColorOverride="#00ff2a"/>
                     </controls:GridContainer>
-                        <!-- Exodus-begin shield health -->
+                        <!-- SS220-begin shield health -->
                         <controls:BoxContainer Name="ShieldHealthDisplay"
                                Orientation="Vertical"
                                HorizontalExpand="True"
@@ -109,7 +109,7 @@
                                    SetHeight="8"
                                    Margin="0 1 0 0"/>
                         </controls:BoxContainer>
-                        <!-- Exodus-end -->
+                        <!-- SS220-end -->
                     <controls:GridContainer Columns="2"
                                    HorizontalAlignment="Stretch"
                                    VerticalAlignment="Top"

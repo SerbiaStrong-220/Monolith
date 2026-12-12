@@ -1,0 +1,12 @@
+- type: technology
+  id: SS220MedicalBiofabrication
+  name: research-technology-ss220-medical-biofabrication
+  entityIcon: MedicalBiofabricator
+  discipline: CivilianServices
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - MedicalBiofabMachineBoard
+  technologyPrerequisites:
+  - IndustrialMedicine
+  position: -3, 11

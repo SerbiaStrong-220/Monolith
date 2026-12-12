@@ -2,7 +2,7 @@ using Content.Server._EinsteinEngines.Language;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Preferences; // Exodus
+using Content.Shared.Preferences; // SS220
 using Content.Shared.Roles;
 using Content.Shared.Traits;
 using Content.Shared.Whitelist;
@@ -34,10 +34,10 @@ public sealed partial class TraitSystem : EntitySystem
             return;
         }
 
-        ApplyTraits(args.Mob, args.Profile); // Exodus so it can be used elsewhere
+        ApplyTraits(args.Mob, args.Profile); // SS220 so it can be used elsewhere
     }
 
-    public void ApplyTraits(EntityUid mob, HumanoidCharacterProfile profile) // Exodus made public so non-event callers can reuse the original loop
+    public void ApplyTraits(EntityUid mob, HumanoidCharacterProfile profile) // SS220 made public so non-event callers can reuse the original loop
     {
         foreach (var traitId in profile.TraitPreferences)
         {
@@ -68,7 +68,7 @@ public sealed partial class TraitSystem : EntitySystem
 
             if (traitPrototype.LanguagesSpoken is not null)
                 foreach (var lang in traitPrototype.LanguagesSpoken)
-                    language.AddLanguage(mob, lang, true, false); // Exodus
+                    language.AddLanguage(mob, lang, true, false); // SS220
 
             if (traitPrototype.LanguagesUnderstood is not null)
                 foreach (var lang in traitPrototype.LanguagesUnderstood)

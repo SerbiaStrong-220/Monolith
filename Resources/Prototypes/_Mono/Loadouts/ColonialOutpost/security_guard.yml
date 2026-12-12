@@ -19,22 +19,22 @@
   minLimit: 1
   loadouts:
   - MonoSecurityGuardWebbing
-  - SecurityCombatWebbingMedical # Exodus add Webbing Medical
+  - SecurityCombatWebbingMedical # SS220 add Webbing Medical
   - MonoSecurityGuardAssaultBelt
   - MonoSecurityGuardSecurityCarrier
   - MonoSecurityGuardSecurityCarrierLarge
   fallbacks:
   - MonoSecurityGuardWebbing
 
-# Exodus-begin add Webbing Medical to loadout
+# SS220-begin add Webbing Medical to loadout
 - type: loadout
   id: SecurityCombatWebbingMedical
   equipment:
     belt: ClothingBeltMilitaryWebbingMed
-# Exodus-end
+# SS220-end
 
 - type: loadout
-  id: MonoSecurityGuardWebbing # Exodus delete name field
+  id: MonoSecurityGuardWebbing # SS220 delete name field
   equipment:
     belt: ClothingBeltSecurityWebbingFilled
 
@@ -49,7 +49,7 @@
     belt: ClothingBeltWebbingsBigBlack
 
 - type: loadout
-  id: MonoSecurityGuardAssaultBelt # Exodus delete name field
+  id: MonoSecurityGuardAssaultBelt # SS220 delete name field
   equipment:
     belt: ClothingBeltAssault
 

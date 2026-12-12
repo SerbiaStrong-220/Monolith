@@ -341,14 +341,14 @@ public sealed partial class GunComponent : Component
     [DataField]
     public float ExecutionModifier = 9.0f;
     
-    // Exodus-begin
+    // SS220-begin
     /// <summary>
-    /// Exodus
+    /// SS220
     /// Use gun position for artillery
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool UseUserPosition = true;
-    // Exodus-end
+    // SS220-end
 }
 
 [Flags]

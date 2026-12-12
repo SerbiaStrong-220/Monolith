@@ -9,12 +9,12 @@
 # Notes:
 - type: pointOfInterest
   id: Zvezda
-  parent: [BasePOI, BaseRepairablePOI] # Exodus repair snapshot is inherited exactly once
-  name: 'Среда Обитания "Звезда"' # Exodus
-  minimumDistance: 20000 # Exodus-nebula-update
-  maximumDistance: 30000 # Exodus-nebula-update
-  spawnGroup: Optional # Exodus keep normal POI distribution
-  gridPath: /Maps/_Exodus/POI/Dungeons/zvezda.yml # Exodus upstream map at owned path
+  parent: [BasePOI, BaseRepairablePOI] # SS220 repair snapshot is inherited exactly once
+  name: 'Среда Обитания "Звезда"' # SS220
+  minimumDistance: 20000 # SS220-nebula-update
+  maximumDistance: 30000 # SS220-nebula-update
+  spawnGroup: Optional # SS220 keep normal POI distribution
+  gridPath: /Maps/_SS220/POI/Dungeons/zvezda.yml # SS220 upstream map at owned path
   addComponents:
   - type: IFF
     color: "#17bf65"
@@ -22,8 +22,8 @@
 
 - type: gameMap
   id: Zvezda
-  mapName: 'Среда Обитания "Звезда"' # Exodus
-  mapPath: /Maps/_Exodus/POI/Dungeons/zvezda.yml # Exodus upstream map at owned path
+  mapName: 'Среда Обитания "Звезда"' # SS220
+  mapPath: /Maps/_SS220/POI/Dungeons/zvezda.yml # SS220 upstream map at owned path
   minPlayers: 0
   stations:
     Zvezda:
@@ -36,15 +36,15 @@
       - type: StationDeadDrop
         maxDeadDrops: 12
       - type: VesselInfo
-        description: "Полузаброшенная разрушающаяся станция. Иногда слышно, как изгибается её корпус. ЭТО НЕ БЕЗОПАСНАЯ ЗОНА, НА СТАНЦИИ МОГУТ БЫТЬ ОПАСНОСТИ." # Exodus
+        description: "Полузаброшенная разрушающаяся станция. Иногда слышно, как изгибается её корпус. ЭТО НЕ БЕЗОПАСНАЯ ЗОНА, НА СТАНЦИИ МОГУТ БЫТЬ ОПАСНОСТИ." # SS220
       - type: VesselMusic
         ambientMusicPrototype: CamelotMusic
-      # Exodus-begin territory-grid
+      # SS220-begin territory-grid
       - type: GridTerritory
-      # Exodus-end
+      # SS220-end
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Среда Обитания "Звезда"' # Exodus
+          mapNameTemplate: 'Среда Обитания "Звезда"' # SS220
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Storage/Crates/secure_ammo.rsi
@@ -54,6 +54,6 @@
           lobbySortOrder: 5
         - type: StationJobs
           availableJobs:
-            # Exodus: only mercenaries spawn on Zvezda.
-            Mercenary: [ -1, -1 ] # Exodus round-start and latejoin spawn
+            # SS220: only mercenaries spawn on Zvezda.
+            Mercenary: [ -1, -1 ] # SS220 round-start and latejoin spawn
         - type: StationDeadDropHintExempt

@@ -51,8 +51,8 @@ public sealed partial class ShipTargetingComponent : Component
     [ViewVariables]
     public float WeaponCheckSpacing = 3f;
 
-    // Exodus-begin faction NPC unavailable target fallback
+    // SS220-begin faction NPC unavailable target fallback
     [ViewVariables]
     public bool TargetUnavailable;
-    // Exodus-end
+    // SS220-end
 }

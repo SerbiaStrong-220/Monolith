@@ -12,7 +12,7 @@ namespace Content.Shared.Xenoarchaeology.Equipment;
 /// This system is used for managing the artifact analyzer as well as the analysis console.
 /// It also handles scanning and ui updates for both systems.
 /// </summary>
-public abstract partial class SharedArtifactAnalyzerSystem : EntitySystem // Exodus: generated dependency injection.
+public abstract partial class SharedArtifactAnalyzerSystem : EntitySystem // SS220: generated dependency injection.
 {
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
 

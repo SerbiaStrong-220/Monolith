@@ -73,7 +73,7 @@ namespace Content.Client.Inventory
 
         private void OnDidUnequip(InventorySlotsComponent component, DidUnequipEvent args)
         {
-            if (!component.SlotData.ContainsKey(args.Slot)) // Exodus: a dynamic slot may already be gone.
+            if (!component.SlotData.ContainsKey(args.Slot)) // SS220: a dynamic slot may already be gone.
                 return;
             UpdateSlot(args.Equipee, component, args.Slot);
             if (args.Equipee != _playerManager.LocalEntity)
@@ -84,7 +84,7 @@ namespace Content.Client.Inventory
 
         private void OnDidEquip(InventorySlotsComponent component, DidEquipEvent args)
         {
-            if (!component.SlotData.ContainsKey(args.Slot)) // Exodus: ignore stale events for removed slots.
+            if (!component.SlotData.ContainsKey(args.Slot)) // SS220: ignore stale events for removed slots.
                 return;
             UpdateSlot(args.Equipee, component, args.Slot);
             if (args.Equipee != _playerManager.LocalEntity)
@@ -246,7 +246,7 @@ namespace Content.Client.Inventory
 
             if (TryComp(ent, out InventorySlotsComponent? inventorySlots))
             {
-                ReconcileSlotControls(ent, inventorySlots); // Exodus: include added and removed slots.
+                ReconcileSlotControls(ent, inventorySlots); // SS220: include added and removed slots.
             }
         }
 

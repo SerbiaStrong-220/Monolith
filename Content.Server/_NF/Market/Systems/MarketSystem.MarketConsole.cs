@@ -7,8 +7,8 @@ using Content.Shared._NF.Market.Events;
 using Content.Shared._NF.Bank.Components;
 using Content.Shared.Power;
 using Content.Shared.Stacks;
-using Content.Server._Exodus.Economy; // Exodus dynamic market
-using Content.Shared._NF.CrateMachine.Components; // Exodus delivery crate appraisal
+using Content.Server._SS220.Economy; // SS220 dynamic market
+using Content.Shared._NF.CrateMachine.Components; // SS220 delivery crate appraisal
 using Robust.Shared.Prototypes;
 
 
@@ -19,11 +19,11 @@ public sealed partial class MarketSystem
 
     private void InitializeConsole()
     {
-        // Exodus: completed sales are received centrally by MarketStockIntakeSystem.
+        // SS220: completed sales are received centrally by MarketStockIntakeSystem.
         SubscribeLocalEvent<MarketConsoleComponent, BoundUIOpenedEvent>(OnConsoleUiOpened);
         SubscribeLocalEvent<MarketConsoleComponent, MarketConsoleCartMessage>(OnCartMessage);
         SubscribeLocalEvent<MarketConsoleComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<MarketInventoryChangedEvent>(OnMarketInventoryChanged); // Exodus: refresh open terminals after shared stock changes.
+        SubscribeLocalEvent<MarketInventoryChangedEvent>(OnMarketInventoryChanged); // SS220: refresh open terminals after shared stock changes.
     }
 
     private void OnPowerChanged(EntityUid uid, MarketConsoleComponent component, ref PowerChangedEvent args)
@@ -33,16 +33,16 @@ public sealed partial class MarketSystem
         _ui.CloseUi(uid, MarketConsoleUiKey.Default);
     }
 
-    // Exodus: stock intake and nested-container accounting live in MarketStockIntakeSystem.
+    // SS220: stock intake and nested-container accounting live in MarketStockIntakeSystem.
 
     /// <summary>
     /// Calculates the total number of entities in the market data list, taking into account the maximum stack count for stackable items.
     /// </summary>
     /// <param name="marketDataList">The list of market data to calculate the total entity count from.</param>
     /// <returns>The total number of entities in the market data list.</returns>
-    public int CalculateEntityAmount(IReadOnlyList<MarketData> marketDataList) // Exodus: accept shared inventory snapshots.
+    public int CalculateEntityAmount(IReadOnlyList<MarketData> marketDataList) // SS220: accept shared inventory snapshots.
     {
-        // Exodus-begin: count every non-stack item, with bounded arithmetic for untrusted quantities.
+        // SS220-begin: count every non-stack item, with bounded arithmetic for untrusted quantities.
         long count = 0;
         foreach (var data in marketDataList)
         {
@@ -67,7 +67,7 @@ public sealed partial class MarketSystem
         }
 
         return (int)count;
-        // Exodus-end
+        // SS220-end
     }
 
     /// <summary>
@@ -121,7 +121,7 @@ public sealed partial class MarketSystem
             return; // Skip this iteration if the prototype was not found
         }
 
-        // Exodus-begin: a cart is an intention, so abandoning it cannot reserve global stock.
+        // SS220-begin: a cart is an intention, so abandoning it cannot reserve global stock.
         var existingCart = FindMarketDataByPrototype(consoleComponent.CartDataList, args.ItemPrototype!);
         if (args.RemoveFromCart)
         {
@@ -168,7 +168,7 @@ public sealed partial class MarketSystem
             if (toWithdraw > 0)
                 consoleComponent.CartDataList.Upsert(existing.Prototype, toWithdraw, existing.Price, existing.StackPrototype);
         }
-        // Exodus-end
+        // SS220-end
 
         RefreshState(
             consoleUid,
@@ -219,8 +219,8 @@ public sealed partial class MarketSystem
         int balance,
         float marketMultiplier,
         MarketConsoleComponent? component,
-        List<MarketData>? displayMarket = null, // Exodus: reuse the shared catalog during an inventory notification.
-        MarketSellCeiling? ceiling = null // Exodus
+        List<MarketData>? displayMarket = null, // SS220: reuse the shared catalog during an inventory notification.
+        MarketSellCeiling? ceiling = null // SS220
     )
     {
         if (!Resolve(consoleUid, ref component))
@@ -230,7 +230,7 @@ public sealed partial class MarketSystem
         if (Transform(consoleUid).GridUid == null)
             return;
 
-        // Exodus-begin: every terminal sees the same server-wide stock.
+        // SS220-begin: every terminal sees the same server-wide stock.
         var cartData = component.CartDataList;
         if (displayMarket == null)
         {
@@ -238,14 +238,14 @@ public sealed partial class MarketSystem
             ceiling ??= _marketSellCeilings.GetSnapshot();
             displayMarket = BuildMarketDisplayData(marketData, marketMultiplier, ceiling);
         }
-        // Exodus-end
+        // SS220-end
 
-        // Exodus: cart balance uses sequential sector factor + local console MarketModifier (marketMultiplier).
+        // SS220: cart balance uses sequential sector factor + local console MarketModifier (marketMultiplier).
         var displayCart = new List<MarketData>(cartData.Count);
         var cartBalance = 0;
         var cratePrice = component.TransactionCost;
         var canPurchase = false;
-        if (cartData.Count > 0 && TryGetCartStock((consoleUid, component), out var liveCart) && // Exodus: quote only nonempty, available carts.
+        if (cartData.Count > 0 && TryGetCartStock((consoleUid, component), out var liveCart) && // SS220: quote only nonempty, available carts.
             _crateMachine.FindNearestUnoccupied(consoleUid, component.MaxCrateMachineDistance, out var machine) &&
             TryComp<CrateMachineComponent>(machine, out var crateMachine) &&
             TryQuoteMarketCart(liveCart, marketMultiplier, crateMachine.CratePrototype, component.TransactionCost,
@@ -257,7 +257,7 @@ public sealed partial class MarketSystem
         else
         {
             displayCart.Clear();
-            // Exodus: do not expose mutable cart entries or show a stale payable line total.
+            // SS220: do not expose mutable cart entries or show a stale payable line total.
             foreach (var entry in cartData)
                 displayCart.Add(new MarketData(entry.Prototype, entry.StackPrototype, entry.Quantity, 0) { Available = false });
         }
@@ -265,13 +265,13 @@ public sealed partial class MarketSystem
         var newState = new MarketConsoleInterfaceState(
             balance,
             marketMultiplier,
-            displayMarket, // Exodus: sector-adjusted display
-            displayCart, // Exodus: sequential execution prices matching CartBalance
+            displayMarket, // SS220: sector-adjusted display
+            displayCart, // SS220: sequential execution prices matching CartBalance
             cartBalance,
             true, // TODO add enable/disable functionality
             cratePrice,
             CalculateEntityAmount(cartData),
-            canPurchase // Exodus: unsafe, stale or unavailable delivery cannot be purchased.
+            canPurchase // SS220: unsafe, stale or unavailable delivery cannot be purchased.
         );
         _ui.SetUiState(consoleUid, MarketConsoleUiKey.Default, newState);
     }

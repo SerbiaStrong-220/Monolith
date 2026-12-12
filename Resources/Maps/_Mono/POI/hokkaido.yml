@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/31/2026 15:41:36
-  entityCount: 5962 # Exodus: added a movable MMC corporate banner.; Exodus weapon hardpoints
+  entityCount: 5962 # SS220: added a movable MMC corporate banner.; SS220 weapon hardpoints
 maps: []
 grids:
 - 1
@@ -14766,7 +14766,7 @@ entities:
     - type: Transform
       pos: -9.334713,7.8108687
       parent: 1
-# Exodus-begin movable corporate banner beside the MMC cart vendor, on clear floor.
+# SS220-begin movable corporate banner beside the MMC cart vendor, on clear floor.
 - proto: CompanyTerritoryBannerMMC
   entities:
   - uid: 5940
@@ -14775,7 +14775,7 @@ entities:
       pos: -6.5,2.5
       parent: 1
       anchored: false
-# Exodus-end
+# SS220-end
 - proto: ComputerAlert
   entities:
   - uid: 2225
@@ -38698,7 +38698,7 @@ entities:
       parent: 1
     - type: DeltaPressure
       gridUid: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticHeavy
   entities:
   - uid: 5941
@@ -38857,5 +38857,5 @@ entities:
       rot: 3.141592653589793 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

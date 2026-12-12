@@ -3,11 +3,11 @@
   name: GPOB-L Light Munitions Bay
   parent:
   - BallisticArtilleryCartridge
-  - ShipGunTier3HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier3HP)
-  - ShipGunExplodes3x3 # Exodus self-destruct (blast size)
+  - ShipGunTier3HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier3HP)
+  - ShipGunExplodes3x3 # SS220 self-destruct (blast size)
   description: A relatively small, armored munitions bay capable of holding up to two lightweight ordinance packages. Typically found on light spacecraft, particularly bombers, and provide a limited use method of damaging targets far above the user's weight class.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Missile
     size: Light
   - type: StaticPrice

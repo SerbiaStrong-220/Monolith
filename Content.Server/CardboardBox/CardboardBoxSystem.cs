@@ -7,8 +7,8 @@ using Content.Shared.Damage;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
-using Content.Shared._Exodus.Stealth.Systems; // Exodus-RefactorStealthSystem
-using Content.Shared._Exodus.Stealth.Components; // Exodus-RefactorStealthSystem
+using Content.Shared._SS220.Stealth.Systems; // SS220-RefactorStealthSystem
+using Content.Shared._SS220.Stealth.Components; // SS220-RefactorStealthSystem
 using Content.Shared.Storage.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -41,11 +41,11 @@ public sealed partial class CardboardBoxSystem : SharedCardboardBoxSystem
 
         SubscribeLocalEvent<CardboardBoxComponent, DamageChangedEvent>(OnDamage);
 
-        SubscribeLocalEvent<CardboardBoxComponent, MapInitEvent>(OnMapInit); // Exodus-RefactorStealthSystem
-        SubscribeLocalEvent<CardboardBoxComponent, ComponentShutdown>(OnShutdown); // Exodus-RefactorStealthSystem
+        SubscribeLocalEvent<CardboardBoxComponent, MapInitEvent>(OnMapInit); // SS220-RefactorStealthSystem
+        SubscribeLocalEvent<CardboardBoxComponent, ComponentShutdown>(OnShutdown); // SS220-RefactorStealthSystem
     }
 
-    // Exodus-RefactorStealthSystem-Start
+    // SS220-RefactorStealthSystem-Start
     private void OnMapInit(EntityUid uid, CardboardBoxComponent component, MapInitEvent args)
     {
         if (component.Stealth == null)
@@ -62,7 +62,7 @@ public sealed partial class CardboardBoxSystem : SharedCardboardBoxSystem
         if (component.Stealth != null)
             _stealth.RemoveRequest(nameof(CardboardBoxSystem), uid);
     }
-    // Exodus-RefactorStealthSystem-End
+    // SS220-RefactorStealthSystem-End
 
     private void OnInteracted(EntityUid uid, CardboardBoxComponent component, ActivateInWorldEvent args)
     {
@@ -115,23 +115,23 @@ public sealed partial class CardboardBoxSystem : SharedCardboardBoxSystem
     private void AfterStorageOpen(EntityUid uid, CardboardBoxComponent component, ref StorageAfterOpenEvent args)
     {
         // If this box has a stealth/chameleon effect, disable the stealth effect while the box is open.
-        //Exodus-RefactorStealthSystem-Begin
+        //SS220-RefactorStealthSystem-Begin
         if (component.Stealth != null)
         {
             _stealth.RemoveRequest(nameof(CardboardBoxSystem), uid);
         }
-        //Exodus-RefactorStealthSystem-End
+        //SS220-RefactorStealthSystem-End
     }
 
     private void AfterStorageClosed(EntityUid uid, CardboardBoxComponent component, ref StorageAfterCloseEvent args)
     {
         // If this box has a stealth/chameleon effect, enable the stealth effect.
-        // Exodus-RefactorStealthSystem-Begin
+        // SS220-RefactorStealthSystem-Begin
         if (component.Stealth != null)
         {
             _stealth.RequestStealth(uid, nameof(CardboardBoxSystem), component.Stealth);
         }
-        // Exodus-RefactorStealthSystem-End
+        // SS220-RefactorStealthSystem-End
     }
 
     //Relay damage to the mover

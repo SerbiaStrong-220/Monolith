@@ -13,7 +13,7 @@
   cost: 45000
   recipeUnlocks:
   - ShitmedOmnimedTool
-  # - AutodocCircuitboard # Exodus-Remove-Autodoc
+  # - AutodocCircuitboard # SS220-Remove-Autodoc
   technologyPrerequisites:
   - CyberneticEnhancements
   position: -2, 13

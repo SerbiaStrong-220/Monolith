@@ -4,13 +4,13 @@ using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Audio;
-using Content.Server._Exodus.Economy; // Exodus dynamic gas market
+using Content.Server._SS220.Economy; // SS220 dynamic gas market
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.NodeContainer.Nodes;
 using Content.Server.Power.Components;
 using Content.Server.Stack;
-using Content.Shared._Exodus.Economy; // Exodus GasMarketLine
+using Content.Shared._SS220.Economy; // SS220 GasMarketLine
 using Content.Shared._NF.Atmos.BUI;
 using Content.Shared._NF.Atmos.Components;
 using Content.Shared._NF.Atmos.Events;
@@ -43,7 +43,7 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private NodeContainerSystem _nodeContainer = default!;
     [Dependency] private StackSystem _stack = default!;
-    [Dependency] private DynamicMarketSystem _dynamicMarket = default!; // Exodus
+    [Dependency] private DynamicMarketSystem _dynamicMarket = default!; // SS220
 
     /// <summary>
     /// The fraction that a deposit's volume should be depleted to before it is considered "low volume".
@@ -264,7 +264,7 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
 
     private void OnConsoleSell(Entity<GasSaleConsoleComponent> ent, ref GasSaleSellMessage args)
     {
-        if (!_dynamicMarket.Ready) // Exodus: do not consume gas before persisted settings load.
+        if (!_dynamicMarket.Ready) // SS220: do not consume gas before persisted settings load.
             return;
 
         var xform = Transform(ent);
@@ -283,7 +283,7 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
             salePoint.Comp.GasStorage.Clear();
         }
 
-        // Exodus: sector gas:* market + local console MarketModifier (Edison VeryHigh 1.5 etc.)
+        // SS220: sector gas:* market + local console MarketModifier (Edison VeryHigh 1.5 etc.)
         var consoleMod = 1.0;
         if (TryComp<MarketModifierComponent>(ent, out var priceMod))
             consoleMod = priceMod.Mod;
@@ -297,7 +297,7 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
             usePurity: false); // Mono: Edison has no purity penalty
 
         var stackPrototype = _prototype.Index(ent.Comp.CashType);
-        _stack.Spawn(DynamicMarketSystem.RoundSellPayout(amount), stackPrototype, xform.Coordinates); // Exodus: saturate oversized payout
+        _stack.Spawn(DynamicMarketSystem.RoundSellPayout(amount), stackPrototype, xform.Coordinates); // SS220: saturate oversized payout
         _audio.PlayPvs(ent.Comp.ApproveSound, ent);
         UI.SetUiState(ent.Owner,
             GasSaleConsoleUiKey.Key,
@@ -314,13 +314,13 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
             return;
         }
 
-        GetNearbyMixture(ent, gridUid, out var mixture); // Exodus: dynamic pricing happens below
+        GetNearbyMixture(ent, gridUid, out var mixture); // SS220: dynamic pricing happens below
 
         var consoleMod = 1.0;
         if (TryComp<MarketModifierComponent>(ent, out var priceMod))
             consoleMod = priceMod.Mod;
 
-        // Exodus: appraisal uses same gas market as sell (no impact commit on UI refresh)
+        // SS220: appraisal uses same gas market as sell (no impact commit on UI refresh)
         var amount = _dynamicMarket.CalculateGasMixtureSellValue(
             mixture,
             consoleMod,
@@ -332,10 +332,10 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
 
         UI.SetUiState(ent.Owner,
             GasSaleConsoleUiKey.Key,
-            new GasSaleConsoleBoundUserInterfaceState(DynamicMarketSystem.RoundSellPayout(amount), mixture, mixture.TotalMoles > 0, lines)); // Exodus lines
+            new GasSaleConsoleBoundUserInterfaceState(DynamicMarketSystem.RoundSellPayout(amount), mixture, mixture.TotalMoles > 0, lines)); // SS220 lines
     }
 
-    private void GetNearbyMixture(EntityUid consoleUid, EntityUid gridUid, out GasMixture mixture) // Exodus: pricing moved to DynamicMarketSystem
+    private void GetNearbyMixture(EntityUid consoleUid, EntityUid gridUid, out GasMixture mixture) // SS220: pricing moved to DynamicMarketSystem
     {
         mixture = new GasMixture();
 

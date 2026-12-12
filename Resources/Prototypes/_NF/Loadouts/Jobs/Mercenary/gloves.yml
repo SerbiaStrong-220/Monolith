@@ -17,10 +17,10 @@
   equipment:
     gloves: ClothingHandsGlovesCombat
 
-# Exodus-begin add Concussive Gauntlets to loadout
+# SS220-begin add Concussive Gauntlets to loadout
 - type: loadout
   id: MercenaryClothingHandsConcussiveGauntlets
   price: 50000
   equipment:
     gloves: ClothingHandsConcussiveGauntlets
-# Exodus-end
+# SS220-end

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 05/30/2026 16:03:49
-  entityCount: 334 # Exodus: weapon hardpoints
+  entityCount: 334 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -1902,7 +1902,7 @@ entities:
     - type: Transform
       pos: 2.5,-3.5
       parent: 1
-# Exodus disable-viper-group — VG spawn points removed
+# SS220 disable-viper-group — VG spawn points removed
 - proto: StairStageDark
   entities:
   - uid: 127
@@ -2446,7 +2446,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 0.5,2.5
       parent: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointEnergyLight
   entities:
   - uid: 338
@@ -2486,5 +2486,5 @@ entities:
       rot: 3.141592653589793 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

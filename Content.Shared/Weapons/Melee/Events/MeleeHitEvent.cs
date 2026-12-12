@@ -10,7 +10,7 @@ namespace Content.Shared.Weapons.Melee.Events;
 ///     Raised directed on the melee weapon entity used to attack something in combat mode,
 ///     whether through a click attack or wide attack.
 /// </summary>
-public sealed class MeleeHitEvent : HandledEntityEventArgs, IInventoryRelayEvent // Exodus | Make inventory relayed
+public sealed class MeleeHitEvent : HandledEntityEventArgs, IInventoryRelayEvent // SS220 | Make inventory relayed
 {
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
 

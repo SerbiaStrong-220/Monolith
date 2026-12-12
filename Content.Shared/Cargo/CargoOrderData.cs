@@ -9,13 +9,13 @@ namespace Content.Shared.Cargo
         /// <summary>
         /// Price when the order was added.
         /// </summary>
-        public double Price; // Exodus: preserve fractional resale prices until the final transaction total.
+        public double Price; // SS220: preserve fractional resale prices until the final transaction total.
 
         /// <summary>
-        /// Exodus: current quote for the entire order, or the amount paid after approval.
+        /// SS220: current quote for the entire order, or the amount paid after approval.
         /// Null uses the legacy unit price and quantity.
         /// </summary>
-        public int? TotalPrice; // Exodus exact order quote
+        public int? TotalPrice; // SS220 exact order quote
 
         /// <summary>
         /// A unique (arbitrary) ID which identifies this order.
@@ -55,12 +55,12 @@ namespace Content.Shared.Cargo
         public NetEntity? Computer = null;
 
         /// <summary>
-        /// Exodus: order filled from station cargo market stock (sold goods), not YAML catalog.
+        /// SS220: order filled from station cargo market stock (sold goods), not YAML catalog.
         /// Stock is deducted on approve; ProductId is the entity prototype to spawn.
         /// </summary>
-        public bool FromResaleStock; // Exodus
+        public bool FromResaleStock; // SS220
 
-        public CargoOrderData(int orderId, string productId, string productName, double price, int amount, string requester, string reason, NetEntity? computer, bool fromResaleStock = false) // Exodus: fractional price and resale stock
+        public CargoOrderData(int orderId, string productId, string productName, double price, int amount, string requester, string reason, NetEntity? computer, bool fromResaleStock = false) // SS220: fractional price and resale stock
         {
             OrderId = orderId;
             ProductId = productId;
@@ -70,7 +70,7 @@ namespace Content.Shared.Cargo
             Requester = requester;
             Reason = reason;
             Computer = computer;
-            FromResaleStock = fromResaleStock; // Exodus
+            FromResaleStock = fromResaleStock; // SS220
         }
 
         public void SetApproverData(string? approver)

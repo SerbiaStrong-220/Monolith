@@ -8,8 +8,8 @@ namespace Content.Server.DeviceLinking.Systems;
 
 public sealed partial class GunSignalControlSystem : EntitySystem
 {
-    [Dependency] private DeviceLinkSystem _signalSystem = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedGunSystem _gun = default!; // Exodus: generated dependency injection.
+    [Dependency] private DeviceLinkSystem _signalSystem = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedGunSystem _gun = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

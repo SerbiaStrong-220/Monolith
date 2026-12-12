@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/20/2025 20:52:36
-  entityCount: 3347 # Exodus: weapon hardpoints
+  entityCount: 3347 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -18474,7 +18474,7 @@ entities:
     - type: Transform
       pos: 5.5,9.5
       parent: 1
-# Exodus-begin remote borg spawner
+# SS220-begin remote borg spawner
 - proto: SpawnAiRemoteBorgBattery
   entities:
   - uid: 3336
@@ -18482,7 +18482,7 @@ entities:
     - type: Transform
       pos: -0.5,24.5
       parent: 1
-# Exodus-end
+# SS220-end
 - proto: SpawnPointLatejoin
   entities:
   - uid: 2118
@@ -22468,7 +22468,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 4.5,20.5
       parent: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticLight
   entities:
   - uid: 3337
@@ -22585,5 +22585,5 @@ entities:
       rot: 1.5707963267948966 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

@@ -4,7 +4,7 @@
   suffix: USSP, Locked
   components:
   - type: AccessReader
-    # Exodus temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
+    # SS220 temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
     # access: [["USSP"]]
     access: [["Mercenary"]]
 
@@ -14,7 +14,7 @@
   suffix: USSP Secure, Locked
   components:
   - type: AccessReader
-    # Exodus temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
+    # SS220 temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
     # access: [["USSPHigh"]]
     access: [["Mercenary"]]
 
@@ -24,7 +24,7 @@
   suffix: USSP Command, Locked
   components:
   - type: AccessReader
-    # Exodus temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
+    # SS220 temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
     # access: [["USSPCommand"]]
     access: [["Mercenary"]]
 
@@ -55,23 +55,23 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsViper
-  suffix: Вайперы, Закрыто # Exodus Viper localization
+  suffix: Вайперы, Закрыто # SS220 Viper localization
   components:
   - type: AccessReader
-    access: [["Viper"]] # Exodus restore-viper-group
+    access: [["Viper"]] # SS220 restore-viper-group
 
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsViperCommand
-  suffix: Командование Вайперов, Закрыто # Exodus Viper localization
+  suffix: Командование Вайперов, Закрыто # SS220 Viper localization
   components:
   - type: AccessReader
-    access: [["ViperCommand"]] # Exodus restore-viper-group
+    access: [["ViperCommand"]] # SS220 restore-viper-group
 
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsMieyo
-  suffix: ММС, Закрыто # Exodus MMC localization
+  suffix: ММС, Закрыто # SS220 MMC localization
   components:
   - type: AccessReader
     access: [["Mieyo"]]
@@ -79,7 +79,7 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsMieyoSecurity
-  suffix: Безопасность ММС, Закрыто # Exodus MMC localization
+  suffix: Безопасность ММС, Закрыто # SS220 MMC localization
   components:
   - type: AccessReader
     access: [["MieyoSecurity"]]
@@ -87,7 +87,7 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsMieyoLiason
-  suffix: Руководство ММС, Закрыто # Exodus MMC localization
+  suffix: Руководство ММС, Закрыто # SS220 MMC localization
   components:
   - type: AccessReader
     access: [["MieyoLiason"]]

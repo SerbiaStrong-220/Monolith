@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Артемида # Ru-Localization
   description: Артемида - компактный шаттл-амбулатория, предназначенный для быстрой эвакуации пациентов и выхода из зоны так же быстро, как и прибыл. # Ru-Localization
-  price: 53531 # Exodus: expected ship and contents value; no additional markup.
+  price: 53531 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/artemis.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null

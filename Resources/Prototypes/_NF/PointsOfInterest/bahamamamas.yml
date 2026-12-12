@@ -12,10 +12,10 @@
   id: Bahama
   parent: [BasePOI, BaseRepairablePOI]
   name: 'Багамская Мама' # Ru-Localization
-  minimumDistance: 11000 # Exodus-nebula-update
-  maximumDistance: 20000 # Exodus-nebula-update
+  minimumDistance: 11000 # SS220-nebula-update
+  maximumDistance: 20000 # SS220-nebula-update
   spawnGroup: RestStop
-  gridPath: /Maps/_Exodus/POI/bahama.yml # Exodus
+  gridPath: /Maps/_SS220/POI/bahama.yml # SS220
   addComponents:
   - type: StationTransit
   - type: SolarPoweredGrid
@@ -25,15 +25,15 @@
 - type: gameMap
   id: Bahama
   mapName: 'Багамская Мама' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/bahama.yml # Exodus
+  mapPath: /Maps/_SS220/POI/bahama.yml # SS220
   minPlayers: 0
   stations:
     Bahama:
       stationProto: DeadDropFrontierOutpost
-      # Exodus start - Territory for Bahama Mama
+      # SS220 start - Territory for Bahama Mama
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Багамская Мама' # Ru-Localization

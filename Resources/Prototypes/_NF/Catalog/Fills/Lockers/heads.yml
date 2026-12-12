@@ -51,7 +51,7 @@
       - id: WeaponOverseerMace # Mono
       - id: PhoneInstrumentHigh # Mono
       - id: WeaponCaseShortBombCollar # Mono
-      - id: TechDiskColossusBorgModules # Exodus colossus-borg-modules
+      - id: TechDiskColossusBorgModules # SS220 colossus-borg-modules
 
 - type: entity
   id: LockerNfsdSheriffFilled
@@ -62,7 +62,7 @@
     contents:
       - id: ShriffIDCard
       - id: BoxHandcuff # Frontier
-      - id: TSFCommsComputerCircuitboard # Exodus: rebuilds the TSFMC faction console.
+      - id: TSFCommsComputerCircuitboard # SS220: rebuilds the TSFMC faction console.
       - id: MedalCaseNfsd # Frontier
       - id: Demag # Frontier
       - id: RubberStampSheriff

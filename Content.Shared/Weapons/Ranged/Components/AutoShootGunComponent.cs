@@ -42,7 +42,7 @@ public sealed partial class AutoShootGunComponent : Component
     public TimeSpan RemainingTime = TimeSpan.FromSeconds(0);
 
     /// <summary>
-    /// Exodus - The player that started shooting
+    /// SS220 - The player that started shooting
     /// </summary>
     public EntityUid? User;
 }

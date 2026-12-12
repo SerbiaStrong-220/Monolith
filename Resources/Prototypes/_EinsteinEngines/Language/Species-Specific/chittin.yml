@@ -3,8 +3,8 @@
   id: Chittin
   isVisibleLanguage: true
   speech:
-    color: "#e4273c" # Exodus
-    fontId: "Propaniac" # Exodus
+    color: "#e4273c" # SS220
+    fontId: "Propaniac" # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1 # Replacements are really short

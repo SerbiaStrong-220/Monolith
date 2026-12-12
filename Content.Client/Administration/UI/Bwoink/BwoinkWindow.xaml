@@ -4,6 +4,6 @@
             HeaderClass="windowHeaderAlert"
             TitleClass="windowTitleAlert"
             Title="{Loc 'bwoink-user-title'}" >
-                <!-- Exodus-minsize-windows-fix -->
+                <!-- SS220-minsize-windows-fix -->
     <cc:BwoinkControl Name="Bwoink" Access="Public"/>
 </DefaultWindow>

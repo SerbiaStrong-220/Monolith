@@ -2,7 +2,7 @@
   id: BaseHardpoint
   name: Hardpoint
   abstract: true
-  description: A fixed mounting point for ship weapons. Compatible weapons retain their normal firing rate; unsuitable mounts reduce it. # Exodus
+  description: A fixed mounting point for ship weapons. Compatible weapons retain their normal firing rate; unsuitable mounts reduce it. # SS220
   placement:
     mode: SnapgridCenter
   components:
@@ -41,7 +41,7 @@
     qualities:
     - Applicating
   - type: Appearance
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Ballistic
     size: Medium
   - type: Fixtures
@@ -56,9 +56,9 @@
         - SmallMobMask
         layer:
         - MachineLayer
-  # Exodus: remain non-colliding so any weapon can be anchored on this tile.
+  # SS220: remain non-colliding so any weapon can be anchored on this tile.
   - type: ShipRepairable
-    repairTime: 5 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 5 # SS220: SRD repair time / 3, rounded up.
     repairCost: 50 # Main cost is in the guns.
   - type: Pullable
   - type: Tag
@@ -71,7 +71,7 @@
   name: debug hardpoint superlight universal
   suffix: DO NOT MAP
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Universal
     size: Superlight
   - type: ApcPowerReceiver
@@ -89,7 +89,7 @@
   name: debug hardpoint light universal
   suffix: DO NOT MAP
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Universal
     size: Light
   - type: ApcPowerReceiver
@@ -107,7 +107,7 @@
   name: debug hardpoint medium universal
   suffix: DO NOT MAP
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Universal
     size: Medium
   - type: ApcPowerReceiver
@@ -125,7 +125,7 @@
   name: debug hardpoint heavy universal
   suffix: DO NOT MAP
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Universal
     size: Heavy
   - type: ApcPowerReceiver
@@ -143,7 +143,7 @@
   name: debug hardpoint superheavy universal
   suffix: DO NOT MAP
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Universal
     size: Superheavy
   - type: ApcPowerReceiver
@@ -162,7 +162,7 @@
   parent: BaseHardpoint
   name: superlight ballistic hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Ballistic
     size: Superlight
   - type: ApcPowerReceiver
@@ -171,7 +171,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 7 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 7 # SS220: SRD repair time / 3, rounded up.
     repairCost: 10
 
 - type: entity
@@ -179,7 +179,7 @@
   parent: BaseHardpoint
   name: light ballistic hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Ballistic
     size: Light
   - type: ApcPowerReceiver
@@ -188,7 +188,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 14 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 14 # SS220: SRD repair time / 3, rounded up.
     repairCost: 15
 
 - type: entity
@@ -196,7 +196,7 @@
   parent: BaseHardpoint
   name: medium ballistic hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Ballistic
     size: Medium
   - type: ApcPowerReceiver
@@ -205,7 +205,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 20 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 20 # SS220: SRD repair time / 3, rounded up.
     repairCost: 20
 
 - type: entity
@@ -213,7 +213,7 @@
   parent: BaseHardpoint
   name: heavy ballistic hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Ballistic
     size: Heavy
   - type: ApcPowerReceiver
@@ -222,7 +222,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 27 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 27 # SS220: SRD repair time / 3, rounded up.
     repairCost: 25
 
 - type: entity
@@ -230,7 +230,7 @@
   parent: BaseHardpoint
   name: superheavy ballistic hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Ballistic
     size: Superheavy
   - type: ApcPowerReceiver
@@ -239,7 +239,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 34 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 34 # SS220: SRD repair time / 3, rounded up.
     repairCost: 30
 
 # Energy
@@ -249,7 +249,7 @@
   parent: BaseHardpoint
   name: superlight energy hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Energy
     size: Superlight
   - type: ApcPowerReceiver
@@ -258,7 +258,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 7 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 7 # SS220: SRD repair time / 3, rounded up.
     repairCost: 10
 
 - type: entity
@@ -266,7 +266,7 @@
   parent: BaseHardpoint
   name: light energy hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Energy
     size: Light
   - type: ApcPowerReceiver
@@ -275,7 +275,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 14 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 14 # SS220: SRD repair time / 3, rounded up.
     repairCost: 15
 
 - type: entity
@@ -283,7 +283,7 @@
   parent: BaseHardpoint
   name: medium energy hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Energy
     size: Medium
   - type: ApcPowerReceiver
@@ -292,7 +292,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 20 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 20 # SS220: SRD repair time / 3, rounded up.
     repairCost: 20
 
 - type: entity
@@ -300,7 +300,7 @@
   parent: BaseHardpoint
   name: heavy energy hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Energy
     size: Heavy
   - type: ApcPowerReceiver
@@ -309,7 +309,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 27 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 27 # SS220: SRD repair time / 3, rounded up.
     repairCost: 25
 
 - type: entity
@@ -317,7 +317,7 @@
   parent: BaseHardpoint
   name: superheavy energy hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Energy
     size: Superheavy
   - type: ApcPowerReceiver
@@ -326,7 +326,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 34 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 34 # SS220: SRD repair time / 3, rounded up.
     repairCost: 30
 
 # Missile
@@ -336,7 +336,7 @@
   parent: BaseHardpoint
   name: superlight missile hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Missile
     size: Superlight
   - type: ApcPowerReceiver
@@ -345,7 +345,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 7 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 7 # SS220: SRD repair time / 3, rounded up.
     repairCost: 10
 
 - type: entity
@@ -353,7 +353,7 @@
   parent: BaseHardpoint
   name: light missile hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Missile
     size: Light
   - type: ApcPowerReceiver
@@ -362,7 +362,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 14 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 14 # SS220: SRD repair time / 3, rounded up.
     repairCost: 15
 
 - type: entity
@@ -370,7 +370,7 @@
   parent: BaseHardpoint
   name: medium missile hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Missile
     size: Medium
   - type: ApcPowerReceiver
@@ -379,7 +379,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 20 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 20 # SS220: SRD repair time / 3, rounded up.
     repairCost: 20
 
 - type: entity
@@ -387,7 +387,7 @@
   parent: BaseHardpoint
   name: heavy missile hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Missile
     size: Heavy
   - type: ApcPowerReceiver
@@ -396,7 +396,7 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 27 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 27 # SS220: SRD repair time / 3, rounded up.
     repairCost: 25
 
 - type: entity
@@ -404,7 +404,7 @@
   parent: BaseHardpoint
   name: superheavy missile hardpoint
   components:
-  - type: ExodusHardpoint # Exodus hardpoint compatibility
+  - type: ExodusHardpoint # SS220 hardpoint compatibility
     class: Missile
     size: Superheavy
   - type: ApcPowerReceiver
@@ -413,5 +413,5 @@
     sprite: _Crescent/Structures/hardpoints.rsi
     state: medium
   - type: ShipRepairable
-    repairTime: 34 # Exodus: SRD repair time / 3, rounded up.
+    repairTime: 34 # SS220: SRD repair time / 3, rounded up.
     repairCost: 30

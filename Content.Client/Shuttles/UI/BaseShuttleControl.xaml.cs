@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._Exodus.Shuttles.Radar; // Exodus radar-grid-cache
+using Content.Client._SS220.Shuttles.Radar; // SS220 radar-grid-cache
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Mono.GridEdgeMarker; // Mono
 using Content.Shared.Maps; // Mono
@@ -30,10 +30,10 @@ public partial class BaseShuttleControl : MapGridControl
 
     protected readonly Font Font;
 
-    // Exodus-begin radar-grid-cache: grid outlines are built once per grid and chunk by RadarGridGeometrySystem
+    // SS220-begin radar-grid-cache: grid outlines are built once per grid and chunk by RadarGridGeometrySystem
     // and shared by every radar control, replacing the per-control full rebuild and CPU vertex transform.
     private readonly RadarGridGeometrySystem _radarGeometry;
-    // Exodus-end
+    // SS220-end
 
     public BaseShuttleControl() : this(32f, 32f, 32f)
     {
@@ -44,7 +44,7 @@ public partial class BaseShuttleControl : MapGridControl
         RobustXamlLoader.Load(this);
         Maps = EntManager.System<SharedMapSystem>();
         _lookup = EntManager.System<EntityLookupSystem>(); // Mono
-        _radarGeometry = EntManager.System<RadarGridGeometrySystem>(); // Exodus radar-grid-cache
+        _radarGeometry = EntManager.System<RadarGridGeometrySystem>(); // SS220 radar-grid-cache
         Font = new VectorFont(IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 12);
     }
 
@@ -396,7 +396,7 @@ public partial class BaseShuttleControl : MapGridControl
     }
     // End Mono
 
-    // Exodus-begin radar-grid-cache: draw cached grid-local geometry through the handle transform.
+    // SS220-begin radar-grid-cache: draw cached grid-local geometry through the handle transform.
     // Tile outlines are built per chunk and shared by all radars; nothing is rebuilt or transformed per frame.
     private const int FillBatchSize = 3 * 4096;
     private const int EdgeBatchSize = 2 * 4096;
@@ -433,5 +433,5 @@ public partial class BaseShuttleControl : MapGridControl
             handle.DrawPrimitives(topology, new ReadOnlySpan<Vector2>(vertices, start, length), color);
         }
     }
-    // Exodus-end
+    // SS220-end
 }

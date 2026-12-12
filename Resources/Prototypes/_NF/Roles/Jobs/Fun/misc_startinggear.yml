@@ -6,28 +6,28 @@
     id: NFAdminPDA
   storage:
     back:
-    - JawsOfLife # Exodus-add
-    - PowerDrill # Exodus-add
+    - JawsOfLife # SS220-add
+    - PowerDrill # SS220-add
     - Multitool
-    - RCDExperimental # Exodus-add
-    - ShipRepairDeviceAdmin # Exodus-add
+    - RCDExperimental # SS220-add
+    - ShipRepairDeviceAdmin # SS220-add
     - GasAnalyzer
     - trayScanner
     - AccessConfiguratorUniversal
     - WelderExperimental
-    - NaniteApplicatorSyndicate # Exodus-add
+    - NaniteApplicatorSyndicate # SS220-add
     - HolofanProjector
     - WeaponForceGunAdmin
     - WeaponTetherGunAdmin
     - DoorRemoteAll
     - EmagUnlimited
     - DemagUnlimited
-    - GeigerCounter # Exodus-add
+    - GeigerCounter # SS220-add
     - BluespaceBeaker
     - SyringeBluespace
-    - Hypospray  # Exodus-add
-    - OmnimedTool  # Exodus-add
-    - WeaponLauncherAdmemeMeteorLarge  # Exodus-add
+    - Hypospray  # SS220-add
+    - OmnimedTool  # SS220-add
+    - WeaponLauncherAdmemeMeteorLarge  # SS220-add
 
 - type: startingGear
   id: MobClippyGear

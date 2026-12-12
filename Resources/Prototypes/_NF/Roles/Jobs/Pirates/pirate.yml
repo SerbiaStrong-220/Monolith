@@ -4,10 +4,10 @@
   description: job-description-pirate
   playTimeTracker: JobPirate
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 36000 # 10 hrs - monoЂ
-    # Exodus-Rework-Time-Roles-End
+    # SS220-Rework-Time-Roles-End
   startingGear: PirateNFGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -29,9 +29,9 @@
     - type: NpcFactionMember
       factions:
       - PirateNF
-    - type: SpecialSectorStationRecord # Exodus
+    - type: SpecialSectorStationRecord # SS220
       recordGeneration: NoRecord
-    - type: ChatRank # Exodus upstream chat prefix
+    - type: ChatRank # SS220 upstream chat prefix
       rank: pdv-rahkshan
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]

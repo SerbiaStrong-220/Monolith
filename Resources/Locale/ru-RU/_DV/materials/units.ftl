@@ -1,5 +1,5 @@
 # crystals of bluespace
-# Exodus-begin - Material units own their declension.
+# SS220-begin - Material units own their declension.
 materials-unit-crystal =
     { $amount ->
         [one] блюспейс-кристалл
@@ -7,4 +7,4 @@ materials-unit-crystal =
         [many] блюспейс-кристаллов
        *[other] блюспейс-кристалла
     }
-# Exodus-end
+# SS220-end

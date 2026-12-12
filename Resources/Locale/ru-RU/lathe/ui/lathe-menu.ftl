@@ -15,13 +15,13 @@ lathe-menu-recipe-count =
 lathe-menu-reagent-slot-examine = Сбоку имеется отверстие для мензурки.
 lathe-reagent-dispense-no-container = Жидкость выливается из { $name } на пол!
 lathe-menu-result-reagent-display = { $reagent } ({ $amount } ед.)
-# Exodus-begin - Correctly inflect material units in lathe and material storage interfaces.
+# SS220-begin - Correctly inflect material units in lathe and material storage interfaces.
 lathe-menu-material-display = { CAPITALIZE($material) }: { $amount }
 lathe-menu-tooltip-display = { CAPITALIZE($material) }: { $amount }
 lathe-menu-description-display = [italic]{ $description }[/italic]
 lathe-menu-material-amount = { NATURALFIXED($amount, 2) } { $unit }
 lathe-menu-material-amount-missing = { CAPITALIZE($material) }: { NATURALFIXED($amount, 2) } { $unit } ([color=red]нужно добавить: { NATURALFIXED($missingAmount, 2) } { $missingUnit }[/color])
-# Exodus-end
+# SS220-end
 lathe-menu-no-materials-message = Материалы не загружены
 lathe-menu-silo-linked-message = Хранилище связано
 lathe-menu-fabricating-message = Производится...

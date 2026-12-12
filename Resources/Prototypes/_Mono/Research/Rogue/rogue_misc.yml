@@ -1,4 +1,4 @@
-# Exodus-begin: restore all three tiers of PDV shipyard research.
+# SS220-begin: restore all three tiers of PDV shipyard research.
 - type: technology
   id: PdvTierOneVouchers
   name: research-technology-rogue-tier-one-vouchers
@@ -45,7 +45,7 @@
   - PdvTierTwoVouchers
   - UniversalMaterialResearchT3
   position: -2, -27
-# Exodus-end
+# SS220-end
 
 - type: technology
   id: RogueJaws
@@ -110,8 +110,8 @@
   cost: 10000
   recipeUnlocks:
   - BasicBorgCombatModulePDV
-  - CyborgEndoskeletonPDV # Exodus faction-borg-endoskeletons
-  - BorgIFFPDV # Exodus faction-borg-endoskeletons
+  - CyborgEndoskeletonPDV # SS220 faction-borg-endoskeletons
+  - BorgIFFPDV # SS220 faction-borg-endoskeletons
   technologyPrerequisites:
   - UniversalMaterialResearchT1
   position: -4, -11

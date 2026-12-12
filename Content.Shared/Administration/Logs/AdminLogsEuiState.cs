@@ -16,7 +16,7 @@ public sealed class AdminLogsEuiState : EuiStateBase
 
     public bool IsLoading { get; set; }
 
-    public bool CanExportRoundLogs { get; set; } // Exodus: bulk export requires Logs and Admin permissions.
+    public bool CanExportRoundLogs { get; set; } // SS220: bulk export requires Logs and Admin permissions.
 
     public int RoundId { get; }
 

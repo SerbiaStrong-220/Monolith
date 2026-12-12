@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
-using Content.Shared._Exodus.Weapons.Projectiles; // Exodus projectile lifecycle hooks
+using Content.Shared._SS220.Weapons.Projectiles; // SS220 projectile lifecycle hooks
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
@@ -43,7 +43,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Spawners; // Mono
-using Content.Shared.Inventory; // Exodus
+using Content.Shared.Inventory; // SS220
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -348,7 +348,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     {
         gun.ShootCoordinates = toCoordinates;
         var autoShoot = EnsureComp<AutoShootGunComponent>(gunUid);
-        autoShoot.User = user; // Exodus-AdminQoL: Provide user triggered auto-shooting
+        autoShoot.User = user; // SS220-AdminQoL: Provide user triggered auto-shooting
         if (autoShoot.RemainingTime < duration)
             autoShoot.RemainingTime = duration;
     }
@@ -399,7 +399,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         var rateMulEv = new QueryFireRateMultiplierEvent(1f);
         RaiseLocalEvent(gunUid, ref rateMulEv);
         fireRate *= rateMulEv.ReloadTimeMul;
-        // Exodus: hardpoint shot penalties compose through the event above; burst penalties use GetReloadCooldown.
+        // SS220: hardpoint shot penalties compose through the event above; burst penalties use GetReloadCooldown.
 
         // First shot
         // Previously we checked shotcounter but in some cases all the bullets got dumped at once
@@ -456,7 +456,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             return;
         }
 
-        var fromCoordinates = gun.UseUserPosition // Exodus artillery fix
+        var fromCoordinates = gun.UseUserPosition // SS220 artillery fix
             ? Transform(user).Coordinates
             : Transform(gunUid).Coordinates;
 
@@ -487,7 +487,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun.BurstActivated = false;
             gun.BurstShotsCount = 0;
             gun.ShotCounter = 0;
-            gun.NextFire += GetReloadCooldown(gunUid, gun.BurstCooldown); // Exodus nebula weapon cooldown
+            gun.NextFire += GetReloadCooldown(gunUid, gun.BurstCooldown); // SS220 nebula weapon cooldown
 
             // Play empty gun sounds if relevant
             // If they're firing an existing clip then don't play anything.
@@ -518,7 +518,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun.BurstShotsCount += shots;
             if (gun.BurstShotsCount >= gun.ShotsPerBurstModified)
             {
-                gun.NextFire += GetReloadCooldown(gunUid, gun.BurstCooldown); // Exodus nebula weapon cooldown
+                gun.NextFire += GetReloadCooldown(gunUid, gun.BurstCooldown); // SS220 nebula weapon cooldown
                 if (!gun.LockOnTargetBurst || gun.ShootCoordinates == null) // Goobstation
                     gun.Target = null;
                 gun.BurstActivated = false;
@@ -532,15 +532,15 @@ public abstract partial class SharedGunSystem : EntitySystem
         var shotEv = new GunShotEvent(user, ev.Ammo, toCoordinates.Value); // Mono - pass coordinates
         RaiseLocalEvent(gunUid, ref shotEv);
 
-        // Exodus-Start
+        // SS220-Start
         var shotUserEv = new GunShotUserEvent(user, gunUid, ev.Ammo, toCoordinates.Value);
         RaiseLocalEvent(user, ref shotUserEv);
-        // Exodus-End
+        // SS220-End
 
         CauseImpulse(toCoordinates.Value, (gunUid, gun), ev.Ammo.Count);
     }
 
-    // Exodus-begin nebula weapon cooldown
+    // SS220-begin nebula weapon cooldown
     private TimeSpan GetReloadCooldown(EntityUid gunUid, float baseCooldown)
     {
         var cooldown = TimeSpan.FromSeconds(baseCooldown);
@@ -548,7 +548,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         RaiseLocalEvent(gunUid, ref cooldownMulEv);
         return cooldown * cooldownMulEv.ReloadCooldownMultiplier;
     }
-    // Exodus-end
+    // SS220-end
 
     public void Shoot(
         EntityUid gunUid,
@@ -597,7 +597,7 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         TransformSystem.SetWorldRotation(uid, direction.ToWorldAngle() + projectile.Angle);
 
-        // Exodus: projectile effects initialize from the actual launch, independently of the ammo provider.
+        // SS220: projectile effects initialize from the actual launch, independently of the ammo provider.
         var shot = new ProjectileShotEvent();
         RaiseLocalEvent(uid, ref shot);
     }
@@ -940,7 +940,7 @@ public record struct AttemptShootEvent(EntityUid User, string? Message, bool Can
 [ByRefEvent]
 public record struct GunShotEvent(EntityUid User, List<(EntityUid? Uid, IShootable Shootable)> Ammo, EntityCoordinates ToCoordinates); // Mono - pass coordinates
 
-// Exodus-Start
+// SS220-Start
 /// <summary>
 ///     Raised directed on the user after firing.
 /// </summary>
@@ -950,7 +950,7 @@ public record struct GunShotUserEvent(EntityUid User, EntityUid Gun, List<(Entit
 {
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
 };
-// Exodus-End
+// SS220-End
 public enum EffectLayers : byte
 {
     Unshaded,

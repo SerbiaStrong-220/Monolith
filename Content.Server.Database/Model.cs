@@ -7,8 +7,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net;
 using System.Text.Json;
-using Content.Server.Database._Exodus.Economy; // Exodus persistent economy settings
-using Content.Server.Database._Exodus.SafetyDepositBox; // Exodus safety deposit administration
+using Content.Server.Database._SS220.Economy; // SS220 persistent economy settings
+using Content.Server.Database._SS220.SafetyDepositBox; // SS220 safety deposit administration
 using Content.Shared.Database;
 using Microsoft.EntityFrameworkCore;
 
@@ -52,11 +52,11 @@ namespace Content.Server.Database
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<CompanyMember> CompanyMembers { get; set; } = null!;
-        public DbSet<EconomyMarketQuote> EconomyMarketQuotes { get; set; } = null!; // Exodus
-        public DbSet<MarketSettingsRecord> EconomyMarketSettings { get; set; } = null!; // Exodus persistent economy settings
+        public DbSet<EconomyMarketQuote> EconomyMarketQuotes { get; set; } = null!; // SS220
+        public DbSet<MarketSettingsRecord> EconomyMarketSettings { get; set; } = null!; // SS220 persistent economy settings
         public DbSet<WayfarerSafetyDepositBox> WayfarerSafetyDepositBox { get; set; } = null!;
         public DbSet<WayfarerSafetyDepositBoxItem> WayfarerSafetyDepositBoxItem { get; set; } = null!;
-        public DbSet<SafetyDepositAdminAudit> SafetyDepositAdminAudits { get; set; } = null!; // Exodus safety deposit administration
+        public DbSet<SafetyDepositAdminAudit> SafetyDepositAdminAudits { get; set; } = null!; // SS220 safety deposit administration
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -311,15 +311,15 @@ namespace Content.Server.Database
                 .HasPrincipalKey(p => p.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Exodus-begin
+            // SS220-begin
             modelBuilder.Entity<EconomyMarketQuote>()
                 .HasKey(e => e.MarketKey);
 
             modelBuilder.Entity<MarketSettingsRecord>()
                 .ToTable(t => t.HasCheckConstraint("EconomyMarketSettingsSingleton", "id = 1"));
-            // Exodus-end
+            // SS220-end
 
-            // Exodus - Keep the unified ban model configuration alongside safety deposit boxes.
+            // SS220 - Keep the unified ban model configuration alongside safety deposit boxes.
             ModelBan.OnModelCreating(modelBuilder);
 
             // Wayfarer Safety Deposit Box configuration
@@ -339,10 +339,10 @@ namespace Content.Server.Database
             modelBuilder.Entity<WayfarerSafetyDepositBoxItem>()
                 .HasIndex(i => i.BoxId);
 
-            // Exodus-begin safety deposit administration
+            // SS220-begin safety deposit administration
             modelBuilder.Entity<SafetyDepositAdminAudit>()
                 .HasIndex(a => new { a.BoxId, a.CreatedAt });
-            // Exodus-end
+            // SS220-end
         }
 
         public virtual IQueryable<AdminLog> SearchLogs(IQueryable<AdminLog> query, string searchText)
@@ -387,9 +387,9 @@ namespace Content.Server.Database
         public string FacialHairColor { get; set; } = null!;
         public string EyeColor { get; set; } = null!;
         public string SkinColor { get; set; } = null!;
-        [Obsolete("Removed by Exodus | Isn't removed due to DB migration")]
+        [Obsolete("Removed by SS220 | Isn't removed due to DB migration")]
         public float Height { get; set; } = 1.0f;
-        [Obsolete("Removed by Exodus | Isn't removed due to DB migration")]
+        [Obsolete("Removed by SS220 | Isn't removed due to DB migration")]
         public float Width { get; set; } = 1.0f;
         public int SpawnPriority { get; set; } = 0;
         public List<Job> Jobs { get; } = new();
@@ -1126,7 +1126,7 @@ namespace Content.Server.Database
     }
     // Mono-End
 
-    // Exodus-begin
+    // SS220-begin
     /// <summary>
     /// Persisted global dynamic market quote (cross-round supply/demand factor).
     /// </summary>
@@ -1141,7 +1141,7 @@ namespace Content.Server.Database
 
         public DateTime UpdatedAt { get; set; }
     }
-    // Exodus-end
+    // SS220-end
 
     // Wayfarer Safety Deposit Box Tables
     public class WayfarerSafetyDepositBox

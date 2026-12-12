@@ -13,7 +13,7 @@
 # Brigmedic
 - type: loadout
   id: TsfmcCombatWebbingMedical
-  # name: chest rig (medical) # Exodus
+  # name: chest rig (medical) # SS220
   equipment:
     belt: ClothingBeltMilitaryWebbingMed
 

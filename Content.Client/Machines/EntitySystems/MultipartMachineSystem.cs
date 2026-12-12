@@ -15,7 +15,7 @@ namespace Content.Client.Machines.EntitySystems;
 /// Handles client side examination events to show the expected layout of the machine
 /// based on the origin of the main entity.
 /// </summary>
-public sealed partial class MultipartMachineSystem : SharedMultipartMachineSystem // Exodus: generated dependency injection.
+public sealed partial class MultipartMachineSystem : SharedMultipartMachineSystem // SS220: generated dependency injection.
 {
     private readonly EntProtoId _ghostPrototype = "MultipartMachineGhost";
     private readonly Color _partiallyTransparent = new Color(255, 255, 255, 180);

@@ -1,7 +1,7 @@
 // Copyright Rane (elijahrane@gmail.com) 2025
 // All rights reserved. Relicensed under AGPL with permission
 
-using Content.Shared._Exodus.FireControl; // Exodus fire-control cursor optimization
+using Content.Shared._SS220.FireControl; // SS220 fire-control cursor optimization
 using Content.Shared._Mono.FireControl;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -30,7 +30,7 @@ public sealed class FireControlConsoleBoundUserInterface : BoundUserInterface
         {
             var netCoords = EntMan.GetNetCoordinates(coords);
 
-            // Exodus: Cursor movement uses a dedicated lightweight message for guided projectiles.
+            // SS220: Cursor movement uses a dedicated lightweight message for guided projectiles.
             if (!_window.Radar.IsMouseDown())
             {
                 SendCursorUpdateMessage(netCoords);
@@ -86,7 +86,7 @@ public sealed class FireControlConsoleBoundUserInterface : BoundUserInterface
 
     private void SendCursorUpdateMessage(NetCoordinates coordinates)
     {
-        SendMessage(new FireControlConsoleCursorPositionMessage(coordinates)); // Exodus fire-control cursor optimization
+        SendMessage(new FireControlConsoleCursorPositionMessage(coordinates)); // SS220 fire-control cursor optimization
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

@@ -8,7 +8,7 @@
 
 # Notes:
 #
-# Exodus-begin territory-nebula-merge
+# SS220-begin territory-nebula-merge
 # Omnichurch is spawned by NebulaPoiOmnichurch, not by the normal pointOfInterest roulette.
 # Keep only the gameMap registration so NebulaPoiSpawnSystem can initialize it as a station
 # and StationSystem can apply GridTerritory from gridComponents.
@@ -25,4 +25,4 @@
       components:
       - type: StationNameSetup
         mapNameTemplate: "Маяк ВсеЦеркви" # Ru-Localization
-# Exodus-end
+# SS220-end

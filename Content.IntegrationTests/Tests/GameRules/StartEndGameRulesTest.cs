@@ -48,7 +48,7 @@ public sealed class StartEndGameRulesTest
             Assert.That(!gameTicker.GetAddedGameRules().Any());
         });
 
-        // Exodus-begin: Preserve crash details when the pool's disposal error masks the original failure.
+        // SS220-begin: Preserve crash details when the pool's disposal error masks the original failure.
         try
         {
             await pair.CleanReturnAsync();
@@ -73,6 +73,6 @@ public sealed class StartEndGameRulesTest
 
             throw;
         }
-        // Exodus-end
+        // SS220-end
     }
 }

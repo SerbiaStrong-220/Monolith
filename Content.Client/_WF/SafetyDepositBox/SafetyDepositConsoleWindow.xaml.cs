@@ -99,7 +99,7 @@ public sealed partial class SafetyDepositConsoleWindow : FancyWindow
                 // Box info label - shows nickname if available, otherwise box ID and size
                 var boxInfoText = !string.IsNullOrEmpty(box.Nickname)
                     ? $"{box.Nickname}"
-                    : Loc.GetString("safety-deposit-console-box-id-short", ("id", box.BoxId.ToString()[..8])); // Exodus: player-facing fallback localization.
+                    : Loc.GetString("safety-deposit-console-box-id-short", ("id", box.BoxId.ToString()[..8])); // SS220: player-facing fallback localization.
 
                 var boxIdLabel = new Label
                 {

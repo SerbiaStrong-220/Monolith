@@ -19,13 +19,13 @@
     - MedkitCombatFilled
     - MedkitCombatFilled
     - SyringeCaseAltFilled
-    - JetpackADMFilled # Exodus-asakim-pre-fracture-jetpack
-    # Exodus-asakim-auto-implant: FreedomImplant is injected on spawn.
+    - JetpackADMFilled # SS220-asakim-pre-fracture-jetpack
+    # SS220-asakim-auto-implant: FreedomImplant is injected on spawn.
     - CognizineChemistryBottle
     - Syringe
     - RadioHandheldNF
-    - AsakimGoJuiceAutoInjector30 # Exodus-go-juice: starting dependency supplies.
-    - AsakimGoJuiceAutoInjector15 # Exodus-go-juice
+    - AsakimGoJuiceAutoInjector30 # SS220-go-juice: starting dependency supplies.
+    - AsakimGoJuiceAutoInjector15 # SS220-go-juice
     belt:
     - CombatMedipen
     - CombatMedipen

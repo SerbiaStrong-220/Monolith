@@ -1,4 +1,4 @@
-# Exodus: preserve main-build .45 Magnum display names; upstream .357 prototype IDs and mechanics remain.
+# SS220: preserve main-build .45 Magnum display names; upstream .357 prototype IDs and mechanics remain.
 - type: entity
   id: BaseSpeedLoader357_magnum
   name: "speed loader (.45 magnum)"

@@ -29,8 +29,8 @@ ARG VERSION=dev
 ARG BUILD_DATE=unknown
 ARG VCS_REF=unknown
 
-LABEL org.opencontainers.image.title="Exodus Monolith Server" \
-      org.opencontainers.image.description="SS14 Exodus Monolith Server" \
+LABEL org.opencontainers.image.title="SS220 Monolith Server" \
+      org.opencontainers.image.description="SS14 SS220 Monolith Server" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}"

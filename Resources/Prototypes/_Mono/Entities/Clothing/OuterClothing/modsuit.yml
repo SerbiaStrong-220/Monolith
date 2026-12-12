@@ -82,7 +82,7 @@
         Radiation: 0.2
         Caustic: 0.3
         Poison: 0.8
-  - type: ActiveCloak # Exodus
+  - type: ActiveCloak # SS220
 
 # Volta
 

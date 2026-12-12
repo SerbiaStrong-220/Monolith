@@ -3,8 +3,8 @@
   id: Draconic
   isVisibleLanguage: true
   speech:
-    color: "#119155" # Exodus
-    fontId: "CorrectionTape" # Exodus
+    color: "#119155" # SS220
+    fontId: "CorrectionTape" # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 2
@@ -100,8 +100,8 @@
 - type: language
   id: Azaziba
   speech:
-    color: "#CC1F58DD" # Exodus-asakim-color
-    fontId: "CorrectionTape" # Exodus
+    color: "#CC1F58DD" # SS220-asakim-color
+    fontId: "CorrectionTape" # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 2

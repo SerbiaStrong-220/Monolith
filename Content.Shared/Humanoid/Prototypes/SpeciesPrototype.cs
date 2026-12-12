@@ -91,10 +91,10 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField]
     public ProtoId<LocalizedDatasetPrototype> LastNames { get; private set; } = "NamesLast";
 
-    // Exodus-Kidans-Start
+    // SS220-Kidans-Start
     [DataField]
     public ProtoId<LocalizedDatasetPrototype> MiddleNames { get; private set; } = "NamesMiddleBase";
-    // Exodus-Kidans-End
+    // SS220-Kidans-End
 
     [DataField]
     public SpeciesNaming Naming { get; private set; } = SpeciesNaming.FirstLast;
@@ -137,5 +137,5 @@ public enum SpeciesNaming : byte
     TheFirstofLast,
     LastFirst, // DeltaV
     FirstDashLast, // Goobstation
-    FirstDashMiddleDashLast, // Exodus-Kidans
+    FirstDashMiddleDashLast, // SS220-Kidans
 }

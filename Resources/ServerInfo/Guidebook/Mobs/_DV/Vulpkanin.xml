@@ -1,7 +1,7 @@
 <Document>
   # Vulpkanin
 
-  <!-- Exodus: link racial genetic traits to the mutation reference. -->
+  <!-- SS220: link racial genetic traits to the mutation reference. -->
   У этой расы нет врождённых генов. Сведения о доступных мутациях и стабильности приведены в разделе [textlink="Мутации" link="GeneticsMutations"].
 
   <Box>

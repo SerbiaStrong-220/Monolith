@@ -1,4 +1,4 @@
-# - type: guideEntry # Exodus-Removed
+# - type: guideEntry # SS220-Removed
 #   id: Goblin
 #   name: species-name-goblin
 #   text: "/ServerInfo/_NF/Guidebook/Mobs/Goblin.xml"

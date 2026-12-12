@@ -94,7 +94,7 @@ uplink-security-ambuzol-desc = 15u of anti-viral medication to halt the progress
 uplink-security-medkit-name = Combat Medkit
 uplink-security-medkit-desc = A kit containing advanced medical supplies suitable for use in the field.
 uplink-security-inspector-name = Inspector
-# Exodus: preserve main-build terminology.
+# SS220: preserve main-build terminology.
 uplink-security-inspector-desc = Standard issue revolver. Cheaply mass produced and found in all corners of the known universe. Uses .45 magnum.
 uplink-security-mateba-name = Mateba
 uplink-security-mateba-desc = The Mateba Autorevolver's unique barrel alignment and recoil driven cylinder and hammer allow for unparalleled fire rate and accuracy.
@@ -118,7 +118,7 @@ uplink-security-energyshield-name = Energy Shield
 uplink-security-energyshield-desc = An exotic energy shield that blocks most incoming damage.
 uplink-security-swat-name = Swat Gas Mask
 uplink-security-swat-desc = A full-face covering version of the standard issue TSFMC Gas Mask.
-# Exodus: preserve main-build terminology.
+# SS220: preserve main-build terminology.
 uplink-security-speedloader-name = .45 Magnum Speed Loader
 uplink-security-speedloader-desc = A revolver speed loader that comes pre-loaded with .45 magnum cartridges.
 uplink-security-speedloaderrubber-name = .45 magnum Rubber Speed Loader

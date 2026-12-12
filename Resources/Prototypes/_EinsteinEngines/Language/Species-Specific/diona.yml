@@ -4,8 +4,8 @@
   id: RootSpeak
   isVisibleLanguage: true
   speech:
-    color: "#269978" # Exodus
-    fontId: Plantype # Exodus
+    color: "#269978" # SS220
+    fontId: Plantype # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1

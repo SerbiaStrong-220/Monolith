@@ -1823,7 +1823,7 @@ entities:
       pos: 3.5,2.5
       parent: 1
     - type: DeviceNetwork
-      # Exodus: let IFF generate a unique address for each purchased vessel.
+      # SS220: let IFF generate a unique address for each purchased vessel.
       receiveFrequency: 1937
     - type: SurveillanceCamera
       networkSet: True
@@ -1836,7 +1836,7 @@ entities:
       pos: -3.5,-3.5
       parent: 1
     - type: DeviceNetwork
-      # Exodus: let IFF generate a unique address for each purchased vessel.
+      # SS220: let IFF generate a unique address for each purchased vessel.
       receiveFrequency: 1937
     - type: SurveillanceCamera
       networkSet: True

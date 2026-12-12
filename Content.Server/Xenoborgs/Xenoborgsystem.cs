@@ -9,12 +9,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Xenoborgs;
 
-public sealed partial class XenoborgCoreSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class XenoborgCoreSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private ExplosionSystem _explosion = default!; // Exodus: generated dependency injection.
-    [Dependency] private ChatSystem _chat = default!; // Exodus: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private ExplosionSystem _explosion = default!; // SS220: generated dependency injection.
+    [Dependency] private ChatSystem _chat = default!; // SS220: generated dependency injection.
 
     private TimeSpan? _soundTime;
     private TimeSpan? _wipeTime;

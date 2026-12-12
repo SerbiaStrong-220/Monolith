@@ -10,13 +10,13 @@
   parent: BaseVessel
   name: Вынос # Ru-Localization
   description: Средний ботаническо-кухонный шаттл с гостевой галереей для заказов на вынос. Также есть места для питания прямо на нём. # Ru-Localization
-  price: 79119 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.980353475 # Exodus: expected-price allowance for randomized contents.
+  price: 79119 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.980353475 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   - type: SolarPoweredGrid
@@ -33,7 +33,7 @@
 - type: gameMap
   id: Takeaway
   mapName: 'Вынос' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Takeaway:

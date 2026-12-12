@@ -146,7 +146,7 @@
   name: base hardsuit helmet
   categories: [ HideSpawnMenu ]
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: FireBreathSeal # SS220
   - type: BreathMask
   - type: Sprite
@@ -217,8 +217,8 @@
   - type: ItemTogglePointLight
   - type: PointLight
     enabled: false
-    radius: 10 # Exodus: match the PDV SCAF flashlight.
-    energy: 5 # Exodus: match the PDV SCAF flashlight.
+    radius: 10 # SS220: match the PDV SCAF flashlight.
+    energy: 5 # SS220: match the PDV SCAF flashlight.
     mask: /Textures/Effects/LightMasks/cone.png
     autoRot: true
     netsync: false

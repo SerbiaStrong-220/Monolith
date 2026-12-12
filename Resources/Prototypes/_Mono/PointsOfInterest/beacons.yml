@@ -1,10 +1,10 @@
-# Exodus: resource clusters are generated only by worldgen, not as automatic POIs.
+# SS220: resource clusters are generated only by worldgen, not as automatic POIs.
 # Their beacon maps remain registered for manual loading.
 
 - type: gameMap
   id: BeaconClusterA
   mapName: 'INSO-357k Asteroid Cluster'
-  mapPath: /Maps/_Exodus/POI/beaconstation_a.yml
+  mapPath: /Maps/_SS220/POI/beaconstation_a.yml
   minPlayers: 0
   stations:
     BeaconClusterA:
@@ -16,7 +16,7 @@
 - type: gameMap
   id: BeaconWilds
   mapName: 'LINEAR-21 Asteroid Cluster'
-  mapPath: /Maps/_Exodus/POI/beaconstation_wilds.yml
+  mapPath: /Maps/_SS220/POI/beaconstation_wilds.yml
   minPlayers: 0
   stations:
     BeaconWilds:

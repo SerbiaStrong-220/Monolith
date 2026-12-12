@@ -11,7 +11,7 @@
     layers:
     - state: server
     - state: variant-tsf
-      map: ["enum.PowerDeviceVisualLayers.Powered"] # Exodus: match the visualizer layer.
+      map: ["enum.PowerDeviceVisualLayers.Powered"] # SS220: match the visualizer layer.
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:

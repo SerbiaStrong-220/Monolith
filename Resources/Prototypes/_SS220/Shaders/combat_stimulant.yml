@@ -1,0 +1,4 @@
+- type: shader
+  id: CombatStimulant
+  kind: source
+  path: "/Textures/_SS220/Shaders/combat_stimulant.swsl"

@@ -117,7 +117,7 @@
 - type: Tag
   id: BorgModuleGeneric
 
-- type: Tag # Exodus colossus-borg-modules
+- type: Tag # SS220 colossus-borg-modules
   id: BorgModuleColossus
 
 - type: Tag

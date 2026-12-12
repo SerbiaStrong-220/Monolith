@@ -1,19 +1,19 @@
 # Based on Siebel by Primusirius (Github) from Monolith
-# Edited and currently maintained by Space Exodus
+# Edited and currently maintained by Space SS220
 
 - type: vessel
   id: Siebel
   parent: BaseVessel
   name: Зибель # Ru-Localization
   description: Зибель - шаттл, созданный для борьбы с химерами, однако многие используют его для экспедиционных исследований. # Ru-Localization
-  price: 183337 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.997232378 # Exodus: expected-price allowance for randomized contents.
+  price: 183337 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.997232378 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Expedition
   access: Mercenary
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/Expedition/siebel.yml # Exodus
+  shuttlePath: /SharedMaps/_SS220/Shuttles/Expedition/siebel.yml # SS220
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -26,7 +26,7 @@
 - type: gameMap
   id: Siebel
   mapName: 'Зибель' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/Expedition/siebel.yml # Exodus
+  mapPath: /SharedMaps/_SS220/Shuttles/Expedition/siebel.yml # SS220
   minPlayers: 0
   stations:
     Siebel:

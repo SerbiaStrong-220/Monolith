@@ -12,11 +12,11 @@
     #    - HeadTop # WWDP - Because visible horns its cool
     - HeadSide
   - type: Hunger
-  # Exodus-begin: native genetic deflection, go-juice dependency and venomous claws for biological Asakim variants.
+  # SS220-begin: native genetic deflection, go-juice dependency and venomous claws for biological Asakim variants.
   - type: Genome
     initialMutations: [GeneticJump, GeneticGoJuiceDependency, GeneticVenomousClaws]
-  # Exodus-end
-  - type: TTS # Exodus: shared sex-matched voices for Asakim, including ghost roles and clones.
+  # SS220-end
+  - type: TTS # SS220: shared sex-matched voices for Asakim, including ghost roles and clones.
     randomVoicesList: Asakim
   - type: Puller
     needsHands: false
@@ -49,7 +49,7 @@
   - type: Body
     prototype: Asakim
     requiredLegs: 2
-  # Exodus-asakim-mind-role
+  # SS220-asakim-mind-role
   - type: StartingMindRole
     mindRole: MindRoleAsakim
   # Body-level Asakim identity marker so biocoded items recognise the body before the player's
@@ -90,7 +90,7 @@
       collection: AlienClaw
     angle: 30
     animation: WeaponArcClaw
-    # Exodus: claw damage and gastrotoxin are supplied by GeneticVenomousClaws; ordinary damage is inherited.
+    # SS220: claw damage and gastrotoxin are supplied by GeneticVenomousClaws; ordinary damage is inherited.
   - type: Temperature
     heatDamageThreshold: 400
     coldDamageThreshold: 285
@@ -110,7 +110,7 @@
   - type: Wagging
   - type: NpcFactionMember
     factions:
-    - AsakimDefenceForces # Exodus-asakim-fix # Making new AI factions is annoying with all the hostilities I have to add, whatever. 
+    - AsakimDefenceForces # SS220-asakim-fix # Making new AI factions is annoying with all the hostilities I have to add, whatever.
   - type: Inventory
     speciesId: asakim
     # WWDP-Edit-Start

@@ -19,7 +19,7 @@
   - MercenaryMag
   - ContractorWallet
   - ContractorCartridge
-  - MedicalStaffImplanter # Exodus: medical coverage is implanted on spawn.
+  - MedicalStaffImplanter # SS220: medical coverage is implanted on spawn.
   - ContractorUtility
   - ContractorEncryptionKey
   - ContractorFun

@@ -165,17 +165,17 @@ namespace Content.Server.Atmos.EntitySystems
         /// </summary>
         public float GetFeltLowPressure(EntityUid uid, BarotraumaComponent barotrauma, float environmentPressure)
         {
-            // Exodus-begin: preserve pressure adaptations and local habitat defenses.
-            var immunity = new Content.Shared._Exodus.Genetics.PressureImmunityEvent(false);
+            // SS220-begin: preserve pressure adaptations and local habitat defenses.
+            var immunity = new Content.Shared._SS220.Genetics.PressureImmunityEvent(false);
             RaiseLocalEvent(uid, ref immunity);
             if (immunity.Immune)
                 return Atmospherics.OneAtmosphere;
 
-            var attempt = new Content.Server._Exodus.Body.EnvironmentDamageAttemptEvent(Content.Server._Exodus.Body.EnvironmentHazard.LowPressure);
+            var attempt = new Content.Server._SS220.Body.EnvironmentDamageAttemptEvent(Content.Server._SS220.Body.EnvironmentHazard.LowPressure);
             RaiseLocalEvent(uid, ref attempt);
             if (attempt.Cancelled)
                 return Atmospherics.OneAtmosphere;
-            // Exodus-end
+            // SS220-end
             if (barotrauma.HasImmunity)
             {
                 return Atmospherics.OneAtmosphere;
@@ -190,12 +190,12 @@ namespace Content.Server.Atmos.EntitySystems
         /// </summary>
         public float GetFeltHighPressure(EntityUid uid, BarotraumaComponent barotrauma, float environmentPressure)
         {
-            // Exodus-begin: source-owned pressure adaptations.
-            var immunity = new Content.Shared._Exodus.Genetics.PressureImmunityEvent(true);
+            // SS220-begin: source-owned pressure adaptations.
+            var immunity = new Content.Shared._SS220.Genetics.PressureImmunityEvent(true);
             RaiseLocalEvent(uid, ref immunity);
             if (immunity.Immune)
                 return Atmospherics.OneAtmosphere;
-            // Exodus-end
+            // SS220-end
             if (barotrauma.HasImmunity)
             {
                 return Atmospherics.OneAtmosphere;

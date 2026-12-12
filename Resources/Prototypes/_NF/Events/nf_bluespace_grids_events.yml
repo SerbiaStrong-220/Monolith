@@ -20,8 +20,8 @@
       grid: !type:GridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SyndicateWeaponsCache
-        minimumDistance: 15000 # Exodus Nebula Update
-        maximumDistance: 25000 # Exodus Nebula Update
+        minimumDistance: 15000 # SS220 Nebula Update
+        maximumDistance: 25000 # SS220 Nebula Update
         addComponents:
         - type: Gravity
           enabled: true
@@ -39,7 +39,7 @@
         - /Maps/_NF/Bluespace/cache.yml
     rewardAccounts:
       Nfsd: 1.0
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -67,8 +67,8 @@
       grid: !type:GridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
-        minimumDistance: 15000 # Exodus Nebula Update
-        maximumDistance: 25000 # Exodus Nebula Update
+        minimumDistance: 15000 # SS220 Nebula Update
+        maximumDistance: 25000 # SS220 Nebula Update
         addComponents:
         - type: Gravity
           enabled: true
@@ -84,7 +84,7 @@
         - /Maps/_NF/Bluespace/vault.yml
     rewardAccounts:
       Nfsd: 1.0
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -119,8 +119,8 @@
       grid: !type:GridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
-        minimumDistance: 15000 # Exodus Nebula Update
-        maximumDistance: 25000 # Exodus Nebula Update
+        minimumDistance: 15000 # SS220 Nebula Update
+        maximumDistance: 25000 # SS220 Nebula Update
         addComponents:
         - type: Gravity
           enabled: true
@@ -136,7 +136,7 @@
         - /Maps/_NF/Bluespace/vaultsmall.yml
     rewardAccounts:
       Nfsd: 1.0
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -167,8 +167,8 @@
       grid: !type:GridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 15000 # Exodus Nebula Update
-        maximumDistance: 25000 # Exodus Nebula Update
+        minimumDistance: 15000 # SS220 Nebula Update
+        maximumDistance: 25000 # SS220 Nebula Update
         addComponents:
         - type: IFF
           color: "#E10F9B"
@@ -184,7 +184,7 @@
 # Mono edit end
         paths:
         - /Maps/_NF/Bluespace/syndieftlintercept.yml
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -212,15 +212,15 @@
       grid: !type:GridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 15000 # Exodus Nebula Update
-        maximumDistance: 25000 # Exodus Nebula Update
+        minimumDistance: 15000 # SS220 Nebula Update
+        maximumDistance: 25000 # SS220 Nebula Update
         addComponents:
         - type: IFF
           color: "#E10F9B"
         - type: LinkedLifecycleGridParent
         paths:
         - /Maps/_Mono/Bluespace/prefracture.yml
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant

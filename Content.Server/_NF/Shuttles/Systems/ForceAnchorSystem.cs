@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Shuttles; // Exodus
+using Content.Shared._SS220.Shuttles; // SS220
 using Content.Server._NF.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
@@ -31,7 +31,7 @@ public sealed partial class ForceAnchorSystem : EntitySystem
             return;
 
         // Check if the entity trying to FTL has a ForceAnchorComponent
-        if (HasComp<ForceAnchorComponent>(args.Uid) && !HasComp<GridAnchorReleasedComponent>(args.Uid)) // Exodus
+        if (HasComp<ForceAnchorComponent>(args.Uid) && !HasComp<GridAnchorReleasedComponent>(args.Uid)) // SS220
         {
             args.Cancelled = true;
             args.Reason = Loc.GetString("shuttle-console-force-anchored");
@@ -40,7 +40,7 @@ public sealed partial class ForceAnchorSystem : EntitySystem
 
     private void OnForceAnchorMapInit(Entity<ForceAnchorComponent> ent, ref MapInitEvent args)
     {
-        if (HasComp<GridAnchorReleasedComponent>(ent)) // Exodus
+        if (HasComp<GridAnchorReleasedComponent>(ent)) // SS220
             return;
         _shuttle.Disable(ent, force: true); // Mono
         EnsureComp<PreventGridAnchorChangesComponent>(ent);
@@ -48,7 +48,7 @@ public sealed partial class ForceAnchorSystem : EntitySystem
 
     private void OnForceAnchorPostFTLCompleted(Entity<ForceAnchorPostFTLComponent> ent, ref FTLCompletedEvent args)
     {
-        if (HasComp<GridAnchorReleasedComponent>(ent)) // Exodus
+        if (HasComp<GridAnchorReleasedComponent>(ent)) // SS220
             return;
         _shuttle.Disable(ent, force: true); // Mono
         EnsureComp<PreventGridAnchorChangesComponent>(ent);

@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Economy; // Exodus gas market lines
+using Content.Shared._SS220.Economy; // SS220 gas market lines
 using Content.Shared.Atmos;
 using Robust.Shared.Serialization;
 
@@ -9,7 +9,7 @@ public sealed class GasSaleConsoleBoundUserInterfaceState(
     int appraisal,
     GasMixture mixture,
     bool enabled,
-    List<GasMarketLine>? gasLines = null) // Exodus
+    List<GasMarketLine>? gasLines = null) // SS220
     : BoundUserInterfaceState
 {
     /// <summary>
@@ -28,7 +28,7 @@ public sealed class GasSaleConsoleBoundUserInterfaceState(
     public bool Enabled = enabled;
 
     /// <summary>
-    /// Exodus: per-gas market lines (moles, unit price, total, trend).
+    /// SS220: per-gas market lines (moles, unit price, total, trend).
     /// </summary>
     public List<GasMarketLine>? GasLines = gasLines;
 }

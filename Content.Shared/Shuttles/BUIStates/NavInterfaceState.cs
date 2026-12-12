@@ -2,7 +2,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 using System.Numerics;
 using Content.Shared._NF.Shuttles.Events; // Frontier - InertiaDampeningMode access
-using Content.Shared._Exodus.BUIStates; // Exodus - ShuttleHooks
+using Content.Shared._SS220.BUIStates; // SS220 - ShuttleHooks
 
 namespace Content.Shared.Shuttles.BUIStates;
 
@@ -50,14 +50,14 @@ public sealed class NavInterfaceState
     public NetEntity? TargetEntity;
     // End Frontier fields
 
-    public List<GrapplingLinkState> GrapLinks; //Exodus - ShuttleHooks
+    public List<GrapplingLinkState> GrapLinks; //SS220 - ShuttleHooks
 
     public NavInterfaceState(
         float maxRange,
         NetCoordinates? coordinates,
         Angle? angle,
         Dictionary<NetEntity, List<DockingPortState>> docks,
-        List<GrapplingLinkState> grapLinks,// Exodus - ShuttleHooks
+        List<GrapplingLinkState> grapLinks,// SS220 - ShuttleHooks
         InertiaDampeningMode dampeningMode, // Frontier: add dampeningMode
         bool hideTarget, // Frontier
         Vector2? target, // Frontier

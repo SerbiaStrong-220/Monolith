@@ -1,4 +1,4 @@
-using System.Threading.Tasks; // Exodus: observed asynchronous cleanup task.
+using System.Threading.Tasks; // SS220: observed asynchronous cleanup task.
 using Content.Server.Database;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -10,13 +10,13 @@ public sealed partial class CleanStaleSafetyDepositBoxesCommand : IConsoleComman
 {
     [Dependency] private IServerDbManager _db = default!;
 
-    private bool _running; // Exodus: prevent overlapping cleanup tasks.
+    private bool _running; // SS220: prevent overlapping cleanup tasks.
 
     public string Command => "cleanstalesafetyboxes";
     public string Description => "Deletes safety deposit boxes that have been withdrawn and have no items for more than the specified number of days.";
     public string Help => "cleanstalesafetyboxes <days>\nExample: cleanstalesafetyboxes 7\nDeletes boxes that have been withdrawn for more than 7 days with no items.";
 
-    // Exodus-begin: keep async exceptions inside an observed task instead of an async-void command.
+    // SS220-begin: keep async exceptions inside an observed task instead of an async-void command.
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         if (args.Length != 1)
@@ -59,7 +59,7 @@ public sealed partial class CleanStaleSafetyDepositBoxesCommand : IConsoleComman
             _running = false;
         }
     }
-    // Exodus-end
+    // SS220-end
 
     public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {

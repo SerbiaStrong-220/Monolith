@@ -23,7 +23,7 @@
       Frontier:
         !type:SectorBankAccountInfo
         balance: 8000
-        increasePerSecond: 40 # Exodus: 144K per hour for Frontier.
+        increasePerSecond: 40 # SS220: 144K per hour for Frontier.
       Nfsd:
         !type:SectorBankAccountInfo
         balance: 8000
@@ -31,11 +31,11 @@
       Medical:
         !type:SectorBankAccountInfo
         balance: 8000
-        increasePerSecond: 40 # Exodus: 144K per hour for Medical.
+        increasePerSecond: 40 # SS220: 144K per hour for Medical.
       Mieyo:
         !type:SectorBankAccountInfo
         balance: 150000
-        increasePerSecond: 0 # Exodus: MMC earns income from corporate territory control.
+        increasePerSecond: 0 # SS220: MMC earns income from corporate territory control.
       BlackMarket:
         !type:SectorBankAccountInfo
         balance: 8000
@@ -59,7 +59,7 @@
   id: WarAlerts
   components:
   - type: WarLevel
-    # Exodus-begin: faction wars, declaration lockouts and peace negotiations.
+    # SS220-begin: faction wars, declaration lockouts and peace negotiations.
     factions: [TSFMC, PDV, Khsira]
     postWarCooldown: 600
     peaceOfferCooldown: 30
@@ -67,7 +67,7 @@
     allianceOfferCooldown: 30
   - type: FactionAlertLevel
     prototype: factionAlerts
-    # Exodus-end
+    # SS220-end
 
 - type: sectorService
   id: BountyContracts

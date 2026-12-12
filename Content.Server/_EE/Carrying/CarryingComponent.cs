@@ -1,4 +1,4 @@
-using System.Collections.Generic; // Exodus multi-carry
+using System.Collections.Generic; // SS220 multi-carry
 
 namespace Content.Server.Carrying
 {
@@ -8,11 +8,11 @@ namespace Content.Server.Carrying
     [RegisterComponent]
     public sealed partial class CarryingComponent : Component
     {
-        // Exodus-begin: multi-carry
+        // SS220-begin: multi-carry
         /// <summary>
         /// Every entity currently being carried by this mob.
         /// </summary>
         public HashSet<EntityUid> Carried = new();
-        // Exodus-end
+        // SS220-end
     }
 }

@@ -1,13 +1,13 @@
 #T0
 - type: loadout
   id: ContractorMedicalTrackingImplanter
-  # Exodus-begin paid basic medical implant.
+  # SS220-begin paid basic medical implant.
   price: 1000
   revenueAccount: Medical
   storage:
     back:
     - MedicalTrackingImplanterBasic
-  # Exodus-end
+  # SS220-end
 
 #T1
 - type: loadout

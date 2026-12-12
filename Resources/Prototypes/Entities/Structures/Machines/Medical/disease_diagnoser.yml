@@ -6,15 +6,15 @@
   placement:
     mode: SnapgridCenter
   components:
-  # Exodus-begin: open the virology guide from the machine's context menu.
+  # SS220-begin: open the virology guide from the machine's context menu.
   - type: GuideHelp
     guides:
     - Virology
     - Medical
-  # Exodus-end
-  # SS220 / Exodus-begin
+  # SS220-end
+  # SS220-begin
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/diagnoser.rsi
+    sprite: _SS220/Structures/Machines/diagnoser.rsi
     snapCardinals: true
     layers:
     # always-visible machine body; everything below is an independent overlay on top of it
@@ -50,10 +50,10 @@
           "Empty": { visible: true, state: vial_installed_empty }
           "Mutagen": { visible: true, state: vial_installed_mutagen }
   - type: VirusDiagnoserBufferVisuals
-  # SS220 / Exodus-end
+  # SS220-end
   - type: Machine
     board: DiagnoserMachineCircuitboard
-  # SS220 / Exodus-begin
+  # SS220-begin
   - type: VirusDiagnoser
   - type: ItemSlots
     slots:
@@ -77,7 +77,7 @@
     interfaces:
       enum.VirusDiagnoserUiKey.Key:
         type: VirusDiagnoserBoundUserInterface
-  # SS220 / Exodus-end
+  # SS220-end
 
 - type: entity
   name: disease diagnoser report

@@ -11,7 +11,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles;
 [GenerateTypedNameReferences]
 public sealed partial class GhostRoleEntryButtons : BoxContainer
 {
-    [Dependency] private IConfigurationManager _cfg = default!; // Exodus ghost-role-follow-toggle
+    [Dependency] private IConfigurationManager _cfg = default!; // SS220 ghost-role-follow-toggle
     [Dependency] private IGameTiming _timing = default!;
     private readonly GhostRoleKind _ghostRoleKind;
     private readonly uint _playerCount;
@@ -30,10 +30,10 @@ public sealed partial class GhostRoleEntryButtons : BoxContainer
         }
 
         UpdateRequestButton();
-        UpdateFollowButton(ghostRoleInfo); // Exodus ghost-role-follow-toggle
+        UpdateFollowButton(ghostRoleInfo); // SS220 ghost-role-follow-toggle
     }
 
-    // Exodus-begin ghost-role-follow-toggle
+    // SS220-begin ghost-role-follow-toggle
     private void UpdateFollowButton(GhostRoleInfo ghostRoleInfo)
     {
         var canFollow = _cfg.GetCVar(CCVars.GhostRoleFollowEnabled) && ghostRoleInfo.AllowFollow;
@@ -44,7 +44,7 @@ public sealed partial class GhostRoleEntryButtons : BoxContainer
         FollowButton.Visible = false;
         RequestButton.RemoveStyleClass("OpenRight");
     }
-    // Exodus-end
+    // SS220-end
 
     private void UpdateRequestButton()
     {

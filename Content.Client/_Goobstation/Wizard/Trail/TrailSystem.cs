@@ -13,13 +13,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Goobstation.Wizard.Trail;
 
-public sealed partial class TrailSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class TrailSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private IOverlayManager _overlay = default!; // Exodus: generated dependency injection.
-    [Dependency] private IEyeManager _eye = default!; // Exodus: generated dependency injection.
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
-    [Dependency] private IPrototypeManager _protoMan = default!; // Exodus: generated dependency injection.
-    [Dependency] private TransformSystem _transform = default!; // Exodus: generated dependency injection.
+    [Dependency] private IOverlayManager _overlay = default!; // SS220: generated dependency injection.
+    [Dependency] private IEyeManager _eye = default!; // SS220: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
+    [Dependency] private IPrototypeManager _protoMan = default!; // SS220: generated dependency injection.
+    [Dependency] private TransformSystem _transform = default!; // SS220: generated dependency injection.
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;

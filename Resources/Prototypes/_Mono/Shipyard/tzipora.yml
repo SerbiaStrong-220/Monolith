@@ -14,7 +14,7 @@
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/tzipora.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null
@@ -43,4 +43,4 @@
             Contractor: [ 0, 0 ]
             MdMedic: [ 0, 0 ]
             # Pilot: [ 0, 0 ]
-            Mercenary: [ 0, 0 ] # Exodus keep Mercenary vessel role
+            Mercenary: [ 0, 0 ] # SS220 keep Mercenary vessel role

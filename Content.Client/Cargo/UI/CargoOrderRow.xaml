@@ -1,4 +1,4 @@
-﻿<!-- Exodus: order details and actions occupy separate rows within the queue column. -->
+﻿<!-- SS220: order details and actions occupy separate rows within the queue column. -->
 <PanelContainer xmlns="https://spacestation14.io"
                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 HorizontalExpand="True">

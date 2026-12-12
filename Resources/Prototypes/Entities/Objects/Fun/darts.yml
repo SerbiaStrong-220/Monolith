@@ -4,10 +4,10 @@
   parent: BaseItem
   id: Dart
   components:
-  # Exodus-begin: retain the value of the metal rod recovered on destruction.
+  # SS220-begin: retain the value of the metal rod recovered on destruction.
   - type: StaticPrice
     price: 5
-  # Exodus-end
+  # SS220-end
   - type: EmbeddableProjectile
     minimumSpeed: 3
     removalTime: 0.5

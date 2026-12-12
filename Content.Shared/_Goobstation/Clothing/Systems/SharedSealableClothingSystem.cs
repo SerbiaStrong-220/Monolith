@@ -35,7 +35,7 @@ public abstract partial class SharedSealableClothingSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedPowerCellSystem _powerCellSystem = default!;
     [Dependency] private ToggleableClothingSystem _toggleableSystem = default!;
-    [Dependency] private ItemToggleSystem _item = default!; // Exodus
+    [Dependency] private ItemToggleSystem _item = default!; // SS220
 
     public override void Initialize()
     {
@@ -65,7 +65,7 @@ public abstract partial class SharedSealableClothingSystem : EntitySystem
     /// <param name="args"></param>
     private void OnPartSealingComplete(Entity<SealableClothingComponent> part, ref ClothingPartSealCompleteEvent args)
     {
-        _item.TrySetActive(part.Owner, args.IsSealed); // Exodus
+        _item.TrySetActive(part.Owner, args.IsSealed); // SS220
     }
 
     /// <summary>
@@ -73,7 +73,7 @@ public abstract partial class SharedSealableClothingSystem : EntitySystem
     /// </summary>
     private void OnControlSealingComplete(Entity<SealableClothingControlComponent> control, ref ClothingControlSealCompleteEvent args)
     {
-        _item.TrySetActive(control.Owner, args.IsSealed); // Exodus
+        _item.TrySetActive(control.Owner, args.IsSealed); // SS220
     }
 
     /// <summary>

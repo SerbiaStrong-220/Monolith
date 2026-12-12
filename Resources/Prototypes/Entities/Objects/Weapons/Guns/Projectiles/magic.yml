@@ -110,7 +110,7 @@
         Brute: 0
   - type: Sprite
     noRot: true
-    sprite: _Exodus/Structures/Storage/closet.rsi # Exodus-Resprite
+    sprite: _SS220/Structures/Storage/closet.rsi # SS220-Resprite
     layers:
     - state: cursed
       map: [ "enum.StorageVisualLayers.Base" ]

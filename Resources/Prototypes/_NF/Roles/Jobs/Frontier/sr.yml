@@ -8,7 +8,7 @@
       time: 360000 # 100 hrs
     - !type:RoleTimeRequirement
       role: JobSecurityGuard
-      time: 36000 # 10 hrs Exodus-Rework-Time-Roles-Start
+      time: 36000 # 10 hrs SS220-Rework-Time-Roles-Start
     # # Factions are required here because Overseer needs to actually understand how both factions work.
     # - !type:RoleTimeRequirement
     #   role: JobPirate
@@ -16,7 +16,7 @@
     # - !type:DepartmentTimeRequirement
     #   department: Security
     #   time: 36000 # 10 hours
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
   whitelisted: false
   startingGear: SrGear
   alwaysUseSpawner: true
@@ -25,11 +25,11 @@
   requireAdminNotify: true
   supervisors: job-supervisors-centcom
   weight: 170
-  salary: 17000 # Exodus-Salary
+  salary: 17000 # SS220-Salary
   displayWeight: 60 # Top
   canBeAntag: false
   accessGroups:
-  - AllAccess # Exodus: full station access, shared with the Colossus AI and its remote shells.
+  - AllAccess # SS220: full station access, shared with the Colossus AI and its remote shells.
   access:
   - HeadOfPersonnel #Mono
   special:
@@ -38,11 +38,11 @@
     - type: ChatRank
       rank: cc-overseer
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, MedicalTrackingImplantRuby ] # Exodus medical service coverage; Mono - remove TSFMC implant
+    implants: [ MindShieldImplant, MedicalTrackingImplantRuby ] # SS220 medical service coverage; Mono - remove TSFMC implant
   - !type:AddComponentSpecial
     components:
     - type: CommandStaff
-    - type: NpcFactionMember # Exodus SecColossus faction
+    - type: NpcFactionMember # SS220 SecColossus faction
       factions:
       - SecColossus
   - !type:GiveItemOnHolidaySpecial

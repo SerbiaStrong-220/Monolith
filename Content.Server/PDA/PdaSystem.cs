@@ -1,5 +1,5 @@
 using Content.Server._Mono.AlertLevel;
-using Content.Server._Exodus.War; // Exodus: directional faction war status.
+using Content.Server._SS220.War; // SS220: directional faction war status.
 using Content.Server.Access.Systems;
 using Content.Server.AlertLevel;
 using Content.Server.CartridgeLoader;
@@ -46,8 +46,8 @@ namespace Content.Server.PDA
         [Dependency] private IdCardSystem _idCard = default!;
         [Dependency] private SectorServiceSystem _sectorService = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private IConfigurationManager _config = default!; // DeltaV // Exodus: generated dependency injection.
-        [Dependency] private FactionWarSystem _factionWar = default!; // Exodus: directional faction war status.
+        [Dependency] private IConfigurationManager _config = default!; // DeltaV // SS220: generated dependency injection.
+        [Dependency] private FactionWarSystem _factionWar = default!; // SS220: directional faction war status.
 
         private static DateTime ServerDate; // DeltaV - PDA
 
@@ -380,7 +380,7 @@ namespace Content.Server.PDA
         // Mono
         private void UpdateWarLevel(EntityUid uid, PdaComponent pda)
         {
-            // Exodus-begin: show every active pair while retaining the legacy aggregate COLD/HOT heading.
+            // SS220-begin: show every active pair while retaining the legacy aggregate COLD/HOT heading.
             if (!_factionWar.TryGetState(out var state))
             {
                 pda.WarLevel = null;
@@ -405,7 +405,7 @@ namespace Content.Server.PDA
             pda.WarLevel = entries.Count == 0
                 ? heading
                 : $"{heading}\n{string.Join("\n", entries)}";
-            // Exodus-end
+            // SS220-end
         }
 
         private string? GetDeviceNetAddress(EntityUid uid)

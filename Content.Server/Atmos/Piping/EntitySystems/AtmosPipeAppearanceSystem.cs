@@ -37,7 +37,7 @@ public sealed partial class AtmosPipeAppearanceSystem : SharedAtmosPipeAppearanc
 
         var numberOfPipeLayers = GetNumberOfPipeLayers(uid, out var atmosPipeLayers);
 
-        // Exodus-begin: connect visuals to pipe ports, including offsets on large machines.
+        // SS220-begin: connect visuals to pipe ports, including offsets on large machines.
         var connectedDirections = new PipeDirection[numberOfPipeLayers];
         Array.Fill(connectedDirections, PipeDirection.None);
 
@@ -65,7 +65,7 @@ public sealed partial class AtmosPipeAppearanceSystem : SharedAtmosPipeAppearanc
                 };
             }
         }
-        // Exodus-end
+        // SS220-end
 
         // Convert the pipe direction array into a single int for serialization
         var netConnectedDirections = 0;

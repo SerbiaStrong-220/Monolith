@@ -32,7 +32,7 @@
   id: Remnants
   name: chat-radio-remnants
   keycode: 'з' # Ru-Localization
-  color: "#ff3db1" # Exodus-asakim-color
+  color: "#ff3db1" # SS220-asakim-color
   longRange: true
 
 - type: radioChannel

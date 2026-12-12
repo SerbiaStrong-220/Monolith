@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/01/2025 19:33:30
-  entityCount: 914 # Exodus: weapon hardpoints
+  entityCount: 914 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -6365,7 +6365,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 12.5,11.5
       parent: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticLight
   entities:
   - uid: 907
@@ -6426,5 +6426,5 @@ entities:
       rot: 3.141592653589793 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

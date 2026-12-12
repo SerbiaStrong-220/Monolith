@@ -37,7 +37,7 @@
   - type: IntrinsicRadioReceiver
   - type: ActiveRadio
     channels:
-    - Traffic # Exodus
+    - Traffic # SS220
   - type: HealthExaminable
     examinableTypes:
     - Blunt
@@ -505,5 +505,5 @@
     - Bot
   - type: ActiveRadio
     channels:
-    - Traffic # Exodus
+    - Traffic # SS220
     - Supply

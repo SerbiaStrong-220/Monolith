@@ -12,7 +12,7 @@ uniform highp float rotationAngle;
 uniform highp vec2 viewportMin;
 uniform highp vec2 viewportSize;
 uniform highp vec2 parallaxCenter;
-uniform highp float visibility; // Exodus
+uniform highp float visibility; // SS220
 
 uniform highp float parallaxFactor;
 uniform highp float solarRadiusFactor;
@@ -124,7 +124,7 @@ void fragment() {
         composite = compositeOver(composite, renderStarRingPass(offset, coreRadius, ringLight, true));
     }
 
-    composite.a *= visibility; // Exodus
+    composite.a *= visibility; // SS220
 
     if (composite.a <= 0.001) {
         discard;

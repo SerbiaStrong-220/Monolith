@@ -10,16 +10,16 @@
   id: UnknownShuttleAsakimSmall
   components:
   - type: StationEvent
-    startAnnouncement: station-event-asakim-shuttle-detected # Exodus: retain main-build event announcement.
+    startAnnouncement: station-event-asakim-shuttle-detected # SS220: retain main-build event announcement.
     startAudio:
       path: /Audio/Misc/notice1.ogg
     weight: 2
     maxOccurrences: 4
   - type: GameRule
-    minPlayers: 20 # Exodus-Tweak
+    minPlayers: 20 # SS220-Tweak
   - type: LoadMapRule
     gridPath: /Maps/_Mono/ShuttleEvent/asakim_small.yml
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -30,16 +30,16 @@
   id: UnknownShuttleAsakimMedium
   components:
   - type: StationEvent
-    startAnnouncement: station-event-asakim-shuttle-detected # Exodus: retain main-build event announcement.
+    startAnnouncement: station-event-asakim-shuttle-detected # SS220: retain main-build event announcement.
     startAudio:
       path: /Audio/Misc/notice1.ogg
     weight: 2
     maxOccurrences: 3
   - type: GameRule
-    minPlayers: 40 # Exodus-Tweak
+    minPlayers: 40 # SS220-Tweak
   - type: LoadMapRule
     gridPath: /Maps/_Mono/ShuttleEvent/asakim_medium.yml
-  - type: GameRuleRequirements # Exodus
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant

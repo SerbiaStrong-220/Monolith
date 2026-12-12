@@ -5,8 +5,8 @@
   id: BaseMobDiona
   abstract: true
   components:
-  - type: Genome # Exodus: anatomy and plant organs remain independent.
-    initialMutations: [GeneticWoodenArmor] # Exodus: combustion remains innate.
+  - type: Genome # SS220: anatomy and plant organs remain independent.
+    initialMutations: [GeneticWoodenArmor] # SS220: combustion remains innate.
   - type: HumanoidAppearance
     species: Diona
   - type: Hunger
@@ -34,7 +34,7 @@
       RightFoot: 0.05
   - type: Damageable
     damageContainer: Biological
-    damageModifierSet: GeneticDionaBaseline # Exodus: armor is genetic; combustion remains innate.
+    damageModifierSet: GeneticDionaBaseline # SS220: armor is genetic; combustion remains innate.
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:
@@ -119,11 +119,11 @@
   - type: BodyEmotes
     soundsId: DionaBodyEmotes
   - type: IgnoreKudzu
-  # Exodus-begin: restore innate ignition from heat damage.
+  # SS220-begin: restore innate ignition from heat damage.
   - type: IgniteOnHeatDamage
     fireStacks: 1
     threshold: 12
-  # Exodus-end
+  # SS220-end
   - type: GibAction
     actionPrototype: DionaGibAction
     allowedStates:

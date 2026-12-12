@@ -3,17 +3,17 @@
   star: StarKyphrus
   planets:
     - planet: PlanetFervidus
-      distance: 9300 # Exodus orbit scale x1.5
+      distance: 9300 # SS220 orbit scale x1.5
       angle: 0.35
     - planet: PlanetMerak
-      distance: 14100 # Exodus orbit scale x1.5
+      distance: 14100 # SS220 orbit scale x1.5
       angle: 1.15
     - planet: PlanetAsclepiu
-      distance: 19200 # Exodus orbit scale x1.5
+      distance: 19200 # SS220 orbit scale x1.5
       angle: 2.4
     - planet: PlanetAerumna
-      distance: 26250 # Exodus orbit scale x1.5
+      distance: 26250 # SS220 orbit scale x1.5
       angle: 3.55
     - planet: PlanetThrascias
-      distance: 41250 # Exodus orbit scale x1.5
+      distance: 41250 # SS220 orbit scale x1.5
       angle: 4.6

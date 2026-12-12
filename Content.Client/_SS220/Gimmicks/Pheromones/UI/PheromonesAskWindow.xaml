@@ -1,0 +1,12 @@
+<!--
+(c) SS220 Team - MPL-2.0 or AGPL-3.0-or-later
+Authors: Lokilife
+-->
+<DefaultWindow xmlns="https://spacestation14.io"
+            Title="{Loc 'pheromones-ask-menu-title'}">
+    <BoxContainer Orientation="Vertical" SeparationOverride="4" MinWidth="150" >
+        <Label Text="{Loc 'pheromones-ask-menu-heading-label'}" />
+        <LineEdit Name="PheromonesTextLineEdit" />
+        <Button Name="ConfirmButton" Text="{Loc 'pheromones-ask-menu-confirm-button'}" />
+    </BoxContainer>
+</DefaultWindow>

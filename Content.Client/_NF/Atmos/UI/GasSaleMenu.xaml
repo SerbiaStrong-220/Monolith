@@ -1,8 +1,8 @@
-﻿<!-- Exodus: sector market terminal language (gas sale / Edison) -->
+﻿<!-- SS220: sector market terminal language (gas sale / Edison) -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
-                      xmlns:market="clr-namespace:Content.Client._Exodus.Economy.UI"
+                      xmlns:market="clr-namespace:Content.Client._SS220.Economy.UI"
                       SetSize="440 500"
                       MinSize="380 420"
                       Title="{Loc 'gas-sale-console-menu-title'}">

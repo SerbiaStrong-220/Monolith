@@ -10,7 +10,7 @@
   - MobHumanoidHostileBaseShade # Mono: MobHumanoidHostileBase -> MobHumanoidHostileBaseShade
   id: MobSyndicateNavalBase
   components:
-  # Exodus-Exp-Balance-start
+  # SS220-Exp-Balance-start
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -20,7 +20,7 @@
     speedModifierThresholds:
       110: 0.7
       130: 0.5
-  # Exodus-Exp-Balance-end
+  # SS220-Exp-Balance-end
   - type: Body
     prototype: HumanSyntheticOrgans # New set of synthetic organs grants faster removal of toxins from bloodstream
     requiredLegs: 2
@@ -531,13 +531,13 @@
   name: wayward commander # Mega Fauna for Dungeons
   parent:
   - MobSyndicateNavalBase
-  - MobLaserReflect # Exodus-Exp-Balance
+  - MobLaserReflect # SS220-Exp-Balance
   - NFMobBossRestrictions
   id: MobSyndicateNavalCommanderA
   description: Long gone from home, hollowed out from emissions. Your target.
   categories: [ HideSpawnMenu ]
   components:
-    # Exodus-Exp-Balance-start
+    # SS220-Exp-Balance-start
     - type: MobThresholds
       thresholds:
         0: Alive
@@ -547,7 +547,7 @@
       speedModifierThresholds:
         210: 0.7
         250: 0.5
-    # Exodus-Exp-Balance-end
+    # SS220-Exp-Balance-end
     - type: Loadout
       prototypes:
         - SyndicateNavalCommanderGearA

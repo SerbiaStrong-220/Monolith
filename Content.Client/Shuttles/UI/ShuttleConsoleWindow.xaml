@@ -31,19 +31,19 @@
                     HorizontalExpand="True"
                     VerticalExpand="True"
                     Text="{Loc shuttle-console-Nav}"
-                    StyleClasses="ButtonSquare"/> <!--Exodus Locale-->
+                    StyleClasses="ButtonSquare"/> <!--SS220 Locale-->
             <Button Name="MapModeButton"
                     ToggleMode="True"
                     HorizontalExpand="True"
                     VerticalExpand="True"
                     Text="{Loc shuttle-console-Map}"
-                    StyleClasses="ButtonSquare"/> <!--Exodus Locale-->
+                    StyleClasses="ButtonSquare"/> <!--SS220 Locale-->
             <Button Name="DockModeButton"
                     ToggleMode="True"
                     HorizontalExpand="True"
                     VerticalExpand="True"
                     Text="{Loc shuttle-console-Dock}"
-                    StyleClasses="ButtonSquare"/> <!--Exodus Locale-->
+                    StyleClasses="ButtonSquare"/> <!--SS220 Locale-->
         </BoxContainer>
         </PanelContainer>
         <!-- Contents box -->

@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Weapons.Hardpoints; // Exodus hardpoint cooldown protection
+using Content.Shared._SS220.Weapons.Hardpoints; // SS220 hardpoint cooldown protection
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -240,10 +240,10 @@ public abstract partial class SharedGunSystem
             gunComp is { FireRateModified: > 0f } &&
             !Paused(uid))
         {
-            // Exodus-begin: cycling a ship gun must respect mount penalties and cannot skip burst recovery.
+            // SS220-begin: cycling a ship gun must respect mount penalties and cannot skip burst recovery.
             var cycleDelay = TimeSpan.FromSeconds(1 / gunComp.FireRateModified);
             var nextFire = Timing.CurTime + cycleDelay;
-            if (HasComp<ExodusHardpointWeaponComponent>(uid))
+            if (HasComp<SS220HardpointWeaponComponent>(uid))
             {
                 var multiplier = new QueryFireRateMultiplierEvent(1f);
                 RaiseLocalEvent(uid, ref multiplier);
@@ -253,7 +253,7 @@ public abstract partial class SharedGunSystem
             }
 
             gunComp.NextFire = nextFire;
-            // Exodus-end
+            // SS220-end
             DirtyField(uid, gunComp, nameof(GunComponent.NextFire));
         }
 

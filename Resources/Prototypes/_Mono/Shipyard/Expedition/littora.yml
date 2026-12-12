@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Литтора # Ru-Localization
   description: Экспедиционный шаттл среднего-крупного размера с утилизаторским оборудованием. # Ru-Localization
-  price: 90123 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999946058 # Exodus: expected-price allowance for randomized contents.
+  price: 90123 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999946058 # SS220: expected-price allowance for randomized contents.
   category: Large
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/Expedition/littora.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null

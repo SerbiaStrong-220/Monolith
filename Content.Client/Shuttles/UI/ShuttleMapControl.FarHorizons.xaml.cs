@@ -15,7 +15,7 @@ public sealed partial class ShuttleMapControl
             starSystem.StarSystem == null)
             return;
         
-        // Exodus: omit the stellar disc on navigation displays so it does not cover central stations.
+        // SS220: omit the stellar disc on navigation displays so it does not cover central stations.
 
         foreach (var planet in starSystem.StarSystem.Planets)
         {

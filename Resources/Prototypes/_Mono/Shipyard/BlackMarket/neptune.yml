@@ -5,13 +5,13 @@
   parent: BaseVesselAntag
   name: Нептун # Ru-Localization
   description: Оснащён тяжёлой лобовой бронёй, шестью тяжёлыми 90-мм орудиями Клык и двумя АСМ-220 Трезубец. Хорош для борьбы с крупными целями в лобовых столкновениях, но неспособен эффективно сражаться с юркими и мелкими целями. # Ru-Localization
-  price: 198717 # Exodus: expected ship and contents value; no additional markup.
+  price: 198717 # SS220: expected ship and contents value; no additional markup.
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket
   access: Pirate
-  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/neptune.yml # Exodus: upstream remap, existing vessel settings retained.
-  addComponents: # Exodus faction-owned shuttle target filtering
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/neptune.yml # SS220: upstream remap, existing vessel settings retained.
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF
@@ -26,7 +26,7 @@
 - type: gameMap
   id: Neptune
   mapName: 'Нептун' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/PDV/neptune.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/neptune.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Neptune:

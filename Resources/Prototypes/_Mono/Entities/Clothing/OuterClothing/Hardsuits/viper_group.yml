@@ -210,10 +210,10 @@
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: ExtendDescription
     descriptionList:
-    - description: viper-hardsuit-shield-toggle # Exodus Viper localization
+    - description: viper-hardsuit-shield-toggle # SS220 Viper localization
       color: "#4f94ad"
       requireDetailRange: true
-    - description: viper-hardsuit-shield-description # Exodus Viper localization
+    - description: viper-hardsuit-shield-description # SS220 Viper localization
       color: "#94768c"
       requireDetailRange: true
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits

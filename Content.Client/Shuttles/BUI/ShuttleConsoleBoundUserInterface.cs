@@ -1,5 +1,5 @@
 using Content.Client.Shuttles.UI;
-using Content.Shared.Exodus.ShipShields; // Exodus - shield health
+using Content.Shared._SS220.ShipShields; // SS220 - shield health
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Events;
 using JetBrains.Annotations;
@@ -17,8 +17,8 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
 {
     [ViewVariables]
     private ShuttleConsoleWindow? _window;
-    private ShipShieldState? _shieldState; // Exodus - shield health
-    private bool _hasShieldState; // Exodus - shield health
+    private ShipShieldState? _shieldState; // SS220 - shield health
+    private bool _hasShieldState; // SS220 - shield health
 
     public ShuttleConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -30,7 +30,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window = this.CreateWindow<ShuttleConsoleWindow>();
 
         if (_hasShieldState)
-            _window.UpdateShieldState(_shieldState); // Exodus - shield health
+            _window.UpdateShieldState(_shieldState); // SS220 - shield health
 
         _window.RequestFTL += OnFTLRequest;
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
@@ -117,7 +117,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window?.UpdateState(Owner, cState);
     }
 
-    // Exodus-begin shield health
+    // SS220-begin shield health
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
         if (message is not ShuttleShieldStateMessage shieldMessage)
@@ -127,5 +127,5 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _hasShieldState = true;
         _window?.UpdateShieldState(_shieldState);
     }
-    // Exodus-end
+    // SS220-end
 }

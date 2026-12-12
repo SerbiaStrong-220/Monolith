@@ -16,7 +16,7 @@ public sealed partial class TriggerOnMobstateChangeComponent : Component
     public List<MobState> MobState = new();
 
     /// <summary>
-    /// Exodus: optional previous state filter.
+    /// SS220: optional previous state filter.
     /// </summary>
     [ViewVariables]
     [DataField("oldMobState")]

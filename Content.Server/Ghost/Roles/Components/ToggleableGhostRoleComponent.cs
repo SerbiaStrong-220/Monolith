@@ -9,13 +9,13 @@ namespace Content.Server.Ghost.Roles.Components;
 [RegisterComponent, Access(typeof(ToggleableGhostRoleSystem))]
 public sealed partial class ToggleableGhostRoleComponent : Component
 {
-    // Exodus-begin PDA sentience ghost role
+    // SS220-begin PDA sentience ghost role
     /// <summary>
     /// Whether interacting with the entity can start searching for a ghost.
     /// </summary>
     [DataField]
     public bool CanActivate = true;
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// The text shown on the entity's Examine when it is controlled by a player

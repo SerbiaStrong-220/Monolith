@@ -31,7 +31,7 @@
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
-    price: 1199 # Exodus-gun-cost-tweak
+    price: 1199 # SS220-gun-cost-tweak
     vendPrice: 42300
 
 - type: entity
@@ -72,7 +72,7 @@
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
-    price: 1199 # Exodus-gun-cost-tweak
+    price: 1199 # SS220-gun-cost-tweak
     vendPrice: 42300
   - type: LaserPointer
     targetedColor: "#FF0000"
@@ -161,7 +161,7 @@
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
-    price: 1199 # Exodus-gun-cost-tweak
+    price: 1199 # SS220-gun-cost-tweak
     vendPrice: 42300
 
 - type: entity

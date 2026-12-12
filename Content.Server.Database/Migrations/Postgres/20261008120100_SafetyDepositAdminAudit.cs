@@ -1,4 +1,4 @@
-// Exodus safety deposit administration
+// SS220 safety deposit administration
 using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 

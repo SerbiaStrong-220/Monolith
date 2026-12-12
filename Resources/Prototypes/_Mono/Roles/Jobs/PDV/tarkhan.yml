@@ -4,17 +4,17 @@
   description: job-description-pdv-tarkhan
   playTimeTracker: JobPDVTarkhan
   requirements:
-  # Exodus-begin: faction veteran requirements use existing job playtime.
+  # SS220-begin: faction veteran requirements use existing job playtime.
   - !type:DepartmentTimeRequirement
-    department: ExodusPDVPlaytime
+    department: SS220PDVPlaytime
     time: 360000 # 100 hours in PDV roles
   - !type:OverallPlaytimeRequirement
     time: 720000 # 200 hours overall, including faction playtime
-  # Exodus-end
-  startingGear: ExodusPDVTarkhanLobbyGear # Exodus: lobby equipment uses loadouts; reinforcement gear stays separate.
+  # SS220-end
+  startingGear: SS220PDVTarkhanLobbyGear # SS220: lobby equipment uses loadouts; reinforcement gear stays separate.
   icon: JobIconPDVTarkhan
-  supervisors: job-supervisors-exodus-tarkhan # Exodus dynasty hierarchy
-  alwaysUseSpawner: true # Exodus use the base's dedicated marker for late joins too.
+  supervisors: job-supervisors-ss220-tarkhan # SS220 dynasty hierarchy
+  alwaysUseSpawner: true # SS220 use the base's dedicated marker for late joins too.
   weight: 45
   displayWeight: 45
   assignedCompany: PDV
@@ -34,7 +34,7 @@
       factions:
       - PirateNF
     - type: ChatRank
-      rank: exodus-tarkhan-rank # Exodus localized base role; reinforcement ranks are unchanged.
+      rank: ss220-tarkhan-rank # SS220 localized base role; reinforcement ranks are unchanged.
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]
   - !type:AddLanguageSpecial

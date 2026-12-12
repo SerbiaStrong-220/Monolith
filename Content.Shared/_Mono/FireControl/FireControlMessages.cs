@@ -1,7 +1,7 @@
 using Robust.Shared.Serialization;
 using Robust.Shared.Map;
 using Content.Shared.Shuttles.BUIStates;
-using Content.Shared.Exodus.ShipShields; // Exodus
+using Content.Shared._SS220.ShipShields; // SS220
 
 namespace Content.Shared._Mono.FireControl;
 
@@ -16,14 +16,14 @@ public sealed class FireControlConsoleBoundInterfaceState : BoundUserInterfaceSt
     public bool Connected;
     public FireControllableEntry[] FireControllables;
     public NavInterfaceState NavState;
-    public ShipShieldState? ShieldState; // Exodus
+    public ShipShieldState? ShieldState; // SS220
 
-    public FireControlConsoleBoundInterfaceState(bool connected, FireControllableEntry[] fireControllables, NavInterfaceState navState, ShipShieldState? shieldState) // Exodus | add shield state
+    public FireControlConsoleBoundInterfaceState(bool connected, FireControllableEntry[] fireControllables, NavInterfaceState navState, ShipShieldState? shieldState) // SS220 | add shield state
     {
         Connected = connected;
         FireControllables = fireControllables;
         NavState = navState;
-        ShieldState = shieldState; // Exodus
+        ShieldState = shieldState; // SS220
     }
 }
 
@@ -102,13 +102,13 @@ public struct FireControllableEntry
     /// </summary>
     public bool HasManualReload;
 
-    // Exodus-Start
+    // SS220-Start
     /// <summary>
     /// Server time at which this weapon's gun can next fire.
     /// Fallback for the console UI reload bar when the gun is outside the client's PVS.
     /// </summary>
     public TimeSpan NextFire;
-    // Exodus-End
+    // SS220-End
 
     /// <summary>
     /// Whether this weapon ignores line-of-sight restrictions.

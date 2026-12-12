@@ -8,9 +8,9 @@
   equipment:
     belt: ClothingBeltWebbingsBigBlack
 
-# Exodus - begin
+# SS220 - begin
 - type: loadout
   id: PDVCombatWebbingMedical
   equipment:
     belt: ClothingBeltMilitaryWebbingMed
-# Exodus - end
+# SS220 - end

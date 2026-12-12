@@ -3,14 +3,14 @@
   parent: BaseVessel
   name: Парусник # Ru-Localization
   description: Личный транспорт и мобильный офис Коменданта. # Ru-Localization
-  price: 25940 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999909341 # Exodus: expected-price allowance for randomized contents.
+  price: 25940 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999909341 # SS220: expected-price allowance for randomized contents.
   category: Small
   group: Sr
   access: HeadOfPersonnel
   shuttlePath: /SharedMaps/_Mono/Shuttles/solarsail.yml
   addComponents:
-  - type: NpcFactionMember # Exodus SecColossus faction
+  - type: NpcFactionMember # SS220 SecColossus faction
     factions:
     - SecColossus
   guidebookPage: Null

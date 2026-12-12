@@ -1,4 +1,4 @@
-# Exodus: short Russian prefixes for radio chat ranks.
+# SS220: short Russian prefixes for radio chat ranks.
 
 ### TSFMC/TSFN fixed ranks
 

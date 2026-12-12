@@ -1,8 +1,8 @@
 using Content.Server.Body.Systems;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Prototypes; // Exodus - configurable automatic gasp threshold.
-using Content.Shared.FixedPoint; // Exodus - configurable automatic gasp threshold.
+using Content.Shared.Damage.Prototypes; // SS220 - configurable automatic gasp threshold.
+using Content.Shared.FixedPoint; // SS220 - configurable automatic gasp threshold.
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -56,7 +56,7 @@ namespace Content.Server.Body.Components
         [DataField]
         public TimeSpan GaspEmoteCooldown = TimeSpan.FromSeconds(8);
 
-        // Exodus-begin - gate automatic gasping by accumulated damage, independently of suffocation.
+        // SS220-begin - gate automatic gasping by accumulated damage, independently of suffocation.
         /// <summary>
         ///     Damage type whose accumulated amount is checked before an automatic gasp.
         /// </summary>
@@ -69,7 +69,7 @@ namespace Content.Server.Body.Components
         /// </summary>
         [DataField]
         public FixedPoint2 GaspEmoteDamageThreshold = 10;
-        // Exodus-end
+        // SS220-end
 
         [ViewVariables]
         public TimeSpan LastGaspEmoteTime;

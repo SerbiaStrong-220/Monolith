@@ -20,7 +20,7 @@
   - USSPSergeant
   - USSPRifleman
   primary: false
-  editorHidden: true # Exodus disable-ussp-faction
+  editorHidden: true # SS220 disable-ussp-faction
 
 - type: department
   id: MieyoManufacturingConcern
@@ -45,4 +45,4 @@
   - VGLieutenant
   - VGCommander
   primary: false
-  editorHidden: false # Exodus enable-viper-group
+  editorHidden: false # SS220 enable-viper-group

@@ -9,7 +9,7 @@
 
 # Frontier
 - type: entity
-  name: N2524 Pattern Repeater (.45 magnum) # Exodus: preserve main-build terminology; upstream IDs remain .357.
+  name: N2524 Pattern Repeater (.45 magnum) # SS220: preserve main-build terminology; upstream IDs remain .357.
   parent: [ BaseWeaponSniper, BaseGunWieldable ]
   id: WeaponSniperRepeater
   description: A civilian grade lever action firearm, favored by space cowboys across the Frontier for its reliability and stopping power. Uses .45 magnum ammo.

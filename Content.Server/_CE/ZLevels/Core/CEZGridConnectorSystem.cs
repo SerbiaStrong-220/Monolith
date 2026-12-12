@@ -62,7 +62,7 @@ public sealed partial class CEZGridConnectorSystem : EntitySystem
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         SubscribeLocalEvent<CEZGridConnectorComponent, MapInitEvent>(OnConnectorMapInit);
@@ -118,7 +118,7 @@ public sealed partial class CEZGridConnectorSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         if (!_dirty)

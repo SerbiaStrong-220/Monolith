@@ -1,7 +1,7 @@
-using Content.Shared._Exodus.Visuals; // Exodus - generic entity link visuals
-using Content.Shared.Interaction; // Exodus - bluespace RPED
+using Content.Shared._SS220.Visuals; // SS220 - generic entity link visuals
+using Content.Shared.Interaction; // SS220 - bluespace RPED
 using Robust.Shared.Audio;
-using Robust.Shared.Prototypes; // Exodus - generic entity link visuals
+using Robust.Shared.Prototypes; // SS220 - generic entity link visuals
 
 namespace Content.Server._NF.Construction.Components;
 
@@ -14,16 +14,16 @@ public sealed partial class PartExchangerComponent : Component
     [DataField("exchangeDuration")]
     public float ExchangeDuration = 3;
 
-    // Exodus-begin - bluespace RPED
+    // SS220-begin - bluespace RPED
     /// <summary>
     /// Whether distance and obstruction checks are required.
     /// Setting this to false bypasses both checks entirely.
     /// </summary>
-    // Exodus-end
+    // SS220-end
     [DataField("doDistanceCheck")]
     public bool DoDistanceCheck = true;
 
-    // Exodus-begin - bluespace RPED
+    // SS220-begin - bluespace RPED
     /// <summary>
     /// Maximum distance at which the exchanger can be used.
     /// </summary>
@@ -59,7 +59,7 @@ public sealed partial class PartExchangerComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan ExchangeVisualDuration = TimeSpan.FromSeconds(1);
-    // Exodus-end
+    // SS220-end
 
     [DataField("exchangeSound")]
     public SoundSpecifier ExchangeSound = new SoundPathSpecifier("/Audio/Items/rped.ogg");

@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Валькирия # Ru-Localization
   description: Древний перехватчик династии Фаэтона. Его приборы устарели, а корпус проржавел. Тем не менее, Валькирия всё ещё может соперничать с шаттлами своего класса. # Ru-Localization
-  price: 105729 # Exodus: expected ship and contents value; no additional markup.
+  price: 105729 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Shipyard
   access: Mercenary
   shuttlePath: /SharedMaps/_Mono/Shuttles/valkyrie.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

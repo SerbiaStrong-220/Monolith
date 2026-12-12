@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Судья # Ru-Localization
   description: Переоборудованное исследовательское судно, оснащённое экспедиционным и боевым оборудованием. # Ru-Localization
-  price: 78518 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.998913288 # Exodus: expected-price allowance for randomized contents.
+  price: 78518 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.998913288 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/Expedition/judiciary.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: ShipyardJudiciary

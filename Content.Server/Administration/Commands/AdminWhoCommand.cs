@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Administration.Commands;
 
-[AnyCommand] // Exodus
+[AnyCommand] // SS220
 public sealed class AdminWhoCommand : IConsoleCommand
 {
     public string Command => "adminwho";
@@ -44,12 +44,12 @@ public sealed class AdminWhoCommand : IConsoleCommand
             first = false;
 
             sb.Append(admin.Name);
-            // Exodus-begin: шуточные изменения. Для отката заменить блок следующими исходными строками:
+            // SS220-begin: шуточные изменения. Для отката заменить блок следующими исходными строками:
             // if (adminData.Title is { } title)
             //     sb.Append($": [{title}]");
             if (adminMgr.GetAdminTitle(admin) is { } title)
                 sb.Append($": [{title}]");
-            // Exodus-end
+            // SS220-end
 
             if (adminData.Stealth)
                 sb.Append(" (S)");

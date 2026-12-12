@@ -407,8 +407,8 @@
   - ContractorClothingBeltMedicalFilled
   - ContractorClothingBeltMedicalEMT
   - ContractorClothingBeltMedicalEMTFilled
-  - ContractorCombatWebbingMedical # Exodus add Webbing Medical
-  - ContractorClothingBeltMilitaryWebbing # Exodus add Webbing Military
+  - ContractorCombatWebbingMedical # SS220 add Webbing Medical
+  - ContractorClothingBeltMilitaryWebbing # SS220 add Webbing Military
   - ContractorClothingBeltUtility
   - ContractorClothingBeltUtilityFilled
   - ContractorClothingBeltSalvageWebbing
@@ -593,7 +593,7 @@
   - ContractorClothingHeadsetMiningCommon
   - ContractorClothingHeadsetCommandCommon
   - ContractorClothingHeadsetEngineeringCommon
-  # - ContractorClothingHeadsetMedicalCommon # Exodus: only for medics
+  # - ContractorClothingHeadsetMedicalCommon # SS220: only for medics
   - ContractorClothingHeadsetScienceCommon
   - ContractorClothingHeadsetMedicalScienceCommon
   - ContractorClothingHeadsetRoboticsCommon
@@ -702,11 +702,11 @@
   - ContractorClothingNeckMantleBH # Mono
   - ContractorClothingNeckCloakSanabi # Mono
   - ContractorClothingNeckUIOvercoat # Mono
-  # Exodus-Cloack-Add-Start
+  # SS220-Cloack-Add-Start
   - ContractorClothingNeckCloakTravelerBlack
   - ContractorClothingNeckCloakTravelerGold
   - ContractorClothingNeckCloakTravelerRed
-  # Exodus-Cloack-Add-End
+  # SS220-Cloack-Add-End
 
 - type: loadoutGroup
   id: ContractorPDA
@@ -766,7 +766,7 @@
   - ContractorClothingEyesPunkInfoShades # Punkish (Randomized visuals)
   - ContractorClothingEyesEyepatchHudDiag
   - ContractorClothingEyesEyepatchHudMedical
-  - ContractorClothingEyesHudChemMed # Exodus-Better-Med-Hud
+  - ContractorClothingEyesHudChemMed # SS220-Better-Med-Hud
 
 - type: loadoutGroup
   id: ContractorUtility # Right Hand - 1 only
@@ -775,8 +775,8 @@
   loadouts:
   - ContractorAppraisalTool
   - ContractorPickaxe
-  - ContractorWeaponGrapplingGun # Exodus add Grapple Gun
-  - ContractorToolboxMechanicalFilled # Exodus add Mechanical Toolbox
+  - ContractorWeaponGrapplingGun # SS220 add Grapple Gun
+  - ContractorToolboxMechanicalFilled # SS220 add Mechanical Toolbox
   - ContractorHandheldGPSBasic
   - ContractorRadioHandheld
   - ContractorNetworkConfigurator
@@ -806,8 +806,8 @@
   - ContractorPlushieSharkGrey
   - ContractorPlushieSharkBlue
   - ContractorPlushieSharkPink
-  - ContractorMPPlayerBase # Exodus-add
-  - ContractorMPPlayerGold # Exodus-add
+  - ContractorMPPlayerBase # SS220-add
+  - ContractorMPPlayerGold # SS220-add
   - ContractorHarmonicaInstrument
   - ContractorSaxophoneInstrument
   - ContractorAcousticGuitarInstrument
@@ -970,16 +970,16 @@
   maxLimit: 2
   loadouts:
   - ContractorMedicalTrackingImplanter
-  # Exodus-begin medical service tiers
+  # SS220-begin medical service tiers
   - ContractorMedicalTrackingImplanterSilver
   - ContractorMedicalTrackingImplanterGold
   - ContractorMedicalTrackingImplanterPlatinum
-  # Exodus-end
+  # SS220-end
   - ContractorLightImplanter
   - ContractorBikeHornImplanter
   - ContractorSadTromboneImplanter
   - ContractorMimePowersImplanter
-  # Exodus: optional paid implants have no free fallback.
+  # SS220: optional paid implants have no free fallback.
 
 - type: loadoutGroup
   id: ContractorBureaucracy

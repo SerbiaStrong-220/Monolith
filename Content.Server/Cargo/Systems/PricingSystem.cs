@@ -126,7 +126,7 @@ public sealed partial class PricingSystem : EntitySystem
                     continue;
 
                 // TODO check ReagentData for price information?
-                price += quantity.Double() * reagentProto.PricePerUnit; // Exodus: retain fractional reagent precision.
+                price += quantity.Double() * reagentProto.PricePerUnit; // SS220: retain fractional reagent precision.
             }
         }
 
@@ -145,7 +145,7 @@ public sealed partial class PricingSystem : EntitySystem
                     continue;
 
                 // TODO check ReagentData for price information?
-                price += quantity.Double() * reagentProto.PricePerUnit; // Exodus: match live reagent precision.
+                price += quantity.Double() * reagentProto.PricePerUnit; // SS220: match live reagent precision.
             }
         }
 
@@ -187,10 +187,10 @@ public sealed partial class PricingSystem : EntitySystem
     /// </summary>
     public double GetEstimatedPrice(EntityPrototype prototype)
     {
-        return GetEstimatedPrice(prototype, out _); // Exodus: share nominal appraisal with market baskets.
+        return GetEstimatedPrice(prototype, out _); // SS220: share nominal appraisal with market baskets.
     }
 
-    // Exodus: adapters add missing runtime contributions before applying the unpriced-item fallback.
+    // SS220: adapters add missing runtime contributions before applying the unpriced-item fallback.
     public double GetEstimatedPrice(EntityPrototype prototype, out bool handled, bool applyFallback = true, bool includeSolutions = true)
     {
         var ev = new EstimatedPriceCalculationEvent()
@@ -200,13 +200,13 @@ public sealed partial class PricingSystem : EntitySystem
 
         RaiseLocalEvent(ref ev);
 
-        handled = ev.Handled; // Exodus
+        handled = ev.Handled; // SS220
         if (ev.Handled)
             return ev.Price;
 
         var price = ev.Price;
         price += GetMaterialsPrice(prototype);
-        if (includeSolutions) // Exodus: market baskets appraise transferable reagents independently.
+        if (includeSolutions) // SS220: market baskets appraise transferable reagents independently.
             price += GetSolutionsPrice(prototype);
         // Can't use static price with stackprice
         var oldPrice = price;
@@ -219,7 +219,7 @@ public sealed partial class PricingSystem : EntitySystem
 
         // TODO: Proper container support.
 
-        return applyFallback ? ApplyUnpricedFallback(prototype, price) : price; // Exodus
+        return applyFallback ? ApplyUnpricedFallback(prototype, price) : price; // SS220
     }
 
     /// <summary>
@@ -256,17 +256,17 @@ public sealed partial class PricingSystem : EntitySystem
     /// </remarks>
     public double GetPrice(EntityUid uid, bool includeContents = true)
     {
-        return GetPrice(uid, out _, includeContents); // Exodus: share opaque appraisal semantics with market baskets.
+        return GetPrice(uid, out _, includeContents); // SS220: share opaque appraisal semantics with market baskets.
     }
 
-    // Exodus: expose whether a custom appraisal owns the complete container subtree.
+    // SS220: expose whether a custom appraisal owns the complete container subtree.
     public double GetPrice(EntityUid uid, out bool handled, bool includeContents = true, bool includeSolutions = true)
     {
         var ev = new PriceCalculationEvent();
         ev.Price = 0; // Structs doesnt initialize doubles when called by constructor.
         RaiseLocalEvent(uid, ref ev);
 
-        handled = ev.Handled; // Exodus market basket appraisal
+        handled = ev.Handled; // SS220 market basket appraisal
         if (ev.Handled)
             return ev.Price;
 
@@ -274,7 +274,7 @@ public sealed partial class PricingSystem : EntitySystem
         //TODO: Add an OpaqueToAppraisal component or similar for blocking the recursive descent into containers, or preventing material pricing.
         // DO NOT FORGET TO UPDATE ESTIMATED PRICING
         price += GetMaterialsPrice(uid);
-        if (includeSolutions) // Exodus: retain the empty shell's appraisal and fallback.
+        if (includeSolutions) // SS220: retain the empty shell's appraisal and fallback.
             price += GetSolutionsPrice(uid);
 
         // Can't use static price with stackprice
@@ -286,14 +286,14 @@ public sealed partial class PricingSystem : EntitySystem
             price += GetStaticPrice(uid);
         }
 
-        price = ApplyUnpricedFallback(uid, price); // Exodus: appraise the item before adding container contents.
+        price = ApplyUnpricedFallback(uid, price); // SS220: appraise the item before adding container contents.
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
         {
             foreach (var container in containers.Containers.Values)
             {
                 foreach (var ent in container.ContainedEntities)
                 {
-                    price += GetPrice(ent, out _, includeSolutions: includeSolutions); // Exodus
+                    price += GetPrice(ent, out _, includeSolutions: includeSolutions); // SS220
                 }
             }
         }
@@ -311,24 +311,24 @@ public sealed partial class PricingSystem : EntitySystem
     /// <returns>The price with vending machine discount applied if applicable</returns>
     public double GetPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, bool includeContents = true)
     {
-        return GetPriceWithVendingDiscount(uid, currentGrid, out _, includeContents); // Exodus: expose opaque price overrides to recursive cargo appraisal.
+        return GetPriceWithVendingDiscount(uid, currentGrid, out _, includeContents); // SS220: expose opaque price overrides to recursive cargo appraisal.
     }
 
-    // Exodus-begin: handled price events own the complete appraisal, including any contents.
+    // SS220-begin: handled price events own the complete appraisal, including any contents.
     public double GetPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, out bool handled, bool includeContents = true, bool includeSolutions = true)
-    // Exodus-end
+    // SS220-end
     {
         var ev = new PriceCalculationEvent();
         ev.Price = 0;
         RaiseLocalEvent(uid, ref ev);
 
-        handled = ev.Handled; // Exodus: cargo must not appraise overridden contents again.
+        handled = ev.Handled; // SS220: cargo must not appraise overridden contents again.
         if (ev.Handled)
             return ev.Price;
 
         var price = ev.Price;
         price += GetMaterialsPrice(uid);
-        if (includeSolutions) // Exodus: reagents do not inherit their carrier's discount.
+        if (includeSolutions) // SS220: reagents do not inherit their carrier's discount.
             price += GetSolutionsPrice(uid);
 
         // Can't use static price with stackprice
@@ -341,14 +341,14 @@ public sealed partial class PricingSystem : EntitySystem
             price += GetStaticPriceWithVendingDiscount(uid, currentGrid);
         }
 
-        price = ApplyUnpricedFallback(uid, price); // Exodus: appraise the item before adding container contents.
+        price = ApplyUnpricedFallback(uid, price); // SS220: appraise the item before adding container contents.
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
         {
             foreach (var container in containers.Containers.Values)
             {
                 foreach (var ent in container.ContainedEntities)
                 {
-                    price += GetPriceWithVendingDiscount(ent, currentGrid, out _, includeSolutions: includeSolutions); // Exodus
+                    price += GetPriceWithVendingDiscount(ent, currentGrid, out _, includeSolutions: includeSolutions); // SS220
                 }
             }
         }

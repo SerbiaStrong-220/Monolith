@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Server._Exodus.Shuttles.Systems; // Exodus OmnidirectionalThruster
+using Content.Server._SS220.Shuttles.Systems; // SS220 OmnidirectionalThruster
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Damage;
@@ -11,7 +11,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototy
 namespace Content.Server.Shuttles.Components
 {
     [RegisterComponent, NetworkedComponent, AutoGenerateComponentPause]
-    [Access(typeof(ThrusterSystem), typeof(OmnidirectionalThrusterSystem))] // Exodus OmnidirectionalThruster
+    [Access(typeof(ThrusterSystem), typeof(OmnidirectionalThrusterSystem))] // SS220 OmnidirectionalThruster
     public sealed partial class ThrusterComponent : Component
     {
         /// <summary>

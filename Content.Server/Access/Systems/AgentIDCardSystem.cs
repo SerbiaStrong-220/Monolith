@@ -100,7 +100,7 @@ namespace Content.Server.Access.Systems
             if (TryFindJobProtoFromIcon(jobIcon, out var job))
             {
                 _cardSystem.TryChangeJobDepartment(uid, job, idCard);
-                _cardSystem.TryChangeJob(uid, job); // Exodus-Salary: Fix IdCardComponent.JobPrototype property
+                _cardSystem.TryChangeJob(uid, job); // SS220-Salary: Fix IdCardComponent.JobPrototype property
             }
         }
 

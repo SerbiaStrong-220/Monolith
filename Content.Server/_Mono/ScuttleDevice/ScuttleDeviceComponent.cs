@@ -87,7 +87,7 @@ public sealed partial class ScuttleDeviceComponent : Component
     [DataField]
     public bool DoMusic = true;
 
-    // Exodus-begin
+    // SS220-begin
     /// <summary>
     ///     Whether arming requires anchoring and an armed device prevents unanchoring.
     /// </summary>
@@ -106,7 +106,7 @@ public sealed partial class ScuttleDeviceComponent : Component
     /// </summary>
     [DataField]
     public LocId ArmAnnouncementKey = "scuttle-device-announcement-armed";
-    // Exodus-end
+    // SS220-end
 
     [DataField]
     public LocId AnnounceSender = "scuttle-device-announcement-sender";

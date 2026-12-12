@@ -30,7 +30,7 @@ public sealed partial class MiningSystem : EntitySystem
 
     private void OnDestruction(EntityUid uid, OreVeinComponent component, DestructionEventArgs args)
     {
-        Mine(uid, component, args.Cause); // mono // Exodus: add cause
+        Mine(uid, component, args.Cause); // mono // SS220: add cause
     }
 
     /// <summary>
@@ -68,13 +68,13 @@ public sealed partial class MiningSystem : EntitySystem
             ? Transform(gatherer.Value).Coordinates
             : Transform(uid).Coordinates;
 
-        // Exodus-Start: MaxOreYield modifier
+        // SS220-Start: MaxOreYield modifier
         var modifierEv = new MaxOreYieldModifierEvent();
         if (gatherer != null)
             RaiseLocalEvent(gatherer.Value, ref modifierEv);
         var maxOreYield = Math.Max(proto.MinOreYield, (int)Math.Ceiling(modifierEv.Modifier * proto.MaxOreYield));
         var yield = _random.Next(proto.MinOreYield, maxOreYield + 1);
-        // Exodus-End
+        // SS220-End
         _spawnCount.SpawnCount(proto.OreEntity.Value, coords.Offset(_random.NextVector2(0.2f)), yield);
         component.PreventSpawning = true;
     }

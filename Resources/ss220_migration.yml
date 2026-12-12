@@ -1,0 +1,55 @@
+# 20.04.2026 - Remove common channel
+EncryptionKeyCommon: EncryptionKeyTraffic
+
+# 26.04.2026 - Rename old bitcoin prototype
+BitcoinGoidacoin: BitcoinLuxurycoin
+
+# 04.05.2026 - Remove PDV bounty
+ComputerPirateBounty: null
+ComputerPirateBountyRedemption: null
+ComputerTabletopPirateBounty: null
+ComputerTabletopPirateBountyRedemption: null
+
+# 02.08.2026 - Replace the CDM shield flatpack with its machine board
+ShieldGeneratorCdmFlatpack: ShieldGeneratorCdmMachineCircuitboard # SS220 CDM shield migration
+
+# SS220 rebrand: load maps saved with the previous entity prototype IDs.
+AirlockExodusPdvSupplyLocked: AirlockSS220PdvSupplyLocked
+BluespaceExodusPdvSupply: BluespaceSS220PdvSupply
+ClothingBackpackExodusAbaddon: ClothingBackpackSS220Abaddon
+ClothingBeltExodusAbaddon: ClothingBeltSS220Abaddon
+ClothingEyesGlassesExodusAbaddon: ClothingEyesGlassesSS220Abaddon
+ClothingHandsGlovesExodusAbaddon: ClothingHandsGlovesSS220Abaddon
+ClothingHeadHelmetHardsuitExodusAbaddon: ClothingHeadHelmetHardsuitSS220Abaddon
+ClothingOuterHardsuitExodusAbaddon: ClothingOuterHardsuitSS220Abaddon
+ClothingShoesBootsMagExodusAbaddon: ClothingShoesBootsMagSS220Abaddon
+CrateExodusPdvSupply1: CrateSS220PdvSupply1
+CrateExodusPdvSupply2: CrateSS220PdvSupply2
+CrateExodusPdvSupply3: CrateSS220PdvSupply3
+CrateExodusPdvSupply4: CrateSS220PdvSupply4
+CrateExodusPdvSupply5: CrateSS220PdvSupply5
+EnergySwordExodusAbaddon: EnergySwordSS220Abaddon
+ExodusAbaddonIDCard: SS220AbaddonIDCard
+ExodusAbaddonPDA: SS220AbaddonPDA
+ExodusAbaddonRiflePulseSpread: SS220AbaddonRiflePulseSpread
+ExodusBiohazardFoam: SS220BiohazardFoam
+ExodusBiohazardSprayer: SS220BiohazardSprayer
+ExodusBiohazardSprayerAbaddon: SS220BiohazardSprayerAbaddon
+ExodusCargoDeliveryCrate: SS220CargoDeliveryCrate
+ExodusChimeraCore: SS220ChimeraCore
+ExodusDatafarmResearchFaction100: SS220DatafarmResearchFaction100
+ExodusMarketInventory: SS220MarketInventory
+ExodusMarketPriceShock: SS220MarketPriceShock
+ExodusRotRule: SS220RotRule
+ExodusShipVoucherOsa: SS220ShipVoucherOsa
+ExodusSyndicateScheduler: SS220SyndicateScheduler
+ExodusT3ShipsScheduler: SS220T3ShipsScheduler
+ExodusT3ShipsSchedulerSlow: SS220T3ShipsSchedulerSlow
+MobHumanExodusDeathSquad: MobHumanSS220DeathSquad
+PDAExodusGhostRoleTest: PDASS220GhostRoleTest
+RandomHumanoidSpawnerExodusDeathSquad: RandomHumanoidSpawnerSS220DeathSquad
+SpawnExodusPdvSupplyCrate: SpawnSS220PdvSupplyCrate
+WeaponHeavyPulseCannonExodusAbaddon: WeaponHeavyPulseCannonSS220Abaddon
+WeaponLRC21PPLExodusAbaddon: WeaponLRC21PPLSS220Abaddon
+WeaponMurasamaExodusAbaddon: WeaponMurasamaSS220Abaddon
+WeaponPulseAnnihilatorExodusAbaddon: WeaponPulseAnnihilatorSS220Abaddon

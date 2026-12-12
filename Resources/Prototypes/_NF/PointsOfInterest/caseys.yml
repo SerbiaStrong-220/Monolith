@@ -11,24 +11,24 @@
 - type: pointOfInterest
   id: CaseysCasino
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Казино Ксено' # Exodus: renamed casino POI
-  minimumDistance: 10000 # Exodus-nebula-update
-  maximumDistance: 15000 # Exodus-nebula-update
-  gridPath: /Maps/_Exodus/POI/caseyscasino.yml # Exodus
-  # Exodus: anti-chimera towers are reserved for Colossus Central.
+  name: 'Казино Ксено' # SS220: renamed casino POI
+  minimumDistance: 10000 # SS220-nebula-update
+  maximumDistance: 15000 # SS220-nebula-update
+  gridPath: /Maps/_SS220/POI/caseyscasino.yml # SS220
+  # SS220: anti-chimera towers are reserved for Colossus Central.
 
 - type: gameMap
   id: CaseysCasino
-  mapName: 'Казино Ксено' # Exodus: renamed casino POI
-  mapPath: /Maps/_Exodus/POI/caseyscasino.yml # Exodus
+  mapName: 'Казино Ксено' # SS220: renamed casino POI
+  mapPath: /Maps/_SS220/POI/caseyscasino.yml # SS220
   minPlayers: 0
   stations:
     CaseysCasino:
       stationProto: DeadDropFrontierOutpost
-      # Exodus start - Territory for Crazy Casey's
+      # SS220 start - Territory for Crazy Casey's
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Казино Ксено' # Exodus: renamed casino POI
+          mapNameTemplate: 'Казино Ксено' # SS220: renamed casino POI

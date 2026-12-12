@@ -92,7 +92,7 @@ public abstract partial class SharedFultonSystem : EntitySystem
         if (args.Cancelled || args.Target == null || !TryComp<FultonComponent>(args.Used, out var fulton))
             return;
 
-        // Exodus: deployment conditions may change while the do-after is running.
+        // SS220: deployment conditions may change while the do-after is running.
         if (!CanApplyFulton(args.Target.Value, fulton) || HasComp<FultonedComponent>(args.Target.Value))
             return;
 
@@ -178,7 +178,7 @@ public abstract partial class SharedFultonSystem : EntitySystem
 
     protected bool CanApplyFulton(EntityUid targetUid, FultonComponent component)
     {
-        // Exodus: saved target/beacon references may have expired during deployment.
+        // SS220: saved target/beacon references may have expired during deployment.
         if (Deleted(targetUid) || !TryComp<TransformComponent>(targetUid, out var targetTransform) ||
             component.Beacon is not { } beaconUid || Deleted(beaconUid) ||
             !TryComp<FultonBeaconComponent>(beaconUid, out var beacon) ||
@@ -191,7 +191,7 @@ public abstract partial class SharedFultonSystem : EntitySystem
         if (_whitelistSystem.IsWhitelistFailOrNull(component.Whitelist, targetUid))
             return false;
 
-        // Exodus: different maps and invalid coordinates cannot bypass the range limit.
+        // SS220: different maps and invalid coordinates cannot bypass the range limit.
         return targetTransform.Coordinates.TryDistance(EntityManager, TransformSystem, beaconTransform.Coordinates, out var distance)
             && distance <= beacon.MaxRange;
     }

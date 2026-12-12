@@ -19,7 +19,7 @@
         density: 110
         mask:
         - FullTileMask
-        # layer: # Exodus
+        # layer: # SS220
         # - HumanoidBlockLayer
   - type: Anchorable
     delay: 2

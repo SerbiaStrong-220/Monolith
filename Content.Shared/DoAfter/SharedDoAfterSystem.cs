@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using Content.Shared._Exodus.DoAfter; // Exodus do-after-interruption-exemption
+using Content.Shared._SS220.DoAfter; // SS220 do-after-interruption-exemption
 using Content.Shared._Goobstation.DoAfter;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
@@ -100,7 +100,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             tcs.SetResult(doAfter.Cancelled ? DoAfterStatus.Cancelled : DoAfterStatus.Finished);
     }
 
-    // Exodus-begin do-after-movement-slowdown
+    // SS220-begin do-after-movement-slowdown
     private void RaiseDoAfterMovementSlowdownChanged(DoAfter doAfter)
     {
         if (!doAfter.Args.ApplyMovementSlowdown || !Exists(doAfter.Args.User))
@@ -109,7 +109,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         var ev = new DoAfterMovementSlowdownChangedEvent();
         RaiseLocalEvent(doAfter.Args.User, ref ev);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnDoAfterGetState(EntityUid uid, DoAfterComponent comp, ref ComponentGetState args)
     {
@@ -210,7 +210,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             return false;
         }
 
-        // Exodus-begin do-after-interruption-exemption
+        // SS220-begin do-after-interruption-exemption
         if (args.BreakOnMove || args.BreakOnHandChange || args.BreakOnDropItem)
         {
             var interruptionBreak = new GetDoAfterInterruptionBreakEvent(
@@ -222,14 +222,14 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             args.BreakOnMove = interruptionBreak.BreakOnMove;
             args.BreakOnHandChange = interruptionBreak.BreakOnHandChange;
             args.BreakOnDropItem = interruptionBreak.BreakOnDropItem;
-            args.ApplyMovementSlowdown = interruptionBreak.ApplyMovementSlowdown; // Exodus do-after-movement-slowdown
+            args.ApplyMovementSlowdown = interruptionBreak.ApplyMovementSlowdown; // SS220 do-after-movement-slowdown
         }
-        // Exodus-end
+        // SS220-end
 
-        // Exodus-begin - only the initiating interaction can assign an extended range.
+        // SS220-begin - only the initiating interaction can assign an extended range.
         var beforeStart = new BeforeDoAfterStartEvent(args);
         RaiseLocalEvent(args.User, ref beforeStart);
-        // Exodus-end
+        // SS220-end
 
         // Duplicate blocking & cancellation.
         if (!ProcessDuplicates(args, comp))
@@ -299,7 +299,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         comp.DoAfters.Add(doAfter.Index, doAfter);
         EnsureComp<ActiveDoAfterComponent>(args.User);
         Dirty(args.User, comp);
-        RaiseDoAfterMovementSlowdownChanged(doAfter); // Exodus do-after-movement-slowdown
+        RaiseDoAfterMovementSlowdownChanged(doAfter); // SS220 do-after-movement-slowdown
         args.Event.DoAfter = doAfter;
         return true;
     }
@@ -399,7 +399,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // Caller is responsible for dirtying the component.
         doAfter.CancelledTime = GameTiming.CurTime;
         RaiseDoAfterEvents(doAfter, component);
-        RaiseDoAfterMovementSlowdownChanged(doAfter); // Exodus do-after-movement-slowdown
+        RaiseDoAfterMovementSlowdownChanged(doAfter); // SS220 do-after-movement-slowdown
     }
     #endregion
 

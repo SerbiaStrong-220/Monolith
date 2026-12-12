@@ -1,4 +1,4 @@
-using Content.Client._Exodus.StationAi; // Exodus
+using Content.Client._SS220.StationAi; // SS220
 using System.Numerics;
 using Content.Client.Graphics;
 using Content.Shared.Silicons.StationAi;
@@ -59,7 +59,7 @@ public sealed partial class StationAiOverlay : Overlay
         var playerEnt = _player.LocalEntity;
         _entManager.TryGetComponent(playerEnt, out TransformComponent? playerXform);
         var gridUid = playerXform?.GridUid ?? EntityUid.Invalid;
-        // Exodus-begin: organic observers receive only their current view, calculated on the server.
+        // SS220-begin: organic observers receive only their current view, calculated on the server.
         _entManager.TryGetComponent(playerEnt, out CameraViewMaskComponent? organicView);
         if (organicView != null)
         {
@@ -72,19 +72,19 @@ public sealed partial class StationAiOverlay : Overlay
                 gridUid = EntityUid.Invalid;
             }
         }
-        // Exodus-end
+        // SS220-end
         _entManager.TryGetComponent(gridUid, out MapGridComponent? grid);
         _entManager.TryGetComponent(gridUid, out BroadphaseComponent? broadphase);
 
         var invMatrix = args.Viewport.GetWorldToLocalMatrix();
         _accumulator -= (float) _timing.FrameTime.TotalSeconds;
 
-        if (grid != null && broadphase != null || organicView?.Frame != null) // Exodus: map-aligned space views
+        if (grid != null && broadphase != null || organicView?.Frame != null) // SS220: map-aligned space views
         {
             var lookups = _entManager.System<EntityLookupSystem>();
             var xforms = _entManager.System<SharedTransformSystem>();
 
-            // Exodus: private masks are already current; avoid copying their tiles every frame.
+            // SS220: private masks are already current; avoid copying their tiles every frame.
             if (organicView == null && _accumulator <= 0f && grid != null && broadphase != null)
             {
                 _accumulator = MathF.Max(0f, _accumulator + _updateRate);
@@ -100,9 +100,9 @@ public sealed partial class StationAiOverlay : Overlay
             {
                 worldHandle.SetTransform(matty);
 
-                foreach (var tile in organicView?.Tiles ?? _visibleTiles) // Exodus
+                foreach (var tile in organicView?.Tiles ?? _visibleTiles) // SS220
                 {
-                    var aabb = lookups.GetLocalBounds(tile, grid?.TileSize ?? 1); // Exodus: space views
+                    var aabb = lookups.GetLocalBounds(tile, grid?.TileSize ?? 1); // SS220: space views
                     worldHandle.DrawRect(aabb, Color.White);
                 }
             },

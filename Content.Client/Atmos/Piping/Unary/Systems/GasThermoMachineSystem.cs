@@ -4,7 +4,7 @@ using Content.Shared.Atmos.Piping.Unary.Systems;
 
 namespace Content.Client.Atmos.Piping.Unary.Systems;
 
-public sealed partial class GasThermoMachineSystem : SharedGasThermoMachineSystem // Exodus: generated dependency injection.
+public sealed partial class GasThermoMachineSystem : SharedGasThermoMachineSystem // SS220: generated dependency injection.
 {
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 

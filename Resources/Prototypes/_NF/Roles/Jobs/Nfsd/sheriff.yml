@@ -4,7 +4,7 @@
   description: job-description-sheriff
   playTimeTracker: JobHeadOfSecurity
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 144000 # 40 hours - mono
     # - !type:DepartmentTimeRequirement
@@ -19,8 +19,8 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 108000 # 20 hours
-    # Exodus-Rework-Time-Roles-End
-  whitelisted: false # Exodus-Rework-Whitelist-Roles-End
+    # SS220-Rework-Time-Roles-End
+  whitelisted: false # SS220-Rework-Whitelist-Roles-End
   startingGear: SheriffGear
   alwaysUseSpawner: true
   icon: JobIconSheriff
@@ -37,7 +37,7 @@
   - HeadOfSecurity
   - Bailiff
   - Sergeant
-  - Armory # Exodus: restore accepted upstream Colonel armory access.
+  - Armory # SS220: restore accepted upstream Colonel armory access.
   - Frontier #Mono End
   special:
   - !type:AddComponentSpecial
@@ -70,7 +70,7 @@
     - DoorRemoteNfsd
     - BaseSecurityUplinkRadioSheriff
     - PhoneInstrumentHigh
-    - ShipVoucherLadya # Exodus
+    - ShipVoucherLadya # SS220
     - RubberStampTSFColonel #Mono. Look, it had comments on the Bailiff/Captain file.
     - TSFHandheldOverwatchConsole
     - BookTSFSOP

@@ -13,14 +13,14 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Remotes
 {
-    public sealed partial class DoorRemoteSystem : SharedDoorRemoteSystem // Exodus: generated dependency injection.
+    public sealed partial class DoorRemoteSystem : SharedDoorRemoteSystem // SS220: generated dependency injection.
     {
-        [Dependency] private IAdminLogManager _adminLogger = default!; // Exodus: generated dependency injection.
-        [Dependency] private AirlockSystem _airlock = default!; // Exodus: generated dependency injection.
-        [Dependency] private DoorSystem _doorSystem = default!; // Exodus: generated dependency injection.
-        [Dependency] private ExamineSystemShared _examine = default!; // Exodus: generated dependency injection.
-        [Dependency] private SharedElectrocutionSystem _electrify = default!; // Exodus: generated dependency injection.
-        [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
+        [Dependency] private IAdminLogManager _adminLogger = default!; // SS220: generated dependency injection.
+        [Dependency] private AirlockSystem _airlock = default!; // SS220: generated dependency injection.
+        [Dependency] private DoorSystem _doorSystem = default!; // SS220: generated dependency injection.
+        [Dependency] private ExamineSystemShared _examine = default!; // SS220: generated dependency injection.
+        [Dependency] private SharedElectrocutionSystem _electrify = default!; // SS220: generated dependency injection.
+        [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
 
         public override void Initialize()
         {

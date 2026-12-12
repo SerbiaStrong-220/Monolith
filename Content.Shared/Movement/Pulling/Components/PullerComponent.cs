@@ -41,11 +41,11 @@ public sealed partial class PullerComponent : Component
     [DataField]
     public bool NeedsHands = true;
 
-    // Exodus-begin - fraction of native pulling slowdown applied to this puller.
+    // SS220-begin - fraction of native pulling slowdown applied to this puller.
     /// <summary>Zero ignores pulling penalties; one preserves the ordinary pulling speed.</summary>
     [DataField, AutoNetworkedField]
     public float PullingSlowdownModifier = 1f;
-    // Exodus-end
+    // SS220-end
 
     [DataField]
     public ProtoId<AlertPrototype> PullingAlert = "Pulling";

@@ -1,5 +1,5 @@
 using System.IO;
-using System.Threading.Tasks; // Exodus: observed asynchronous persistence operations.
+using System.Threading.Tasks; // SS220: observed asynchronous persistence operations.
 using Content.Server._Mono.MonoCoins;
 using Content.Server.Administration.Logs;
 using Content.Server.Database;
@@ -27,8 +27,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.EntitySerialization.Systems;
-using Robust.Shared.Map; // Exodus: stage persistent entities safely in nullspace.
-using Robust.Shared.Network; // Exodus: retain the authenticated account ID across awaits.
+using Robust.Shared.Map; // SS220: stage persistent entities safely in nullspace.
+using Robust.Shared.Network; // SS220: retain the authenticated account ID across awaits.
 
 namespace Content.Server._WF.SafetyDepositBox;
 
@@ -54,20 +54,20 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     [Dependency] private ISharedPlayerManager _playerManager = default!;
     [Dependency] private SharedContainerSystem _container = default!;
 
-    // Exodus-begin: serialize persistence operations and discard stale per-player UI queries.
+    // SS220-begin: serialize persistence operations and discard stale per-player UI queries.
     private readonly HashSet<Guid> _activePurchaseUsers = [];
     private readonly HashSet<Guid> _activeBoxOperations = [];
     private readonly HashSet<Guid> _allowedBoxMutations = [];
     private readonly Dictionary<EntityUid, int> _uiUpdateVersions = [];
-    // Exodus-end
+    // SS220-end
 
     public override void Initialize()
     {
         base.Initialize();
-        InitializeAdminRecovery(); // Exodus: release obsolete admin locks when the world is reset.
+        InitializeAdminRecovery(); // SS220: release obsolete admin locks when the world is reset.
 
         SubscribeLocalEvent<SafetyDepositConsoleComponent, ComponentInit>(OnConsoleInit);
-        SubscribeLocalEvent<SafetyDepositConsoleComponent, ComponentRemove>(OnConsoleRemove); // Exodus: clean up async UI state.
+        SubscribeLocalEvent<SafetyDepositConsoleComponent, ComponentRemove>(OnConsoleRemove); // SS220: clean up async UI state.
         SubscribeLocalEvent<SafetyDepositConsoleComponent, BoundUIOpenedEvent>(OnUIOpen);
         SubscribeLocalEvent<SafetyDepositConsoleComponent, SafetyDepositPurchaseMessage>(OnPurchase);
         SubscribeLocalEvent<SafetyDepositConsoleComponent, SafetyDepositDepositMessage>(OnDeposit);
@@ -76,16 +76,16 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         SubscribeLocalEvent<SafetyDepositConsoleComponent, EntInsertedIntoContainerMessage>(OnSlotChanged);
         SubscribeLocalEvent<SafetyDepositConsoleComponent, EntRemovedFromContainerMessage>(OnSlotChanged);
 
-        // Exodus-begin: a box being persisted must be an immutable snapshot until its DB operation completes.
+        // SS220-begin: a box being persisted must be an immutable snapshot until its DB operation completes.
         SubscribeLocalEvent<SafetyDepositBoxComponent, StorageInteractAttemptEvent>(OnStorageInteractAttempt);
         SubscribeLocalEvent<SafetyDepositBoxComponent, StorageInteractUsingAttemptEvent>(OnStorageInteractUsingAttempt);
         SubscribeLocalEvent<SafetyDepositBoxComponent, ContainerIsInsertingAttemptEvent>(OnContainerInsertAttempt);
         SubscribeLocalEvent<SafetyDepositBoxComponent, ContainerIsRemovingAttemptEvent>(OnContainerRemoveAttempt);
-        // Exodus-end
-        // Exodus-begin: additional checks
+        // SS220-end
+        // SS220-begin: additional checks
         SubscribeLocalEvent<ItemSlotsComponent, ItemSlotInsertAttemptEvent>(OnItemSlotInsert);
         SubscribeLocalEvent<ItemComponent, ConstructionInteractDoAfterEvent>(OnConstructionInteractDoAfter);
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnConsoleInit(EntityUid uid, SafetyDepositConsoleComponent component, ComponentInit args)
@@ -93,19 +93,19 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         _itemSlots.AddItemSlot(uid, SafetyDepositConsoleComponent.BoxSlotId, component.BoxSlot);
     }
 
-    // Exodus-begin: async UI queries are invalid once their console is removed.
+    // SS220-begin: async UI queries are invalid once their console is removed.
     private void OnConsoleRemove(Entity<SafetyDepositConsoleComponent> ent, ref ComponentRemove args)
     {
         _uiUpdateVersions.Remove(ent.Owner);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnUIOpen(EntityUid uid, SafetyDepositConsoleComponent component, BoundUIOpenedEvent args)
     {
         if (args.Actor is not { Valid: true } player)
             return;
 
-        // Exodus-begin: BUI component state is shared, so only one actor may view character-private box data.
+        // SS220-begin: BUI component state is shared, so only one actor may view character-private box data.
         var actors = new List<EntityUid>(_uiSystem.GetActors(uid, SafetyDepositConsoleUiKey.Key));
         foreach (var actor in actors)
         {
@@ -115,10 +115,10 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
 
         SetEmptyUiState(uid, component);
         UpdateUI(uid, player);
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus-begin: replace async-void and prevent older DB results from overwriting a newer user's state.
+    // SS220-begin: replace async-void and prevent older DB results from overwriting a newer user's state.
     private void UpdateUI(EntityUid consoleUid, EntityUid player)
     {
         var version = _uiUpdateVersions.GetValueOrDefault(consoleUid) + 1;
@@ -148,7 +148,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             var boxInfoList = new List<SafetyDepositBoxInfo>(ownedBoxes.Count);
             foreach (var box in ownedBoxes)
             {
-                // Exodus: failed item records can remain even after the physical box has been issued.
+                // SS220: failed item records can remain even after the physical box has been issued.
                 var isDeposited = !box.LastWithdrawn.HasValue;
 
                 boxInfoList.Add(new SafetyDepositBoxInfo(
@@ -215,7 +215,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
 
         _uiSystem.SetUiState(consoleUid, SafetyDepositConsoleUiKey.Key, state);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnPurchase(EntityUid uid, SafetyDepositConsoleComponent component, SafetyDepositPurchaseMessage args)
     {
@@ -228,7 +228,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             return;
         }
 
-        // Exodus-begin: never trust a client-provided prototype outside this console's configured choices.
+        // SS220-begin: never trust a client-provided prototype outside this console's configured choices.
         if (!IsConfiguredBoxPrototype(component, args.BoxProto) ||
             !_prototypeManager.TryIndex(args.BoxProto, out var prototype) ||
             !prototype.TryGetComponent<SafetyDepositBoxComponent>(out var boxComponent, _componentFactory) ||
@@ -251,7 +251,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         }
 
         _ = PurchaseBoxAsync(uid, player, userId, characterIndex, profile.Name, prototype, boxComponent.Cost);
-        // Exodus-end
+        // SS220-end
     }
 
     // got tired of doing this
@@ -264,7 +264,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         return 0;
     }
 
-    // Exodus-begin: payment and DB creation are compensated on every failure path.
+    // SS220-begin: payment and DB creation are compensated on every failure path.
     private async Task PurchaseBoxAsync(
         EntityUid consoleUid,
         EntityUid player,
@@ -525,7 +525,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                 break;
         }
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnDeposit(EntityUid uid, SafetyDepositConsoleComponent component, SafetyDepositDepositMessage args)
     {
@@ -563,7 +563,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             return;
         }
 
-        // Exodus-begin: claim both the DB identity and the physical slot before the first await.
+        // SS220-begin: claim both the DB identity and the physical slot before the first await.
         if (!_activeBoxOperations.Add(boxId))
         {
             Reject(uid, player, "safety-deposit-error-operation-in-progress");
@@ -573,10 +573,10 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         _itemSlots.SetLock(uid, component.BoxSlot, true);
         _uiSystem.CloseUi(boxEntity.Value, StorageComponent.StorageUiKey.Key);
         _ = DepositBoxAsync(uid, player, boxEntity.Value, userId, characterIndex, boxId);
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus-begin: all-or-nothing serialization keeps an unpersisted physical box on every DB failure.
+    // SS220-begin: all-or-nothing serialization keeps an unpersisted physical box on every DB failure.
     private async Task DepositBoxAsync(
         EntityUid consoleUid,
         EntityUid player,
@@ -588,7 +588,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         var succeeded = false;
         var persistenceAttempted = false;
         var itemCount = 0;
-        var retainedData = new List<string>(); // Exodus: preserve items left behind by partial withdrawals.
+        var retainedData = new List<string>(); // SS220: preserve items left behind by partial withdrawals.
 
         try
         {
@@ -618,20 +618,20 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                 return;
             }
 
-            // Exodus: compare the stored prototype ID, not its diagnostic string representation.
+            // SS220: compare the stored prototype ID, not its diagnostic string representation.
             if (!TryPrototype(boxEntity, out var physicalProto) || physicalProto.ID != databaseBox.ProtoId)
             {
                 Reject(consoleUid, player, "safety-deposit-error-invalid-box");
                 return;
             }
 
-            // Exodus-begin: unresolved old items survive both a new deposit and its rollback.
+            // SS220-begin: unresolved old items survive both a new deposit and its rollback.
             foreach (var storedItem in databaseBox.Items)
                 retainedData.Add(storedItem.EntityData);
 
             var items = new List<EntityUid>(storageComp.Container.ContainedEntities);
             var entityDataList = new List<string>(retainedData);
-            // Exodus-end
+            // SS220-end
             foreach (var item in items)
             {
                 try
@@ -650,7 +650,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                 }
             }
 
-            itemCount = items.Count; // Exodus: only count the items physically deposited this time.
+            itemCount = items.Count; // SS220: only count the items physically deposited this time.
             string? nickname = null;
             if (TryComp<LabelComponent>(boxEntity, out var boxLabel) && !string.IsNullOrEmpty(boxLabel.CurrentLabel))
                 nickname = boxLabel.CurrentLabel;
@@ -703,7 +703,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             UpdateUIIfOpen(consoleUid, player);
         }
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnWithdraw(EntityUid uid, SafetyDepositConsoleComponent component, SafetyDepositWithdrawMessage args)
     {
@@ -716,7 +716,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             return;
         }
 
-        // Exodus-begin: one in-process operation owns a persistent box ID at a time.
+        // SS220-begin: one in-process operation owns a persistent box ID at a time.
         if (!_activeBoxOperations.Add(args.BoxId))
         {
             Reject(uid, player, "safety-deposit-error-operation-in-progress");
@@ -724,7 +724,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         }
 
         _ = WithdrawBoxAsync(uid, player, userId, characterIndex, args.BoxId);
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnReclaim(EntityUid uid, SafetyDepositConsoleComponent component, SafetyDepositReclaimMessage args)
@@ -738,7 +738,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             return;
         }
 
-        // Exodus-begin: reclaim preserves the same DB record and is serialized with deposit/withdraw.
+        // SS220-begin: reclaim preserves the same DB record and is serialized with deposit/withdraw.
         if (!_activeBoxOperations.Add(args.BoxId))
         {
             Reject(uid, player, "safety-deposit-error-operation-in-progress");
@@ -746,18 +746,18 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         }
 
         _ = WithdrawBoxAsync(uid, player, userId, characterIndex, args.BoxId, reclaim: true);
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus: withdrawal and reclaim recovery live in SafetyDepositBoxSystem.Withdrawal.Exodus.cs.
+    // SS220: withdrawal and reclaim recovery live in SafetyDepositBoxSystem.Withdrawal.SS220.cs.
 
     private void OnSlotChanged(EntityUid uid, SafetyDepositConsoleComponent component, ContainerModifiedMessage args)
     {
         foreach (var actor in _uiSystem.GetActors(uid, SafetyDepositConsoleUiKey.Key))
-            UpdateUI(uid, actor); // Exodus: versioned task wrapper.
+            UpdateUI(uid, actor); // SS220: versioned task wrapper.
     }
 
-    // Exodus-begin: reject all user-driven storage mutations while a persistence snapshot is in flight.
+    // SS220-begin: reject all user-driven storage mutations while a persistence snapshot is in flight.
     private void OnStorageInteractAttempt(Entity<SafetyDepositBoxComponent> ent, ref StorageInteractAttemptEvent args)
     {
         if (IsBoxMutationBlocked(ent.Comp))
@@ -775,7 +775,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         if (args.Container.ID == StorageComponent.ContainerId && IsBoxMutationBlocked(ent.Comp))
             args.Cancel();
 
-        if (!CanInsertChildren(args.EntityUid, ent.Owner)) // Exodus-add additional checks
+        if (!CanInsertChildren(args.EntityUid, ent.Owner)) // SS220-add additional checks
             args.Cancel();
 
     }
@@ -792,9 +792,9 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                _activeBoxOperations.Contains(boxId) &&
                !_allowedBoxMutations.Contains(boxId);
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin: additional checks
+    // SS220-begin: additional checks
     private bool CanInsertChildren(EntityUid item, EntityUid storage)
     {
             var childEnumerator = Transform(item).ChildEnumerator;
@@ -830,9 +830,9 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
 
         _transform.DropNextTo(ent.Owner, baseContainer.Owner);
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin: validation and compensation helpers shared by every persistence operation.
+    // SS220-begin: validation and compensation helpers shared by every persistence operation.
     private bool TryGetCharacter(
         EntityUid player,
         out NetUserId userId,
@@ -1086,7 +1086,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             UpdateUI(consoleUid, player);
         }
     }
-    // Exodus-end
+    // SS220-end
 
     private void PlayDenySound(EntityUid uid, SafetyDepositConsoleComponent component)
     {
@@ -1098,7 +1098,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         _audio.PlayPvs(component.ConfirmSound, uid);
     }
 
-    // Exodus-begin: all player-facing responses are localized and tolerate disconnects/destruction.
+    // SS220-begin: all player-facing responses are localized and tolerate disconnects/destruction.
     private void Reject(EntityUid consoleUid, EntityUid actor, string messageId, params (string, object)[] args)
     {
         Popup(actor, messageId, args);
@@ -1122,9 +1122,9 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     {
         return boxId.ToString()[..8];
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin: explicit receipts preserve the original payment split during compensation.
+    // SS220-begin: explicit receipts preserve the original payment split during compensation.
     private readonly record struct PaymentReceipt(
         NetUserId UserId,
         int CharacterIndex,
@@ -1147,5 +1147,5 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         InsufficientFunds,
         Transaction,
     }
-    // Exodus-end
+    // SS220-end
 }

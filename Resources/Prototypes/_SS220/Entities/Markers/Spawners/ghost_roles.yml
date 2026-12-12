@@ -1,0 +1,170 @@
+- type: entity
+  name: asakim centurion spawner
+  id: SpawnCenturionAsakimWarrior
+  parent: MarkerBase
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCenturionAsakimGhostrole
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+      state: full
+
+- type: entity
+  name: asakim prefect spawner
+  id: SpawnPrefectAsakimWarrior
+  parent: SpawnCenturionAsakimWarrior
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPrefectAsakimGhostrole
+
+- type: entity
+  name: asakim centurion spawner
+  id: SpawnCenturionAsakimWarriorNoTimelock
+  parent: SpawnCenturionAsakimWarrior
+  suffix: No Timelock
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCenturionAsakimGhostroleNoTimelock
+
+- type: entity
+  name: asakim prefect spawner
+  id: SpawnPrefectAsakimWarriorNoTimelock
+  parent: SpawnPrefectAsakimWarrior
+  suffix: No Timelock
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPrefectAsakimGhostroleNoTimelock
+
+- type: entity
+  name: personal protection operator spawner
+  id: SpawnAsakimRedactedBorg
+  parent: MarkerBase
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - PlayerBorgAsakimRedactedGhostRole
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _SS220/Mobs/Silicon/asakim_guard.rsi
+      state: azakim_guard
+
+- type: entity
+  name: personal protection operator spawner
+  id: SpawnAsakimRedactedBorgNoTimelock
+  parent: SpawnAsakimRedactedBorg
+  suffix: No Timelock
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - PlayerBorgAsakimRedactedGhostRoleNoTimelock
+
+- type: entity # SS220: Assault System Operator (ОШС)
+  name: assault system operator spawner
+  id: SpawnAsakimFighterBorg
+  parent: MarkerBase
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - PlayerBorgAsakimFighterGhostRole
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _SS220/Mobs/Silicon/asakim_fighter.rsi
+      state: azakim_fighter
+
+- type: entity # SS220: Assault System Operator (ОШС)
+  name: assault system operator spawner
+  id: SpawnAsakimFighterBorgNoTimelock
+  parent: SpawnAsakimFighterBorg
+  suffix: No Timelock
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - PlayerBorgAsakimFighterGhostRoleNoTimelock
+
+- type: entity
+  name: syndicate operative spawner
+  id: SpawnSyndicateGhostOperative
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/banner.rsi
+    state: banner_syndicate
+  - type: RandomHumanoidSpawner
+    settings: SyndicateGhostOperative
+
+- type: entity
+  name: syndicate operative spawner
+  id: SpawnSyndicateGhostOperativeNoTimelock
+  parent: SpawnSyndicateGhostOperative
+  suffix: No Timelock
+  components:
+  - type: RandomHumanoidSpawner
+    settings: SyndicateGhostOperativeNoTimelock
+
+- type: entity
+  name: syndicate leader spawner
+  id: SpawnSyndicateGhostLeader
+  parent: SpawnSyndicateGhostOperative
+  components:
+  - type: RandomHumanoidSpawner
+    settings: SyndicateGhostLeader
+
+- type: entity
+  name: syndicate leader spawner
+  id: SpawnSyndicateGhostLeaderNoTimelock
+  parent: SpawnSyndicateGhostLeader
+  suffix: No Timelock
+  components:
+  - type: RandomHumanoidSpawner
+    settings: SyndicateGhostLeaderNoTimelock
+
+- type: entity
+  name: citadel service spawner
+  id: SpawnCitadelServiceGhostRole
+  parent: MarkerBase
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCitadelServiceGhostRole
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Reptilian/parts.rsi
+      state: full
+
+- type: entity
+  name: citadel service spawner
+  id: SpawnCitadelServiceGhostRoleNoTimelock
+  parent: SpawnCitadelServiceGhostRole
+  suffix: No Timelock
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCitadelServiceGhostRoleNoTimelock
+
+- type: entity
+  name: colossus security borg spawner
+  id: SpawnBorgColossusSecurity
+  parent: MarkerBase
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - PlayerBorgColossusSecurityGhostRole
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _SS220/Mobs/Silicon/security_colossus.rsi
+      state: sec_borg_red

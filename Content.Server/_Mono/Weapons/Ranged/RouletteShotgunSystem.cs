@@ -1,7 +1,7 @@
 using Content.Shared._Mono.Weapons.Ranged.Components;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
-using Content.Shared.IdentityManagement; // Exodus: respect concealed identities in public popups.
+using Content.Shared.IdentityManagement; // SS220: respect concealed identities in public popups.
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged.Components;
@@ -20,7 +20,7 @@ public sealed partial class RouletteShotgunSystem : EntitySystem
 
     public override void Initialize()
     {
-        base.Initialize(); // Exodus
+        base.Initialize(); // SS220
 
         SubscribeLocalEvent<RouletteShotgunComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<RouletteShotgunComponent, AmmoShotEvent>(OnShot);
@@ -44,7 +44,7 @@ public sealed partial class RouletteShotgunSystem : EntitySystem
         Dirty(ent);
         _popup.PopupEntity(Loc.GetString("roulette-shotgun-remove-barrel"), ent, args.User);
         _popup.PopupEntity(
-            Loc.GetString("roulette-shotgun-remove-barrel-others", ("user", Identity.Name(args.User, EntityManager)), ("gun", ent.Owner)), // Exodus
+            Loc.GetString("roulette-shotgun-remove-barrel-others", ("user", Identity.Name(args.User, EntityManager)), ("gun", ent.Owner)), // SS220
             ent,
             Filter.PvsExcept(args.User),
             true);

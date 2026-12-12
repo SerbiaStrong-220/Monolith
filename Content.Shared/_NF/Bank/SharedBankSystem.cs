@@ -48,7 +48,7 @@ public abstract partial class SharedBankSystem : EntitySystem
         _itemSlotsSystem.RemoveItemSlot(uid, component.CashSlot);
     }
 
-    // Exodus-Start
+    // SS220-Start
     /// <summary>
     /// Computes how much of a deposit lands on the main bank account (<paramref name="amount"/>)
     /// versus how much is taxed away into savings (<paramref name="taxedAway"/>).
@@ -109,6 +109,6 @@ public abstract partial class SharedBankSystem : EntitySystem
         amount = (int)Math.Clamp(Math.Round(net), 0, deposit);
         taxedAway = deposit - amount;
     }
-    // Exodus-End
+    // SS220-End
 }
 

@@ -36,5 +36,5 @@
     state: normal
   product: CrateServiceReplacementColoredLights
   cost: 600
-  category: cargoproduct-category-name-service # Exodus: was bare English
+  category: cargoproduct-category-name-service # SS220: was bare English
   group: market

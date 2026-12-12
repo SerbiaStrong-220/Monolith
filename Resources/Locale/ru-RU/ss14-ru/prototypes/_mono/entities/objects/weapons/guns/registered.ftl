@@ -1,4 +1,4 @@
-# Exodus: Viper localization
+# SS220: Viper localization
 ent-WeaponPistolViperPMC = { ent-WeaponPistolViper }
     .suffix = Зарегистрирован
     .desc = { ent-WeaponPistolViper.desc }

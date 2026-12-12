@@ -71,7 +71,7 @@
   components:
   - type: Organ
     onAdd:
-    - type: ActiveCloak # Exodus-Balance
+    - type: ActiveCloak # SS220-Balance
       stealth:
         minVisibility: 0.2
         maxVisibility: 0.9

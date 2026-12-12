@@ -61,14 +61,14 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
     private void OnMapInit(Entity<BloodstreamComponent> ent, ref MapInitEvent args)
     {
-        // Exodus-begin: map-savable entities defer blood generation until the map starts.
+        // SS220-begin: map-savable entities defer blood generation until the map starts.
         if (ent.Comp.InitializeOnMapInit)
         {
             InitializeSolutions(ent);
             if (_solutionContainerSystem.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution))
                 _solutionContainerSystem.UpdateChemicals(ent.Comp.BloodSolution.Value);
         }
-        // Exodus-end
+        // SS220-end
 
         ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval;
     }
@@ -161,7 +161,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
                 // Multiplying by 2 is arbitrary but works for this case, it just prevents the time from running out
                 _drunkSystem.TryApplyDrunkenness(
                     uid,
-                    (float)bloodstream.UpdateInterval.TotalSeconds * 2, // Exodus formatting
+                    (float)bloodstream.UpdateInterval.TotalSeconds * 2, // SS220 formatting
                     applySlur: false);
                 _stutteringSystem.DoStutter(uid, bloodstream.UpdateInterval * 2, refresh: false);
 
@@ -185,15 +185,15 @@ public sealed partial class BloodstreamSystem : EntitySystem
         }
     }
 
-    // Exodus-begin: preserve the default init behavior unless explicitly deferred in YAML.
+    // SS220-begin: preserve the default init behavior unless explicitly deferred in YAML.
     private void OnComponentInit(Entity<BloodstreamComponent> entity, ref ComponentInit args)
     {
         if (!entity.Comp.InitializeOnMapInit)
             InitializeSolutions(entity);
     }
-    // Exodus-end
+    // SS220-end
 
-    private void InitializeSolutions(Entity<BloodstreamComponent> entity) // Exodus: shared init path.
+    private void InitializeSolutions(Entity<BloodstreamComponent> entity) // SS220: shared init path.
     {
         if (!_solutionContainerSystem.EnsureSolution(entity.Owner,
                 entity.Comp.ChemicalSolutionName,
@@ -425,11 +425,11 @@ public sealed partial class BloodstreamSystem : EntitySystem
         if (!Resolve(uid, ref component, logMissing: false))
             return false;
 
-        // Exodus-begin: allow independent physiological modifiers without replacing bloodstream settings.
-        var ev = new Content.Shared._Exodus.Genetics.BleedAmountChangeEvent(amount);
+        // SS220-begin: allow independent physiological modifiers without replacing bloodstream settings.
+        var ev = new Content.Shared._SS220.Genetics.BleedAmountChangeEvent(amount);
         RaiseLocalEvent(uid, ref ev);
         amount = ev.Amount;
-        // Exodus-end
+        // SS220-end
         component.BleedAmount += amount;
         component.BleedAmount = Math.Clamp(component.BleedAmount, 0, component.MaxBleedAmount);
 
@@ -437,7 +437,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             _alertsSystem.ClearAlert(uid, component.BleedingAlert);
         else
         {
-            var severity = (short)Math.Clamp(Math.Round(component.BleedAmount, MidpointRounding.ToZero), 0, 10); // Exodus formatting
+            var severity = (short)Math.Clamp(Math.Round(component.BleedAmount, MidpointRounding.ToZero), 0, 10); // SS220 formatting
             _alertsSystem.ShowAlert(uid, component.BleedingAlert, severity);
         }
 
@@ -505,7 +505,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
     private void OnDnaGenerated(Entity<BloodstreamComponent> entity, ref GenerateDnaEvent args)
     {
-        // Exodus-begin: replace shared metadata so saved samples keep their DNA and virus state.
+        // SS220-begin: replace shared metadata so saved samples keep their DNA and virus state.
         if (_solutionContainerSystem.ResolveSolution(entity.Owner, entity.Comp.BloodSolutionName, ref entity.Comp.BloodSolution, out var bloodSolution))
         {
             var bloodData = GetEntityBloodData(entity.Owner);
@@ -517,7 +517,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
                 {
                     foreach (var data in previous)
                     {
-                        if (data is not DnaData and not Content.Shared._Exodus.Virology.VirusData)
+                        if (data is not DnaData and not Content.Shared._SS220.Virology.VirusData)
                             reagentData.Add(data.Clone());
                     }
                 }
@@ -530,7 +530,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             }
             _solutionContainerSystem.UpdateChemicals(entity.Comp.BloodSolution.Value);
         }
-        // Exodus-end
+        // SS220-end
     }
 
     /// <summary>
@@ -545,15 +545,15 @@ public sealed partial class BloodstreamSystem : EntitySystem
         {
             dnaData.DNA = donorComp.DNA;
         }
-        else // Exodus formatting
+        else // SS220 formatting
         {
             dnaData.DNA = Loc.GetString("forensics-dna-unknown");
         }
 
         bloodData.Add(dnaData);
 
-        // SS220 / Exodus: newly regenerated blood carries the host's current strains.
-        var ev = new Content.Shared._Exodus.Virology.GetBloodDataEvent(bloodData);
+        // SS220: newly regenerated blood carries the host's current strains.
+        var ev = new Content.Shared._SS220.Virology.GetBloodDataEvent(bloodData);
         RaiseLocalEvent(uid, ref ev);
 
         return bloodData;

@@ -1,7 +1,7 @@
-using Content.Server._Exodus.Adminbus.WebAPI; // Exodus-WebAPI
+using Content.Server._SS220.Adminbus.WebAPI; // SS220-WebAPI
 using Content.Server._Mono.Company; // Mono
 using Content.Server._Mono.MonoCoins; // Mono
-using Content.Server._Exodus.Bank; // Exodus
+using Content.Server._SS220.Bank; // SS220
 using Content.Server._NF.Auth;
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
@@ -26,9 +26,9 @@ using Content.Server.Players.RateLimiting;
 using Content.Server.Preferences.Managers;
 using Content.Server.ServerInfo;
 using Content.Server.ServerUpdates;
-using Content.Server.SS220.Discord;
-using Content.Server.SS220.JoinQueue;
-using Content.Server.SS220.TTS;
+using Content.Server._SS220.Discord;
+using Content.Server._SS220.JoinQueue;
+using Content.Server._SS220.TTS;
 using Content.Server.Voting.Managers;
 using Content.Server.Worldgen.Tools;
 using Content.Shared.Administration.Logs;
@@ -87,7 +87,7 @@ namespace Content.Server.IoC
             IoCManager.Register<MiniAuthManager>(); //Frontier
             IoCManager.Register<CompanyManager>(); // Mono
             IoCManager.Register<MonoCoinsManager>(); // Mono
-            IoCManager.Register<SavingsTransferManager>(); // Exodus
+            IoCManager.Register<SavingsTransferManager>(); // SS220
 
             IoCManager.Register<DiscordLink>();
             IoCManager.Register<DiscordChatLink>();
@@ -95,7 +95,7 @@ namespace Content.Server.IoC
             IoCManager.Register<JoinQueueManager>(); // Corvax-Queue
             IoCManager.Register<TTSManager>(); // Corvax-TTS
             IoCManager.Register<DiscordPlayerManager>(); // SiS220 discord player manager
-            IoCManager.Register<WebAPI>(); // Exodus-WebAPI
+            IoCManager.Register<WebAPI>(); // SS220-WebAPI
         }
     }
 }

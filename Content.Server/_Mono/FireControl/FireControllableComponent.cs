@@ -14,7 +14,7 @@ public sealed partial class FireControllableComponent : Component
     [ViewVariables]
     public EntityUid? ControllingServer = null;
 
-    // Exodus-begin fire-control cursor optimization
+    // SS220-begin fire-control cursor optimization
     /// <summary>
     /// Console responsible for the current short auto-fire request.
     /// </summary>
@@ -26,7 +26,7 @@ public sealed partial class FireControllableComponent : Component
     /// </summary>
     [ViewVariables]
     public EntityUid? ActiveFiringUser;
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// When the weapon can next be fired
@@ -40,13 +40,13 @@ public sealed partial class FireControllableComponent : Component
     [DataField]
     public float FireCooldown = 0.2f;
 
-    // Exodus-begin: configurable gunnery-server processing load.
+    // SS220-begin: configurable gunnery-server processing load.
     /// <summary>
     /// Optional explicit gunnery server processing power cost.
     /// </summary>
     [DataField]
     public int? ProcessingPowerCost;
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Skip LOS check for this weapon.

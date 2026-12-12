@@ -232,20 +232,20 @@ public sealed partial class PullingSystem : EntitySystem
         {
             var (walkMod, sprintMod) =
                 _clothingMoveSpeed.GetHeldMovementSpeedModifiers(component.Pulling.Value, heldMoveSpeed);
-            // Exodus-begin - strong pullers resist the load's native movement penalty.
+            // SS220-begin - strong pullers resist the load's native movement penalty.
             args.ModifySpeed(ApplyPullingSlowdown(walkMod, component.PullingSlowdownModifier),
                 ApplyPullingSlowdown(sprintMod, component.PullingSlowdownModifier));
-            // Exodus-end
+            // SS220-end
             return;
         }
 
-        // Exodus-begin
+        // SS220-begin
         args.ModifySpeed(ApplyPullingSlowdown(component.WalkSpeedModifier, component.PullingSlowdownModifier),
             ApplyPullingSlowdown(component.SprintSpeedModifier, component.PullingSlowdownModifier));
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus - preserve speed bonuses; attenuate only the pulling penalty.
+    // SS220 - preserve speed bonuses; attenuate only the pulling penalty.
     private static float ApplyPullingSlowdown(float speed, float fraction) =>
         speed >= 1f ? speed : 1f - (1f - speed) * Math.Clamp(fraction, 0f, 1f);
 

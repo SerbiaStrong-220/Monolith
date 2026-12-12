@@ -38,13 +38,13 @@ public sealed partial class AlertLevelSystem : EntitySystem
 
         while (query.MoveNext(out var station, out var alert))
         {
-            // Exodus-begin: a pending sector code waits on PendingAt, not on the float delay.
+            // SS220-begin: a pending sector code waits on PendingAt, not on the float delay.
             if (alert.PendingLevel != null)
             {
                 TryCompleteSectorCodeTransition((station, alert));
                 continue;
             }
-            // Exodus-end
+            // SS220-end
 
             if (alert.CurrentDelay <= 0)
             {
@@ -159,7 +159,7 @@ public sealed partial class AlertLevelSystem : EntitySystem
         // }
         // End Frontier
 
-        // Exodus: report remaining transition time to callers of the legacy delay API.
+        // SS220: report remaining transition time to callers of the legacy delay API.
         return alert.PendingLevel != null
             ? (float)Math.Max(0, (alert.PendingAt - _timing.CurTime).TotalSeconds)
             : alert.CurrentDelay;
@@ -174,10 +174,10 @@ public sealed partial class AlertLevelSystem : EntitySystem
     /// <param name="announce">Say the alert level's announcement.</param>
     /// <param name="force">Force the alert change. This applies if the alert level is not selectable or not.</param>
     /// <param name="locked">Will it be possible to change level by crew.</param>
-    /// <param name="announcementSender">Optional sender override for the alert-level announcement.</param> // Exodus alert-level-announcement-sender
+    /// <param name="announcementSender">Optional sender override for the alert-level announcement.</param> // SS220 alert-level-announcement-sender
     public void SetLevel(EntityUid station, string level, bool playSound, bool announce, bool force = false,
         bool locked = false, MetaDataComponent? dataComponent = null, AlertLevelComponent? component = null,
-        string? announcementSender = null) // Exodus alert-level-announcement-sender
+        string? announcementSender = null) // SS220 alert-level-announcement-sender
     {
         // Frontier: sector-wide alerts
         EntityUid sectorEnt = _sectorService.GetServiceEntity();
@@ -186,12 +186,12 @@ public sealed partial class AlertLevelSystem : EntitySystem
         // End Frontier
 
         if (component.AlertLevels == null // Frontier: remove component, resolve station to data component later
-            || !component.AlertLevels.Levels.TryGetValue(level, out var detail)) // Exodus: allow forcing the active code to cancel a pending transition.
+            || !component.AlertLevels.Levels.TryGetValue(level, out var detail)) // SS220: allow forcing the active code to cancel a pending transition.
         {
             return;
         }
 
-        // Exodus-begin: forcing the current level must also cancel any pending transition.
+        // SS220-begin: forcing the current level must also cancel any pending transition.
         if (force)
         {
             component.PendingLevel = null;
@@ -204,24 +204,24 @@ public sealed partial class AlertLevelSystem : EntitySystem
 
         if (component.CurrentLevel == level)
             return;
-        // Exodus-end
+        // SS220-end
 
         if (!force)
         {
             if (!detail.Selectable
                 || component.CurrentDelay > 0
-                || !component.IsSelectable || component.PendingLevel != null) // Exodus: respect the current lock and pending transition.
+                || !component.IsSelectable || component.PendingLevel != null) // SS220: respect the current lock and pending transition.
             {
                 return;
             }
 
-            // Exodus-begin: selectable sector codes transition before the new rules apply.
+            // SS220-begin: selectable sector codes transition before the new rules apply.
             if (detail.TransitionDuration > TimeSpan.Zero)
             {
                 BeginSectorCodeTransition((sectorEnt, component), level, detail, playSound, announce, locked);
                 return;
             }
-            // Exodus-end
+            // SS220-end
 
             component.CurrentDelay = _cfg.GetCVar(CCVars.GameAlertLevelChangeDelay);
             component.ActiveDelay = true;
@@ -268,7 +268,7 @@ public sealed partial class AlertLevelSystem : EntitySystem
 
         if (announce && Resolve(station, ref dataComponent)) // Frontier: add Resolve for dataComponent
         {
-            // Exodus-begin: the second sector-code announcement replaces the generic wrapper.
+            // SS220-begin: the second sector-code announcement replaces the generic wrapper.
             if (detail.EndAnnouncement is { } endId &&
                 Loc.TryGetString(endId, out var endAnnouncement))
             {
@@ -279,9 +279,9 @@ public sealed partial class AlertLevelSystem : EntitySystem
                     colorOverride: detail.Color);
             }
             else
-            // Exodus-end
+            // SS220-end
             {
-                var stationName = announcementSender ?? dataComponent.EntityName; // Frontier: moved down, Exodus alert-level-announcement-sender
+                var stationName = announcementSender ?? dataComponent.EntityName; // Frontier: moved down, SS220 alert-level-announcement-sender
                 _chatSystem.DispatchGlobalAnnouncement(
                     announcementFull,
                     sender: stationName,

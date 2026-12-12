@@ -76,7 +76,7 @@
     basic: Civilian
     cargo: Cargo
     chemistry: Medical
-    command: Security # Exodus-Delete-Command-Department
+    command: Security # SS220-Delete-Command-Department
     engineering: Engineering
     freezer: Civilian
     glass: Civilian

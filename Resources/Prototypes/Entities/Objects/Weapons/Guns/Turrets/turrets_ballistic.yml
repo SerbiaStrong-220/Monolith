@@ -8,7 +8,7 @@
     - Syndicate
 
 - type: entity
-  parent: BaseWeaponBallisticTurretCore # Exodus: finite ammunition must not inherit a second, battery-powered ammo provider.
+  parent: BaseWeaponBallisticTurretCore # SS220: finite ammunition must not inherit a second, battery-powered ammo provider.
   id: WeaponTurretSyndicateDisposable
   name: disposable ballistic turret
   suffix: Syndicate, Disposable
@@ -85,7 +85,7 @@
     - HostileUniversally # Mono
 
 - type: entity
-  parent: BaseWeaponBallisticTurretCore # Exodus: acid ammunition must not be combined with inherited caseless ammunition.
+  parent: BaseWeaponBallisticTurretCore # SS220: acid ammunition must not be combined with inherited caseless ammunition.
   id: WeaponTurretXeno
   name: xeno turret
   suffix: Xeno

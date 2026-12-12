@@ -16,7 +16,7 @@ namespace Content.Server.Holosign
         [ViewVariables(VVAccess.ReadWrite), DataField("chargeUse")]
         public float ChargeUse = 50f;
 
-        //Exodus is-anchored-on-spawn
+        //SS220 is-anchored-on-spawn
 
         /// <summary>
         /// Is proto anchored on spawn?
@@ -25,6 +25,6 @@ namespace Content.Server.Holosign
         [DataField("isAnchoredOnSpawn")]
         public bool IsAnchoredOnSpawn = true;
 
-        //Exodus-end
+        //SS220-end
     }
 }

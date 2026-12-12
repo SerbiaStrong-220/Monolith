@@ -49,10 +49,10 @@ public sealed class NFCCVars
 
     /// <summary>
     /// The map to use for the public bus.
-    /// Exodus: Changed to _Exodus busdart.yml
+    /// SS220: Changed to _SS220 busdart.yml
     /// </summary>
     public static readonly CVarDef<string> PublicTransitBusMap =
-        CVarDef.Create("nf14.publictransit.bus_map", "/SharedMaps/_Exodus/Shuttles/Bus/busdart.yml", CVar.SERVERONLY); // Exodus public-transit-bus
+        CVarDef.Create("nf14.publictransit.bus_map", "/SharedMaps/_SS220/Shuttles/Bus/busdart.yml", CVar.SERVERONLY); // SS220 public-transit-bus
 
     /// <summary>
     /// The amount of time the bus waits at a station.
@@ -97,7 +97,7 @@ public sealed class NFCCVars
     /// <summary>
     /// The rough minimum distance between POIs in meters.
     /// </summary>
-    // Exodus-begin territory-poi-spread
+    // SS220-begin territory-poi-spread
     public static readonly CVarDef<float> MinPOIDistance =
         CVarDef.Create("nf14.worldgen.min_poi_distance", 3500f, CVar.SERVERONLY);
 
@@ -106,7 +106,7 @@ public sealed class NFCCVars
     /// </summary>
     public static readonly CVarDef<int> POIPlacementRetries =
         CVarDef.Create("nf14.worldgen.poi_placement_retries", 50, CVar.SERVERONLY);
-    // Exodus-end
+    // SS220-end
 
     /*
     * Shipyard

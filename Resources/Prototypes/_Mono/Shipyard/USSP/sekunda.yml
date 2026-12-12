@@ -5,12 +5,12 @@
   parent: BaseVesselUSSPAntag
   name: Секунда # Ru-Localization
   description: Корабль медицинской и огневой поддержки СССП. Оснащён модулем БСС, небольшим медицинским и химическим отсеками, лёгким вооружением и тесным интерьером. Произведён народным производственным союзом. # Ru-Localization
-  price: 71833 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.992623627 # Exodus: expected-price allowance for randomized contents.
+  price: 71833 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.992623627 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Ussp
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
   shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/sekunda.yml
   guidebookPage: Null
   class:
@@ -34,10 +34,10 @@
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
-        # Exodus-begin disable-ussp-faction
+        # SS220-begin disable-ussp-faction
         # - type: StationJobs
         #   availableJobs:
         #    USSPSergeant: [ 0, 0 ]
         #    USSPRifleman: [ 0, 0 ]
-        # Exodus-end
+        # SS220-end
 #Idfk what im doing I will not lie at all. What am I doing? Hello? Mooooooooooooom? AAAAAAAAAAAAAAAAA! *crashes your entire game and dies*

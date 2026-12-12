@@ -1,0 +1,14 @@
+ent-ClothingBackpackSS220Abaddon = ABADDON backpack
+    .desc = A combat backpack with a bluespace storage compartment.
+ent-ClothingBeltSS220Abaddon = ABADDON medical chest rig
+    .desc = Tactical medical webbing issued to ABADDON operatives.
+ent-ClothingOuterHardsuitSS220Abaddon = ABADDON hardsuit
+    .desc = A special operations hardsuit with reinforced shielding, armor plate mounts and an emergency teleportation and injection system. Its wearer cannot remove it unaided.
+ent-ClothingHeadHelmetHardsuitSS220Abaddon = ABADDON hardsuit helmet
+    .desc = A sealed combat helmet with colorless night vision.
+ent-ClothingHandsGlovesSS220Abaddon = ABADDON power gloves
+    .desc = Insulated powered gloves that amplify the force of each punch.
+ent-ClothingEyesGlassesSS220Abaddon = ABADDON tactical glasses
+    .desc = TSF officer glasses with continuous thermal imaging.
+ent-ClothingShoesBootsMagSS220Abaddon = ABADDON advanced magboots
+    .desc = Powered magnetic boots that reduce slowdown from injuries by 75% and boost movement speed by 20% while active. Their integrated jetpack holds 5 L of liquid oxygen.

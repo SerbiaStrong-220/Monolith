@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Content.Server.Database._Exodus.Economy; // Exodus persistent economy settings
+using Content.Server.Database._SS220.Economy; // SS220 persistent economy settings
 using Content.Server._Mono.Company;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -29,7 +29,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Database
 {
-    public abstract partial class ServerDbBase // Exodus chat ban persistence
+    public abstract partial class ServerDbBase // SS220 chat ban persistence
     {
         private readonly ISawmill _opsLog;
 
@@ -1920,7 +1920,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         #endregion
 
-        // Exodus-begin: global dynamic market persistence
+        // SS220-begin: global dynamic market persistence
         private const int EconomyMarketQuoteBatchSize = 500;
 
         public async Task<(long Revision, string Settings)?> GetEconomyMarketSettings(CancellationToken cancel = default)
@@ -2064,7 +2064,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             await transaction.CommitAsync(cancel);
         }
-        // Exodus-end
+        // SS220-end
 
         public abstract Task SendNotification(DatabaseNotification notification);
 
@@ -2110,7 +2110,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         }
 
-        // Exodus-begin - Unified ban model helper.
+        // SS220-begin - Unified ban model helper.
         private static async Task<IEnumerable<TResult>> AsyncSelect<T, TResult>(
             IEnumerable<T>? enumerable,
             Func<T, Task<TResult>> selector)
@@ -2124,7 +2124,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             return [..results];
         }
-        // Exodus-end
+        // SS220-end
 
         #region Wayfarer Safety Deposit Box
 

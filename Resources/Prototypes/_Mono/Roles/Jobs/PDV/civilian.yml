@@ -3,14 +3,14 @@
   name: job-name-pdv-civilian
   description: job-description-pdv-civilian
   playTimeTracker: JobPdvCivilian
-  # Exodus-begin: match the ordinary mercenary unlock requirement.
+  # SS220-begin: match the ordinary mercenary unlock requirement.
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 54000 # 15 hours
-  # Exodus-end
+  # SS220-end
   startingGear: PdvCivilianGear
   icon: JobIconPDVCiv
-  supervisors: job-supervisors-pdv-civilian # Exodus civilian contractor localization
+  supervisors: job-supervisors-pdv-civilian # SS220 civilian contractor localization
   alwaysUseSpawner: true
   weight: 0
   displayWeight: 0

@@ -328,7 +328,7 @@ entities:
     - type: GasTileOverlay
     - type: RadiationGridResistance
     - type: BecomesStation
-      id: Victoria # Exodus: match the retained vessel station ID.
+      id: Victoria # SS220: match the retained vessel station ID.
     - type: ShipGridLock
       locked: False
     - type: Roof

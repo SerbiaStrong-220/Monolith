@@ -98,7 +98,7 @@
       curve: !type:BoolCurve
     - !type:TargetInLOSOrCurrentCon
       curve: !type:BoolCurve
-    - !type:TargetVisibleCon # Exodus
+    - !type:TargetVisibleCon # SS220
       curve: !type:BoolCurve
 
 - type: utilityQuery
@@ -121,7 +121,7 @@
     # they gotta be what we ordered
     - !type:OrderedTargetCon
       curve: !type:BoolCurve
-    - !type:TargetVisibleCon # Exodus
+    - !type:TargetVisibleCon # SS220
       curve: !type:BoolCurve
 
 - type: utilityQuery
@@ -206,7 +206,7 @@
       curve: !type:BoolCurve
     - !type:GunTargetGoodCon
       curve: !type:BoolCurve
-    - !type:TargetVisibleCon # Exodus
+    - !type:TargetVisibleCon # SS220
       curve: !type:BoolCurve
 
 #- type: utilityQuery

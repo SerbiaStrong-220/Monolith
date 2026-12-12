@@ -32,7 +32,7 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/_Goobstation/Items/handling/ammobox_drop.ogg
-  - type: StaticPrice # Exodus-Price-Rebalance
+  - type: StaticPrice # SS220-Price-Rebalance
     price: 30
 
 #small ammo boxes

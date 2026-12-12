@@ -298,7 +298,7 @@
   components:
     - type: Body # Shitmed Change
       prototype: SpaceCobra
-    - type: InstantStealth # Exodus
+    - type: InstantStealth # SS220
       stealth:
         maxVisibility: 1.2
         passiveVisibilityRate: -0.25

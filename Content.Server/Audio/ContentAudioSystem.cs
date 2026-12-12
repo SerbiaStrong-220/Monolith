@@ -14,7 +14,7 @@ namespace Content.Server.Audio;
 public sealed partial class ContentAudioSystem : SharedContentAudioSystem
 {
     [ValidatePrototypeId<SoundCollectionPrototype>]
-    private const string LobbyMusicCollection = "ExodusLobbyMusic"; // Exodus
+    private const string LobbyMusicCollection = "SS220LobbyMusic"; // SS220
 
     [Dependency] private AudioSystem _serverAudio = default!;
     [Dependency] private IRobustRandom _robustRandom = default!;

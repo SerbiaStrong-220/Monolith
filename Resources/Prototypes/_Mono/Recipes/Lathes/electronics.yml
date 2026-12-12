@@ -112,7 +112,7 @@
   id: CentrifugeLatheMiniCircuitboard
   result: CentrifugeLatheMiniCircuitboard
 
-# Exodus disable ore-magnet
+# SS220 disable ore-magnet
 #- type: latheRecipe
 #  parent: BaseGoldCircuitboardRecipe
 #  id: OreMagnetMachineCircuitboard

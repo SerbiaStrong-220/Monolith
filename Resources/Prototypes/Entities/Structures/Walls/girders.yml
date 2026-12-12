@@ -17,9 +17,9 @@
           bounds: "-0.45,-0.45,0.45,0.45"
         density: 60
         mask:
-        - MachineMask # Frontier - Stop AI Abuse - MachineMask<TableMask # Exodus | NF made it even worse > MachineMask
+        - MachineMask # Frontier - Stop AI Abuse - MachineMask<TableMask # SS220 | NF made it even worse > MachineMask
         layer:
-        - AirlockLayer # Frontier - Stop AI Abuse - GlassAirlockLayer<TableLayer # Exodus | NF made it even worse > AirlockLayer
+        - AirlockLayer # Frontier - Stop AI Abuse - GlassAirlockLayer<TableLayer # SS220 | NF made it even worse > AirlockLayer
   - type: InteractionOutline
   - type: Construction
     graph: Girder

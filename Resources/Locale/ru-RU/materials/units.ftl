@@ -1,4 +1,4 @@
-# Exodus-begin - Material units own their declension so every UI can format them consistently.
+# SS220-begin - Material units own their declension so every UI can format them consistently.
 # sheets of steel
 materials-unit-sheet =
     { $amount ->
@@ -88,4 +88,4 @@ materials-unit-bill =
         [many] банкнот
        *[other] банкноты
     }
-# Exodus-end
+# SS220-end

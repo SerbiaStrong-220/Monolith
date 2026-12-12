@@ -35,7 +35,7 @@
 
 - type: stack
   id: PdvComposite
-  name: stack-pdvcomposite # Exodus: localized stack name.
+  name: stack-pdvcomposite # SS220: localized stack name.
   icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: plastitaniumglass }
   spawn: SheetPdvComposite1
   maxCount: 100

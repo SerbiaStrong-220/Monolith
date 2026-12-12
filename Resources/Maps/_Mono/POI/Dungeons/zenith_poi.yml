@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/06/2025 08:09:00
-  entityCount: 655 # Exodus: weapon hardpoints
+  entityCount: 655 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -2685,7 +2685,7 @@ entities:
     - type: Transform
       pos: -0.20697188,-0.14015603
       parent: 1
-# Exodus-Exp-Balance-start
+# SS220-Exp-Balance-start
 # roundstart top tier shield, too op.
 #- proto: TechDiskShields
 #  entities:
@@ -2694,7 +2694,7 @@ entities:
 #    - type: Transform
 #      pos: -1.441217,-0.46731663
 #      parent: 1
-# Exodus-Exp-Balance-end
+# SS220-Exp-Balance-end
 - proto: ThrusterSecurity
   entities:
   - uid: 412
@@ -3810,7 +3810,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 3.5,3.5
       parent: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticLight
   entities:
   - uid: 650
@@ -3912,5 +3912,5 @@ entities:
       rot: 1.5707963267948966 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

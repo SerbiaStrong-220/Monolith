@@ -7,13 +7,13 @@
   description: Тяжёлый утилизаторский шаттл производства "Ульман Индастрис", изначально созданный для добычи в глубоком космосе, но недавно был переделан под более боевые задачи и продан Династии Фаэтона. Оснащён тремя орудиями Бофорс. # Ru-Localization
   limit: 2
   hyperwarTimelock: 1800
-  price: 295958 # Exodus: expected ship and contents value; no additional markup.
+  price: 295958 # SS220: expected ship and contents value; no additional markup.
   purchasable: false # voucher only
   category: Large
   group: BlackMarket
   access: Pirate
   shuttlePath: /SharedMaps/_Mono/Shuttles/BlackMarket/vulture.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF

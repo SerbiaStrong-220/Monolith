@@ -1,5 +1,5 @@
 #human but no shoes
-# Exodus: retained localized inventory slot display names marked Ru-Localization below.
+# SS220: retained localized inventory slot display names marked Ru-Localization below.
 - type: inventoryTemplate
   id: diona
   slots:
@@ -28,8 +28,8 @@
       slotFlags: NECK
       uiWindowPos: 0,2
       strippingWindowPos: 0,1
-      displayName: inventory-slot-neck # Exodus: localized slot
-    # Exodus-begin localized upstream extra neck slots
+      displayName: inventory-slot-neck # SS220: localized slot
+    # SS220-begin localized upstream extra neck slots
     - name: neck2
       slotTexture: neck
       slotFlags: NECK
@@ -42,7 +42,7 @@
       uiWindowPos: 3,5
       strippingWindowPos: 3,5
       displayName: inventory-slot-neck # Ru-Localization
-    # Exodus-end
+    # SS220-end
     - name: mask
       slotTexture: mask
       slotFlags: MASK

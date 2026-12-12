@@ -108,8 +108,8 @@
         Heat: 0.90
         Radiation: 0.75
   - type: PointLight
-    radius: 10 # Exodus: match the PDV SCAF flashlight.
-    energy: 5 # Exodus: match the PDV SCAF flashlight.
+    radius: 10 # SS220: match the PDV SCAF flashlight.
+    energy: 5 # SS220: match the PDV SCAF flashlight.
     color: "#00ffff"
   - type: Tag
     tags:

@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 namespace Content.Shared.Xenoarchaeology.Equipment;
 
 /// <summary> Controls behaviour of artifact node scanner device. </summary>
-public sealed partial class NodeScannerSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class NodeScannerSystem : EntitySystem // SS220: generated dependency injection.
 {
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private IGameTiming _timing = default!;

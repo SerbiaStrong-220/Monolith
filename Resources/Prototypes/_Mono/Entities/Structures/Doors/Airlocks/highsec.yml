@@ -28,7 +28,7 @@
 - type: entity
   parent: HighSecDoor
   id: HighSecViperLocked
-  suffix: Вайперы, Закрыто # Exodus Viper localization
+  suffix: Вайперы, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -37,7 +37,7 @@
 - type: entity
   parent: HighSecDoor
   id: HighSecViperCommandLocked
-  suffix: Командование Вайперов, Закрыто # Exodus Viper localization
+  suffix: Командование Вайперов, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:

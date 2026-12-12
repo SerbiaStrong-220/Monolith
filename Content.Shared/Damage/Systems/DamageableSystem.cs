@@ -154,7 +154,7 @@ namespace Content.Shared.Damage
         ///     The damage changed event is used by other systems, such as damage thresholds.
         /// </remarks>
         public void DamageChanged(EntityUid uid, DamageableComponent component, DamageSpecifier? damageDelta = null,
-            bool interruptsDoAfters = true, EntityUid? origin = null, EntityUid? tool = null, bool? canSever = null, float armorPenetration = 0f) // Shitmed Change // Exodus: add tool arg
+            bool interruptsDoAfters = true, EntityUid? origin = null, EntityUid? tool = null, bool? canSever = null, float armorPenetration = 0f) // Shitmed Change // SS220: add tool arg
         {
             component.Damage.GetDamagePerGroup(_prototypeManager, component.DamagePerGroup);
             component.TotalDamage = component.Damage.GetTotal();
@@ -165,7 +165,7 @@ namespace Content.Shared.Damage
                 var data = new DamageVisualizerGroupData(component.DamagePerGroup.Keys.ToList());
                 _appearance.SetData(uid, DamageVisualizerKeys.DamageUpdateGroups, data, appearance);
             }
-            RaiseLocalEvent(uid, new DamageChangedEvent(component, damageDelta, interruptsDoAfters, origin, tool, canSever ?? true)); // Shitmed Change // Exodus: add tool arg
+            RaiseLocalEvent(uid, new DamageChangedEvent(component, damageDelta, interruptsDoAfters, origin, tool, canSever ?? true)); // Shitmed Change // SS220: add tool arg
         }
 
         // Mono: damage origin flags for if we can't or don't want to discern by UID
@@ -173,7 +173,7 @@ namespace Content.Shared.Damage
         {
             Explosion, // flag set by ExplosionSystem.Processing
             Barotrauma, // flag set by BarotraumaSystem
-            Irradiation, // Exodus: distinguish exposure from direct Radiation damage.
+            Irradiation, // SS220: distinguish exposure from direct Radiation damage.
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Content.Shared.Damage
             // Shitmed Change
             bool? canSever = true, bool? canEvade = false, float? partMultiplier = 1.00f, TargetBodyPart? targetPart = null, EntityUid? tool = null,
             // Mono: arg to ID indirect damage sources
-            DamageOriginFlag? originFlag = null, EntityUid? damageSource = null) // Exodus: beam/projectile properties without losing weapon attribution.
+            DamageOriginFlag? originFlag = null, EntityUid? damageSource = null) // SS220: beam/projectile properties without losing weapon attribution.
         {
             if (!uid.HasValue || !_damageableQuery.Resolve(uid.Value, ref damageable, false))
             {
@@ -209,7 +209,7 @@ namespace Content.Shared.Damage
             }
 
             var before = new BeforeDamageChangedEvent(damage, origin, targetPart, //Shitmed Change
-                false, originFlag, tool, damageSource); // Exodus: keep the damage tool and ammunition distinct.
+                false, originFlag, tool, damageSource); // SS220: keep the damage tool and ammunition distinct.
             RaiseLocalEvent(uid.Value, ref before);
 
             if (before.Cancelled)
@@ -235,7 +235,7 @@ namespace Content.Shared.Damage
                         DamageSpecifier.PenetrateArmor(modifierSet, armorPenetration)); // Goob edit
                 }
 
-                var ev = new DamageModifyEvent(damage, origin, armorPenetration, targetPart, tool, originFlag); // Shitmed Change // Exodus: preserve the damage origin through resistance callbacks.
+                var ev = new DamageModifyEvent(damage, origin, armorPenetration, targetPart, tool, originFlag); // Shitmed Change // SS220: preserve the damage origin through resistance callbacks.
                 RaiseLocalEvent(uid.Value, ev);
                 damage = ev.Damage;
 
@@ -267,7 +267,7 @@ namespace Content.Shared.Damage
             }
 
             if (delta.DamageDict.Count > 0)
-                DamageChanged(uid.Value, damageable, delta, interruptsDoAfters, origin, tool, canSever); // Shitmed Change // Exodus: add tool arg
+                DamageChanged(uid.Value, damageable, delta, interruptsDoAfters, origin, tool, canSever); // Shitmed Change // SS220: add tool arg
 
             return delta;
         }
@@ -397,7 +397,7 @@ namespace Content.Shared.Damage
 
         private void OnIrradiated(EntityUid uid, DamageableComponent component, OnIrradiatedEvent args)
         {
-            // Exodus: radiophasia protection uses DamageModifyEvent for ambient radiation as well.
+            // SS220: radiophasia protection uses DamageModifyEvent for ambient radiation as well.
             var damageValue = FixedPoint2.New(args.TotalRads);
 
             // Radiation should really just be a damage group instead of a list of types.
@@ -407,9 +407,9 @@ namespace Content.Shared.Damage
                 damage.DamageDict.Add(typeId, damageValue);
             }
 
-            // Exodus-begin: notify radiation reactions only about damage that passed protection.
+            // SS220-begin: notify radiation reactions only about damage that passed protection.
             var applied = TryChangeDamage(uid, damage, interruptsDoAfters: false, origin: args.Origin,
-                originFlag: DamageOriginFlag.Irradiation); // Exodus: irradiation already has its own metabolism event.
+                originFlag: DamageOriginFlag.Irradiation); // SS220: irradiation already has its own metabolism event.
             if (!_netMan.IsServer || applied == null || TerminatingOrDeleted(uid))
                 return;
 
@@ -421,10 +421,10 @@ namespace Content.Shared.Damage
             }
             if (received > FixedPoint2.Zero)
             {
-                var ev = new Content.Shared._Exodus.Radiation.RadiationDamageReceivedEvent(received);
+                var ev = new Content.Shared._SS220.Radiation.RadiationDamageReceivedEvent(received);
                 RaiseLocalEvent(uid, ref ev);
             }
-            // Exodus-end
+            // SS220-end
         }
 
         private void OnRejuvenate(EntityUid uid, DamageableComponent component, RejuvenateEvent args)
@@ -493,7 +493,7 @@ namespace Content.Shared.Damage
         bool Cancelled = false,
         DamageOriginFlag? OriginFlag = null,
         EntityUid? Tool = null,
-        EntityUid? DamageSource = null) : IInventoryRelayEvent // Exodus: ammunition metadata; preserve the original damage tool.
+        EntityUid? DamageSource = null) : IInventoryRelayEvent // SS220: ammunition metadata; preserve the original damage tool.
     {
         public SlotFlags TargetSlots => ~SlotFlags.POCKET;
     }
@@ -531,10 +531,10 @@ namespace Content.Shared.Damage
         public float ArmorPenetration; // Goobstation
         public readonly TargetBodyPart? TargetPart; // Shitmed Change
         public EntityUid? Tool;
-        public readonly DamageOriginFlag? OriginFlag; // Exodus: preserve the source category separately from its damage types.
+        public readonly DamageOriginFlag? OriginFlag; // SS220: preserve the source category separately from its damage types.
 
         public DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null, float armorPenetration = 0, TargetBodyPart? targetPart = null, EntityUid? tool = null,
-            DamageOriginFlag? originFlag = null) // Shitmed Change // Exodus: optional context preserves existing callers.
+            DamageOriginFlag? originFlag = null) // Shitmed Change // SS220: optional context preserves existing callers.
         {
             OriginalDamage = damage;
             Damage = damage;
@@ -542,7 +542,7 @@ namespace Content.Shared.Damage
             TargetPart = targetPart; // Shitmed Change
             ArmorPenetration = armorPenetration; // Goobstation
             Tool = tool;
-            OriginFlag = originFlag; // Exodus: source-aware damage modifiers.
+            OriginFlag = originFlag; // SS220: source-aware damage modifiers.
         }
     }
 
@@ -582,7 +582,7 @@ namespace Content.Shared.Damage
         public readonly EntityUid? Origin;
 
         /// <summary>
-        ///     Exodus: Contains the entity which was used to cause change in damage, if any
+        ///     SS220: Contains the entity which was used to cause change in damage, if any
         /// </summary>
         public readonly EntityUid? Tool;
 
@@ -591,12 +591,12 @@ namespace Content.Shared.Damage
         /// </summary>
         public readonly bool CanSever;
 
-        public DamageChangedEvent(DamageableComponent damageable, DamageSpecifier? damageDelta, bool interruptsDoAfters, EntityUid? origin, EntityUid? tool, bool canSever = true) // Shitmed Change // Exodus: Add tool arg
+        public DamageChangedEvent(DamageableComponent damageable, DamageSpecifier? damageDelta, bool interruptsDoAfters, EntityUid? origin, EntityUid? tool, bool canSever = true) // Shitmed Change // SS220: Add tool arg
         {
             Damageable = damageable;
             DamageDelta = damageDelta;
             Origin = origin;
-            Tool = tool; // Exodus
+            Tool = tool; // SS220
             CanSever = canSever; // Shitmed Change
             if (DamageDelta == null)
                 return;

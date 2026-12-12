@@ -1,0 +1,16 @@
+- type: guideEntry
+  id: SS220UnavailableSpecies
+  name: guide-entry-ss220-unavailable-species
+  text: /ServerInfo/_SS220/Guidebook/Mobs/UnavailableSpecies.xml
+  children:
+  - LivingSkeleton
+
+- type: guideEntry
+  id: LivingSkeleton
+  name: guide-entry-ss220-living-skeleton
+  text: /ServerInfo/_SS220/Guidebook/Mobs/LivingSkeleton.xml
+
+- type: guideEntry
+  id: Kidan
+  name: species-name-kidan
+  text: /ServerInfo/_SS220/Guidebook/Mobs/Kidan.xml

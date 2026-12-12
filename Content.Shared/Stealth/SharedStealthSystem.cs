@@ -1,5 +1,5 @@
 //This system was commented out after the stealth system was refactored.
-//You can find it on the path "Content.Client/_Exodus/Stealth/Systems/SharedStealhSystem.cs"
+//You can find it on the path "Content.Client/_SS220/Stealth/Systems/SharedStealhSystem.cs"
 
 /*
 using Content.Shared.Examine;

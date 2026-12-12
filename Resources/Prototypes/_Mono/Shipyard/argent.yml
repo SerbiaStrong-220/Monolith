@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Аргент # Ru-Localization
   description: Списанный фрегат, полностью переоборудованный для грузовых перевозок. # Ru-Localization
-  price: 86549 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.978794098 # Exodus: expected-price allowance for randomized contents.
+  price: 86549 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.978794098 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/argent.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: ShipyardArgent

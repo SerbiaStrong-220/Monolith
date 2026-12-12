@@ -1,4 +1,4 @@
-using Content.Shared._ES.Weapons.Ranged.Attachments; // Exodus
+using Content.Shared._ES.Weapons.Ranged.Attachments; // SS220
 using System.Linq;
 using Content.Shared.Camera;
 using Content.Shared.Examine;
@@ -9,7 +9,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Item;
-using Content.Shared.Item.ItemToggle.Components; // Exodus: independently powered wield damage.
+using Content.Shared.Item.ItemToggle.Components; // SS220: independently powered wield damage.
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
@@ -60,7 +60,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
         SubscribeLocalEvent<GunRequiresWieldComponent, ShotAttemptedEvent>(OnShootAttempt);
         SubscribeLocalEvent<GunWieldBonusComponent, ItemWieldedEvent>(OnGunWielded);
         SubscribeLocalEvent<GunWieldBonusComponent, ItemUnwieldedEvent>(OnGunUnwielded);
-        SubscribeLocalEvent<GunWieldBonusComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers, after: [typeof(ESSharedGunAttachmentsSystem)]); // Exodus: base modifiers precede the wield bonus.
+        SubscribeLocalEvent<GunWieldBonusComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers, after: [typeof(ESSharedGunAttachmentsSystem)]); // SS220: base modifiers precede the wield bonus.
         SubscribeLocalEvent<GunWieldBonusComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<SpeedModifiedOnWieldComponent, ItemWieldedEvent>(OnSpeedModifierWielded);
         SubscribeLocalEvent<SpeedModifiedOnWieldComponent, ItemUnwieldedEvent>(OnSpeedModifierUnwielded);
@@ -136,7 +136,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
              noWieldNeeded.GetBonus)
            )
         {
-            ApplyAttachmentWieldBonus(bonus, ref args); // Exodus: recalculate without persistent intermediate state.
+            ApplyAttachmentWieldBonus(bonus, ref args); // SS220: recalculate without persistent intermediate state.
         }
     }
 
@@ -369,7 +369,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
             TryUnwield(uid, component, args.User, force: true);
     }
 
-    // Exodus-begin: keep the bonus component on both peers and gate it on the networked power state.
+    // SS220-begin: keep the bonus component on both peers and gate it on the networked power state.
     private void OnGetMeleeDamage(Entity<IncreaseDamageOnWieldComponent> ent, ref GetMeleeDamageEvent args)
     {
         if (!TryComp<WieldableComponent>(ent, out var wield))
@@ -383,5 +383,5 @@ public abstract partial class SharedWieldableSystem : EntitySystem
 
         args.Damage += ent.Comp.BonusDamage;
     }
-    // Exodus-end
+    // SS220-end
 }

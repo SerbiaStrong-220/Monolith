@@ -29,7 +29,7 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
     {
         base.Initialize();
 
-        if (!ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         _overlay.AddOverlay(new CEZLevelBlurOverlay());
@@ -62,7 +62,7 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
     {
         base.Shutdown();
 
-        if (!ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         _overlay.RemoveOverlay<CEZLevelBlurOverlay>();
@@ -86,7 +86,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         UpdatesBefore.Add(typeof(AnimationPlayerSystem));
@@ -94,7 +94,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
 
     public override void FrameUpdate(float frameTime)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         // Phase 1 (per render frame): strip any Z left from last frame so the animation player
@@ -138,7 +138,7 @@ internal sealed partial class CEClientZLevelsPostAnimSystem : EntitySystem
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         UpdatesAfter.Add(typeof(AnimationPlayerSystem));
@@ -146,7 +146,7 @@ internal sealed partial class CEClientZLevelsPostAnimSystem : EntitySystem
 
     public override void FrameUpdate(float frameTime)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         // Phase 2: add the Z-height contribution on top of the animation-player's output.

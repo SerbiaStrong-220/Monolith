@@ -12,7 +12,7 @@ public sealed partial class AlertLevelInterceptionRule : StationEventSystem<Aler
     {
         base.Started(uid, component, gameRule, args);
 
-        // Exodus-begin alert-level-interception-target-station
+        // SS220-begin alert-level-interception-target-station
         EntityUid? chosenStation = component.TargetStation;
         if (chosenStation == null || Deleted(chosenStation.Value))
         {
@@ -21,26 +21,26 @@ public sealed partial class AlertLevelInterceptionRule : StationEventSystem<Aler
 
             component.TargetStation = chosenStation.Value;
         }
-        // Exodus-end
+        // SS220-end
 
-        // Exodus-begin alert-level-interception-announcement-sender
+        // SS220-begin alert-level-interception-announcement-sender
         string? announcementSender = null;
         if (TryComp<StationEventComponent>(uid, out var stationEvent) &&
             stationEvent.AnnounceSender is { } sender)
         {
             announcementSender = Loc.GetString(sender);
         }
-        // Exodus-end
+        // SS220-end
 
         // Frontier - note: levels are globally set/gotten, regardless of arg
-        // Exodus-begin
+        // SS220-begin
         if (!component.OverrideAlert && _alertLevelSystem.GetLevel(chosenStation.Value) != "green")
             return;
-        // Exodus-end
+        // SS220-end
 
-        // Exodus-begin alert-level-interception-announcement-sender
+        // SS220-begin alert-level-interception-announcement-sender
         _alertLevelSystem.SetLevel(chosenStation.Value, component.AlertLevel, true, true, true, component.Locked,
             announcementSender: announcementSender); // Goobstation
-        // Exodus-end
+        // SS220-end
     }
 }

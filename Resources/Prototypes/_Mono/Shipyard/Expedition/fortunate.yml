@@ -13,15 +13,15 @@
   parent: BaseVessel
   name: Фортуна # Ru-Localization
   description: Будучи частым шаттлом в флотилии Всемирных Штатов Америки, Фортуна - это штурмовой шаттл, оснащённый лобовой бронёй и орудиями для пробивания корпусов. В конструкцию входит абордажный порт, позволяющий доставлять солдат к пробитому корпусу врага для подавления и уничтожения угрозы в ближнем бою. # Ru-Localization
-  price: 200000 # Exodus: appraised minimum + 5% for randomized contents, rounded up to 100.
+  price: 200000 # SS220: appraised minimum + 5% for randomized contents, rounded up to 100.
   category: Medium
   group: Expedition
   requiredCompanies:
-  - DrakeBlackArmsUSA # Exodus: require Drake Black Arms USA
+  - DrakeBlackArmsUSA # SS220: require Drake Black Arms USA
   access: Mercenary
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/Expedition/FortunaUNSA.yml # Exodus: remapped shuttle path
-  addComponents: # Exodus: faction-owned shuttle target filtering
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  shuttlePath: /SharedMaps/_SS220/Shuttles/Expedition/FortunaUNSA.yml # SS220: remapped shuttle path
+  addComponents: # SS220: faction-owned shuttle target filtering
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -35,7 +35,7 @@
 - type: gameMap
   id: Fortunate
   mapName: 'Фортуна' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/Expedition/FortunaUNSA.yml # Exodus: remapped map path
+  mapPath: /SharedMaps/_SS220/Shuttles/Expedition/FortunaUNSA.yml # SS220: remapped map path
   minPlayers: 0
   stations:
     Fortunate:

@@ -48,7 +48,7 @@ public sealed partial class ChatUIController : UIController
 {
     [Dependency] private IClientAdminManager _admin = default!;
     [Dependency] private IChatManager _manager = default!;
-    [Dependency] private Content.Client._Exodus.Chat.ChatRequirementsManager _chatRequirements = default!; // SS220 chat bans
+    [Dependency] private Content.Client._SS220.Chat.ChatRequirementsManager _chatRequirements = default!; // SS220 chat bans
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IEntityManager _ent = default!;
@@ -453,7 +453,7 @@ public sealed partial class ChatUIController : UIController
         EnqueueSpeechBubble(ent, msg, speechType);
     }
 
-    private SpeechBubble CreateSpeechBubble(EntityUid entity, SpeechBubbleData speechData) // Exodus: use the reveal duration for the queue.
+    private SpeechBubble CreateSpeechBubble(EntityUid entity, SpeechBubbleData speechData) // SS220: use the reveal duration for the queue.
     {
         var bubble =
             SpeechBubble.CreateSpeechBubble(speechData.Type, speechData.Message, entity);
@@ -484,7 +484,7 @@ public sealed partial class ChatUIController : UIController
             last.FadeNow();
         }
 
-        return bubble; // Exodus: expose the created bubble's reveal duration.
+        return bubble; // SS220: expose the created bubble's reveal duration.
     }
 
     private void SpeechBubbleDied(EntityUid entity, SpeechBubble bubble)
@@ -643,12 +643,12 @@ public sealed partial class ChatUIController : UIController
 
             // We keep the queue around while it has 0 items. This allows us to keep the timer.
             // When the timer hits 0 and there's no messages left, THEN we can clear it up.
-            // Exodus-begin: finish revealing one sentence before starting the next.
+            // SS220-begin: finish revealing one sentence before starting the next.
             var bubble = CreateSpeechBubble(entity, msg);
             queueData.TimeLeft += bubble.TextRevealDuration > TimeSpan.Zero
                 ? BubbleDelayBase + (float) bubble.TextRevealDuration.TotalSeconds
                 : BubbleDelayBase + msg.Message.Message.Length * BubbleDelayFactor;
-            // Exodus-end
+            // SS220-end
         }
 
         var player = _player.LocalEntity;
@@ -781,7 +781,7 @@ public sealed partial class ChatUIController : UIController
 
     public void SendMessage(ChatBox box, ChatSelectChannel channel)
     {
-        // SS220-begin chat bans; Exodus keeps drafts and explains why sending is blocked.
+        // SS220-begin chat bans; SS220 keeps drafts and explains why sending is blocked.
         var (requested, _, _, _) = SplitInputContents(box.ChatInput.Input.Text);
         var effectiveChannel = MapLocalIfGhost(requested == ChatSelectChannel.None ? channel : requested);
         if (effectiveChannel == ChatSelectChannel.LOOC && _ghost is { IsGhost: true } && !_admin.HasFlag(AdminFlags.Admin))

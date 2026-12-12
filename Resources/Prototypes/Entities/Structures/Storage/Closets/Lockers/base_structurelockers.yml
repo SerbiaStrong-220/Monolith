@@ -7,7 +7,7 @@
   - type: Lock
   - type: LockVisuals
   - type: Sprite
-    sprite: _Exodus/Structures/Storage/closet.rsi # Exodus-Resprite
+    sprite: _SS220/Structures/Storage/closet.rsi # SS220-Resprite
     noRot: true
     layers:
     - state: generic

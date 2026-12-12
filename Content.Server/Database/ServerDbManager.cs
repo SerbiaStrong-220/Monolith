@@ -27,7 +27,7 @@ using Content.Server._Mono.Company; // Mono
 
 namespace Content.Server.Database
 {
-    public partial interface IServerDbManager // Exodus chat ban persistence
+    public partial interface IServerDbManager // SS220 chat ban persistence
     {
         void Init();
 
@@ -326,7 +326,7 @@ namespace Content.Server.Database
 
         #endregion
 
-        // Exodus-begin: global dynamic market
+        // SS220-begin: global dynamic market
         Task<(long Revision, string Settings)?> GetEconomyMarketSettings(CancellationToken cancel = default);
         Task<bool> TrySaveEconomyMarketSettings(long expectedRevision, string settings, CancellationToken cancel = default);
         Task<IReadOnlyList<(string MarketKey, double Factor, float Trend, DateTime UpdatedAt)>> GetAllEconomyMarketQuotes(CancellationToken cancel = default);
@@ -334,7 +334,7 @@ namespace Content.Server.Database
         Task DeleteEconomyMarketQuotes(IReadOnlyCollection<string> keys, CancellationToken cancel = default);
         Task ClearEconomyMarketQuotes(CancellationToken cancel = default);
         Task SaveEconomyMarketQuotes(IReadOnlyList<(string MarketKey, double Factor, float Trend)> quotes, IReadOnlyCollection<string> deletedKeys, bool clear, CancellationToken cancel = default);
-        // Exodus-end
+        // SS220-end
 
         #region DB Notifications
 
@@ -1084,7 +1084,7 @@ namespace Content.Server.Database
         }
         // Mono-End
 
-        // Exodus-begin: global dynamic market
+        // SS220-begin: global dynamic market
         public Task<(long Revision, string Settings)?> GetEconomyMarketSettings(CancellationToken cancel = default)
         {
             DbReadOpsMetric.Inc();
@@ -1126,7 +1126,7 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SaveEconomyMarketQuotes(quotes, deletedKeys, clear, cancel));
         }
-        // Exodus-end
+        // SS220-end
 
         public void SubscribeToNotifications(Action<DatabaseNotification> handler)
         {

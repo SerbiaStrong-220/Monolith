@@ -5,13 +5,13 @@
   parent: BaseVesselAntag
   name: Даггер # Ru-Localization
   description: Прямо с верфей Транс-Солнечной Федерации, этот шаттл оснащён рельсотроном в качестве основного орудия для дальней огневой поддержки. # Ru-Localization
-  price: 152900 # Exodus: appraised minimum + 5%, rounded up to 100.
+  price: 152900 # SS220: appraised minimum + 5%, rounded up to 100.
   purchasable: false # voucher only
   category: Medium
   group: Security
   access: Security
-  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/dagger.yml # Exodus: upstream remap, existing vessel settings retained.
-  addComponents: # Exodus faction-owned shuttle target filtering
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/dagger.yml # SS220: upstream remap, existing vessel settings retained.
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC
@@ -25,7 +25,7 @@
 - type: gameMap
   id: Dagger
   mapName: 'Даггер' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/TSF/dagger.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/dagger.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Dagger:

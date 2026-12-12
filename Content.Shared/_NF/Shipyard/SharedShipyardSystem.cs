@@ -25,7 +25,7 @@ public enum ShipyardConsoleUiKey : byte
     Mieyo,
     DrakeIndustries,
     Viper,
-    Citadel, // Exodus
+    Citadel, // SS220
     // Add ships to this key if they are only available from mothership consoles. Shipyards using it are inherently empty and are populated using the ShipyardListingComponent.
     Custom
 }

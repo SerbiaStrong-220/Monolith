@@ -3136,9 +3136,9 @@ entities:
     - type: Transform
       pos: -4.5,-6.5
       parent: 1
-# Exodus: USSP job spawn points remain disabled.
-# Exodus: USSP job spawn points remain disabled.
-# Exodus: USSP job spawn points remain disabled.
+# SS220: USSP job spawn points remain disabled.
+# SS220: USSP job spawn points remain disabled.
+# SS220: USSP job spawn points remain disabled.
 - proto: StairStageDark
   entities:
   - uid: 421

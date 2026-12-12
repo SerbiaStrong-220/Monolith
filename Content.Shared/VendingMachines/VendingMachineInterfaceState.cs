@@ -7,12 +7,12 @@ namespace Content.Shared.VendingMachines
     {
         public readonly InventoryType Type;
         public readonly string ID;
-        public readonly int? ExpectedPrice; // Exodus: require confirmation of the displayed paid quote.
-        public VendingMachineEjectMessage(InventoryType type, string id, int? expectedPrice = null) // Exodus
+        public readonly int? ExpectedPrice; // SS220: require confirmation of the displayed paid quote.
+        public VendingMachineEjectMessage(InventoryType type, string id, int? expectedPrice = null) // SS220
         {
             Type = type;
             ID = id;
-            ExpectedPrice = expectedPrice; // Exodus
+            ExpectedPrice = expectedPrice; // SS220
         }
     }
 

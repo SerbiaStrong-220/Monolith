@@ -7,7 +7,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that make artifact pass through other objects.
 /// </summary>
-public sealed partial class XAERemoveCollisionSystem : BaseXAESystem<XAERemoveCollisionComponent> // Exodus: generated dependency injection.
+public sealed partial class XAERemoveCollisionSystem : BaseXAESystem<XAERemoveCollisionComponent> // SS220: generated dependency injection.
 {
     [Dependency] private SharedPhysicsSystem _physics = default!;
 

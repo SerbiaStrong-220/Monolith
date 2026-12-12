@@ -261,7 +261,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     private void TurnOffOnUnwielded(Entity<ItemToggleComponent> ent, ref ItemUnwieldedEvent args)
     {
-        if (!ent.Comp.ToggleOnWield) // Exodus: support independently powered wieldable items.
+        if (!ent.Comp.ToggleOnWield) // SS220: support independently powered wieldable items.
             return;
 
         TryDeactivate((ent, ent.Comp), args.User);
@@ -272,10 +272,10 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     private void TurnOnOnWielded(Entity<ItemToggleComponent> ent, ref ItemWieldedEvent args)
     {
-        if (!ent.Comp.ToggleOnWield) // Exodus: support independently powered wieldable items.
+        if (!ent.Comp.ToggleOnWield) // SS220: support independently powered wieldable items.
             return;
 
-        TryActivate((ent, ent.Comp), args.User); // Exodus: exclude the wielder from the server copy of predicted activation audio.
+        TryActivate((ent, ent.Comp), args.User); // SS220: exclude the wielder from the server copy of predicted activation audio.
     }
 
     public bool IsActivated(Entity<ItemToggleComponent?> ent)
@@ -299,10 +299,10 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     private void UpdateActiveSound(Entity<ItemToggleActiveSoundComponent> ent, ref ItemToggledEvent args)
     {
-        // Exodus-begin: keep looping audio server-owned so prediction rollback cannot orphan a local stream.
+        // SS220-begin: keep looping audio server-owned so prediction rollback cannot orphan a local stream.
         if (_netManager.IsClient)
             return;
-        // Exodus-end
+        // SS220-end
 
         var (uid, comp) = ent;
         if (!args.Activated)
@@ -314,7 +314,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
         if (comp.ActiveSound != null && comp.PlayingStream == null)
         {
             var loop = comp.ActiveSound.Params.WithLoop(true);
-            var stream = _audio.PlayPvs(comp.ActiveSound, uid, loop); // Exodus: one server-owned loop for every listener, including the user.
+            var stream = _audio.PlayPvs(comp.ActiveSound, uid, loop); // SS220: one server-owned loop for every listener, including the user.
             if (stream?.Entity is {} entity)
                 comp.PlayingStream = entity;
         }

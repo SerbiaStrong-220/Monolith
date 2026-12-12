@@ -84,7 +84,7 @@ public sealed partial class MindSystem : SharedMindSystem
 
     public override bool TryGetMind(NetUserId user, [NotNullWhen(true)] out EntityUid? mindId, [NotNullWhen(true)] out MindComponent? mind)
     {
-        // Exodus-begin: player data may already be cleared during server shutdown.
+        // SS220-begin: player data may already be cleared during server shutdown.
         if (base.TryGetMind(user, out mindId, out mind))
         {
             DebugTools.Assert(!_players.TryGetPlayerData(user, out var playerData) ||
@@ -95,7 +95,7 @@ public sealed partial class MindSystem : SharedMindSystem
         DebugTools.Assert(!_players.TryGetPlayerData(user, out var missingMindData) ||
                           missingMindData.ContentData()?.Mind == null);
         return false;
-        // Exodus-end
+        // SS220-end
     }
 
     public override void WipeAllMinds()

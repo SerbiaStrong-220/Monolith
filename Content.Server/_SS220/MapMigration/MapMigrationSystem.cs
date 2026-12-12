@@ -1,4 +1,4 @@
-using Content.Server._Exodus.MapMigration; // Exodus: preserve authored door rotations.
+using Content.Server._SS220.MapMigration; // SS220: preserve authored door rotations.
 using Content.Server.Shuttles.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Tag;
@@ -88,11 +88,11 @@ public sealed partial class MapMigrationSystem_SS220 : EntitySystem
         if (proto?.ID == "FirelockEdge")
             return;
 
-        // Exodus-begin
+        // SS220-begin
         // An inherited component also excludes indirect windoor variants from rotation.
         if (HasComp<DoorAutoRotateDisabledComponent>(airlockUid))
             return;
-        // Exodus-end
+        // SS220-end
 
         if (transform.Anchored)
         {

@@ -240,14 +240,14 @@
   - type: Clothing
     sprite: Clothing/Eyes/Hud/synd.rsi
   - type: ShowSyndicateIcons
-  - type: NightVision # Exodus: Syndicate ghost role Gen4 PNV
+  - type: NightVision # SS220: Syndicate ghost role Gen4 PNV
     relayOverlay: true
     goggleEffect: true
     viewCircleRadius: 450
     viewCircleCount: 4
     viewCircleSpacing: 280
     action: ActionToggleNightVision
-    phosphorColor: "#C94242" # Exodus: Syndicate guidebook tint.
+    phosphorColor: "#C94242" # SS220: Syndicate guidebook tint.
     lightingColor: "#FFFFFF32"
   - type: Tag
     tags:

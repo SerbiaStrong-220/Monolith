@@ -31,7 +31,7 @@
     - Yowie # Goob
     - Tajaran # Goob
     - Hydrakin # Mono
-    - Kidan # Exodus
+    - Kidan # SS220
 
 - type: loadoutEffectGroup
   id: ShoesCapableNF
@@ -58,7 +58,7 @@
     - Tajaran # Goob
     - Diona # Mono
     - Hydrakin # Mono
-    - Kidan # Exodus
+    - Kidan # SS220
     - Feroxi # Mono/DV
 
 - type: loadoutEffectGroup

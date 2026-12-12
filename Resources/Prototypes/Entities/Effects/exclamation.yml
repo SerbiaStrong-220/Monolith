@@ -7,7 +7,7 @@
     - type: Transform
       noRot: true
     - type: Sprite
-      sprite: _Exodus/Structures/Storage/closet.rsi # Exodus-Resprite
+      sprite: _SS220/Structures/Storage/closet.rsi # SS220-Resprite
       drawdepth: Effects
       noRot: true
       layers:
@@ -25,7 +25,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _Exodus/Structures/Storage/closet.rsi # Exodus-Resprite
+      sprite: _SS220/Structures/Storage/closet.rsi # SS220-Resprite
       state: cardboard_special
       drawdepth: Effects
       offset: 0, 1

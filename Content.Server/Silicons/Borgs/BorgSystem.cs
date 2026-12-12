@@ -159,7 +159,7 @@ public sealed partial class BorgSystem : SharedBorgSystem
                 $"{ToPrettyString(args.User):player} installed ai remote brain {ToPrettyString(used)} into borg {ToPrettyString(uid)}");
             args.Handled = true;
 
-            // Exodus ai-remote-brain-init: activation is centralized in OnInserted.
+            // SS220 ai-remote-brain-init: activation is centralized in OnInserted.
             UpdateUI(uid, component);
         }
         // Corvax-Next-AiRemoteControl-End
@@ -178,20 +178,20 @@ public sealed partial class BorgSystem : SharedBorgSystem
         _container.Insert(module, ent.Comp.ModuleContainer);
     }
 
-    // Exodus-begin ai-remote-brain-init
+    // SS220-begin ai-remote-brain-init
     private void ActivateAiRemoteBrain(EntityUid uid, BorgChassisComponent component)
     {
         EnsureComp<AiRemoteControllerComponent>(uid);
         BorgActivate(uid, component);
     }
-    // Exodus-end
+    // SS220-end
 
     // todo: consider transferring over the ghost role? managing that might suck.
     protected override void OnInserted(EntityUid uid, BorgChassisComponent component, EntInsertedIntoContainerMessage args)
     {
         base.OnInserted(uid, component, args);
 
-        // Exodus-begin ai-remote-brain-init
+        // SS220-begin ai-remote-brain-init
         if (args.Container != component.BrainContainer)
             return;
 
@@ -206,7 +206,7 @@ public sealed partial class BorgSystem : SharedBorgSystem
             ActivateAiRemoteBrain(uid, component);
             return;
         }
-        // Exodus-end
+        // SS220-end
     }
 
     protected override void OnRemoved(EntityUid uid, BorgChassisComponent component, EntRemovedFromContainerMessage args)

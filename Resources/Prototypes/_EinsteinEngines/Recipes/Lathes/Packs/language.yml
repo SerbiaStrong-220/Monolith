@@ -10,14 +10,14 @@
   - MofficTranslator
   - XenoTranslator
   - AnimalTranslator
-  - ElDwarfTranslator # Exodus
+  - ElDwarfTranslator # SS220
   - ChittinTranslator
   - GaryTranslator # Mono
   - NovaCygniTranslator # Mono
   # - SiikMaasTranslator
   # - MarishTranslator
   - NewKinPidginTranslator
-  - SkechiTranslator # Exodus
+  - SkechiTranslator # SS220
 
 - type: latheRecipePack
   id: TranslatorImplanters
@@ -31,11 +31,11 @@
 #  - SolCommonTranslatorImplanter
   - RootSpeakTranslatorImplanter
   - MofficTranslatorImplanter
-  - ElDwarfTranslatorImplanter # Exodus
+  - ElDwarfTranslatorImplanter # SS220
   - ChittinTranslatorImplanter
   - GaryTranslatorImplanter # Mono
   - NovaCygniTranslatorImplanter # Mono
 #  - SiikMaasTranslatorImplanter
 #  - MarishTranslatorImplanter
   - NewKinPidginTranslatorImplanter
-  - SkechiTranslatorImplanter # Exodus
+  - SkechiTranslatorImplanter # SS220

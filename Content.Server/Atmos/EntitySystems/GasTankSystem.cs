@@ -240,7 +240,7 @@ namespace Content.Server.Atmos.EntitySystems
 
         private void OnGasTankPrice(EntityUid uid, GasTankComponent component, ref PriceCalculationEvent args)
         {
-            args.Price += _atmosphereSystem.GetPrice(component.Air); // Exodus: nominal appraisal; market baskets apply trade impact separately.
+            args.Price += _atmosphereSystem.GetPrice(component.Air); // SS220: nominal appraisal; market baskets apply trade impact separately.
         }
     }
 }

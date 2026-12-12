@@ -1,4 +1,4 @@
-// Exodus-MiningScannerRefactor | Just give to entity "MiningScannerComponent" and it will work as needed
+// SS220-MiningScannerRefactor | Just give to entity "MiningScannerComponent" and it will work as needed
 // using Content.Shared.Mining.Components;
 // using Content.Shared._NF.Mining.Components;
 

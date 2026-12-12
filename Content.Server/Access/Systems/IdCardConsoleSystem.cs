@@ -161,7 +161,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         {
             _idCard.TryChangeJobIcon(targetId, jobIcon, player: player);
             _idCard.TryChangeJobDepartment(targetId, job);
-            _idCard.TryChangeJob(targetId, job); // Exodus-Salary: Fix IdCardComponent.JobPrototype property
+            _idCard.TryChangeJob(targetId, job); // SS220-Salary: Fix IdCardComponent.JobPrototype property
         }
 
         UpdateStationRecord(uid, targetId, newFullName, newJobTitle, job);

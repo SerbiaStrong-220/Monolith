@@ -171,7 +171,7 @@ binds:
 - function: EditorCopyObject
   type: State
   key: P
-# Exodus-Start copy decal under cursor (O not 0) / copy whole decal stack (Ctrl+O)
+# SS220-Start copy decal under cursor (O not 0) / copy whole decal stack (Ctrl+O)
 - function: EditorCopyDecal
   type: State
   key: O
@@ -179,7 +179,7 @@ binds:
   type: State
   key: O
   mod1: Control
-# Exodus-End
+# SS220-End
 - function: SwapHands
   type: State
   key: X
@@ -633,7 +633,7 @@ binds:
 - function: OfferItem # CorvaxGoob-Offer
   type: State
   key: H
-# Exodus Calculator begin
+# SS220 Calculator begin
 - function: CalculatorType0
   type: State
   key: NumpadNum0
@@ -685,4 +685,4 @@ binds:
 - function: CalculatorClear
   type: State
   key: Delete
-# Exodus Calculator end
+# SS220 Calculator end

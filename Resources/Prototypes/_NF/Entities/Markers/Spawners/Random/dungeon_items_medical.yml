@@ -23,7 +23,7 @@
     - ClothingEyesHudMedical
     - HandheldHealthAnalyzer
     - ClothingEyesGlassesChemical
-    # - ClothingHeadsetMedical # Exodus
+    # - ClothingHeadsetMedical # SS220
     - DiseaseSwab
     - SpawnDungeonClutterSyringe
     - SpawnDungeonClutterBeakerEmpty

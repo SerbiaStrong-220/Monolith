@@ -171,14 +171,14 @@
 - type: latheRecipe
   id: TajaranCube
   result: TajaranCube
-  categories: # Exodus
+  categories: # SS220
   - Species
   completetime: 30
   materials:
-    Biomass: 80 # Exodus
-    Plasma: 250 # Exodus
+    Biomass: 80 # SS220
+    Plasma: 250 # SS220
 
-# Exodus add arachnid cube begin
+# SS220 add arachnid cube begin
 - type: latheRecipe
   id: ArachnidCube
   result: ArachnidCube
@@ -188,7 +188,7 @@
   materials:
     Biomass: 80
     Plasma: 250
-# Exodus add arachnid cube end
+# SS220 add arachnid cube end
 
 - type: latheRecipe
   id: FeroxiCube

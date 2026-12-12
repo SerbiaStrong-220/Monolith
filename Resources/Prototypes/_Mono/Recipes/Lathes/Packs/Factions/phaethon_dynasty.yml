@@ -1,4 +1,4 @@
-# Exodus-begin: restore the recipe packs required by the original PDV research tree.
+# SS220-begin: restore the recipe packs required by the original PDV research tree.
 - type: latheRecipePack
   id: MonoRogueGearDynamic
   recipes:
@@ -59,7 +59,7 @@
   - SnakeletVoucherRogue
   - InertiaVoucherRogue
   - MockVoucherRogue
-# Exodus-end
+# SS220-end
 
 - type: latheRecipePack
   id: MonoRogueMiscDynamic

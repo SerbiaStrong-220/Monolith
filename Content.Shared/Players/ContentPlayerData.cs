@@ -1,7 +1,7 @@
 using Content.Shared.Administration;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
-using Content.Shared.SS220.Discord;
+using Content.Shared._SS220.Discord;
 using Robust.Shared.Network;
 
 namespace Content.Shared.Players;

@@ -13,7 +13,7 @@ uniform highp float starLuminosity;
 
 // physical belt
 uniform highp vec2 asteroidBeltPos;
-uniform highp float visibility; // Exodus
+uniform highp float visibility; // SS220
 uniform highp vec2 asteroidBeltRadialSize;
 
 uniform highp vec3 color1;
@@ -171,7 +171,7 @@ void fragment() {
     }
 
     // composite
-    highp float finalAlpha = clamp(max(mistAlpha, max(specksAlpha, boulderAlpha)), 0.0, 1.0) * visibility; // Exodus
+    highp float finalAlpha = clamp(max(mistAlpha, max(specksAlpha, boulderAlpha)), 0.0, 1.0) * visibility; // SS220
 
     if (finalAlpha < 0.01) {
         discard;

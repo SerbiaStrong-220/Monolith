@@ -528,7 +528,7 @@ entities:
         chunkSize: 4
     - type: GasTileOverlay
     - type: IFF
-      # Exodus: let IFF generate a unique address for each purchased vessel.
+      # SS220: let IFF generate a unique address for each purchased vessel.
       flags: HideLabel
     - type: RadiationGridResistance
     - type: BecomesStation

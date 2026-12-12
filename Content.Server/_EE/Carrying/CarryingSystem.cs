@@ -1,4 +1,4 @@
-using System.Collections.Generic; // Exodus multi-carry
+using System.Collections.Generic; // SS220 multi-carry
 using System.Numerics;
 using System.Threading;
 using Content.Server.DoAfter;
@@ -29,7 +29,7 @@ using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nyanotrasen.Item.PseudoItem;
-using Content.Shared.Resist; // Exodus
+using Content.Shared.Resist; // SS220
 using Content.Shared.Storage;
 using Content.Shared.Traits.Assorted; //Mono: Wheelchair user check
 using Robust.Shared.Map.Components;
@@ -54,7 +54,7 @@ namespace Content.Server.Carrying
         [Dependency] private ContestsSystem _contests = default!;
         [Dependency] private TransformSystem _transform = default!;
 
-        private readonly List<(EntityUid Carrier, EntityUid Carried)> _pendingDrops = new(); // Exodus multi-carry
+        private readonly List<(EntityUid Carrier, EntityUid Carried)> _pendingDrops = new(); // SS220 multi-carry
 
         public const float BaseDistanceCoeff = 0.5f; // Frontier: default throwing speed reduction
         public const float MaxDistanceCoeff = 1.0f; // Frontier: default throwing speed reduction
@@ -67,9 +67,9 @@ namespace Content.Server.Carrying
             SubscribeLocalEvent<CarryingComponent, GetVerbsEvent<InnateVerb>>(AddInsertCarriedVerb);
             SubscribeLocalEvent<CarryingComponent, VirtualItemDeletedEvent>(OnVirtualItemDeleted);
             SubscribeLocalEvent<CarryingComponent, BeforeThrowEvent>(OnThrow);
-            SubscribeLocalEvent<CarryingComponent, EntParentChangedMessage>(OnParentChanged); // Exodus multi-carry
-            SubscribeLocalEvent<CarryingComponent, MobStateChangedEvent>(OnMobStateChanged); // Exodus multi-carry
-            SubscribeLocalEvent<CarryingComponent, Robust.Shared.GameObjects.EntityTerminatingEvent>(OnCarrierTerminating); // Exodus multi-carry cleanup
+            SubscribeLocalEvent<CarryingComponent, EntParentChangedMessage>(OnParentChanged); // SS220 multi-carry
+            SubscribeLocalEvent<CarryingComponent, MobStateChangedEvent>(OnMobStateChanged); // SS220 multi-carry
+            SubscribeLocalEvent<CarryingComponent, Robust.Shared.GameObjects.EntityTerminatingEvent>(OnCarrierTerminating); // SS220 multi-carry cleanup
             SubscribeLocalEvent<BeingCarriedComponent, InteractionAttemptEvent>(OnInteractionAttempt);
             SubscribeLocalEvent<BeingCarriedComponent, MoveInputEvent>(OnMoveInput);
             SubscribeLocalEvent<BeingCarriedComponent, UpdateCanMoveEvent>(OnMoveAttempt);
@@ -81,13 +81,13 @@ namespace Content.Server.Carrying
             SubscribeLocalEvent<BeingCarriedComponent, UnbuckledEvent>(OnBuckleChange);
             SubscribeLocalEvent<BeingCarriedComponent, StrappedEvent>(OnBuckleChange);
             SubscribeLocalEvent<BeingCarriedComponent, UnstrappedEvent>(OnBuckleChange);
-            SubscribeLocalEvent<BeingCarriedComponent, Robust.Shared.GameObjects.EntityTerminatingEvent>(OnCarriedTerminating); // Exodus multi-carry cleanup
+            SubscribeLocalEvent<BeingCarriedComponent, Robust.Shared.GameObjects.EntityTerminatingEvent>(OnCarriedTerminating); // SS220 multi-carry cleanup
             SubscribeLocalEvent<CarriableComponent, CarryDoAfterEvent>(OnDoAfter);
         }
 
         private void AddCarryVerb(EntityUid uid, CarriableComponent component, GetVerbsEvent<AlternativeVerb> args)
         {
-            // Exodus multi-carry: no longer block when CarryingComponent exists; CanCarry checks free hands.
+            // SS220 multi-carry: no longer block when CarryingComponent exists; CanCarry checks free hands.
             if (!args.CanInteract || !args.CanAccess || !_mobStateSystem.IsAlive(args.User)
                 || !CanCarry(args.User, uid, component)
                 || HasComp<BeingCarriedComponent>(args.User) || HasComp<BeingCarriedComponent>(args.Target)
@@ -111,7 +111,7 @@ namespace Content.Server.Carrying
             // If the person is carrying someone, and the carried person is a pseudo-item, and the target entity is a storage,
             // then add an action to insert the carried entity into the target
             var toInsert = args.Using;
-            // Exodus multi-carry: Using can be any free-hand item; only act on entities actually being carried.
+            // SS220 multi-carry: Using can be any free-hand item; only act on entities actually being carried.
             if (toInsert is not { Valid: true } || !args.CanAccess
                 || !component.Carried.Contains(toInsert.Value)
                 || !TryComp<PseudoItemComponent>(toInsert, out var pseudoItem)
@@ -150,7 +150,7 @@ namespace Content.Server.Carrying
         /// </summary>
         private void OnThrow(EntityUid uid, CarryingComponent component, ref BeforeThrowEvent args)
         {
-            // Exodus multi-carry: pull also creates virtual items for carriable entities; only remap throws for carried ones.
+            // SS220 multi-carry: pull also creates virtual items for carriable entities; only remap throws for carried ones.
             if (!TryComp<VirtualItemComponent>(args.ItemUid, out var virtItem)
                 || !HasComp<CarriableComponent>(virtItem.BlockingEntity)
                 || !component.Carried.Contains(virtItem.BlockingEntity))
@@ -168,7 +168,7 @@ namespace Content.Server.Carrying
             // End Frontier
         }
 
-        // Exodus-begin: multi-carry
+        // SS220-begin: multi-carry
         private void OnParentChanged(Entity<CarryingComponent> ent, ref EntParentChangedMessage args)
         {
             var xform = Transform(ent);
@@ -194,7 +194,7 @@ namespace Content.Server.Carrying
 
             ent.Comp.Carried.Clear();
         }
-        // Exodus-end
+        // SS220-end
 
         /// <summary>
         /// Only let the person being carried interact with their carrier and things on their person.
@@ -259,21 +259,21 @@ namespace Content.Server.Carrying
             DropCarried(component.Carrier, uid);
         }
 
-        // Exodus-begin: multi-carry cleanup
+        // SS220-begin: multi-carry cleanup
         private void OnCarriedTerminating(Entity<BeingCarriedComponent> ent, ref Robust.Shared.GameObjects.EntityTerminatingEvent args)
         {
             RemoveCarriedFromCarrier(ent.Comp.Carrier, ent.Owner);
         }
-        // Exodus-end
+        // SS220-end
 
-        private void OnDoAfter(Entity<CarriableComponent> ent, ref CarryDoAfterEvent args) // Exodus: modern event signature
+        private void OnDoAfter(Entity<CarriableComponent> ent, ref CarryDoAfterEvent args) // SS220: modern event signature
         {
             ent.Comp.CancelToken = null;
             if (args.Handled || args.Cancelled
                 || !CanCarry(args.Args.User, ent.Owner, ent.Comp))
                 return;
 
-            if (Carry(args.Args.User, ent)) // Exodus multi-carry
+            if (Carry(args.Args.User, ent)) // SS220 multi-carry
                 args.Handled = true;
         }
 
@@ -309,7 +309,7 @@ namespace Content.Server.Carrying
                 MultiplyDelay = false, // Goobstation
             };
 
-            if (!_doAfterSystem.TryStartDoAfter(args)) // Exodus multi-carry
+            if (!_doAfterSystem.TryStartDoAfter(args)) // SS220 multi-carry
             {
                 component.CancelToken = null;
                 return;
@@ -319,7 +319,7 @@ namespace Content.Server.Carrying
             _popupSystem.PopupEntity(Loc.GetString("carry-started", ("carrier", carrier)), carried, carried);
         }
 
-        // Exodus-begin: multi-carry
+        // SS220-begin: multi-carry
         private bool Carry(EntityUid carrier, Entity<CarriableComponent> carried)
         {
             if (TryComp<PullableComponent>(carried, out var pullable))
@@ -347,7 +347,7 @@ namespace Content.Server.Carrying
             _actionBlockerSystem.UpdateCanMove(carried);
             return true;
         }
-        // Exodus-end
+        // SS220-end
 
         public bool TryCarry(EntityUid carrier, EntityUid toCarry, CarriableComponent? carriedComp = null)
         {
@@ -360,10 +360,10 @@ namespace Content.Server.Carrying
                 && carrierPhysics.Mass < toCarryPhysics.Mass * 2f)
                 return false;
 
-            return Carry(carrier, (toCarry, carriedComp)); // Exodus multi-carry
+            return Carry(carrier, (toCarry, carriedComp)); // SS220 multi-carry
         }
 
-        // Exodus-begin: multi-carry
+        // SS220-begin: multi-carry
         public void DropCarried(EntityUid carrier, EntityUid carried)
         {
             CleanupCarriedVictim(carried);
@@ -378,17 +378,17 @@ namespace Content.Server.Carrying
             if (TerminatingOrDeleted(carried))
                 return;
 
-            // Exodus: remove immediately so that StandAttempt / UpdateCanMove see the blockers gone.
+            // SS220: remove immediately so that StandAttempt / UpdateCanMove see the blockers gone.
             // Deferred removal left BeingCarried/KnockedDown active during re-enable, causing permanent no-move after drop.
             RemComp<BeingCarriedComponent>(carried);
             RemComp<KnockedDownComponent>(carried);
 
             _actionBlockerSystem.UpdateCanMove(carried);
             _transform.AttachToGridOrMap(carried);
-            // Exodus-begin: integrate upstream wheelchair handling with multi-carry cleanup.
+            // SS220-begin: integrate upstream wheelchair handling with multi-carry cleanup.
             if (!HasComp<LegsParalyzedComponent>(carried))
                 _standingState.Stand(carried);
-            // Exodus-end
+            // SS220-end
 
             if (TryComp<CanEscapeInventoryComponent>(carried, out var escape) && escape.DoAfter != null)
                 _doAfterSystem.Cancel(escape.DoAfter);
@@ -504,7 +504,7 @@ namespace Content.Server.Carrying
 
             _movementSpeed.RefreshMovementSpeedModifiers(carrying);
         }
-        // Exodus-end
+        // SS220-end
 
         public bool CanCarry(EntityUid carrier, EntityUid carried, CarriableComponent? carriedComp = null)
         {
@@ -516,18 +516,18 @@ namespace Content.Server.Carrying
                 || !TryComp<HandsComponent>(carrier, out var hands))
                 return false;
 
-            // Exodus-begin: multi-carry
+            // SS220-begin: multi-carry
             if (TryComp<CarryingComponent>(carrier, out var carrying))
                 PruneCarried((carrier, carrying));
 
             if (CountFreeHands(hands) < carriedComp.FreeHandsRequired)
                 return false;
-            // Exodus-end
+            // SS220-end
 
             return true;
         }
 
-        // Exodus-begin: multi-carry
+        // SS220-begin: multi-carry
         private static int CountFreeHands(HandsComponent hands)
         {
             var free = 0;
@@ -540,11 +540,11 @@ namespace Content.Server.Carrying
 
             return free;
         }
-        // Exodus-end
+        // SS220-end
 
         public override void Update(float frameTime)
         {
-            _pendingDrops.Clear(); // Exodus multi-carry
+            _pendingDrops.Clear(); // SS220 multi-carry
 
             var query = EntityQueryEnumerator<BeingCarriedComponent>();
             while (query.MoveNext(out var carried, out var comp))
@@ -554,24 +554,24 @@ namespace Content.Server.Carrying
                 if (carried is not { Valid: true })
                     continue;
 
-                // Exodus-begin: multi-carry
+                // SS220-begin: multi-carry
                 if (TerminatingOrDeleted(carrier))
                 {
                     _pendingDrops.Add((EntityUid.Invalid, carried));
                     continue;
                 }
-                // Exodus-end
+                // SS220-end
 
                 // SOMETIMES - when an entity is inserted into disposals, or a cryosleep chamber - it can get re-parented without a proper reparent event
                 // when this happens, it needs to be dropped because it leads to weird behavior
-                // Exodus-begin: multi-carry
+                // SS220-begin: multi-carry
                 var xform = Transform(carried);
                 if (xform.ParentUid != carrier)
                 {
                     _pendingDrops.Add((carrier, carried));
                     continue;
                 }
-                // Exodus-end
+                // SS220-end
 
                 // Make sure the carried entity is always centered relative to the carrier, as gravity pulls can offset it otherwise
                 if (!xform.LocalPosition.Equals(Vector2.Zero))
@@ -581,7 +581,7 @@ namespace Content.Server.Carrying
             }
             query.Dispose();
 
-            // Exodus-begin: multi-carry
+            // SS220-begin: multi-carry
             foreach (var (carrier, carried) in _pendingDrops)
             {
                 if (carrier.IsValid())
@@ -589,7 +589,7 @@ namespace Content.Server.Carrying
                 else
                     CleanupCarriedVictim(carried);
             }
-            // Exodus-end
+            // SS220-end
         }
     }
 }

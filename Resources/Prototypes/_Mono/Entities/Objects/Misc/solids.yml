@@ -50,6 +50,6 @@
       BlackMarket: 0.25
   - type: ExtendDescription
     descriptionList:
-    - description: exodus-sale-funds-pdv # Exodus localization
+    - description: ss220-sale-funds-pdv # SS220 localization
       color: "#4f94ad"
       requireDetailRange: true

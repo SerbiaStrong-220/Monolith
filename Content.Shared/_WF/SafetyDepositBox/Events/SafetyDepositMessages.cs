@@ -42,7 +42,7 @@ public sealed class SafetyDepositWithdrawMessage : BoundUserInterfaceMessage
 /// <summary>
 /// Message to reclaim a lost box.
 /// </summary>
-// Exodus: reclaim preserves the persistent record and ID.
+// SS220: reclaim preserves the persistent record and ID.
 [Serializable, NetSerializable]
 public sealed class SafetyDepositReclaimMessage : BoundUserInterfaceMessage
 {

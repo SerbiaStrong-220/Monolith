@@ -127,7 +127,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         return modifiedDamage;
     }
 
-    // Exodus-OptimizeProjectiles-Start
+    // SS220-OptimizeProjectiles-Start
     private readonly List<(EntityUid Uid, ProjectileComponent Comp, PhysicsComponent Body, TransformComponent Xform, Fixture ProjFix)>
                   _projectiles = [];
     private readonly List<ProjectileRayData> _rayData = [];
@@ -142,13 +142,13 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         public IEnumerable<RayCastResults> Hits;
         public Vector2 Velocity;
     }
-    // Exodus-OptimizeProjectiles-End
+    // SS220-OptimizeProjectiles-End
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        // Exodus-OptimizeProjectiles-Start: Gather all projectiles and raycast data in parallel, then process hits sequentially
+        // SS220-OptimizeProjectiles-Start: Gather all projectiles and raycast data in parallel, then process hits sequentially
         _projectiles.Clear();
         _rayData.Clear();
 
@@ -159,11 +159,11 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             if (comp.ProjectileSpent || TerminatingOrDeleted(uid))
                 continue;
 
-            // Exodus-Start
+            // SS220-Start
             // we don't raycast inert projectiles
             if (comp is { Weapon: null, OnlyCollideWhenShot: true })
                 continue;
-            // Exodus-End
+            // SS220-End
 
             var xform = Transform(uid);
             var vel = comp.RaycastResetVelocity ?? _physics.GetMapLinearVelocity(uid, body, xform);
@@ -286,6 +286,6 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
                 return false;
             }
         }
-        // Exodus-OptimizeProjectiles-End
+        // SS220-OptimizeProjectiles-End
     }
 }

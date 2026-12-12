@@ -1,8 +1,8 @@
 # crystals of bluespace
-# Exodus-begin - Material units own their pluralization.
+# SS220-begin - Material units own their pluralization.
 materials-unit-crystal =
     { $amount ->
         [one] crystal
        *[other] crystals
     }
-# Exodus-end
+# SS220-end

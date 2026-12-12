@@ -20,8 +20,8 @@
     - Telecrystal
     balance:
       Telecrystal: 0
-  - type: TerritoryStoreDiscount # Exodus territory-store-discount
-    faction: Syndicate # Exodus territory-store-discount
+  - type: TerritoryStoreDiscount # SS220 territory-store-discount
+    faction: Syndicate # SS220 territory-store-discount
 
 - type: entity
   id: StorePresetSpellbook

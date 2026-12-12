@@ -1,5 +1,5 @@
 using Content.Server._Crescent.ShipShields.Components;
-using Content.Server._Exodus.ShipShields; // Exodus layered ship shields
+using Content.Server._SS220.ShipShields; // SS220 layered ship shields
 using Content.Shared._Crescent.ShipShields;
 using Content.Server.Power.Components;
 using Content.Shared.Projectiles;
@@ -11,8 +11,8 @@ using Robust.Shared.Audio.Systems;
 using Content.Shared.Examine;
 using Content.Server.Explosion.Components;
 using Content.Shared.Explosion.Components;
-using Content.Shared.Exodus.ShipShields; // Exodus
-using System.Diagnostics.CodeAnalysis; // Exodus
+using Content.Shared._SS220.ShipShields; // SS220
+using System.Diagnostics.CodeAnalysis; // SS220
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Crescent.ShipShields;
@@ -24,21 +24,21 @@ public partial class ShipShieldsSystem
     [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!; // Exodus
+    [Dependency] private EntityLookupSystem _lookup = default!; // SS220
     public void InitializeEmitters()
     {
         SubscribeLocalEvent<ShipShieldEmitterComponent, ShieldDeflectedEvent>(OnShieldDeflected);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<ShipShieldEmitterComponent, MapInitEvent>(OnEmitterMapInit); // Exodus fire-control event-driven UI updates
+        SubscribeLocalEvent<ShipShieldEmitterComponent, MapInitEvent>(OnEmitterMapInit); // SS220 fire-control event-driven UI updates
         SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentRemove>(OnRemoved);
     }
 
-    // Exodus-begin fire-control event-driven UI updates
+    // SS220-begin fire-control event-driven UI updates
     private void OnEmitterMapInit(Entity<ShipShieldEmitterComponent> owner, ref MapInitEvent args)
     {
         RaiseShieldStateChanged(Transform(owner).GridUid);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnRemoved(Entity<ShipShieldEmitterComponent> owner, ref ComponentRemove remove)
     {
@@ -46,22 +46,22 @@ public partial class ShipShieldsSystem
         if (parent is null)
             return;
         UnshieldEntity(parent.Value, null);
-        RaiseShieldStateChanged(parent); // Exodus fire-control event-driven UI updates
+        RaiseShieldStateChanged(parent); // SS220 fire-control event-driven UI updates
     }
 
-    // Exodus-begin shield deflection damage handling
+    // SS220-begin shield deflection damage handling
     private void OnShieldDeflected(Entity<ShipShieldEmitterComponent> ent, ref ShieldDeflectedEvent args)
     {
-        // Exodus-begin notify recovery modifiers before nested projectile effects
+        // SS220-begin notify recovery modifiers before nested projectile effects
         var hit = new ShipShieldHitEvent();
         RaiseLocalEvent(ent.Owner, ref hit);
-        // Exodus-end
+        // SS220-end
 
-        // Exodus-begin layered shield recovery
+        // SS220-begin layered shield recovery
         _layeredShieldQuery.TryGetComponent(ent, out var layered);
         if (layered is not null && layered.ActiveLayerCount < Math.Max(1, layered.LayerCount))
             layered.RecoveryAccumulator = TimeSpan.Zero;
-        // Exodus-end
+        // SS220-end
 
         var addedDamage = 0f;
 
@@ -77,17 +77,17 @@ public partial class ShipShieldsSystem
         }
 
         addedDamage += (float)args.Projectile.Damage.GetTotal();
-        // Exodus-begin layered shield deflection tuning
+        // SS220-begin layered shield deflection tuning
         var deflectionModifier = GetDeflectionDamageModifier(ent, layered);
         ent.Comp.Damage += addedDamage * deflectionModifier;
-        // Exodus-end
+        // SS220-end
         args.Projectile.ProjectileSpent = true;
 
-        RaiseShieldStateChanged(Transform(ent).GridUid); // Exodus fire-control event-driven UI updates
+        RaiseShieldStateChanged(Transform(ent).GridUid); // SS220 fire-control event-driven UI updates
 
         QueueDel(args.Deflected);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnExamined(EntityUid uid, ShipShieldEmitterComponent component, ExaminedEvent args)
     {
@@ -99,7 +99,7 @@ public partial class ShipShieldsSystem
             args.PushMarkup(Loc.GetString("shield-emitter-examine-invalid-grid"));
     }
 
-    public static float CalculateLoadDamage(ShipShieldEmitterComponent emitter) // Exodus: make public
+    public static float CalculateLoadDamage(ShipShieldEmitterComponent emitter) // SS220: make public
     {
         return (float)Math.Clamp(Math.Pow(emitter.Damage, emitter.DamageExp) * emitter.PowerModifier, 0f, emitter.MaxDraw);
     }
@@ -112,7 +112,7 @@ public partial class ShipShieldsSystem
         receiver.Load = emitter.BaseDraw + CalculateLoadDamage(emitter);
     }
 
-    // Exodus-Start | add friendly public api
+    // SS220-Start | add friendly public api
     public bool TryGetShieldEmitter(EntityUid grid, [NotNullWhen(true)] out EntityUid? emitter, [NotNullWhen(true)] out ShipShieldEmitterComponent? emitterComp)
     {
         emitter = null;
@@ -133,7 +133,7 @@ public partial class ShipShieldsSystem
         if (ents.Count < 1)
             return false;
 
-        // Exodus-shield-swap-fix-start: report the most representative shield.
+        // SS220-shield-swap-fix-start: report the most representative shield.
         // Prefer the overloaded shield (it carries the recovery timer), then the most loaded one, so
         // the gunnery console can't show an idle spare generator as "online" while the real shield is
         // overloaded and down.
@@ -151,7 +151,7 @@ public partial class ShipShieldsSystem
 
         emitter = best!.Value.Owner;
         emitterComp = best.Value.Comp;
-        // Exodus-shield-swap-fix-end
+        // SS220-shield-swap-fix-end
         return true;
     }
 
@@ -191,5 +191,5 @@ public partial class ShipShieldsSystem
 
         return Math.Clamp(1f - emitter.Damage / effectiveDamageLimit, 0f, 1f);
     }
-    // Exodus-End
+    // SS220-End
 }

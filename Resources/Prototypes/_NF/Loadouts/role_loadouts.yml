@@ -16,21 +16,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Contractor
-# Exodus: restore civilian clothing groups instead of mercenary loadout options.
+# SS220: restore civilian clothing groups instead of mercenary loadout options.
 - type: roleLoadout
   id: JobContractor
   groups:
-  - ContractorHead # Exodus
+  - ContractorHead # SS220
   - ContractorNeck
-  - ContractorJumpsuit # Exodus
-  - ContractorGloves # Exodus
-  - ContractorBackpack # Exodus
+  - ContractorJumpsuit # SS220
+  - ContractorGloves # SS220
+  - ContractorBackpack # SS220
   - ContractorOuterClothing
-  - ContractorShoes # Exodus
-  - ContractorFace # Exodus
-  - ContractorGlasses # Exodus
-  - ContractorBelt # Exodus
-  - ContractorEars # Exodus
+  - ContractorShoes # SS220
+  - ContractorFace # SS220
+  - ContractorGlasses # SS220
+  - ContractorBelt # SS220
+  - ContractorEars # SS220
   - ContractorEncryptionKey
   - ContractorBoxSurvival
   - ContractorPDA
@@ -42,7 +42,7 @@
   - ContractorTrinkets
   - ContractorBureaucracy
   - NFSpeciesSpecific
-  # Exodus: no mercenary balaclava group for contractors.
+  # SS220: no mercenary balaclava group for contractors.
   - ContractorFirearm # Mono
   - ContractorMag # Mono
 # - CivGunCaseSpecial # Mono
@@ -109,7 +109,7 @@
   - ContractorTrinkets
   - ContractorBureaucracy
   - NFSpeciesSpecific
-  - CivGunCaseSpecial # Exodus restore mercenary special weapons
+  - CivGunCaseSpecial # SS220 restore mercenary special weapons
   - ContractorArmorPlates # Mono
 
 # Frontier
@@ -229,7 +229,7 @@
 #  - ContractorFace
 #  - ContractorGlasses
 #  - ContractorBelt
-  - StationRepBelt # Exodus-add
+  - StationRepBelt # SS220-add
   - MonoSecurityGuardHud
   - StationRepEars
   - MonoSecurityGuardShoes
@@ -241,7 +241,7 @@
   - StationRepPDA
   - ContractorWallet
   - ContractorCartridge
-  - MedicalStaffImplanter # Exodus: medical coverage is implanted on spawn.
+  - MedicalStaffImplanter # SS220: medical coverage is implanted on spawn.
   - ContractorUtility # Mono
  # - ContractorFun # Mono - no fun allowed
   - StationRepTrinkets
@@ -298,10 +298,10 @@
   - DocPDA
   - ContractorWallet
   - ContractorCartridge
-  - MedicalStaffImplanter # Exodus: medical coverage is implanted on spawn.
+  - MedicalStaffImplanter # SS220: medical coverage is implanted on spawn.
   - ContractorUtility # Mono
   - ContractorEncryptionKey
-  - ContractorFirearm # Exodus-Loadout-Tweak
+  - ContractorFirearm # SS220-Loadout-Tweak
   - ContractorFun
   - ContractorTrinkets
   - ContractorBureaucracy

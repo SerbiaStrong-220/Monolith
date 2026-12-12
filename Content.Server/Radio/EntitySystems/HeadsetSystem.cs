@@ -10,7 +10,7 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
-using Content.Shared.SS220.TTS;
+using Content.Shared._SS220.TTS;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 
@@ -49,12 +49,12 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         if (keyHolder.Channels.Count == 0)
             RemComp<ActiveRadioComponent>(uid);
         else
-            EnsureComp<ActiveRadioComponent>(uid).Channels = new(keyHolder.Channels.Select(c => c.Channel.Id)); // Exodus
+            EnsureComp<ActiveRadioComponent>(uid).Channels = new(keyHolder.Channels.Select(c => c.Channel.Id)); // SS220
     }
 
     private void OnSpeak(EntityUid uid, WearingHeadsetComponent component, EntitySpokeEvent args)
     {
-        // Exodus-begin: support multiple active headsets
+        // SS220-begin: support multiple active headsets
         var channel = args.Channel;
         if (channel == null)
             return;
@@ -68,7 +68,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             args.Channel = null; // prevent duplicate messages from other listeners.
             return;
         }
-        // Exodus-end
+        // SS220-end
     }
 
     protected override void OnGotEquipped(EntityUid uid, HeadsetComponent component, GotEquippedEvent args)
@@ -76,7 +76,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         base.OnGotEquipped(uid, component, args);
         if (component.IsEquipped && component.Enabled)
         {
-            AddWearingHeadset(args.Equipee, uid); // Exodus: support multiple active headsets
+            AddWearingHeadset(args.Equipee, uid); // SS220: support multiple active headsets
             UpdateRadioChannels(uid, component);
         }
     }
@@ -85,7 +85,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     {
         base.OnGotUnequipped(uid, component, args);
         RemComp<ActiveRadioComponent>(uid);
-        RemoveWearingHeadset(args.Equipee, uid); // Exodus: support multiple active headsets
+        RemoveWearingHeadset(args.Equipee, uid); // SS220: support multiple active headsets
     }
 
     public void SetEnabled(EntityUid uid, bool value, HeadsetComponent? component = null)
@@ -104,16 +104,16 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             RemCompDeferred<ActiveRadioComponent>(uid);
 
             if (component.IsEquipped)
-                RemoveWearingHeadset(Transform(uid).ParentUid, uid); // Exodus: support multiple active headsets
+                RemoveWearingHeadset(Transform(uid).ParentUid, uid); // SS220: support multiple active headsets
         }
         else if (component.IsEquipped)
         {
-            AddWearingHeadset(Transform(uid).ParentUid, uid); // Exodus: support multiple active headsets
+            AddWearingHeadset(Transform(uid).ParentUid, uid); // SS220: support multiple active headsets
             UpdateRadioChannels(uid, component);
         }
     }
 
-    // Exodus-begin: support multiple active headsets
+    // SS220-begin: support multiple active headsets
     private bool CanSpeakOnChannel(EntityUid headset, string channelId)
     {
         if (!TryComp(headset, out EncryptionKeyHolderComponent? keys))
@@ -147,13 +147,13 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
 
         RemComp<WearingHeadsetComponent>(wearer);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnHeadsetReceive(EntityUid uid, HeadsetComponent component, ref RadioReceiveEvent args)
     {
         var parent = Transform(uid).ParentUid;
 
-        if (TryComp(parent, out ActorComponent? actor) && args.HeadsetRecipients.Add(parent)) // Exodus: one headset receive event per character.
+        if (TryComp(parent, out ActorComponent? actor) && args.HeadsetRecipients.Add(parent)) // SS220: one headset receive event per character.
         {
             // Einstein Engines - Language begin
             var canUnderstand = _language.CanUnderstand(Transform(uid).ParentUid, args.Language.ID);
@@ -161,11 +161,11 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             {
                 Message = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
             };
-            // Exodus-begin: intrinsic radios may already have delivered this chat message.
+            // SS220-begin: intrinsic radios may already have delivered this chat message.
             var firstReception = args.ChatRecipients.Add(parent);
             if (firstReception)
                 _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
-            // Exodus-end
+            // SS220-end
 
             // Einstein Engines - Language end
 
@@ -174,10 +174,10 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             RaiseLocalEvent(Transform(uid).ParentUid, ref ev);
             // Mono - Borers end
 
-            // Exodus-begin: preserve headset listeners above while deduplicating noise and TTS.
+            // SS220-begin: preserve headset listeners above while deduplicating noise and TTS.
             if (!firstReception)
                 return;
-            // Exodus-end
+            // SS220-end
 
             // Send radio noise event to client
             var radioNoiseEvent = new RadioNoiseEvent(GetNetEntity(uid), args.Channel.ID);

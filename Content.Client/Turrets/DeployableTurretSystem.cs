@@ -7,8 +7,8 @@ namespace Content.Client.Turrets;
 
 public sealed partial class DeployableTurretSystem : SharedDeployableTurretSystem
 {
-    [Dependency] private AppearanceSystem _appearance = default!; // Exodus: generated dependency injection.
-    [Dependency] private AnimationPlayerSystem _animation = default!; // Exodus: generated dependency injection.
+    [Dependency] private AppearanceSystem _appearance = default!; // SS220: generated dependency injection.
+    [Dependency] private AnimationPlayerSystem _animation = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

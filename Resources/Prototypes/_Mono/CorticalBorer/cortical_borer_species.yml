@@ -10,7 +10,7 @@
     allowMovement: true
     requirements:
     - !type:OverallPlaytimeRequirement
-      time: 72000 # 20 hrs # Exodus-Rework-Time-Roles
+      time: 72000 # 20 hrs # SS220-Rework-Time-Roles
     name: cortical-borer-ghostrole-name
     description: cortical-borer-ghostrole-desc
     rules: cortical-borer-ghostrole-rules

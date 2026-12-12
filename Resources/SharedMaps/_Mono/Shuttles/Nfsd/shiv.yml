@@ -1,4 +1,4 @@
-# Exodus: preserve the pre-upstream Shiv layout and industrial ore processor.
+# SS220: preserve the pre-upstream Shiv layout and industrial ore processor.
 meta:
   format: 7
   category: Grid
@@ -6,7 +6,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/18/2026 20:29:29
-  entityCount: 550 # Exodus: weapon hardpoints
+  entityCount: 550 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -3918,7 +3918,7 @@ entities:
       parent: 1
     - type: DeltaPressure
       gridUid: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticMedium
   entities:
   - uid: 546
@@ -3993,5 +3993,5 @@ entities:
       rot: 1.5707963267948966 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

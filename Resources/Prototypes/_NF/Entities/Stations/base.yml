@@ -88,7 +88,7 @@
       - Mail
       - Paper
       components:
-      - Anchorable # Exodus: structures use the additional stock rule below.
+      - Anchorable # SS220: structures use the additional stock rule below.
       - Food
       - Currency # No selling money.
       - SpaceGarbage
@@ -103,14 +103,14 @@
       - MindContainer # Positronic brains
       - Body # No corpses
       - MobPrice # Animals (live or dead) and the like
-      - XenoArtifact # Exodus: current artifact component; unique, abusable for research points.
+      - XenoArtifact # SS220: current artifact component; unique, abusable for research points.
       - RCD # Dup charges
       - Storage # Till fixed
       - StorageFill # Till fixed
     whitelistOverride:
       components:
       - UraniumMaterials # Counts as food
-    # Exodus-begin: structures may be explosive machinery, but retain the other stock exclusions.
+    # SS220-begin: structures may be explosive machinery, but retain the other stock exclusions.
     additionalStockRules:
     - whitelist:
         components:
@@ -138,7 +138,7 @@
         - RCD
         - Storage
         - StorageFill
-    # Exodus: explicitly saleable autonomous mobs may have an empty MindContainer.
+    # SS220: explicitly saleable autonomous mobs may have an empty MindContainer.
     - whitelist:
         components:
         - CargoSellableMob
@@ -164,7 +164,7 @@
         - RCD
         - Storage
         - StorageFill
-    # Exodus-end
+    # SS220-end
 
 - type: entity
   id: BaseStationDeadDrops

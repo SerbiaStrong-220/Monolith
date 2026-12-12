@@ -81,13 +81,13 @@ public abstract partial class SharedMoverController : VirtualController
     /// </summary>
     public Dictionary<EntityUid, bool> UsedMobMovement = new();
 
-    // Exodus-ParallelMover-Start
+    // SS220-ParallelMover-Start
     protected readonly record struct QueuedSound(SoundSpecifier Sound, EntityUid Key, EntityUid User, AudioParams AudioParams);
     protected readonly ConcurrentQueue<QueuedSound> SoundQueue = new();
 
     protected readonly record struct QueuedSetLocalRotation(EntityUid Target, Angle Value, TransformComponent Xform);
     protected readonly ConcurrentQueue<QueuedSetLocalRotation> SetLocalRotationQueue = new();
-    // Exodus-ParallelMover-End
+    // SS220-ParallelMover-End
 
     protected HashSet<EntityUid> AroundColliderSet = []; // SS220 make collider hashset changeable
 
@@ -148,8 +148,8 @@ public abstract partial class SharedMoverController : VirtualController
     protected void HandleMobMovement(
         Entity<InputMoverComponent> entity,
         float frameTime,
-        bool calledInParallel, // Exodus-ParallelMover
-        ref HashSet<EntityUid> threadColliderSet) // Exodus-ParallelMover
+        bool calledInParallel, // SS220-ParallelMover
+        ref HashSet<EntityUid> threadColliderSet) // SS220-ParallelMover
     {
         var uid = entity.Owner;
         var mover = entity.Comp;
@@ -219,16 +219,16 @@ public abstract partial class SharedMoverController : VirtualController
             || !PhysicsQuery.TryComp(uid, out var physicsComponent)
             || PullableQuery.TryGetComponent(uid, out var pullable) && pullable.BeingPulled)
         {
-            // Exodus-ParallelMover-Start
+            // SS220-ParallelMover-Start
             if (calledInParallel)
                 DebugTools.Assert(UsedMobMovement.TryGetValue(uid, out var used) && used == false);
             else
                 UsedMobMovement[uid] = false;
-            // Exodus-ParallelMover-End
+            // SS220-ParallelMover-End
             return;
         }
 
-        // Exodus-ParallelMover-Start: reduce computing cost for idle mobs
+        // SS220-ParallelMover-Start: reduce computing cost for idle mobs
         if (AssertValidWish(mover, MovementSpeedModifierComponent.DefaultBaseWalkSpeed, MovementSpeedModifierComponent.DefaultBaseSprintSpeed) == Vector2.Zero
             && physicsComponent.LinearVelocity.LengthSquared() < 0.00001f)
         {
@@ -241,7 +241,7 @@ public abstract partial class SharedMoverController : VirtualController
 
             return;
         }
-        // Exodus-ParallelMover-End
+        // SS220-ParallelMover-End
 
         // If the body is in air but isn't weightless then it can't move
         // TODO: MAKE ISWEIGHTLESS EVENT BASED (done lol)
@@ -252,12 +252,12 @@ public abstract partial class SharedMoverController : VirtualController
         {
             if (!weightless)
             {
-                // Exodus-ParallelMover-Start
+                // SS220-ParallelMover-Start
                 if (calledInParallel)
                     DebugTools.Assert(UsedMobMovement.TryGetValue(uid, out var used) && used == false);
                 else
                     UsedMobMovement[uid] = false;
-                // Exodus-ParallelMover-End
+                // SS220-ParallelMover-End
                 return;
             }
             inAirHelpless = true;
@@ -294,7 +294,7 @@ public abstract partial class SharedMoverController : VirtualController
 
             // If we're not on a grid, and not able to move in space check if we're close enough to a grid to touch.
             if (!touching && MobMoverQuery.TryComp(uid, out var mobMover))
-                touching |= IsAroundCollider(_lookup, (uid, physicsComponent, mobMover, xform), ref threadColliderSet); // Exodus-ParallelMover
+                touching |= IsAroundCollider(_lookup, (uid, physicsComponent, mobMover, xform), ref threadColliderSet); // SS220-ParallelMover
 
             // If we're touching then use the weightless values
             if (touching)
@@ -382,11 +382,11 @@ public abstract partial class SharedMoverController : VirtualController
                 // island solver"??. So maybe SetRotation needs an argument to avoid raising an event?
                 var worldRot = _transform.GetWorldRotation(xform);
 
-                // Exodus-ParallelMover-Start
+                // SS220-ParallelMover-Start
                 if (calledInParallel)
                     SetLocalRotationQueue.Enqueue(new(uid, xform.LocalRotation + wishDir.ToWorldAngle() - worldRot, xform));
                 else
-                // Exodus-ParallelMover-End
+                // SS220-ParallelMover-End
                     _transform.SetLocalRotation(uid, xform.LocalRotation + wishDir.ToWorldAngle() - worldRot, xform);
             }
 
@@ -400,13 +400,13 @@ public abstract partial class SharedMoverController : VirtualController
                     .WithVolume(sound.Params.Volume + soundModifier)
                     .WithVariation(sound.Params.Variation ?? mobMover.FootstepVariation);
 
-                // Exodus-ParallelMover-Start
+                // SS220-ParallelMover-Start
                 if (calledInParallel)
                 {
                     SoundQueue.Enqueue(new(sound, uid, relaySource ?? uid, audioParams));
                     return;
                 }
-                // Exodus-ParallelMover-End
+                // SS220-ParallelMover-End
 
                 // If we're a relay target then predict the sound for all relays.
                 if (relaySource != null)
@@ -521,14 +521,14 @@ public abstract partial class SharedMoverController : VirtualController
     /// <summary>
     /// Used for weightlessness to determine if we are near a wall.
     /// </summary>
-    private bool IsAroundCollider(EntityLookupSystem lookupSystem, Entity<PhysicsComponent, MobMoverComponent, TransformComponent> entity, ref HashSet<EntityUid> threadColliderSet) // Exodus-ParallelMover: Make IsAroundCollider thread safe
+    private bool IsAroundCollider(EntityLookupSystem lookupSystem, Entity<PhysicsComponent, MobMoverComponent, TransformComponent> entity, ref HashSet<EntityUid> threadColliderSet) // SS220-ParallelMover: Make IsAroundCollider thread safe
     {
         var (uid, collider, mover, transform) = entity;
         var enlargedAABB = _lookup.GetWorldAABB(entity.Owner, transform).Enlarged(mover.GrabRange);
 
-        threadColliderSet.Clear(); // Exodus
-        lookupSystem.GetEntitiesIntersecting(transform.MapID, enlargedAABB, threadColliderSet); // Exodus
-        foreach (var otherEntity in threadColliderSet) // Exodus
+        threadColliderSet.Clear(); // SS220
+        lookupSystem.GetEntitiesIntersecting(transform.MapID, enlargedAABB, threadColliderSet); // SS220
+        foreach (var otherEntity in threadColliderSet) // SS220
         {
             if (otherEntity == uid)
                 continue; // Don't try to push off of yourself!

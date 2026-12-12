@@ -3,18 +3,18 @@ using Robust.Shared.GameStates;
 namespace Content.Shared.Movement.Components;
 
 /// <summary>
-/// Added to someone with an enabled jetpack, including while it is waiting for weightlessness. // Exodus
+/// Added to someone with an enabled jetpack, including while it is waiting for weightlessness. // SS220
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class JetpackUserComponent : Component
 {
-    // Exodus-begin: enabling a jetpack is separate from actually flying.
+    // SS220-begin: enabling a jetpack is separate from actually flying.
     /// <summary>
     /// Whether the selected jetpack is currently providing flight and movement modifiers.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Active;
-    // Exodus-end
+    // SS220-end
 
     [DataField, AutoNetworkedField]
     public EntityUid Jetpack;

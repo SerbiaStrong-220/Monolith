@@ -520,13 +520,13 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
     public void Follow(ICommonSession player, uint identifier)
     {
-        if (!_cfg.GetCVar(CCVars.GhostRoleFollowEnabled)) // Exodus ghost-role-follow-toggle
+        if (!_cfg.GetCVar(CCVars.GhostRoleFollowEnabled)) // SS220 ghost-role-follow-toggle
             return;
 
         if (!_ghostRoles.TryGetValue(identifier, out var role))
             return;
 
-        if (!role.Comp.AllowFollow) // Exodus ghost-role-follow-toggle
+        if (!role.Comp.AllowFollow) // SS220 ghost-role-follow-toggle
             return;
 
         if (player.AttachedEntity == null)
@@ -613,7 +613,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
                 Prototype = role.Prototype, // Frontier
                 RafflePlayerCount = rafflePlayerCount,
                 RaffleEndTime = raffleEndTime,
-                AllowFollow = role.AllowFollow, // Exodus ghost-role-follow-toggle
+                AllowFollow = role.AllowFollow, // SS220 ghost-role-follow-toggle
             });
         }
 
@@ -655,7 +655,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (!TryComp(uid, out GhostRoleComponent? ghostRole))
             return;
 
-        TryReregisterGhostRole((uid, ghostRole)); // Exodus: allow temporary mind transfers to keep the role reserved.
+        TryReregisterGhostRole((uid, ghostRole)); // SS220: allow temporary mind transfers to keep the role reserved.
     }
 
     public void Reset(RoundRestartCleanupEvent ev)

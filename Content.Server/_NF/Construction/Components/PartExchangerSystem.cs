@@ -1,5 +1,5 @@
 using Content.Server._NF.Construction.Components;
-using Content.Server._Exodus.Visuals; // Exodus - generic entity link visuals
+using Content.Server._SS220.Visuals; // SS220 - generic entity link visuals
 using Content.Server.Construction;
 using Content.Server.Construction.Components;
 using Content.Server.Stack;
@@ -7,7 +7,7 @@ using Content.Server.Storage.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.Construction.Components;
 using Content.Shared.Exchanger;
-using Content.Shared.Examine; // Exodus - bluespace RPED
+using Content.Shared.Examine; // SS220 - bluespace RPED
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Storage;
@@ -32,16 +32,16 @@ public sealed partial class PartExchangerSystem : EntitySystem
     [Dependency] private StorageSystem _storage = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private EntityManager _entity = default!;
-    [Dependency] private EntityLinkVisualSystem _linkVisual = default!; // Exodus - generic entity link visuals
-    [Dependency] private SharedInteractionSystem _interaction = default!; // Exodus - bluespace RPED
-    [Dependency] private ExamineSystemShared _examine = default!; // Exodus - bluespace RPED
+    [Dependency] private EntityLinkVisualSystem _linkVisual = default!; // SS220 - generic entity link visuals
+    [Dependency] private SharedInteractionSystem _interaction = default!; // SS220 - bluespace RPED
+    [Dependency] private ExamineSystemShared _examine = default!; // SS220 - bluespace RPED
 
     /// <inheritdoc/>
     public override void Initialize()
     {
         SubscribeLocalEvent<PartExchangerComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<PartExchangerComponent, ExchangerDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<PartExchangerComponent, DoAfterAttemptEvent<ExchangerDoAfterEvent>>(OnDoAfterAttempt); // Exodus - bluespace RPED
+        SubscribeLocalEvent<PartExchangerComponent, DoAfterAttemptEvent<ExchangerDoAfterEvent>>(OnDoAfterAttempt); // SS220 - bluespace RPED
     }
 
     private struct UpgradePartState
@@ -51,7 +51,7 @@ public sealed partial class PartExchangerSystem : EntitySystem
         public bool InContainer;
     }
 
-    // Exodus-begin - bluespace RPED
+    // SS220-begin - bluespace RPED
     private void OnDoAfterAttempt(Entity<PartExchangerComponent> ent, ref DoAfterAttemptEvent<ExchangerDoAfterEvent> args)
     {
         var target = GetEntity(args.Event.ExchangeTarget);
@@ -123,9 +123,9 @@ public sealed partial class PartExchangerSystem : EntitySystem
         if (ent.Comp.ExchangeVisualStyle is { } style)
             _linkVisual.TryShowTemporaryLink(user, target, style, ent.Comp.ExchangeVisualDuration);
     }
-    // Exodus-end
+    // SS220-end
 
-    private bool TryExchangeMachineParts(MachineComponent machine, EntityUid uid, EntityUid storageUid, Dictionary<ProtoId<MachinePartPrototype>, List<(EntityUid part, UpgradePartState state)>> partsByType) // Exodus - report successful exchange
+    private bool TryExchangeMachineParts(MachineComponent machine, EntityUid uid, EntityUid storageUid, Dictionary<ProtoId<MachinePartPrototype>, List<(EntityUid part, UpgradePartState state)>> partsByType) // SS220 - report successful exchange
     {
         var board = machine.BoardContainer.ContainedEntities.FirstOrNull();
 
@@ -233,10 +233,10 @@ public sealed partial class PartExchangerSystem : EntitySystem
             }
         }
         _construction.RefreshParts(uid, machine);
-        return true; // Exodus - report successful exchange
+        return true; // SS220 - report successful exchange
     }
 
-    private bool TryConstructMachineParts(MachineFrameComponent machine, EntityUid uid, EntityUid storageEnt, Dictionary<ProtoId<MachinePartPrototype>, List<(EntityUid part, UpgradePartState state)>> partsByType) // Exodus - report successful exchange
+    private bool TryConstructMachineParts(MachineFrameComponent machine, EntityUid uid, EntityUid storageEnt, Dictionary<ProtoId<MachinePartPrototype>, List<(EntityUid part, UpgradePartState state)>> partsByType) // SS220 - report successful exchange
     {
         var board = machine.BoardContainer.ContainedEntities.FirstOrNull();
 
@@ -347,13 +347,13 @@ public sealed partial class PartExchangerSystem : EntitySystem
             foreach (var partState in partSet)
             {
                 if (!partState.state.InContainer)
-                    _storage.Insert(storageEnt, partState.part, out _, playSound: false); // Exodus - return unused frame parts to the RPED
+                    _storage.Insert(storageEnt, partState.part, out _, playSound: false); // SS220 - return unused frame parts to the RPED
             }
         }
-        return true; // Exodus - report successful exchange
+        return true; // SS220 - report successful exchange
     }
 
-    // Exodus-begin - configurable exchanger range
+    // SS220-begin - configurable exchanger range
     private void OnAfterInteract(Entity<PartExchangerComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Target is not { } target)
@@ -433,5 +433,5 @@ public sealed partial class PartExchangerSystem : EntitySystem
             ? _examine.InRangeUnOccluded(user, target, ent.Comp.ExchangeRange)
             : _interaction.InRangeUnobstructed(user, target, ent.Comp.ExchangeRange);
     }
-    // Exodus-end
+    // SS220-end
 }

@@ -12,20 +12,20 @@
   id: USSPCamelot
   parent: [BasePOI, BaseRepairablePOI]
   name: 'Форт Камелот' # Ru-Localization
-  minimumDistance: 20000 # Exodus-nebula-update
-  maximumDistance: 37500 # Exodus-nebula-update
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, ExodusRot, MonoAllAtOnce ] # Exodus: include Rot in normal sector generation.
+  minimumDistance: 20000 # SS220-nebula-update
+  maximumDistance: 37500 # SS220-nebula-update
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, SS220Rot, MonoAllAtOnce ] # SS220: include Rot in normal sector generation.
   spawnGroup: Required
-  gridPath: /Maps/_Exodus/POI/camelot.yml # Exodus
+  gridPath: /Maps/_SS220/POI/camelot.yml # SS220
   addComponents:
   - type: IFF
     color: "#ccaa55"
-  # Exodus: anti-chimera towers are reserved for Colossus Central.
+  # SS220: anti-chimera towers are reserved for Colossus Central.
 
 - type: gameMap
   id: USSPCamelot
   mapName: 'Форт Камелот' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/camelot.yml # Exodus
+  mapPath: /Maps/_SS220/POI/camelot.yml # SS220
   minPlayers: 0
   stations:
     USSPCamelot:
@@ -35,9 +35,9 @@
           ambientMusicPrototype: CamelotMusic
         - type: VesselInfo
           description: "Ветхая станция, некогда принадлежавшая СССП. Холодно и темно." # Ru-Localization
-        # Exodus start - Territory for Camelot
+        # SS220 start - Territory for Camelot
         - type: GridTerritory
-        # Exodus end
+        # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Форт Камелот' # Ru-Localization
@@ -50,25 +50,25 @@
           lobbySortOrder: 4
         - type: StationJobs
           availableJobs:
-            # Exodus-begin disable-ussp-faction
+            # SS220-begin disable-ussp-faction
             # USSPCommissar: [1, 1]
             # USSPSergeant: [4, 4]
             # USSPRifleman: [-1, -1]
-            # Exodus-end
-            # Exodus-begin enable-viper-group
+            # SS220-end
+            # SS220-begin enable-viper-group
             VGCommander: [1, 1]
             VGLieutenant: [2, 2]
             VGInfanteer: [-1, -1]
-            # Exodus-end
+            # SS220-end
             Contractor: [-1, -1]
-            Pilot: [-1, -1] # Exodus keep round-start and latejoin spawn
-            Mercenary: [-1, -1] # Exodus keep round-start and latejoin spawn
-          # Exodus-begin: preserve the existing Viper staffing through records consoles.
+            Pilot: [-1, -1] # SS220 keep round-start and latejoin spawn
+            Mercenary: [-1, -1] # SS220 keep round-start and latejoin spawn
+          # SS220-begin: preserve the existing Viper staffing through records consoles.
           jobLimits:
             VGCommander: { min: 1 }
             VGLieutenant: { min: 2 }
-          # Exodus-end
-          # tags: # Exodus disable-ussp-faction
+          # SS220-end
+          # tags: # SS220 disable-ussp-faction
           # - USSPCommand
         - type: StationDeadDrop
           maxDeadDrops: 2 # Fewer here, players start here.

@@ -10,12 +10,12 @@
   - type: Construction
     graph: BannersGraph
     node: BannerSecurityNode
-  # Exodus start - territory claim banner for TSFMC
+  # SS220 start - territory claim banner for TSFMC
   - type: Anchorable
     delay: 60
   - type: TerritoryBanner
     faction: TSFMC
-  # Exodus end
+  # SS220 end
 
 - type: entity
   id: FlagNfsd

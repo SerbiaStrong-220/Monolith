@@ -9,12 +9,12 @@ namespace Content.Shared.TurretController;
 
 public abstract partial class SharedDeployableTurretControllerSystem : EntitySystem
 {
-    [Dependency] private AccessReaderSystem _accessreader = default!; // Exodus: generated dependency injection.
-    [Dependency] private TurretTargetSettingsSystem _turretTargetingSettings = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedUserInterfaceSystem _userInterfaceSystem = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedPopupSystem _popup = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAppearanceSystem _appearance = default!; // Exodus: generated dependency injection.
+    [Dependency] private AccessReaderSystem _accessreader = default!; // SS220: generated dependency injection.
+    [Dependency] private TurretTargetSettingsSystem _turretTargetingSettings = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedUserInterfaceSystem _userInterfaceSystem = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedPopupSystem _popup = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAppearanceSystem _appearance = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

@@ -1,23 +1,23 @@
 # Author Info
 # GitHub: kasature90
 # Discord: _starch_
-# Exodus: Hokkaido is spawned exclusively by NebulaPoiHokkaido.
+# SS220: Hokkaido is spawned exclusively by NebulaPoiHokkaido.
 
 - type: gameMap
   id: Hokkaido
-  mapName: 'ММС «Хоккайдо»' # Exodus MMC localization
+  mapName: 'ММС «Хоккайдо»' # SS220 MMC localization
   mapPath: /Maps/_Mono/POI/hokkaido.yml
   minPlayers: 0
   stations:
     Hokkaido:
       stationProto: RecordsFrontierOutpostCargo
-      # Exodus-begin: capturable territory configured by a shared territory profile.
+      # SS220-begin: capturable territory configured by a shared territory profile.
       gridComponents:
       - type: GridTerritory
-      # Exodus-end
+      # SS220-end
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'ММС «Хоккайдо»' # Exodus MMC localization
+          mapNameTemplate: 'ММС «Хоккайдо»' # SS220 MMC localization
         - type: ExtraStationInformation
           icon: /Textures/_Mono/Interface/Misc/LateJoin/lathe.png
           stationSubtext: 'frontier-lobby-hokkaido-subtext'
@@ -27,11 +27,11 @@
             MMCLiason: [ 1, 1 ]
             MMCSecurity: [ 5, 5 ]
             MMCEmployee: [ -1, -1 ]
-          # Exodus-begin: preserve the existing total staffing through records consoles.
+          # SS220-begin: preserve the existing total staffing through records consoles.
           jobLimits:
             MMCLiason: { min: 1 }
             MMCSecurity: { min: 5 }
-          # Exodus-end
+          # SS220-end
           tags:
           - MieyoLiason
         - type: StationDeadDropHintExempt

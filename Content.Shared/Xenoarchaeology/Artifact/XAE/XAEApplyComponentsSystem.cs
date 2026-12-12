@@ -6,7 +6,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for applying component-registry when artifact effect is activated.
 /// </summary>
-public sealed partial class XAEApplyComponentsSystem : BaseXAESystem<XAEApplyComponentsComponent> // Exodus: generated dependency injection.
+public sealed partial class XAEApplyComponentsSystem : BaseXAESystem<XAEApplyComponentsComponent> // SS220: generated dependency injection.
 {
     [Dependency] private IGameTiming _timing = default!;
 

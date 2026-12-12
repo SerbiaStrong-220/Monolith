@@ -83,7 +83,7 @@ namespace Content.Client.Verbs
             };
 
             RaiseLocalEvent(player, ref ev);
-            if (ev.Cancelled) // Exodus: do not disclose entities behind an organic camera mask.
+            if (ev.Cancelled) // SS220: do not disclose entities behind an organic camera mask.
                 return false;
             visibility = ev.Visibility;
 

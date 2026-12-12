@@ -4,7 +4,7 @@
   name: asteroid debris
   abstract: true
   components:
-    - type: BulkMiningDeposit # Exodus finite natural bulk-mining deposits.
+    - type: BulkMiningDeposit # SS220 finite natural bulk-mining deposits.
     - type: MapGrid
     - type: BlobFloorPlanBuilder
       floorTileset:

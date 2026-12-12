@@ -16,7 +16,7 @@
       rating: 3
     - type: Stack
       stackType: AdvancedCapacitor
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 750
 
 - type: entity
@@ -33,7 +33,7 @@
       rating: 3
     - type: Stack
       stackType: AdvancedManipulator
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 750
 
 - type: entity
@@ -50,7 +50,7 @@
       rating: 3
     - type: Stack
       stackType: AdvancedMatterBin
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 750
 
 # Rating 3
@@ -69,7 +69,7 @@
       rating: 4
     - type: Stack
       stackType: SuperCapacitor
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 2500
 
 - type: entity
@@ -86,7 +86,7 @@
       rating: 4
     - type: Stack
       stackType: SuperManipulator
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 2500
 
 - type: entity
@@ -103,7 +103,7 @@
       rating: 4
     - type: Stack
       stackType: SuperMatterBin
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 2500
 
 # Rating 4
@@ -122,7 +122,7 @@
       rating: 6 # Mono: 4->6
     - type: Stack
       stackType: BluespaceCapacitor
-    - type: StackPrice # Exodus: high-end upgrade part
+    - type: StackPrice # SS220: high-end upgrade part
       price: 12000
 
 - type: entity
@@ -139,7 +139,7 @@
       rating: 6 # Mono: 4->6
     - type: Stack
       stackType: BluespaceManipulator
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 12000
 
 - type: entity
@@ -156,7 +156,7 @@
       rating: 6 # Mono: 4->6
     - type: Stack
       stackType: BluespaceMatterBin
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 12000
 
 # Subspace stock parts (REMOVE THESE)

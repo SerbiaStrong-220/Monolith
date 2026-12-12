@@ -62,7 +62,7 @@ public sealed partial class ReflectSystem : EntitySystem
         SubscribeLocalEvent<ReflectUserComponent, DidUnequipEvent>(OnDidUnequip);
     }
 
-    // Exodus-begin: choose the best eligible item without allocating/sorting on every shot.
+    // SS220-begin: choose the best eligible item without allocating/sorting on every shot.
     private void OnReflectUserHitscan(EntityUid uid, ReflectUserComponent component, ref HitScanReflectAttemptEvent args)
     {
         if (args.Reflected || FindBestReflector(uid, args.Reflective, args.Shot) is not { } reflector)
@@ -84,7 +84,7 @@ public sealed partial class ReflectSystem : EntitySystem
         if (TryReflectProjectile(uid, reflector.Owner, args.ProjUid, reflect: reflector.Comp))
             args.Cancelled = true;
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnReflectCollide(EntityUid uid, ReflectComponent component, ref ProjectileReflectAttemptEvent args)
     {
@@ -95,10 +95,10 @@ public sealed partial class ReflectSystem : EntitySystem
             args.Cancelled = true;
     }
 
-    public bool TryReflectProjectile(EntityUid user, EntityUid reflector, EntityUid projectile, ProjectileComponent? projectileComp = null, ReflectComponent? reflect = null) // Exodus: reusable reflection sources.
+    public bool TryReflectProjectile(EntityUid user, EntityUid reflector, EntityUid projectile, ProjectileComponent? projectileComp = null, ReflectComponent? reflect = null) // SS220: reusable reflection sources.
     {
         if (!Resolve(reflector, ref reflect, false) ||
-            !CanReflect(user, (reflector, reflect), projectile) || // Exodus: held/wielded and projectile restrictions.
+            !CanReflect(user, (reflector, reflect), projectile) || // SS220: held/wielded and projectile restrictions.
             !TryComp<ReflectiveComponent>(projectile, out var reflective) ||
             (reflect.Reflects & reflective.Reflective) == 0x0 ||
             !_random.Prob(reflect.ReflectProb) ||
@@ -139,7 +139,7 @@ public sealed partial class ReflectSystem : EntitySystem
 
             _adminLogger.Add(LogType.BulletHit, LogImpact.Medium, $"{ToPrettyString(user)} reflected {ToPrettyString(projectile)} from {ToPrettyString(projectileComp.Weapon)} shot by {projectileComp.Shooter}");
 
-            NotifyShotReflected(user, reflector, projectile, projectileComp.Shooter); // Exodus: actual successful reflector.
+            NotifyShotReflected(user, reflector, projectile, projectileComp.Shooter); // SS220: actual successful reflector.
             projectileComp.Shooter = user;
             projectileComp.Weapon = user;
             Dirty(projectile, projectileComp);
@@ -160,14 +160,14 @@ public sealed partial class ReflectSystem : EntitySystem
             return;
         }
 
-        if (TryReflectHitscan(uid, uid, args.Shooter, args.SourceItem, args.Direction, args.Damage, out var dir, args.Shot)) // WD EDIT / Exodus: preserve shot identity.
+        if (TryReflectHitscan(uid, uid, args.Shooter, args.SourceItem, args.Direction, args.Damage, out var dir, args.Shot)) // WD EDIT / SS220: preserve shot identity.
         {
             args.Direction = dir.Value;
             args.Reflected = true;
         }
     }
 
-    public bool TryReflectHitscan( // Exodus: reusable reflection sources.
+    public bool TryReflectHitscan( // SS220: reusable reflection sources.
         EntityUid user,
         EntityUid reflector,
         EntityUid? shooter,
@@ -175,10 +175,10 @@ public sealed partial class ReflectSystem : EntitySystem
         Vector2 direction,
         DamageSpecifier? damage, // WD EDIT
         [NotNullWhen(true)] out Vector2? newDirection,
-        EntityUid? shot = null) // Exodus: hitscan identity for reflection accounting.
+        EntityUid? shot = null) // SS220: hitscan identity for reflection accounting.
     {
         if (!TryComp<ReflectComponent>(reflector, out var reflect) ||
-            !CanReflect(user, (reflector, reflect), shot) || // Exodus: held/wielded and projectile restrictions.
+            !CanReflect(user, (reflector, reflect), shot) || // SS220: held/wielded and projectile restrictions.
             !_random.Prob(reflect.ReflectProb))
         {
             newDirection = null;
@@ -204,7 +204,7 @@ public sealed partial class ReflectSystem : EntitySystem
         else
             _adminLogger.Add(LogType.HitScanHit, LogImpact.Medium, $"{ToPrettyString(user)} reflected hitscan from {ToPrettyString(shotSource)}");
 
-        NotifyShotReflected(user, reflector, shot, shooter); // Exodus: charge only the successful reflector.
+        NotifyShotReflected(user, reflector, shot, shooter); // SS220: charge only the successful reflector.
         return true;
     }
 

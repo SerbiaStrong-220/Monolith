@@ -33,8 +33,8 @@ namespace Content.Shared.Humanoid
         Fire,
         LArmExtension, // Frontier: a species-specific extension layer, e.g. for harpy wings
         RArmExtension, // Frontier: a species-specific extension layer, e.g. for harpy wings
-        LHandExtension, // Exodus: chitinid lower hands
-        RHandExtension, // Exodus: chitinid lower hands
+        LHandExtension, // SS220: chitinid lower hands
+        RHandExtension, // SS220: chitinid lower hands
 
     }
 }

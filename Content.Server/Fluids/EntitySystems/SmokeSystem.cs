@@ -95,7 +95,7 @@ public sealed partial class SmokeSystem : EntitySystem
 
     private void OnEndCollide(Entity<SmokeComponent> entity, ref EndCollideEvent args)
     {
-        if (Terminating(args.OtherEntity)) // Exodus | heisen fail
+        if (Terminating(args.OtherEntity)) // SS220 | heisen fail
             return;
 
         // if we are already in smoke, make sure the thing we are exiting is the current smoke we are in.

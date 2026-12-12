@@ -60,7 +60,7 @@
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
   - type: AccessReader
-    # Exodus temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
+    # SS220 temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
     # access: [["USSP"], ["USSPHigh"]]
     access: [["Mercenary"]]
 

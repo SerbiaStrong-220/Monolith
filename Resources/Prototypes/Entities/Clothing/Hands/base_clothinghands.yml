@@ -3,7 +3,7 @@
   parent: [Clothing, RecyclableItemClothSmall] # Frontier: added RecyclableItemClothSmall
   id: ClothingHandsBase
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact
     blockChance: 0.3

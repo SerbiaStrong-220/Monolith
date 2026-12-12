@@ -113,9 +113,9 @@ public sealed partial class EntityStorageSystem : SharedEntityStorageSystem
             return;
 
         var serverComp = (EntityStorageComponent) component;
-        // var tile = GetOffsetTileRef(uid, serverComp); // Exodus-Fix-Entity-Storage-Atmosphere-Merge
+        // var tile = GetOffsetTileRef(uid, serverComp); // SS220-Fix-Entity-Storage-Atmosphere-Merge
 
-        if (_atmos.GetTileMixture(uid, true) is {} environment) // Exodus-Fix-Entity-Storage-Atmosphere-Merge
+        if (_atmos.GetTileMixture(uid, true) is {} environment) // SS220-Fix-Entity-Storage-Atmosphere-Merge
         {
             _atmos.Merge(serverComp.Air, environment.RemoveVolume(serverComp.Air.Volume));
         }
@@ -128,16 +128,16 @@ public sealed partial class EntityStorageSystem : SharedEntityStorageSystem
         if (!serverComp.Airtight)
             return;
 
-        // var tile = GetOffsetTileRef(uid, serverComp); // Exodus-Fix-Entity-Storage-Atmosphere-Merge
+        // var tile = GetOffsetTileRef(uid, serverComp); // SS220-Fix-Entity-Storage-Atmosphere-Merge
 
-        if (_atmos.GetTileMixture(uid, true) is {} environment) // Exodus-Fix-Entity-Storage-Atmosphere-Merge
+        if (_atmos.GetTileMixture(uid, true) is {} environment) // SS220-Fix-Entity-Storage-Atmosphere-Merge
         {
             _atmos.Merge(environment, serverComp.Air);
             serverComp.Air.Clear();
         }
     }
 
-    /* Exodus-Fix-Entity-Storage-Atmosphere-Merge-Start
+    /* SS220-Fix-Entity-Storage-Atmosphere-Merge-Start
     private TileRef? GetOffsetTileRef(EntityUid uid, EntityStorageComponent component)
     {
         var targetCoordinates = new EntityCoordinates(uid, component.EnteringOffset).ToMap(EntityManager, TransformSystem);
@@ -149,7 +149,7 @@ public sealed partial class EntityStorageSystem : SharedEntityStorageSystem
 
         return null;
     }
-    Exodus-Fix-Entity-Storage-Atmosphere-Merge-End */
+    SS220-Fix-Entity-Storage-Atmosphere-Merge-End */
 
     private void OnRemoved(EntityUid uid, InsideEntityStorageComponent component, EntGotRemovedFromContainerMessage args)
     {

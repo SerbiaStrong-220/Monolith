@@ -20,10 +20,10 @@ public abstract partial class SharedShuttleSystem
             return IFFComponent.SelfColor;
         }
 
-        // Exodus-begin faction colors are independent of corporate affiliation.
+        // SS220-begin faction colors are independent of corporate affiliation.
         if (_iffAffiliation.TryGetColor(gridUid, out var affiliationColor))
             return affiliationColor;
-        // Exodus-end
+        // SS220-end
 
         if (!Resolve(gridUid, ref component, false))
         {
@@ -35,7 +35,7 @@ public abstract partial class SharedShuttleSystem
 
     public string? GetIFFLabel(EntityUid gridUid, bool self = false, IFFComponent? component = null)
     {
-        var entName = _iffAffiliation.GetGridName(gridUid, MetaData(gridUid).EntityName); // Exodus - transient territory status.
+        var entName = _iffAffiliation.GetGridName(gridUid, MetaData(gridUid).EntityName); // SS220 - transient territory status.
 
         if (self)
         {
@@ -47,20 +47,20 @@ public abstract partial class SharedShuttleSystem
             return null;
         }
 
-        // Exodus-begin configured POIs and military grids use explicit affiliation sources.
+        // SS220-begin configured POIs and military grids use explicit affiliation sources.
         if (_iffAffiliation.TryGetLabel(gridUid, out var affiliation))
         {
             var name = string.IsNullOrEmpty(entName) ? Loc.GetString("shuttle-console-unknown") : entName;
             if (string.IsNullOrEmpty(affiliation))
                 return name;
 
-            return Loc.GetString("exodus-iff-affiliation-label", ("name", name), ("affiliation", affiliation));
+            return Loc.GetString("ss220-iff-affiliation-label", ("name", name), ("affiliation", affiliation));
         }
-        // Exodus-end
+        // SS220-end
 
         // Get the company information if available
         Color? companyColor = Color.White;
-        string? companyName = "shuttle-console-company-unknown"; // Exodus resolve the fallback key once, not its translated text.
+        string? companyName = "shuttle-console-company-unknown"; // SS220 resolve the fallback key once, not its translated text.
 
         if (TryComp<_Mono.Company.CompanyComponent>(gridUid, out var companyComp) && !string.IsNullOrEmpty(companyComp.CompanyName))
         {

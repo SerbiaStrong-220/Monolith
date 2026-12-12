@@ -117,14 +117,14 @@ public sealed partial class HandsUIController : UIController, IOnStateEntered<Ga
         _handLookup.Clear();
         _playerHandsComponent = null;
 
-        // Exodus-begin: reset hand status tracking when rebuilding the HUD
+        // SS220-begin: reset hand status tracking when rebuilding the HUD
         _activeHand = null;
         _statusHandLeft = null;
         _statusHandRight = null;
         HandsGui?.UpdatePanelEntityLeft(null);
         HandsGui?.UpdatePanelEntityRight(null);
         HandsGui?.SetHighlightHand(null);
-        // Exodus-end
+        // SS220-end
 
         foreach (var container in _handsContainers)
         {
@@ -136,8 +136,8 @@ public sealed partial class HandsUIController : UIController, IOnStateEntered<Ga
     {
         DebugTools.Assert(_playerHandsComponent == null);
         _playerHandsComponent = handsComp;
-        RefreshGeneticFormVisibility(); // Exodus: respect the active genetic form.
-        // Exodus-begin: preserve server hand ordering for species with more than two hands
+        RefreshGeneticFormVisibility(); // SS220: respect the active genetic form.
+        // SS220-begin: preserve server hand ordering for species with more than two hands
         foreach (var name in handsComp.SortedHands)
         {
             var hand = handsComp.Hands[name];
@@ -161,7 +161,7 @@ public sealed partial class HandsUIController : UIController, IOnStateEntered<Ga
                 handButton.Blocked = false;
             }
         }
-        // Exodus-end
+        // SS220-end
 
         var activeHand = handsComp.ActiveHand;
         if (activeHand == null)
@@ -467,7 +467,7 @@ public sealed partial class HandsUIController : UIController, IOnStateEntered<Ga
 
     public void OnStateEntered(GameplayState state)
     {
-        RefreshGeneticFormVisibility(); // Exodus: also applies after loading/reloading the HUD.
+        RefreshGeneticFormVisibility(); // SS220: also applies after loading/reloading the HUD.
     }
 
     public override void FrameUpdate(FrameEventArgs args)

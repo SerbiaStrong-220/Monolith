@@ -117,7 +117,7 @@ uplink-pirate-energy-sword-name = Energy Sword
 uplink-pirate-energy-sword-desc = Make your mark, leave no witnesses. One of few successfully jailbroken TSF energy weapons.
 
 uplink-pirate-python-name = Python
-# Exodus: preserve main-build terminology.
+# SS220: preserve main-build terminology.
 uplink-pirate-python-desc = A brutally simple, effective, and loud revolver. Comes loaded with .45 magnum rounds.
 
 uplink-pirate-viper-name = Viper
@@ -188,7 +188,7 @@ uplink-pirate-box-magazine-pistol-desc = A box filled with 4 9x19mm pistol magaz
 uplink-pirate-box-magazine-light-rifle-name = Box of 7.62x39mm magazines
 uplink-pirate-box-magazine-light-rifle-desc = A box filled with 4 7.62x39mm magazines.
 
-# Exodus: upstream key retained; main-build display terminology.
+# SS220: upstream key retained; main-build display terminology.
 uplink-pirate-magazine-box-357_magnum-name = Box of .45 magnum speedloaders
 uplink-pirate-magazine-box-357_magnum-desc = A box containing 4 .45 magnum speedloaders.
 
@@ -380,7 +380,7 @@ uplink-pdv-t3-kortik-voucher-desc = A small card that contains the data for the 
 
 uplink-pdv-t4-saturn-voucher-name = PDV Saturn LPC [T4]
 uplink-pdv-t4-saturn-voucher-desc = A small card that authorizes the procurement of the Saturn.
-# Exodus-faction-ai-core
+# SS220-faction-ai-core
 uplink-pirate-faction-ai-core-name = PDV Station AI Core
 uplink-pirate-faction-ai-core-desc = A screwable faction AI core aligned to PirateNF friend-or-foe logic.
 
@@ -398,7 +398,7 @@ uplink-pdv-composite15-desc = Requisition a good amount of advanced alloy.
 uplink-pdv-composite30-name = 30 adamantite
 uplink-pdv-composite30-desc = Requisition a lot of advanced alloy.
 
-# Exodus: selected upstream additions, preserving existing entries.
+# SS220: selected upstream additions, preserving existing entries.
 uplink-pirate-chameleon-pda-name = Chameleon PDA
 uplink-pirate-chameleon-pda-desc = A PDA with integrated chameleon technology, allowing you to hide your true allegiance.
 

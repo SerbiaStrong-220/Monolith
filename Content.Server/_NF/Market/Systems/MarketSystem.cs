@@ -1,6 +1,6 @@
 using Content.Server._NF.Bank;
 using Content.Server.Stack;
-using Content.Server._Exodus.Economy; // Exodus dynamic market
+using Content.Server._SS220.Economy; // SS220 dynamic market
 using Content.Shared._NF.Market;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
@@ -15,11 +15,11 @@ public sealed partial class MarketSystem: SharedMarketSystem
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    // Exodus: admission rules and appraisal dependencies belong to MarketStockIntakeSystem.
+    // SS220: admission rules and appraisal dependencies belong to MarketStockIntakeSystem.
     [Dependency] private StackSystem _stackSystem = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private DynamicMarketSystem _dynamicMarket = default!; // Exodus dynamic market
+    [Dependency] private DynamicMarketSystem _dynamicMarket = default!; // SS220 dynamic market
 
     public override void Initialize()
     {

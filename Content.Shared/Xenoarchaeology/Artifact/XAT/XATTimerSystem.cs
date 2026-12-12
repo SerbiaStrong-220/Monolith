@@ -8,7 +8,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
 /// <summary>
 /// System for xeno artifact trigger that activates from time to time on schedule.
 /// </summary>
-public sealed partial class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent> // Exodus: generated dependency injection.
+public sealed partial class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent> // SS220: generated dependency injection.
 {
     [Dependency] private IRobustRandom _robustRandom = default!;
 

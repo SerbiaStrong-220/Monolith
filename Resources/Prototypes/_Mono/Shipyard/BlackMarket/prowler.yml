@@ -14,7 +14,7 @@
   category: Small
   group: BlackMarket
   shuttlePath: /SharedMaps/_Mono/Shuttles/BlackMarket/prowler.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF

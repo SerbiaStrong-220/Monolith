@@ -77,7 +77,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
         _audio.PlayPredicted(EmpSound, coordinates, user);
     }
 
-    // Exodus-PortXenoarcheology-Start
+    // SS220-PortXenoarcheology-Start
     /// <summary>
     ///   Triggers an EMP pulse at the given location, by first raising an <see cref="EmpAttemptEvent"/>, then a raising <see cref="EmpPulseEvent"/> on all entities in range.
     /// </summary>
@@ -93,7 +93,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
         }
         Spawn(EmpPulseEffectPrototype, coordinates);
     }
-    // Exodus-PortXenoarcheology-End
+    // SS220-PortXenoarcheology-End
 
     /// <summary>
     /// Attempts to apply the effects of an EMP pulse onto an entity by first raising an <see cref="EmpAttemptEvent"/>, followed by raising a <see cref="EmpPulseEvent"/> on it.

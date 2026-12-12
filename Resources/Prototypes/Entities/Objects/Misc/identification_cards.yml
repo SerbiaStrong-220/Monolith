@@ -880,7 +880,7 @@
     jobTitle: job-title-universal
     jobIcon: JobIconAdmin
   - type: Access
-  - type: UniversalAccess # Exodus - all current and future access levels and companies.
+  - type: UniversalAccess # SS220 - all current and future access levels and companies.
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener

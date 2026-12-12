@@ -2,7 +2,7 @@
   id: USSPSergeant
   name: job-name-ussp-sergeant
   description: job-description-ussp-sergeant
-  setPreference: false # Exodus disable-ussp-faction
+  setPreference: false # SS220 disable-ussp-faction
   playTimeTracker: JobUSSPSergeant
   requirements:
   # - !type:DepartmentTimeRequirement # Disabled until newgens get hours in
@@ -30,10 +30,10 @@
     - type: NpcFactionMember
       factions:
       - USSP
-    # Exodus-begin preserve existing role settings
+    # SS220-begin preserve existing role settings
     - type: ChatRank
       rank: ussp-sergeant
-    # Exodus-end
+    # SS220-end
   - !type:AddLanguageSpecial
     languagesSpoken:
     - NovaCygniBasic

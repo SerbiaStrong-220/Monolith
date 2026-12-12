@@ -11,18 +11,18 @@
   name: Инерция # Ru-Localization
   description: Шаттл с высокой манёвренностью и двумя Драупнирами для отвлечениря огня врага. # Ru-Localization
   limit: 6
-  price: 15000 # Exodus: retain main-build ship price.
+  price: 15000 # SS220: retain main-build ship price.
   purchasable: false #voucher only
   category: Small
   group: Custom
   mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
-  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml # Exodus: upstream remap, existing vessel settings retained.
-  # Exodus-begin: identify the Motley Anne fighter as a friendly Dynasty vessel.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml # SS220: upstream remap, existing vessel settings retained.
+  # SS220-begin: identify the Motley Anne fighter as a friendly Dynasty vessel.
   addComponents:
   - type: NpcFactionMember
     factions:
     - PirateNF
-  # Exodus-end
+  # SS220-end
   guidebookPage: Null
   class:
   - Fighter
@@ -33,7 +33,7 @@
 - type: gameMap
   id: Inertia
   mapName: 'Инерция' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Inertia:

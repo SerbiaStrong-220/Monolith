@@ -4,7 +4,7 @@
   abstract: true
   addComponents:
   - type: ForceAnchor
-  - type: Tag # Exodus
+  - type: Tag # SS220
     tags: [ POI ]
 
 # Mono
@@ -12,12 +12,12 @@
 - type: pointOfInterest
   id: BaseMobilePOI
   abstract: true
-  minimumDistance: 4000 # Exodus
-  maximumDistance: 8000 # Exodus
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, ExodusRot, MonoAllAtOnce ] # Behold my list of gamerules; Exodus: include Rot in normal sector generation.
+  minimumDistance: 4000 # SS220
+  maximumDistance: 8000 # SS220
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, SS220Rot, MonoAllAtOnce ] # Behold my list of gamerules; SS220: include Rot in normal sector generation.
   spawnGroup: Optional
   addComponents:
-  - type: IffAffiliation # Exodus POIs display corporate control unless explicitly configured otherwise.
+  - type: IffAffiliation # SS220 POIs display corporate control unless explicitly configured otherwise.
   - type: IFF
     color: "#ffa600"
     readOnly: true

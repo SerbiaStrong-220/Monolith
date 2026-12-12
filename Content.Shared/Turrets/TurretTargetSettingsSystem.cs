@@ -12,7 +12,7 @@ namespace Content.Shared.Turrets;
 /// </summary>
 public sealed partial class TurretTargetSettingsSystem : EntitySystem
 {
-    [Dependency] private AccessReaderSystem _accessReader = default!; // Exodus: generated dependency injection.
+    [Dependency] private AccessReaderSystem _accessReader = default!; // SS220: generated dependency injection.
 
     private ProtoId<AccessLevelPrototype> _accessLevelBorg = "Borg";
     private ProtoId<AccessLevelPrototype> _accessLevelBasicSilicon = "BasicSilicon";

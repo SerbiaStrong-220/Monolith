@@ -364,7 +364,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
         _chat.SendAdminAlert(str);
     }
 
-    public override void EndControl(Entity<CorticalBorerComponent> worm) // Exodus: Make server-side EndControl callable from Shared
+    public override void EndControl(Entity<CorticalBorerComponent> worm) // SS220: Make server-side EndControl callable from Shared
     {
         var (uid, comp) = worm;
 

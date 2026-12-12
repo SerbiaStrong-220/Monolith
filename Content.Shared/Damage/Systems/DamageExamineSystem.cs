@@ -38,9 +38,9 @@ public sealed partial class DamageExamineSystem : EntitySystem
         }
     }
 
-    public void AddDamageExamine(FormattedMessage message, DamageSpecifier damageSpecifier, float? armorPenetration = null, string? type = null)    //Exodus ArmorPiercingExamine
+    public void AddDamageExamine(FormattedMessage message, DamageSpecifier damageSpecifier, float? armorPenetration = null, string? type = null)    //SS220 ArmorPiercingExamine
     {
-        var markup = GetDamageExamine(damageSpecifier, armorPenetration, type); //Exodus ArmorPiercingExamine
+        var markup = GetDamageExamine(damageSpecifier, armorPenetration, type); //SS220 ArmorPiercingExamine
         if (!message.IsEmpty)
         {
             message.PushNewline();
@@ -51,7 +51,7 @@ public sealed partial class DamageExamineSystem : EntitySystem
     /// <summary>
     /// Retrieves the damage examine values.
     /// </summary>
-    private FormattedMessage GetDamageExamine(DamageSpecifier damageSpecifier, float? armorPenetration = null, string? type = null) //Exodus ArmorPiercingExamine
+    private FormattedMessage GetDamageExamine(DamageSpecifier damageSpecifier, float? armorPenetration = null, string? type = null) //SS220 ArmorPiercingExamine
     {
         var msg = new FormattedMessage();
 
@@ -79,7 +79,7 @@ public sealed partial class DamageExamineSystem : EntitySystem
             }
         }
 
-        //Exodus AdvancedWeaponExamine Start
+        //SS220 AdvancedWeaponExamine Start
         if (armorPenetration is not null)
         {
             msg.PushNewline();
@@ -91,7 +91,7 @@ public sealed partial class DamageExamineSystem : EntitySystem
             else if (ap < 0)
                 msg.AddMarkupOrThrow(Loc.GetString("damage-negative-armor-penetration", ("value", ap)));
         }
-        //Exodus AdvancedWeaponExamine End
+        //SS220 AdvancedWeaponExamine End
 
         return msg;
     }

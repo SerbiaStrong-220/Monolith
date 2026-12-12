@@ -4,10 +4,10 @@
   description: job-description-md-medic
   playTimeTracker: MdMedic
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 54000 # 15 hrs
-    # Exodus-Rework-Time-Roles-End
+    # SS220-Rework-Time-Roles-End
   startingGear: MdMedicGear
   alwaysUseSpawner: true
   icon: "JobIconMedicalDoctor"
@@ -16,13 +16,13 @@
   displayWeight: 55 # Second from the top
   assignedCompany: MD
   canBeAntag: false
-  salary: 5000 # Exodus-Salary
+  salary: 5000 # SS220-Salary
   accessGroups:
   - GeneralAccess
   - Medical
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, TrackingImplant, MedicalTrackingImplantPlatinum ] # Exodus medical service coverage
+    implants: [ MindShieldImplant, TrackingImplant, MedicalTrackingImplantPlatinum ] # SS220 medical service coverage
   - !type:AddComponentSpecial
     components:
       - type: NpcFactionMember
@@ -45,5 +45,5 @@
     back:
     - RubberStampDoctor
     - BoxFolderMedicalDoctor
-    - MedicalTrackingTablet # Exodus medical rescue tracking
-    - MedicalTrackingPinpointer # Exodus platinum client tracking
+    - MedicalTrackingTablet # SS220 medical rescue tracking
+    - MedicalTrackingPinpointer # SS220 platinum client tracking

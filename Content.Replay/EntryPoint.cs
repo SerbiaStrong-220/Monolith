@@ -9,7 +9,7 @@ using Robust.Shared.ContentPack;
 namespace Content.Replay;
 
 [UsedImplicitly]
-public sealed partial class EntryPoint : GameClient // Exodus: generated dependency injection.
+public sealed partial class EntryPoint : GameClient // SS220: generated dependency injection.
 {
     [Dependency] private IBaseClient _client = default!;
     [Dependency] private IStateManager _stateMan = default!;

@@ -12,14 +12,14 @@
           steps:
             - material: Steel
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
+              doAfter: 30 # SS220 - territory banner install time
             - material: Cloth
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
-          # Exodus start - enforce single territory claim banner
+              doAfter: 30 # SS220 - territory banner install time
+          # SS220 start - enforce single territory claim banner
           conditions:
           - !type:NoActiveTerritoryClaimOnGrid {}
-          # Exodus end
+          # SS220 end
         - to: BannerSHMNode
           completed:
             - !type:SnapToGrid { }
@@ -40,54 +40,54 @@
             - material: Cloth
               amount: 2
               doAfter: 1
-        # Exodus start - build edge for PDV banner (Династия Фаэтон)
+        # SS220 start - build edge for PDV banner (Династия Фаэтон)
         - to: BannerPDVNode
           completed:
             - !type:SnapToGrid { }
           steps:
             - material: Steel
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
+              doAfter: 30 # SS220 - territory banner install time
             - material: Cloth
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
-          # Exodus start - enforce single territory claim banner
+              doAfter: 30 # SS220 - territory banner install time
+          # SS220 start - enforce single territory claim banner
           conditions:
           - !type:NoActiveTerritoryClaimOnGrid {}
-          # Exodus end
-        # Exodus end
-        # Exodus start - build edge for Khsira banner (Империя Кхси'Ра)
+          # SS220 end
+        # SS220 end
+        # SS220 start - build edge for Khsira banner (Империя Кхси'Ра)
         - to: BannerKhsiraNode
           completed:
             - !type:SnapToGrid { }
           steps:
             - material: Steel
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
+              doAfter: 30 # SS220 - territory banner install time
             - material: Cloth
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
-          # Exodus start - enforce single territory claim banner
+              doAfter: 30 # SS220 - territory banner install time
+          # SS220 start - enforce single territory claim banner
           conditions:
           - !type:NoActiveTerritoryClaimOnGrid {}
-          # Exodus end
-        # Exodus end
-        # Exodus start - build edge for USSP banner
+          # SS220 end
+        # SS220 end
+        # SS220 start - build edge for USSP banner
         - to: BannerUSSPNode
           completed:
             - !type:SnapToGrid { }
           steps:
             - material: Steel
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
+              doAfter: 30 # SS220 - territory banner install time
             - material: Cloth
               amount: 2
-              doAfter: 30 # Exodus - territory banner install time
-          # Exodus start - enforce single territory claim banner
+              doAfter: 30 # SS220 - territory banner install time
+          # SS220 start - enforce single territory claim banner
           conditions:
           - !type:NoActiveTerritoryClaimOnGrid {}
-          # Exodus end
-        # Exodus end
+          # SS220 end
+        # SS220 end
     - node: BannerTSFNode
       entity: BannerNGC
       edges:
@@ -101,7 +101,7 @@
           amount: 2
         steps:
         - tool: Screwing
-          doAfter: 60 # Exodus - territory banner uninstall time
+          doAfter: 60 # SS220 - territory banner uninstall time
 
     - node: BannerSHMNode
       entity: BannerSHM
@@ -133,7 +133,7 @@
         - tool: Welding
           doAfter: 3
 
-    # Exodus start - node for PDV banner (Династия Фаэтон)
+    # SS220 start - node for PDV banner (Династия Фаэтон)
     - node: BannerPDVNode
       entity: BannerPDV
       edges:
@@ -147,10 +147,10 @@
           amount: 2
         steps:
         - tool: Welding
-          doAfter: 60 # Exodus - territory banner uninstall time
-    # Exodus end
+          doAfter: 60 # SS220 - territory banner uninstall time
+    # SS220 end
 
-    # Exodus start - node for Khsira banner (Империя Кхси'Ра)
+    # SS220 start - node for Khsira banner (Империя Кхси'Ра)
     - node: BannerKhsiraNode
       entity: BannerKhsira
       edges:
@@ -164,10 +164,10 @@
           amount: 2
         steps:
         - tool: Screwing
-          doAfter: 60 # Exodus - territory banner uninstall time
-    # Exodus end
+          doAfter: 60 # SS220 - territory banner uninstall time
+    # SS220 end
 
-    # Exodus start - node for USSP banner
+    # SS220 start - node for USSP banner
     - node: BannerUSSPNode
       entity: BannerUSSP
       edges:
@@ -181,5 +181,5 @@
           amount: 2
         steps:
         - tool: Screwing
-          doAfter: 60 # Exodus - territory banner uninstall time
-    # Exodus end
+          doAfter: 60 # SS220 - territory banner uninstall time
+    # SS220 end

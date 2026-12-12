@@ -7,8 +7,8 @@
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
     channels:
-    - Common # Exodus ai-common-radio
-    - Traffic # Exodus
+    - Common # SS220 ai-common-radio
+    - Traffic # SS220
     - Command
     - Engineering
     - Medical
@@ -18,8 +18,8 @@
     - Supply
   - type: ActiveRadio
     channels:
-    - Common # Exodus ai-common-radio
-    - Traffic # Exodus
+    - Common # SS220 ai-common-radio
+    - Traffic # SS220
     - Command
     - Engineering
     - Medical
@@ -41,7 +41,7 @@
     - ActionSurvCameraLights
     - ActionAIViewLaws
     - ActionOpenRemoteDevicesMenu # Corvax-Next-AiRemoteControl
-    - ActionAiRename # Exodus ai-rename
+    - ActionAiRename # SS220 ai-rename
   - type: UserInterface
     interfaces:
       enum.RadarConsoleUiKey.Key:
@@ -75,7 +75,7 @@
   - type: RadarConsole
     followEntity: false
   - type: CommunicationsConsole
-    # canShuttle: false # Exodus
+    # canShuttle: false # SS220
     title: comms-console-announcement-title-station-ai
     color: "#5ed7aa"
   - type: HolographicAvatar
@@ -97,7 +97,7 @@
   - type: IntrinsicRadioReceiver
   - type: ActiveRadio
     channels:
-    - Traffic # Exodus
+    - Traffic # SS220
   - type: CollectiveMind
     channels:
     - Binary
@@ -425,7 +425,7 @@
   - type: Anchorable
     flags:
     - Anchorable
-    - Unanchorable # Exodus: allow AI cores to be unanchored with a wrench
+    - Unanchorable # SS220: allow AI cores to be unanchored with a wrench
   - type: Rotatable
   #- type: WarpPoint # Mono - comment out
   #  blacklist:
@@ -434,16 +434,16 @@
   - type: ContainerComp
     proto: AiHeld
     container: station_ai_mind_slot
-  # Exodus-begin: AI core durability
+  # SS220-begin: AI core durability
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Electronic
-  # Exodus-end: AI core durability
+  # SS220-end: AI core durability
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1000 # Exodus: AI core durability
+        damage: 1000 # SS220: AI core durability
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -608,7 +608,7 @@
   parent: PlayerStationAiEmpty
   suffix: Job spawn
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for station AI players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for station AI players.
     salary: Silicon
   - type: ContainerSpawnPoint
     containerId: station_ai_mind_slot
@@ -623,7 +623,7 @@
 # The actual brain inside the core
 - type: entity
   id: StationAiBrain
-  parent: BasePositronicBrain # Exodus: AI ghost roles reopen automatically instead of requiring manual activation.
+  parent: BasePositronicBrain # SS220: AI ghost roles reopen automatically instead of requiring manual activation.
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
   - type: Sprite

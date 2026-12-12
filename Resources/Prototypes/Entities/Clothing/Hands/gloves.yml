@@ -137,7 +137,7 @@
   name: latex gloves
   description: Thin sterile latex gloves. Basic PPE for any doctor.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact
     blockChance: 1
@@ -156,7 +156,7 @@
   name: nitrile gloves
   description: High-quality nitrile gloves. Expensive medical PPE.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact
     blockChance: 1
@@ -282,13 +282,13 @@
     fiberMaterial: fibers-insulative
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.95 # *grabs ur baton* nice knife
-  # Exodus-begin: leviathan crafting
+  # SS220-begin: leviathan crafting
   - type: Tag
     tags:
     - ClothMade
     - WhitelistChameleon
     - CombatGloves
-  # Exodus-end: leviathan crafting
+  # SS220-end: leviathan crafting
 
 # can't parent combat gloves since they are butcherable
 - type: entity
@@ -444,7 +444,7 @@
   name: forensic gloves
   description: Do not leave fibers or fingerprints. If you work without them, you're A TERRIBLE DETECTIVE.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact
     blockChance: 1
@@ -464,7 +464,7 @@
   name: rubber gloves
   description: High-quality rubber gloves, squeaky to do some cleaning!
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact
     blockChance: 1

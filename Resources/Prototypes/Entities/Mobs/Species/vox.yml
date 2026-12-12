@@ -33,8 +33,8 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Vox
-  - type: Genome # Exodus: toxin recovery is genetic; nitrogen breathing stays in the lungs.
-    initialMutations: [GeneticToxinRecovery] # Exodus
+  - type: Genome # SS220: toxin recovery is genetic; nitrogen breathing stays in the lungs.
+    initialMutations: [GeneticToxinRecovery] # SS220
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

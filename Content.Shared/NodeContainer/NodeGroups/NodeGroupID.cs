@@ -17,15 +17,15 @@ public enum NodeGroupID : byte
     /// <seealso cref="Content.Server.Power.Generation.Teg.TegNodeGroup"/>
     Teg,
 
-    // Exodus-begin
+    // SS220-begin
     /// <summary>
     /// Ship mining material pipes (ore duct under machines).
     /// </summary>
-    ExodusMiningPipe,
+    SS220MiningPipe,
 
     /// <summary>
     /// Gas pipes with armored fittings, isolated from ordinary atmospheric plumbing.
     /// </summary>
-    ExodusArmoredGasPipe,
-    // Exodus-end
+    SS220ArmoredGasPipe,
+    // SS220-end
 }

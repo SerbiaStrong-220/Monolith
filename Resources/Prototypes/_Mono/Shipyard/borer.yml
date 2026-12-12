@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Борер # Ru-Localization
   description: Разработанный мануфактурным комплекс Стальной молот и произведённый в сотрудничестве с Дрэйк Индастрис, Борер - экономичный шаттл для утилизации брошенных шаттлов. # Ru-Localization
-  price: 27790 # Exodus: expected ship and contents value; no additional markup.
+  price: 27790 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/borer.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

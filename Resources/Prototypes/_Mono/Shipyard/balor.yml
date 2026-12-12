@@ -9,7 +9,7 @@
   access: Mercenary
   shuttlePath: /SharedMaps/_Mono/Shuttles/balor.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -37,4 +37,4 @@
           availableJobs:
             Contractor: [ 0, 0 ]
             # Pilot: [ 0, 0 ]
-            Mercenary: [ 0, 0 ] # Exodus keep Mercenary vessel role
+            Mercenary: [ 0, 0 ] # SS220 keep Mercenary vessel role

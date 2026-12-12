@@ -163,7 +163,7 @@
         multiplier: 0.2
       - !type:AdjustTemperature
         amount: 6000
-    # Exodus-begin: inhaled ClF3 is much more dangerous than ordinary atmospheric toxins.
+    # SS220-begin: inhaled ClF3 is much more dangerous than ordinary atmospheric toxins.
     Gas:
       effects:
       - !type:HealthChange
@@ -174,7 +174,7 @@
             Poison: 30
             Caustic: 15
             Heat: 5
-    # Exodus-end
+    # SS220-end
   reactiveEffects:
     Flammable:
       methods: [ Touch ]

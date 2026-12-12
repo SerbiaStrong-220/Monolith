@@ -7,7 +7,7 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed partial class StripAllCommand : LocalizedEntityCommands // Exodus: generated dependency injection.
+public sealed partial class StripAllCommand : LocalizedEntityCommands // SS220: generated dependency injection.
 {
     [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;

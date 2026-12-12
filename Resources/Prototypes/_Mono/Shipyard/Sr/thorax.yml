@@ -7,15 +7,15 @@
   parent: BaseVessel
   name: Торакс # Ru-Localization
   description: Лёгкий носитель мехов с заранее построенной фабрикой, включающая 4 различных дока для обеспечения поддержки. # Ru-Localization
-  price: 118774 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.99862504 # Exodus: expected-price allowance for randomized contents.
+  price: 118774 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.99862504 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Sr
   access: Brig
   mapchecker_group_override: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/thorax.yml
   addComponents:
-  - type: NpcFactionMember # Exodus SecColossus faction
+  - type: NpcFactionMember # SS220 SecColossus faction
     factions:
     - SecColossus
   guidebookPage: Null

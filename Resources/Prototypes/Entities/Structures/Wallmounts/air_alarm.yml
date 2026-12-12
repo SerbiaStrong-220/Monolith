@@ -46,10 +46,10 @@
     layerMap: "airAlarmBase"
     alarmStates:
       Normal: alarm0
-      # Exodus-Sprite-Fix-Start
+      # SS220-Sprite-Fix-Start
       Warning: alarm1
       Danger: alarm2
-      # Exodus-Sprite-Fix-End
+      # SS220-Sprite-Fix-End
     setOnDepowered:
       airAlarmBase: alarmp
   - type: Tag

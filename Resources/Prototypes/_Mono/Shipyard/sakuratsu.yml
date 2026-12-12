@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Сакуратсу # Ru-Localization
   description: Ксеноархеологический шаттл с отдельным усиленным для этого отсеком. Также оснащён шахтёрским оборудованием. # Ru-Localization
-  price: 72742 # Exodus: expected ship and contents value; no additional markup.
+  price: 72742 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/sakuratsu.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/sakuratsu.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Sakuratsu
   mapName: 'Сакуратсу' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/sakuratsu.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/sakuratsu.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Sakuratsu:

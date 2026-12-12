@@ -5,8 +5,8 @@
   id: BaseMobChitinid
   abstract: true
   components:
-  - type: Genome # Exodus: appetite is the cost of radiotrophic metabolism, keeping three native genes.
-    initialMutations: [GeneticChitinArmor, GeneticRadiotrophicMetabolism, GeneticGlow] # Exodus
+  - type: Genome # SS220: appetite is the cost of radiotrophic metabolism, keeping three native genes.
+    initialMutations: [GeneticChitinArmor, GeneticRadiotrophicMetabolism, GeneticGlow] # SS220
 
   - type: HumanoidAppearance
     species: Chitinid
@@ -14,10 +14,10 @@
     - HeadTop
 
   - type: Hunger
-    # Exodus: increased hunger belongs to GeneticRadiotrophicMetabolism.
+    # SS220: increased hunger belongs to GeneticRadiotrophicMetabolism.
   - type: Thirst
 
-  # Exodus: native GeneticGlow replaces the weak body flashlight.
+  # SS220: native GeneticGlow replaces the weak body flashlight.
 
   - type: Carriable
 
@@ -26,12 +26,12 @@
     state: full
 
   - type: Body
-    prototype: ChitinidExodus # Exodus-restore: four-arm body
+    prototype: ChitinidSS220 # SS220-restore: four-arm body
     requiredLegs: 2
 
   - type: Damageable
     damageContainer: Biological
-    damageModifierSet: GeneticChitinidBaseline # Exodus: armor and radiation resistance are genes.
+    damageModifierSet: GeneticChitinidBaseline # SS220: armor and radiation resistance are genes.
 
   - type: Speech
     speechVerb: Chitinid
@@ -111,17 +111,17 @@
       - map: [ "enum.HumanoidVisualLayers.Snout" ]
       - map: [ "enum.HumanoidVisualLayers.Eyes" ]
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArmExtension" ] # Exodus: chitinid lower arms
+      - map: [ "enum.HumanoidVisualLayers.LArmExtension" ] # SS220: chitinid lower arms
       - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # Exodus: chitinid lower arms
+      - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # SS220: chitinid lower arms
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
       - map: [ "jumpsuit" ]
       - map: [ "balaclava" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
-      - map: [ "enum.HumanoidVisualLayers.LHandExtension" ] # Exodus: chitinid lower hands
+      - map: [ "enum.HumanoidVisualLayers.LHandExtension" ] # SS220: chitinid lower hands
       - map: [ "enum.HumanoidVisualLayers.RHand" ]
-      - map: [ "enum.HumanoidVisualLayers.RHandExtension" ] # Exodus: chitinid lower hands
+      - map: [ "enum.HumanoidVisualLayers.RHandExtension" ] # SS220: chitinid lower hands
       - map: [ "enum.HumanoidVisualLayers.LFoot" ]
       - map: [ "enum.HumanoidVisualLayers.RFoot" ]
       - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
@@ -155,7 +155,7 @@
         sprite: "Effects/creampie.rsi"
         state: "creampie_moth"
         visible: false
-  # Exodus: radiation absorption and chitzite production belong to the native gene.
+  # SS220: radiation absorption and chitzite production belong to the native gene.
   - type: BlockInjection
 
 - type: entity
@@ -165,7 +165,7 @@
   components:
   - type: HumanoidAppearance
     species: Chitinid
-  # Exodus-begin: chitinid lower limb visual layers
+  # SS220-begin: chitinid lower limb visual layers
   - type: Sprite
     layers:
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
@@ -173,17 +173,17 @@
     - map: [ "enum.HumanoidVisualLayers.Snout" ]
     - map: [ "enum.HumanoidVisualLayers.Eyes" ]
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
-    - map: [ "enum.HumanoidVisualLayers.LArmExtension" ] # Exodus: chitinid lower arms
+    - map: [ "enum.HumanoidVisualLayers.LArmExtension" ] # SS220: chitinid lower arms
     - map: [ "enum.HumanoidVisualLayers.RArm" ]
-    - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # Exodus: chitinid lower arms
+    - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # SS220: chitinid lower arms
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
     - map: [ "jumpsuit" ]
     - map: [ "balaclava" ]
     - map: [ "enum.HumanoidVisualLayers.LHand" ]
-    - map: [ "enum.HumanoidVisualLayers.LHandExtension" ] # Exodus: chitinid lower hands
+    - map: [ "enum.HumanoidVisualLayers.LHandExtension" ] # SS220: chitinid lower hands
     - map: [ "enum.HumanoidVisualLayers.RHand" ]
-    - map: [ "enum.HumanoidVisualLayers.RHandExtension" ] # Exodus: chitinid lower hands
+    - map: [ "enum.HumanoidVisualLayers.RHandExtension" ] # SS220: chitinid lower hands
     - map: [ "enum.HumanoidVisualLayers.LFoot" ]
     - map: [ "enum.HumanoidVisualLayers.RFoot" ]
     - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
@@ -211,4 +211,4 @@
     - map: [ "helmetattachment" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]
-  # Exodus-end
+  # SS220-end

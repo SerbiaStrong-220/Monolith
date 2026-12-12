@@ -19,7 +19,7 @@ public sealed partial class RequiresTileSystem : EntitySystem
         base.Initialize();
         _tilesQuery = GetEntityQuery<RequiresTileComponent>();
         SubscribeLocalEvent<TileChangedEvent>(OnTileChange,
-            before: [typeof(SharedTransformSystem)]); // Exodus: delete before removed tiles deparent their entities
+            before: [typeof(SharedTransformSystem)]); // SS220: delete before removed tiles deparent their entities
     }
 
     private void OnTileChange(ref TileChangedEvent ev)

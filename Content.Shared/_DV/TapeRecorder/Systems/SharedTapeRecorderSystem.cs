@@ -20,16 +20,16 @@ using System.Text;
 
 namespace Content.Shared._DV.TapeRecorder.Systems;
 
-public abstract partial class SharedTapeRecorderSystem : EntitySystem // Exodus: generated dependency injection.
+public abstract partial class SharedTapeRecorderSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private EntityWhitelistSystem _whitelist = default!; // Exodus: generated dependency injection.
-    [Dependency] protected IGameTiming Timing = default!; // Exodus: generated dependency injection.
-    [Dependency] private IRobustRandom _random = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAppearanceSystem _appearance = default!; // Exodus: generated dependency injection.
-    [Dependency] protected SharedAudioSystem Audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedDoAfterSystem _doAfter = default!; // Exodus: generated dependency injection.
-    [Dependency] private ItemSlotsSystem _slots = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedUserInterfaceSystem _ui = default!; // Exodus: generated dependency injection.
+    [Dependency] private EntityWhitelistSystem _whitelist = default!; // SS220: generated dependency injection.
+    [Dependency] protected IGameTiming Timing = default!; // SS220: generated dependency injection.
+    [Dependency] private IRobustRandom _random = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAppearanceSystem _appearance = default!; // SS220: generated dependency injection.
+    [Dependency] protected SharedAudioSystem Audio = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedDoAfterSystem _doAfter = default!; // SS220: generated dependency injection.
+    [Dependency] private ItemSlotsSystem _slots = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedUserInterfaceSystem _ui = default!; // SS220: generated dependency injection.
 
     protected const string SlotName = "cassette_tape";
 

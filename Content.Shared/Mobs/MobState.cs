@@ -29,7 +29,7 @@ public enum MobState : byte
 /// <param name="NewMobState">The new MobState</param>
 /// <param name="Origin">The Entity that caused this state change</param>
 public record struct MobStateChangedEvent(EntityUid Target, MobStateComponent Component, MobState OldMobState,
-    MobState NewMobState, EntityUid? Origin = null) : IInventoryRelayEvent // Exodus | Make inventory relayed
+    MobState NewMobState, EntityUid? Origin = null) : IInventoryRelayEvent // SS220 | Make inventory relayed
 {
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
 };

@@ -170,7 +170,7 @@
   parent: CrateAmmoSecureMercenary
   id: CrateAmmoBox35mmHe
   name: AC-35 35mm HE drum box
-  description: Contains one loader with 2000 rounds of 35mm high-explosive ammunition for the AC-35. # Exodus: match finite HE capacity.
+  description: Contains one loader with 2000 rounds of 35mm high-explosive ammunition for the AC-35. # SS220: match finite HE capacity.
   components:
   - type: StorageFill
     contents:
@@ -306,12 +306,12 @@
   parent: CrateAmmoSecureMercenary
   id: CrateAmmoBoxTovek
   name: ASM-250 Tovek EMPHE missile box
-  description: Contains 20 missiles, 10 loads worth. # Exodus-cargo-extension
+  description: Contains 20 missiles, 10 loads worth. # SS220-cargo-extension
   components:
   - type: StorageFill
     contents:
     - id: TovekCartridge
-      amount: 20 # Exodus-cargo-extension
+      amount: 20 # SS220-cargo-extension
 
 - type: entity
   parent: CrateAmmoSecureMercenary

@@ -264,7 +264,7 @@
     - id: MaterialReclaimerMachineCircuitboard
     - id: OreProcessorIndustrialMachineCircuitboard
     - id: OreProcessorMachineCircuitboard
-    # - id: OreMagnetMachineCircuitboard # Exodus disable ore-magnet
+    # - id: OreMagnetMachineCircuitboard # SS220 disable ore-magnet
     - id: ShredderMachineCircuitboard
     - id: ShuttleGunKineticCircuitboard
     - id: NFScrapProcessorCircuitboard

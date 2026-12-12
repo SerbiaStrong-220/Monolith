@@ -1,5 +1,5 @@
 using Content.Shared.Chat;
-using Robust.Shared.Prototypes; // Exodus
+using Robust.Shared.Prototypes; // SS220
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
 
@@ -13,7 +13,7 @@ namespace Content.Shared.Radio.Components;
 public sealed partial class EncryptionKeyComponent : Component
 {
     [DataField]
-    public HashSet<RadioChannelEntry> Channels = new(); // Exodus
+    public HashSet<RadioChannelEntry> Channels = new(); // SS220
 
     /// <summary>
     ///     This is the channel that will be used when using the default/department prefix (<see cref="SharedChatSystem.DefaultChannelKey"/>).
@@ -22,7 +22,7 @@ public sealed partial class EncryptionKeyComponent : Component
     public string? DefaultChannel;
 }
 
-// Exodus-Begin
+// SS220-Begin
 [DataDefinition]
 public partial record struct RadioChannelEntry
 {
@@ -37,4 +37,4 @@ public partial record struct RadioChannelEntry
         CanSpeak = canSpeak;
     }
 }
-// Exodus-End
+// SS220-End

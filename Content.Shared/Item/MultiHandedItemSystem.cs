@@ -7,7 +7,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Item;
 
-public sealed partial class MultiHandedItemSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class MultiHandedItemSystem : EntitySystem // SS220: generated dependency injection.
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedHandsSystem _hands = default!;

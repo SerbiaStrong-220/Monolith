@@ -1,4 +1,4 @@
-// SS220 chat ban port: Exodus migration for the existing ban database.
+// SS220 chat ban port: SS220 migration for the existing ban database.
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 

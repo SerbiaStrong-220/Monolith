@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Conveyor;
+using Content.Shared._SS220.Conveyor;
 using Content.Shared.DeviceLinking;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -16,13 +16,13 @@ public sealed partial class ConveyorComponent : Component
     [DataField, AutoNetworkedField]
     public Angle Angle = Angle.Zero;
 
-    // Exodus-conveyor-angle-begin
+    // SS220-conveyor-angle-begin
     /// <summary>
     ///     Angle used while in Reverse state.
     /// </summary>
     [DataField, AutoNetworkedField]
     public Angle ReverseAngle = Angle.FromDegrees(180);
-    // Exodus-conveyor-angle-end
+    // SS220-conveyor-angle-end
 
     /// <summary>
     ///     The amount of units to move the entity by per second.
@@ -49,7 +49,7 @@ public sealed partial class ConveyorComponent : Component
     [DataField]
     public ProtoId<SinkPortPrototype> OffPort = "Off";
 
-    // Exodus-conveyor-speed-begin
+    // SS220-conveyor-speed-begin
     /// <summary>
     ///     Speed values for each tier. Keys are <see cref="ConveyorSpeedTier"/> values.
     /// </summary>
@@ -72,7 +72,7 @@ public sealed partial class ConveyorComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public ConveyorSpeedTier CurrentTier = ConveyorSpeedTier.Medium;
-    // Exodus-conveyor-speed-end
+    // SS220-conveyor-speed-end
 }
 
 [Serializable, NetSerializable]

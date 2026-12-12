@@ -365,7 +365,7 @@ namespace Content.Server.Power.Pow3r
 
                         DebugTools.Assert(!nets.Contains(subNet));
                         DebugTools.Assert(!netIds.Contains(subNet.Id));
-                        // Exodus: Battery cycles can reverse depth order, but connected nets must use different layers.
+                        // SS220: Battery cycles can reverse depth order, but connected nets must use different layers.
                         DebugTools.Assert(subNet.Height != net.Height);
                     }
 
@@ -384,7 +384,7 @@ namespace Content.Server.Power.Pow3r
 
                         DebugTools.Assert(!nets.Contains(parentNet));
                         DebugTools.Assert(!netIds.Contains(parentNet.Id));
-                        // Exodus: Keep the parallel-safety check valid for back-edges in battery cycles.
+                        // SS220: Keep the parallel-safety check valid for back-edges in battery cycles.
                         DebugTools.Assert(parentNet.Height != net.Height);
                     }
 

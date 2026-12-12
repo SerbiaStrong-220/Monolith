@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 04/23/2026 08:38:08
-  entityCount: 1612 # Exodus: weapon hardpoints
+  entityCount: 1612 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -30,7 +30,7 @@ entities:
       parent: invalid
     - type: NpcFactionMember
       factions:
-      - AsakimDefenceForces # Exodus-asakim-faction
+      - AsakimDefenceForces # SS220-asakim-faction
     - type: MapGrid
       chunks:
         0,0:
@@ -79,7 +79,7 @@ entities:
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
     - type: IFF
-      color: '#ff3db1' # Exodus-asakim-iff-color
+      color: '#ff3db1' # SS220-asakim-iff-color
     - type: DecalGrid
       chunkCollection:
         version: 2
@@ -8733,7 +8733,7 @@ entities:
     - type: Transform
       pos: 3.5,-8.5
       parent: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticMedium
   entities:
   - uid: 1588
@@ -8938,5 +8938,5 @@ entities:
       rot: 0
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

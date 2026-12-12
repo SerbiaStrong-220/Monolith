@@ -1,4 +1,4 @@
-﻿using Content.Shared._Exodus.Stealth.Components; //Exodus-RefactorStealthSystem
+﻿using Content.Shared._SS220.Stealth.Components; //SS220-RefactorStealthSystem
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
@@ -58,10 +58,10 @@ public sealed partial class CardboardBoxComponent : Component
     [DataField("cooldownDuration")]
     public TimeSpan CooldownDuration = TimeSpan.FromSeconds(5f);
 
-    //Exodus-RefactorStealthSystem-Begin
+    //SS220-RefactorStealthSystem-Begin
     [DataField("stealth")]
     public StealthData? Stealth;
-    //Exodus-RefactorStealthSystem-End
+    //SS220-RefactorStealthSystem-End
 }
 
 [Serializable, NetSerializable]

@@ -5,13 +5,13 @@
   playTimeTracker: JobMercenary
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 36000 # Exodus 10 hours
+    time: 36000 # SS220 10 hours
   canBeAntag: true
   icon: "JobIconMercenary"
   supervisors: job-supervisors-hire
   weight: 3 # Prioritize station & department jobs
   displayWeight: 20 # Second from the bottom
-  setPreference: true # Exodus keep Mercenary selectable
+  setPreference: true # SS220 keep Mercenary selectable
   access:
   - Mercenary
   accessGroups: # Frontier

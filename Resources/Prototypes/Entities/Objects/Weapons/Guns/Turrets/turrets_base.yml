@@ -86,13 +86,13 @@
     price: 100
 
 - type: entity
-  parent: BaseWeaponBallisticTurretCore # Exodus: share gun settings without forcing battery ammo on finite-ammo turrets.
+  parent: BaseWeaponBallisticTurretCore # SS220: share gun settings without forcing battery ammo on finite-ammo turrets.
   id: BaseWeaponBallisticTurret
   description: A ballistic machine gun auto-turret.
   name: ballistic turret
   abstract: true
   components:
-  # Exodus: gun and container settings moved to BaseWeaponBallisticTurretCore.
+  # SS220: gun and container settings moved to BaseWeaponBallisticTurretCore.
   - type: Battery
     maxCharge: 2000
     startingCharge: 2000

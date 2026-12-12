@@ -1,0 +1,11 @@
+// (c) SS220 Team - MPL-2.0 or AGPL-3.0-or-later
+
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._SS220.Discord;
+
+[Serializable, NetSerializable]
+public sealed class DiscordSponsorInfo
+{
+    public SponsorTier[] Tiers { get; set; } = [];
+}

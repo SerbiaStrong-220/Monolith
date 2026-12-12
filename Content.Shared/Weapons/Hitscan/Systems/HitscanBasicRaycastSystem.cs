@@ -4,7 +4,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Database;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;
-using Content.Shared.Weapons.Ranged.Components; // Exodus
+using Content.Shared.Weapons.Ranged.Components; // SS220
 using Robust.Shared.Containers;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
@@ -28,17 +28,17 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
 
     private void OnHitscanFired(Entity<HitscanBasicRaycastComponent> ent, ref HitscanTraceEvent args)
     {
-        var gun = args.Gun; // Exodus
-        var gunComp = Comp<GunComponent>(gun); // Exodus
+        var gun = args.Gun; // SS220
+        var gunComp = Comp<GunComponent>(gun); // SS220
         var shooter = args.Shooter ?? args.Gun;
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
-        var shooterOrGun = gunComp.UseUserPosition ? shooter : args.Gun; // Exodus
-        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooterOrGun, false); // Exodus
+        var shooterOrGun = gunComp.UseUserPosition ? shooter : args.Gun; // SS220
+        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooterOrGun, false); // SS220
         var target = args.Target;
-        var result = _container.IsEntityOrParentInContainer(shooterOrGun) // Exodus
+        var result = _container.IsEntityOrParentInContainer(shooterOrGun) // SS220
             ? rayCastResults.FirstOrNull()
-            : rayCastResults.FirstOrNull(hit => hit.HitEntity == target || CompOrNull<RequireProjectileTargetComponent>(hit.HitEntity)?.Active != true); // Exodus
+            : rayCastResults.FirstOrNull(hit => hit.HitEntity == target || CompOrNull<RequireProjectileTargetComponent>(hit.HitEntity)?.Active != true); // SS220
 
         var trace = new HitscanRaycastFiredEvent
         {

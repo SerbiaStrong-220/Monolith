@@ -4,7 +4,7 @@
   description: job-description-pirate-captain
   playTimeTracker: JobPirateCaptain
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement # mono start
     #   time: 144000 # 40 hours
     - !type:RoleTimeRequirement
@@ -13,8 +13,8 @@
     - !type:DepartmentTimeRequirement
       department: Antag
       time: 108000 # 30 hours
-    # Exodus-Rework-Time-Roles-End
-  whitelisted: false # Exodus-Rework-Whitelist-Roles-End
+    # SS220-Rework-Time-Roles-End
+  whitelisted: false # SS220-Rework-Whitelist-Roles-End
   startingGear: PirateCaptainNFGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -38,9 +38,9 @@
     - type: NpcFactionMember
       factions:
       - PirateNF
-    - type: SpecialSectorStationRecord # Exodus
+    - type: SpecialSectorStationRecord # SS220
       recordGeneration: NoRecord
-    - type: ChatRank # Exodus upstream chat prefix
+    - type: ChatRank # SS220 upstream chat prefix
       rank: pdv-vizier
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]
@@ -63,7 +63,7 @@
   storage:
     back:
     - RadioHandheldNF # mono
-    - ShipVoucherFerz # Exodus
+    - ShipVoucherFerz # SS220
     - PDVHandheldOverwatchConsole
     - RubberStampPDVVizier # mono
     - PhoneInstrumentHigh

@@ -3,11 +3,11 @@
   name: ASM-150 "Vanyk" Missile Pod
   parent:
   - BallisticArtilleryMagazine
-  - ShipGunTier2HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier2HP)
-  - ShipGunExplodes3x3 # Exodus self-destruct (blast size)
+  - ShipGunTier2HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier2HP)
+  - ShipGunExplodes3x3 # SS220 self-destruct (blast size)
   description: An escort missile pod manufactured by Aetherion Dynamics. Launches 150mm guided missiles for basic ship-to-ship combat and area denial. Uses a built-in autoloader instead of a rack, increasing capacity but reducing rate of fire. Can be remotely activated or linked to a GCS.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Missile
     size: Light
   - type: StaticPrice

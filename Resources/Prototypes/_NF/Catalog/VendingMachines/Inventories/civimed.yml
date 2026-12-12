@@ -1,12 +1,12 @@
 - type: vendingMachineInventory
   id: CiviMedVendInventory
-  # Exodus-begin medical service purchases fund Medical directly.
+  # SS220-begin medical service purchases fund Medical directly.
   revenueAccounts:
     MedicalTrackingImplanterBasic: Medical
     MedicalTrackingImplanterSilver: Medical
     MedicalTrackingImplanterGold: Medical
     MedicalTrackingImplanterPlatinum: Medical
-  # Exodus-end
+  # SS220-end
   startingInventory:
     HandheldHealthAnalyzer: 4294967295 # Infinite
     Brutepack: 4294967295 # Infinite
@@ -21,12 +21,12 @@
     BodyBagFolded: 4294967295 # Infinite
     ClothingEyesHudMedical: 4294967295 # Infinite
     ClothingEyesEyepatchHudMedical: 4294967295 # Infinite
-    # Exodus-begin medical service tiers
+    # SS220-begin medical service tiers
     MedicalTrackingImplanterBasic: 4294967295
     MedicalTrackingImplanterSilver: 4294967295
     MedicalTrackingImplanterGold: 4294967295
     MedicalTrackingImplanterPlatinum: 4294967295
-    # Exodus-end
+    # SS220-end
     SadTromboneImplanterLabeled: 4294967295 # Infinite
     BikeHornImplanterLabeled: 4294967295 # Infinite
     LightImplanterLabeled: 4294967295 # Infinite

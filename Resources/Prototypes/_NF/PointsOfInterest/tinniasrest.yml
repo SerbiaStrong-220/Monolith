@@ -7,8 +7,8 @@
 # Discord: ???
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Blue / Purple nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Blue / Purple nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: Tinnia
@@ -18,10 +18,10 @@
   stations:
     Tinnia:
       stationProto: DeadDropFrontierOutpost
-      # Exodus start - Territory for Tinnia's Restaurant
+      # SS220 start - Territory for Tinnia's Restaurant
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: "Ресторан Тинни" # Ru-Localization

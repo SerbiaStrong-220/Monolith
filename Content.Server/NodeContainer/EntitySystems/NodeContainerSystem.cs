@@ -133,7 +133,7 @@ namespace Content.Server.NodeContainer.EntitySystems
 
         private void OnStartupEvent(EntityUid uid, NodeContainerComponent component, ComponentStartup args)
         {
-            UpdateOffsetPipePorts((uid, component)); // Exodus: expose offset ports before rebuilding networks.
+            UpdateOffsetPipePorts((uid, component)); // SS220: expose offset ports before rebuilding networks.
             foreach (var node in component.Nodes.Values)
             {
                 _nodeGroupSystem.QueueReflood(node);
@@ -144,10 +144,10 @@ namespace Content.Server.NodeContainer.EntitySystems
         {
             foreach (var node in component.Nodes.Values)
             {
-                // Exodus-begin
+                // SS220-begin
                 if (node is PipeNode pipe)
                     RemoveOffsetPipePort(pipe);
-                // Exodus-end
+                // SS220-end
                 _nodeGroupSystem.QueueNodeRemove(node);
                 node.Deleting = true;
             }
@@ -171,12 +171,12 @@ namespace Content.Server.NodeContainer.EntitySystems
                     _nodeGroupSystem.QueueNodeRemove(node);
             }
 
-            UpdateOffsetPipePorts((uid, component)); // Exodus
+            UpdateOffsetPipePorts((uid, component)); // SS220
         }
 
         private void OnReAnchor(EntityUid uid, NodeContainerComponent component, ref ReAnchorEvent args)
         {
-            UpdateOffsetPipePorts((uid, component)); // Exodus: migrate ports when their grid changes.
+            UpdateOffsetPipePorts((uid, component)); // SS220: migrate ports when their grid changes.
             foreach (var node in component.Nodes.Values)
             {
                 _nodeGroupSystem.QueueNodeRemove(node);
@@ -186,7 +186,7 @@ namespace Content.Server.NodeContainer.EntitySystems
 
         private void OnMoveEvent(EntityUid uid, NodeContainerComponent container, ref MoveEvent ev)
         {
-            UpdateOffsetPipePorts((uid, container)); // Exodus: offset ports also rotate on four-way nodes.
+            UpdateOffsetPipePorts((uid, container)); // SS220: offset ports also rotate on four-way nodes.
             if (ev.NewRotation == ev.OldRotation)
             {
                 return;

@@ -19,9 +19,9 @@
   - type: Item
     size: Small
   - type: Storage
-    maxItemSize: Tiny # Exodus: fit default dice fill
+    maxItemSize: Tiny # SS220: fit default dice fill
     grid:
-    - 0,0,8,1 # Exodus: fit default dice fill
+    - 0,0,8,1 # SS220: fit default dice fill
     whitelist:
       tags:
       - Dice

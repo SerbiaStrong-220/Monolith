@@ -1,12 +1,12 @@
-using Content.Server.Store.Conditions; // Exodus
-using Content.Shared.GameTicking; // Exodus
-using Content.Shared.Store; // Exodus
+using Content.Server.Store.Conditions; // SS220
+using Content.Shared.GameTicking; // SS220
+using Content.Shared.Store; // SS220
 
 namespace Content.Server.Store.Systems;
 
 public sealed partial class StoreSystem
 {
-    // Exodus: Shared limited stock prevents bypassing round quotas by purchasing from multiple stores.
+    // SS220: Shared limited stock prevents bypassing round quotas by purchasing from multiple stores.
     private readonly Dictionary<string, int> _sharedLimitedStockPurchases = new();
 
     public int GetSharedLimitedStockPurchases(string stockKey)
@@ -19,7 +19,7 @@ public sealed partial class StoreSystem
         _sharedLimitedStockPurchases.Clear();
     }
 
-    // Exodus: Calculates remaining limited stock for UI and availability feedback.
+    // SS220: Calculates remaining limited stock for UI and availability feedback.
     public int? GetRemainingLimitedStock(ListingData listing)
     {
         if (listing.Conditions == null)
@@ -44,7 +44,7 @@ public sealed partial class StoreSystem
         return remaining;
     }
 
-    // Exodus: Stamps current remaining stock into listing snapshots sent to the client UI.
+    // SS220: Stamps current remaining stock into listing snapshots sent to the client UI.
     public void UpdateLimitedStockState(IEnumerable<ListingDataWithCostModifiers> listings)
     {
         foreach (var listing in listings)
@@ -53,7 +53,7 @@ public sealed partial class StoreSystem
         }
     }
 
-    // Exodus: Shared helper for custom store flows that complete a purchase outside the default OnBuyRequest path.
+    // SS220: Shared helper for custom store flows that complete a purchase outside the default OnBuyRequest path.
     public void MarkListingPurchased(ListingData listing)
     {
         listing.PurchaseAmount++;

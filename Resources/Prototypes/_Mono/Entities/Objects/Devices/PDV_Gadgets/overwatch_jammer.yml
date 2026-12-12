@@ -6,7 +6,7 @@
   components:
   - type: Item
     size: Small
-    sprite: _Mono/Objects/Devices/overwatch_jammer.rsi # Exodus: use the supplied in-hand states.
+    sprite: _Mono/Objects/Devices/overwatch_jammer.rsi # SS220: use the supplied in-hand states.
   - type: Sprite
     sprite: _Mono/Objects/Devices/overwatch_jammer.rsi
     state: icon
@@ -23,6 +23,6 @@
   - type: JamOverwatchOnStuck
   - type: ExtendDescription
     descriptionList:
-    - description: exodus-overwatch-jammer-examine # Exodus: localized description.
+    - description: ss220-overwatch-jammer-examine # SS220: localized description.
       color: "#4f94ad"
       requireDetailRange: true

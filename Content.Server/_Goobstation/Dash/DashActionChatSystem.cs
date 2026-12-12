@@ -5,10 +5,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Dash;
 
-public sealed partial class DashActionChatSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class DashActionChatSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private ChatSystem _chat = default!; // Exodus: generated dependency injection.
-    [Dependency] private IPrototypeManager _prototype = default!; // Exodus: generated dependency injection.
+    [Dependency] private ChatSystem _chat = default!; // SS220: generated dependency injection.
+    [Dependency] private IPrototypeManager _prototype = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

@@ -58,7 +58,7 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
     public bool RequirePowered = true;
 
     private const string TargetingCancelToken = "ShipTargetingCancelToken";
-    private const string WasTargetKey = "ShipFireGunsWasTarget"; // Exodus shared HTN operator state fix
+    private const string WasTargetKey = "ShipFireGunsWasTarget"; // SS220 shared HTN operator state fix
 
     public override void Initialize(IEntitySystemManager sysManager)
     {
@@ -109,25 +109,25 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
                 && _entManager.TryGetComponent<AnchorableComponent>(owner, out var anchorable) && !xform.Anchored
             || RequirePowered
                 && _entManager.TryGetComponent<ApcPowerReceiverComponent>(owner, out var receiver) && !_power.IsPowered(owner, receiver)
-            // Exodus-begin powered NPC core targeting
+            // SS220-begin powered NPC core targeting
             || !IsPoweredTarget(target)
-            // Exodus-end
+            // SS220-end
         )
             return HTNOperatorStatus.Failed;
 
         // hack to update ShipMoveTo or such when we swap targets
-        // Exodus-begin shared HTN operator state fix
+        // SS220-begin shared HTN operator state fix
         if (blackboard.TryGetValue<EntityCoordinates>(WasTargetKey, out var wasTarget, _entManager) && wasTarget != target)
         {
             blackboard.Remove<EntityCoordinates>(WasTargetKey);
             return HTNOperatorStatus.Finished;
         }
-        // Exodus-end
+        // SS220-end
 
         // ensure we're still targeting if we e.g. move grids
         var comp = _targeting.Target(owner, target);
 
-        blackboard.SetValue(WasTargetKey, target); // Exodus shared HTN operator state fix
+        blackboard.SetValue(WasTargetKey, target); // SS220 shared HTN operator state fix
 
         if (comp == null)
             return HTNOperatorStatus.Finished;
@@ -135,14 +135,14 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
         if (target.EntityId == EntityUid.Invalid)
             return HTNOperatorStatus.Finished;
 
-        // Exodus-begin faction NPC unavailable target fallback
+        // SS220-begin faction NPC unavailable target fallback
         if (comp.TargetUnavailable)
         {
             _targeting.MarkTargetUnavailable(owner, target.EntityId);
             blackboard.Remove<EntityCoordinates>(TargetKey);
             return HTNOperatorStatus.Failed;
         }
-        // Exodus-end
+        // SS220-end
 
         if (ShutdownState == HTNPlanState.PlanFinished)
             return HTNOperatorStatus.Finished;
@@ -150,7 +150,7 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
         return HTNOperatorStatus.Continuing;
     }
 
-    // Exodus-begin powered NPC core targeting
+    // SS220-begin powered NPC core targeting
     private bool IsPoweredTarget(EntityCoordinates target)
     {
         var targetUid = target.EntityId;
@@ -164,7 +164,7 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
         return !_entManager.TryGetComponent<ApcPowerReceiverComponent>(targetUid, out var receiver) ||
                _power.IsPowered(targetUid, receiver);
     }
-    // Exodus-end
+    // SS220-end
 
     public void ConditionalShutdown(NPCBlackboard blackboard)
     {
@@ -178,7 +178,7 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
         if (RemoveKeyOnFinish)
             blackboard.Remove<EntityCoordinates>(TargetKey);
 
-        blackboard.Remove<EntityCoordinates>(WasTargetKey); // Exodus shared HTN operator state fix
+        blackboard.Remove<EntityCoordinates>(WasTargetKey); // SS220 shared HTN operator state fix
 
         _targeting.Stop(blackboard.GetValue<EntityUid>(NPCBlackboard.Owner));
     }

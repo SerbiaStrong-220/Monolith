@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 06/28/2026 14:13:00
-  entityCount: 1121 # Exodus: weapon hardpoints
+  entityCount: 1121 # SS220: weapon hardpoints
 maps: []
 grids:
 - 1
@@ -6635,7 +6635,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 3.5,-12.5
       parent: 1
-# Exodus disable-viper-group — VG spawn points removed
+# SS220 disable-viper-group — VG spawn points removed
 - proto: SubstationBasic
   entities:
   - uid: 260
@@ -8309,7 +8309,7 @@ entities:
       parent: 1
     - type: DeltaPressure
       gridUid: 1
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticMedium
   entities:
   - uid: 1120
@@ -8358,5 +8358,5 @@ entities:
       rot: 3.141592653589793 rad
       parent: 1
       anchored: true
-# Exodus-end
+# SS220-end
 ...

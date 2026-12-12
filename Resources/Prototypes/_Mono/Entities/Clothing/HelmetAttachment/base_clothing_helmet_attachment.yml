@@ -12,7 +12,7 @@
   - type: Sprite
     state: icon
   - type: StaticPrice
-    price: 20 # Exodus
+    price: 20 # SS220
     vendPrice: 1000
 
 #not that awful solution

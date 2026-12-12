@@ -5,11 +5,11 @@
   parent: BaseVesselUSSPAntag
   name: Грузчик # Ru-Localization
   description: Тесный грузовой шаттл СССП, используемый для перевозки легальных и нелегальных грузов. Оснащён лёгким вооружением и бронёй, а также модулем БСС. Рекомендуемый размер экипажа - 1–3 человека. Произведён Народным производственным союзом. # Ru-Localization
-  price: 69762 # Exodus: expected ship and contents value; no additional markup.
+  price: 69762 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Ussp
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
   shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/gruznyk.yml
   guidebookPage: Null
   class:
@@ -32,9 +32,9 @@
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
-        # Exodus-begin disable-ussp-faction
+        # SS220-begin disable-ussp-faction
         # - type: StationJobs
         #   availableJobs:
         #    USSPSergeant: [ 0, 0 ]
         #    USSPRifleman: [ 0, 0 ]
-        # Exodus-end
+        # SS220-end

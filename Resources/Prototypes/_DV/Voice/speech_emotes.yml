@@ -1,4 +1,4 @@
-# Exodus: retained localized chat messages and Russian triggers marked Ru-Localization below.
+# SS220: retained localized chat messages and Russian triggers marked Ru-Localization below.
 # Harpy
 - type: emote
   id: HarpyHonk
@@ -234,7 +234,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: ["chat-emote-msg-howl"] # Exodus
+  chatMessages: ["chat-emote-msg-howl"] # SS220
   chatTriggers:
     - howl
     - howls

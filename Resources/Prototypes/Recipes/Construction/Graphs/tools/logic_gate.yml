@@ -38,7 +38,7 @@
       steps:
       - tag: Multitool
         icon:
-          sprite: Objects/Tools/multitool.rsi # Exodus-Resprite-Delete
+          sprite: Objects/Tools/multitool.rsi # SS220-Resprite-Delete
           state: icon
         name: construction-graph-tag-multitool
       - material: Cable

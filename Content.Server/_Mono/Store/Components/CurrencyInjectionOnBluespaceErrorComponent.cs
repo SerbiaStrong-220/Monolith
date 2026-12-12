@@ -11,7 +11,7 @@ public sealed partial class CurrencyInjectionOnBluespaceErrorComponent : Compone
     public ProtoId<CompanyPrototype> Company;
 
     [DataField(required: true)]
-    public Dictionary<string, FixedPoint2> Amount = new(); // Exodus: valid default before prototype loading.
+    public Dictionary<string, FixedPoint2> Amount = new(); // SS220: valid default before prototype loading.
 
     /// <summary>
     /// The percentage of value the grid must keep in order for the injection to occur.

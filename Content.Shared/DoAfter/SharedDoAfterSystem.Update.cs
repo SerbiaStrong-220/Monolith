@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.DoAfter; // Exodus - validate providers of extended interaction range.
+using Content.Shared._SS220.DoAfter; // SS220 - validate providers of extended interaction range.
 using Content.Shared.Gravity;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -144,7 +144,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             doAfter.Completed = false;
         }
 
-        RaiseDoAfterMovementSlowdownChanged(doAfter); // Exodus do-after-movement-slowdown
+        RaiseDoAfterMovementSlowdownChanged(doAfter); // SS220 do-after-movement-slowdown
     }
 
     private bool ShouldCancel(DoAfter doAfter,
@@ -170,7 +170,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (args.Used is { } @using && !xformQuery.HasComp(@using))
             return true;
 
-        // Exodus-begin - losing the range provider must also interrupt an ongoing interaction.
+        // SS220-begin - losing the range provider must also interrupt an ongoing interaction.
         if (args.RangeProvider != null)
         {
             var rangeCheck = new ValidateDoAfterRangeEvent(args);
@@ -178,7 +178,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             if (!rangeCheck.Handled || rangeCheck.Cancelled)
                 return true;
         }
-        // Exodus-end
+        // SS220-end
 
         // TODO: Re-use existing xform query for these calculations.
         if (args.BreakOnMove && !(!args.BreakOnWeightlessMove && _gravity.IsWeightless(args.User)))

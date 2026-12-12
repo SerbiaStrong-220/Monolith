@@ -98,7 +98,7 @@
   name: paramedic voidsuit # Goob edit
   description: A voidsuit made for paramedics. # Goob edit
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact, Proximity, Splash
     blockChance: 1

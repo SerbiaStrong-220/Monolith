@@ -2,7 +2,7 @@ using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
 using Content.Client.Clickable;
-using Content.Client.SS220.Sponsors;
+using Content.Client._SS220.Sponsors;
 using Content.Client.DebugMon;
 using Content.Client.Eui;
 using Content.Client.Fullscreen;
@@ -17,9 +17,9 @@ using Content.Client.Players.PlayTimeTracking;
 using Content.Client.Players.RateLimiting;
 using Content.Client.Replay;
 using Content.Client.Screenshot;
-using Content.Client.SS220.Discord;
-using Content.Client.SS220.JoinQueue;
-using Content.Client.SS220.TTS;
+using Content.Client._SS220.Discord;
+using Content.Client._SS220.JoinQueue;
+using Content.Client._SS220.TTS;
 using Content.Client.Stylesheets;
 using Content.Client.Viewport;
 using Content.Client.Voting;
@@ -30,8 +30,8 @@ using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Players.RateLimiting;
 using Content.Client._Mono.Company; // Mono
 using Content.Client._Mono.MonoCoins; // Mono
-using Content.Client._Exodus.Bank; // Exodus
-using Content.Client._Exodus.Decals; // Exodus
+using Content.Client._SS220.Bank; // SS220
+using Content.Client._SS220.Decals; // SS220
 
 namespace Content.Client.IoC
 {
@@ -60,7 +60,7 @@ namespace Content.Client.IoC
             collection.Register<GhostKickManager>();
             collection.Register<ExtendedDisconnectInformationManager>();
             collection.Register<JobRequirementsManager>();
-            collection.Register<Content.Client._Exodus.Chat.ChatRequirementsManager>(); // SS220 chat bans
+            collection.Register<Content.Client._SS220.Chat.ChatRequirementsManager>(); // SS220 chat bans
             collection.Register<DocumentParsingManager>();
             collection.Register<ContentReplayPlaybackManager>();
             collection.Register<ISharedPlaytimeManager, JobRequirementsManager>();
@@ -72,9 +72,9 @@ namespace Content.Client.IoC
 
             collection.Register<CompanyManager>(); // Mono
             collection.Register<MonoCoinsManager>(); // Mono
-            collection.Register<SavingsTransferManager>(); // Exodus
+            collection.Register<SavingsTransferManager>(); // SS220
 
-            collection.Register<IDecalPlacementManager, DecalPlacementManager>(); // Exodus
+            collection.Register<IDecalPlacementManager, DecalPlacementManager>(); // SS220
 
             collection.Register<SponsorsManager>(); // Corvax-Sponsors
             collection.Register<JoinQueueManager>(); // Corvax-Queue

@@ -98,7 +98,7 @@ public sealed partial class GunSystem
             _ => throw new ArgumentOutOfRangeException(),
         };
 
-        _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), type: damageType); //Exodus ArmorPiercingExamine
+        _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), type: damageType); //SS220 ArmorPiercingExamine
     }
 
     private DamageSpecifier? GetDamage(BatteryAmmoProviderComponent component)

@@ -325,13 +325,13 @@
     refreshOnReactivate: true
     components:
     - type: RevolverAmmoProvider
-      # Exodus-begin adapt artifact gun to upstream .357 Magnum prototype IDs
+      # SS220-begin adapt artifact gun to upstream .357 Magnum prototype IDs
       whitelist:
         tags:
         - Cartridge357_magnumFMJ
         - SpeedLoader357_magnumFMJ
       proto: Cartridge357_magnumFMJ
-      # Exodus-end
+      # SS220-end
       capacity: 7
       chambers: [ True, True, True, True, True, True, True ]
       ammoSlots: [ null, null, null, null, null, null, null ]

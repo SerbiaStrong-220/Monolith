@@ -8,7 +8,7 @@
       connections:
       - legs
       organs:
-        lungs: OrganAnimalLungs # Exodus | no access to space organs
+        lungs: OrganAnimalLungs # SS220 | no access to space organs
         stomach: OrganBloodsuckerStomach
         liver: OrganBloodsuckerLiver
         heart: OrganBloodsuckerHeart

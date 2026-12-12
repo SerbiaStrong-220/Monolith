@@ -8,7 +8,7 @@ uniform highp float starRange;
 uniform highp float starPower;
 uniform highp float starFalloff;
 uniform highp float starCurveFactor;
-uniform highp float visibility; // Exodus
+uniform highp float visibility; // SS220
 
 uniform highp vec3 ambientFloor;
 uniform highp vec2 boundsMin;
@@ -27,5 +27,5 @@ void fragment() {
     highp float val = clamp(((1.0 - sd2) * (1.0 - sd2)) / (1.0 + starFalloff * curve), 0.0, 1.0);
     val *= starPower;
 
-    COLOR = vec4(max(starColor * val, ambientFloor), visibility); // Exodus
+    COLOR = vec4(max(starColor * val, ambientFloor), visibility); // SS220
 }

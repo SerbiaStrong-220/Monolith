@@ -1,7 +1,7 @@
 using Content.Server.Store.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.FixedPoint;
-using Content.Shared.GameTicking; // Exodus
+using Content.Shared.GameTicking; // SS220
 using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -38,7 +38,7 @@ public sealed partial class StoreSystem : EntitySystem
         SubscribeLocalEvent<StoreComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<StoreComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<StoreComponent, OpenUplinkImplantEvent>(OnImplantActivate);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup); // Exodus
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup); // SS220
 
         InitializeUi();
         InitializeCommand();

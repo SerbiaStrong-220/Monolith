@@ -2,7 +2,7 @@
   id: USSPCommissar
   name: job-name-ussp-commissar
   description: job-description-ussp-commissar
-  setPreference: false # Exodus disable-ussp-faction
+  setPreference: false # SS220 disable-ussp-faction
   playTimeTracker: JobUSSPCommissar
   requirements:
   # - !type:DepartmentTimeRequirement # Disabled until newgens get hours in
@@ -33,10 +33,10 @@
     - type: NpcFactionMember
       factions:
       - USSP
-    # Exodus-begin preserve existing role settings
+    # SS220-begin preserve existing role settings
     - type: ChatRank
       rank: ussp-commissar
-    # Exodus-end
+    # SS220-end
   - !type:AddLanguageSpecial
     languagesSpoken:
     - NovaCygniBasic

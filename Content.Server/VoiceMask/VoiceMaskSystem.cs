@@ -8,7 +8,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Preferences;
 using Content.Shared.Speech;
-using Content.Shared.SS220.TTS;
+using Content.Shared._SS220.TTS;
 using Content.Shared.VoiceMask;
 using Robust.Shared.Prototypes;
 

@@ -10,12 +10,12 @@
   - type: Construction
     graph: MonoBannersGraph
     node: BannerTSFNode
-  - type: Anchorable # Exodus territory-banner-anchor-delay
-    delay: 60 # Exodus territory-banner-anchor-delay
-  # Exodus start - Territory claim banner for ТСФ
+  - type: Anchorable # SS220 territory-banner-anchor-delay
+    delay: 60 # SS220 territory-banner-anchor-delay
+  # SS220 start - Territory claim banner for ТСФ
   - type: TerritoryBanner
     faction: TSFMC
-  # Exodus end
+  # SS220 end
 
 - type: entity
   id: BannerSHM

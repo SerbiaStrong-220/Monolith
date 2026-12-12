@@ -205,7 +205,7 @@
     - !type:TileNotBlocked
 
 - type: construction
-  id: TableBlack # Exodus: use the target entity's localized name, description and icon.
+  id: TableBlack # SS220: use the target entity's localized name, description and icon.
   graph: Table
   startNode: start
   targetNode: TableBlack
@@ -229,7 +229,7 @@
     - !type:TileNotBlocked
 
 - type: construction
-  id: TableReinforcedBlack # Exodus: use the target entity's localized name, description and icon.
+  id: TableReinforcedBlack # SS220: use the target entity's localized name, description and icon.
   graph: Table
   startNode: start
   targetNode: TableReinforcedBlack
@@ -265,7 +265,7 @@
     - !type:TileNotBlocked
 
 - type: construction
-  id: TableReinforcedGlassBlack # Exodus: use the target entity's localized name, description and icon.
+  id: TableReinforcedGlassBlack # SS220: use the target entity's localized name, description and icon.
   graph: Table
   startNode: start
   targetNode: TableReinforcedGlassBlack

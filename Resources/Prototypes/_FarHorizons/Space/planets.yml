@@ -129,8 +129,8 @@
 
 - type: planetType
   id: PlanetFervidus
-  name: guide-entry-fervidus # Exodus: localized stellar name.
-  radarLabel: exodus-planet-type-volcanic # Exodus
+  name: guide-entry-fervidus # SS220: localized stellar name.
+  radarLabel: ss220-planet-type-volcanic # SS220
   shader: RockyPlanet
   earthMass: 0.7
   rotation: 0.4
@@ -151,8 +151,8 @@
 
 - type: planetType
   id: PlanetMerak
-  name: guide-entry-merak # Exodus: localized stellar name.
-  radarLabel: exodus-planet-type-desert # Exodus
+  name: guide-entry-merak # SS220: localized stellar name.
+  radarLabel: ss220-planet-type-desert # SS220
   shader: RockyPlanet
   earthMass: 1.4
   rotation: 2.1
@@ -172,8 +172,8 @@
 
 - type: planetType
   id: PlanetAsclepiu
-  name: guide-entry-asclepiu # Exodus: localized stellar name.
-  radarLabel: exodus-planet-type-terrestrial # Exodus
+  name: guide-entry-asclepiu # SS220: localized stellar name.
+  radarLabel: ss220-planet-type-terrestrial # SS220
   shader: RockyPlanet
   earthMass: 1.05
   rotation: 5.3
@@ -194,8 +194,8 @@
 
 - type: planetType
   id: PlanetThrascias
-  name: guide-entry-thrascias # Exodus: localized stellar name.
-  radarLabel: exodus-planet-type-ice-giant # Exodus
+  name: guide-entry-thrascias # SS220: localized stellar name.
+  radarLabel: ss220-planet-type-ice-giant # SS220
   shader: IceGiant
   earthMass: 540.0
   rotation: 1.2
@@ -209,8 +209,8 @@
 
 - type: planetType
   id: PlanetAerumna
-  name: guide-entry-aerumna # Exodus: localized stellar name.
-  radarLabel: exodus-planet-type-blighted # Exodus
+  name: guide-entry-aerumna # SS220: localized stellar name.
+  radarLabel: ss220-planet-type-blighted # SS220
   shader: RockyPlanet
   earthMass: 0.95
   rotation: 3.9

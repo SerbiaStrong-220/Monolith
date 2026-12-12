@@ -4,7 +4,7 @@
   description: job-description-brigmedic-nf
   playTimeTracker: JobBrigmedic
   requirements:
-  # Exodus-Rework-Time-Roles-Start
+  # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 72000 # 20 hours - mono
     # - !type:DepartmentTimeRequirement
@@ -12,12 +12,12 @@
     #   time: 7200 # 2 hours - mono
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 10800 # 3 hours # Exodus
+      time: 10800 # 3 hours # SS220
   # alternateRequirementSets:
   #   longerPlaytimeLessSec:
   #   - !type:OverallPlaytimeRequirement
   #     time: 108000 # 30 hours - mono
-  # Exodus-Rework-Time-Roles-End
+  # SS220-Rework-Time-Roles-End
   startingGear: BrigmedicGear
   icon: JobIconBrigmedicNF
   supervisors: job-supervisors-bailiff

@@ -3,7 +3,7 @@
   id: BaseBeaker
   abstract: true
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusReactive # SS220 Virology
   - type: Tag
     tags:
@@ -104,7 +104,7 @@
   id: BaseBeakerMetallic
   abstract: true
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusReactive # SS220 Virology
   - type: Tag
     tags:

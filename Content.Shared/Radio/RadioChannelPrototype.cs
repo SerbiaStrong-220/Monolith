@@ -1,5 +1,5 @@
 using Content.Shared.FixedPoint;
-using Content.Shared.SS220.TTS;
+using Content.Shared._SS220.TTS;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Radio;

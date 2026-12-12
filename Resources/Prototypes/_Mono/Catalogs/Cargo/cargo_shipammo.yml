@@ -276,7 +276,7 @@
     sprite: _NF/Structures/Storage/Crates/secure_ammo.rsi
     state: icon
   product: CrateAmmoBoxVanyk
-  cost: 15000 # Exodus-cargo-extension
+  cost: 15000 # SS220-cargo-extension
   category: cargoproduct-category-name-shipammo
   group: market
 
@@ -286,7 +286,7 @@
     sprite: _NF/Structures/Storage/Crates/secure_ammo.rsi
     state: icon
   product: CrateAmmoBoxVespera
-  cost: 25000 # Exodus-cargo-extension
+  cost: 25000 # SS220-cargo-extension
   category: cargoproduct-category-name-shipammo
   group: market
 
@@ -296,7 +296,7 @@
     sprite: _NF/Structures/Storage/Crates/secure_ammo.rsi
     state: icon
   product: CrateAmmoBoxTovek
-  cost: 37500 # Exodus-cargo-extension
+  cost: 37500 # SS220-cargo-extension
   category: cargoproduct-category-name-shipammo
   group: market
 

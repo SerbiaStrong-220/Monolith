@@ -1,10 +1,10 @@
 using System.Linq;
-using Content.Server._Exodus.Worldgen.Components; // Exodus worldgen-loader-exempt
+using Content.Server._SS220.Worldgen.Components; // SS220 worldgen-loader-exempt
 using Content.Server._Mono.Worldgen.Components;
 using Content.Server.Power.Components;
 using Content.Server.Worldgen.Components;
-using Content.Server.Worldgen.Components.Debris; // Exodus: retain the chunk owning protected debris
-using Content.Shared._Exodus.Tailed; // Exodus: retain debris beneath protected tail segments
+using Content.Server.Worldgen.Components.Debris; // SS220: retain the chunk owning protected debris
+using Content.Shared._SS220.Tailed; // SS220: retain debris beneath protected tail segments
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
 using JetBrains.Annotations;
@@ -34,14 +34,14 @@ public sealed partial class WorldControllerSystem : EntitySystem
     private Dictionary<EntityUid, Dictionary<Vector2i, List<EntityUid>>> _chunksToLoad = new();
     // </Mono>
 
-    // Exodus-begin: worldgen-loader-exempt
+    // SS220-begin: worldgen-loader-exempt
     private EntityQuery<LoadedChunkComponent> _loadedChunkQuery;
     private EntityQuery<WorldControllerComponent> _worldControllerQuery;
     private EntityQuery<OwnedDebrisComponent> _ownedDebrisQuery;
     private EntityQuery<TailedEntityComponent> _tailedEntityQuery;
     private EntityQuery<TransformComponent> _transformQuery;
     private EntityQuery<WorldChunkComponent> _worldChunkQuery;
-    // Exodus-end: worldgen-loader-exempt
+    // SS220-end: worldgen-loader-exempt
 
     private ISawmill _sawmill = default!;
 
@@ -53,14 +53,14 @@ public sealed partial class WorldControllerSystem : EntitySystem
         SubscribeLocalEvent<LoadedChunkComponent, ComponentShutdown>(OnChunkUnloadedCore);
         SubscribeLocalEvent<WorldChunkComponent, ComponentShutdown>(OnChunkShutdown);
 
-        // Exodus-begin: worldgen-loader-exempt
+        // SS220-begin: worldgen-loader-exempt
         _loadedChunkQuery = GetEntityQuery<LoadedChunkComponent>();
         _worldControllerQuery = GetEntityQuery<WorldControllerComponent>();
         _ownedDebrisQuery = GetEntityQuery<OwnedDebrisComponent>();
         _tailedEntityQuery = GetEntityQuery<TailedEntityComponent>();
         _transformQuery = GetEntityQuery<TransformComponent>();
         _worldChunkQuery = GetEntityQuery<WorldChunkComponent>();
-        // Exodus-end: worldgen-loader-exempt
+        // SS220-end: worldgen-loader-exempt
     }
 
     /// <summary>
@@ -146,7 +146,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
         var mindEnum = EntityQueryEnumerator<MindContainerComponent, TransformComponent>();
         var chunkLoaderEnum = EntityQueryEnumerator<ChunkLoaderComponent, TransformComponent>();
         var ghostQuery = GetEntityQuery<GhostComponent>();
-        var worldChunkLoadingExemptQuery = GetEntityQuery<WorldChunkLoadingExemptComponent>(); // Exodus worldgen-loader-exempt
+        var worldChunkLoadingExemptQuery = GetEntityQuery<WorldChunkLoadingExemptComponent>(); // SS220 worldgen-loader-exempt
 
         // Mindful entities get special privilege as they're always a player and we don't want the illusion being broken around them.
         while (mindEnum.MoveNext(out var uid, out var mind, out var xform))
@@ -157,7 +157,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
             if (ghostQuery.HasComponent(uid))
                 continue;
 
-            // Exodus-begin: worldgen-loader-exempt
+            // SS220-begin: worldgen-loader-exempt
             if (worldChunkLoadingExemptQuery.TryComp(uid, out var loadingExempt))
             {
                 if (loadingExempt.RetainLoadedChunks)
@@ -174,7 +174,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
 
                 continue;
             }
-            // Exodus-end: worldgen-loader-exempt
+            // SS220-end: worldgen-loader-exempt
 
             // Mono edit
             TryAddChunkLoader(uid, xform, PlayerLoadRadius);
@@ -193,7 +193,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
         }
         // Mono edit end.
 
-        AddBulkMiningLoaders(); // Exodus: retain the owning chunks of active mining targets.
+        AddBulkMiningLoaders(); // SS220: retain the owning chunks of active mining targets.
 
         var loadedEnum = EntityQueryEnumerator<LoadedChunkComponent, WorldChunkComponent>();
         var chunksUnloaded = 0;
@@ -336,7 +336,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
         return true;
     }
 
-    // Exodus-begin: worldgen-loader-exempt
+    // SS220-begin: worldgen-loader-exempt
     /// <summary>
     /// Adds already loaded chunks around an entity to the unload protection set without creating new chunks.
     /// </summary>
@@ -421,7 +421,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
             TryAddParentDebrisChunkLoader(head.Owner, xform);
         }
     }
-    // Exodus-end: worldgen-loader-exempt
+    // SS220-end: worldgen-loader-exempt
 }
 
 /// <summary>

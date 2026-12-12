@@ -23,7 +23,7 @@ using Content.Shared.Station.Components;
 using Timer = Robust.Shared.Timing.Timer;
 using Content.Server._NF.SectorServices; // Frontier
 using Content.Shared.GameTicking.Components;
-using Content.Shared._Exodus.CCVar; // Mono
+using Content.Shared._SS220.CCVar; // Mono
 
 namespace Content.Server.RoundEnd
 {
@@ -51,8 +51,8 @@ namespace Content.Server.RoundEnd
         /// <summary>
         /// Countdown to use where there is no station alert countdown to be found.
         /// </summary>
-        // public TimeSpan DefaultCountdownDuration { get; set; } = TimeSpan.FromMinutes(10); // Exodus: CVar shuttle time
-        public TimeSpan CountdownDuration { get; set; } // Exodus: CVar shuttle time
+        // public TimeSpan DefaultCountdownDuration { get; set; } = TimeSpan.FromMinutes(10); // SS220: CVar shuttle time
+        public TimeSpan CountdownDuration { get; set; } // SS220: CVar shuttle time
 
         private CancellationTokenSource? _countdownTokenSource = null;
         private CancellationTokenSource? _cooldownTokenSource = null;
@@ -70,7 +70,7 @@ namespace Content.Server.RoundEnd
             SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => Reset());
             SetAutoCallTime();
 
-            // Exodus
+            // SS220
             _cfg.OnValueChanged(EXCVars.EmergencyShuttleCountdown, val => CountdownDuration = TimeSpan.FromMinutes(val), true);
         }
 
@@ -134,9 +134,9 @@ namespace Content.Server.RoundEnd
 
         public void RequestRoundEnd(EntityUid? requester = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement")
         {
-            var duration = CountdownDuration; // Exodus: CVar shuttle time
+            var duration = CountdownDuration; // SS220: CVar shuttle time
 
-            // Exodus: CVar shuttle time
+            // SS220: CVar shuttle time
             // if (requester != null)
             // {
             //     var stationUid = _sectorService.GetServiceEntity(); // Frontier: sector-wide alerts
@@ -243,7 +243,7 @@ namespace Content.Server.RoundEnd
             }
 
             _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("round-end-system-shuttle-recalled-announcement"),
-                Loc.GetString("round-end-system-shuttle-sender-announcement"), false, colorOverride: Color.Gold); // Exodus Locale
+                Loc.GetString("round-end-system-shuttle-sender-announcement"), false, colorOverride: Color.Gold); // SS220 Locale
 
             _audio.PlayGlobal("/Audio/Announcements/shuttlerecalled.ogg", Filter.Broadcast(), true);
 

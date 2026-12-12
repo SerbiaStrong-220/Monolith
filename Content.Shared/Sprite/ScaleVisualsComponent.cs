@@ -17,11 +17,11 @@ public sealed partial class ScaleVisualsComponent : Component
     [ViewVariables]
     public Vector2 Scale = Vector2.One;
 
-    // Exodus-begin: relative scaling preserves species-specific sprite proportions.
+    // SS220-begin: relative scaling preserves species-specific sprite proportions.
     /// <summary>Whether Scale multiplies the sprite's original dimensions instead of replacing them.</summary>
     [DataField, AutoNetworkedField]
     public bool RelativeToOriginal;
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// The original sprite scale, which we revert to if this component is removed.

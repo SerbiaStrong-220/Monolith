@@ -13,12 +13,12 @@
   parent: BaseVessel
   name: Остов # Ru-Localization
   description: Самая дешёвая груда металлолома в этом секторе. Не создана для долгой жизни, но может стать кем угодно. # Ru-Localization
-  price: 12805 # Exodus: expected ship and contents value; no additional markup.
+  price: 12805 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/framework.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null

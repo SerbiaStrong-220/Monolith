@@ -7,15 +7,15 @@
 - type: vessel
   id: Talonuran
   parent: BaseVessel
-  name: Вайперы «Талонуран» # Exodus Viper localization
-  description: Малый корабль тяжёлой поддержки, заказанный «Вайперами» для сопровождения флота. Рекомендуются магнитные сапоги. # Exodus Viper localization
-  price: 64172 # Exodus: expected ship and contents value; no additional markup.
+  name: Вайперы «Талонуран» # SS220 Viper localization
+  description: Малый корабль тяжёлой поддержки, заказанный «Вайперами» для сопровождения флота. Рекомендуются магнитные сапоги. # SS220 Viper localization
+  price: 64172 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Viper
-  access: Viper # Exodus restore-viper-group
-  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/talonuran.yml # Exodus: upstream remap, existing vessel settings retained.
+  access: Viper # SS220 restore-viper-group
+  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/talonuran.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -27,15 +27,15 @@
 
 - type: gameMap
   id: Talonuran
-  mapName: 'Вайперы «Талонуран»' # Exodus Viper localization
-  mapPath: /SharedMaps/_Mono/Shuttles/VG/talonuran.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapName: 'Вайперы «Талонуран»' # SS220 Viper localization
+  mapPath: /SharedMaps/_Mono/Shuttles/VG/talonuran.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Talonuran:
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Талонуран MIL{1}' # Exodus Viper localization
+          mapNameTemplate: 'Талонуран MIL{1}' # SS220 Viper localization
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

@@ -1,7 +1,7 @@
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Managers;
-using Content.Shared._Exodus.Silicons.StationAi; // Exodus ai-rename
+using Content.Shared._SS220.Silicons.StationAi; // SS220 ai-rename
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.Doors.Systems;
@@ -13,7 +13,7 @@ using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mind;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
-using Content.Shared.NameIdentifier; // Exodus ai-rename
+using Content.Shared.NameIdentifier; // SS220 ai-rename
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
@@ -483,12 +483,12 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
         // Just so text and the likes works properly
         _metadata.SetEntityName(ent.Owner, MetaData(args.Entity).EntityName);
-        ApplyAiRenameName(ent.Owner, args.Entity); // Exodus ai-rename
+        ApplyAiRenameName(ent.Owner, args.Entity); // SS220 ai-rename
 
         AttachEye(ent);
     }
 
-    // Exodus-begin ai-rename
+    // SS220-begin ai-rename
     private void ApplyAiRenameName(EntityUid core, EntityUid held)
     {
         if (!TryComp<AiRenameNameComponent>(held, out var saved) ||
@@ -522,7 +522,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             ? identifier.FullIdentifier
             : string.Empty;
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnAiRemove(Entity<StationAiCoreComponent> ent, ref EntRemovedFromContainerMessage args)
     {

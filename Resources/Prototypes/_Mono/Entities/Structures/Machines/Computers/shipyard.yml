@@ -1,7 +1,7 @@
-# Exodus temp-ussp-mercenary-access: Ussp-group vessels use access: Mercenary until USSP faction returns.
+# SS220 temp-ussp-mercenary-access: Ussp-group vessels use access: Mercenary until USSP faction returns.
 - type: entity
   id: ComputerShipyardUSSP
-  parent: ComputerShipyard # Exodus
+  parent: ComputerShipyard # SS220
   name: USSP shipyard console
   description: Used to buy ships from USSP naval reserves.
   components:
@@ -22,7 +22,7 @@
       state: shipyard_ussp
     - map: ["computerLayerKeys"]
       state: telesci_key
-  # - type: ShipyardConsole # Exodus
+  # - type: ShipyardConsole # SS220
   #   shipyardChannel: Ussp
   #   secretShipyardChannel: Nfsd
   #   ignoreBaseSaleRate: true # Fixed 70% sale rate.
@@ -84,7 +84,7 @@
       secretShipyardChannel: Nfsd
       canTransferDeed: false
 
-# Exodus: Viper-group vessels use their restored Viper access.
+# SS220: Viper-group vessels use their restored Viper access.
 - type: entity
   id: ComputerShipyardViper
   parent: ComputerShipyardBase
@@ -161,7 +161,7 @@
     - Peregrine
     - Mudskipper
     - Betelgeuse
-    - Shuilian # Exodus: add the upstream botany ship without replacing existing stock.
+    - Shuilian # SS220: add the upstream botany ship without replacing existing stock.
   - type: Sprite
     sprite: _NF/Structures/Machines/computers.rsi
     layers:

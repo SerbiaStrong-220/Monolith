@@ -33,7 +33,7 @@
       toggleable-clothing: !type:Container {}
       storagebase: !type:Container
         ents: []
-      item: !type:ContainerSlot {} # Exodus
+      item: !type:ContainerSlot {} # SS220
   - type: PhysicalComposition
     materialComposition:
       Durathread: 100

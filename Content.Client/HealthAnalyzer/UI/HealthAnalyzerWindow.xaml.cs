@@ -184,8 +184,8 @@ namespace Content.Client.HealthAnalyzer.UI
 
             // Alerts
 
-            var showAlerts = msg.Unrevivable == true || msg.Uncloneable == true || msg.Bleeding == true || msg.HasViruses; // SS220 / Exodus: virus alert.
-            showAlerts |= msg.HasGeneticModifications; // Exodus: non-native mutation alert.
+            var showAlerts = msg.Unrevivable == true || msg.Uncloneable == true || msg.Bleeding == true || msg.HasViruses; // SS220: virus alert.
+            showAlerts |= msg.HasGeneticModifications; // SS220: non-native mutation alert.
 
             AlertsDivider.Visible = showAlerts;
             AlertsContainer.Visible = showAlerts;
@@ -193,7 +193,7 @@ namespace Content.Client.HealthAnalyzer.UI
             if (showAlerts)
                 AlertsContainer.DisposeAllChildren();
 
-            // SS220 / Exodus-begin
+            // SS220-begin
             if (msg.HasViruses)
                 AlertsContainer.AddChild(new RichTextLabel
                 {
@@ -201,9 +201,9 @@ namespace Content.Client.HealthAnalyzer.UI
                     Margin = new Thickness(0, 4),
                     MaxWidth = 300,
                 });
-            // SS220 / Exodus-end
+            // SS220-end
 
-            // Exodus-begin: non-native mutation alert.
+            // SS220-begin: non-native mutation alert.
             if (msg.HasGeneticModifications)
                 AlertsContainer.AddChild(new RichTextLabel
                 {
@@ -211,7 +211,7 @@ namespace Content.Client.HealthAnalyzer.UI
                     Margin = new Thickness(0, 4),
                     MaxWidth = 300,
                 });
-            // Exodus-end
+            // SS220-end
 
             if (msg.Unrevivable == true)
                 AlertsContainer.AddChild(new RichTextLabel
@@ -371,7 +371,7 @@ namespace Content.Client.HealthAnalyzer.UI
             {
                 // TODO: PartStatusUIController and make it use layers instead of TextureRects when EE refactors alerts.
                 string enumName = Enum.GetName(typeof(TargetBodyPart), bodyPart) ?? "Unknown";
-                int enumValue = (int)integrity; // Exodus formatting
+                int enumValue = (int)integrity; // SS220 formatting
                 var rsi = new SpriteSpecifier.Rsi(new ResPath($"/Textures/_Shitmed/Interface/Targeting/Status/{enumName.ToLowerInvariant()}.rsi"), $"{enumName.ToLowerInvariant()}_{enumValue}");
                 // Shitcode with love from Russia :)
                 if (!sprite.TryGetLayer(layer, out _))

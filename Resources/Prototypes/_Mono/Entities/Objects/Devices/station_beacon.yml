@@ -120,7 +120,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperShipyard
-  suffix: Верфь Вайперов # Exodus Viper localization
+  suffix: Верфь Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-shipyard
@@ -129,7 +129,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperDockAlpha
-  suffix: Доки Вайперов, Альфа # Exodus Viper localization
+  suffix: Доки Вайперов, Альфа # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-dock-alpha
@@ -138,7 +138,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperDockBeta
-  suffix: Доки Вайперов, Бета # Exodus Viper localization
+  suffix: Доки Вайперов, Бета # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-dock-beta
@@ -147,7 +147,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperControl
-  suffix: Диспетчерская Вайперов # Exodus Viper localization
+  suffix: Диспетчерская Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-control
@@ -156,7 +156,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperReception
-  suffix: Приёмная Вайперов # Exodus Viper localization
+  suffix: Приёмная Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-reception
@@ -165,7 +165,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperDorms
-  suffix: Общежития Вайперов # Exodus Viper localization
+  suffix: Общежития Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-dorms
@@ -174,7 +174,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperCommander
-  suffix: Командир Вайперов # Exodus Viper localization
+  suffix: Командир Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-commander
@@ -183,7 +183,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperArmory
-  suffix: Арсенал Вайперов # Exodus Viper localization
+  suffix: Арсенал Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-armory
@@ -192,7 +192,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperCargo
-  suffix: Грузовой отдел Вайперов # Exodus Viper localization
+  suffix: Грузовой отдел Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-cargo
@@ -201,7 +201,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperBrig
-  suffix: Бриг Вайперов # Exodus Viper localization
+  suffix: Бриг Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-brig
@@ -210,7 +210,7 @@
 - type: entity
   parent: DefaultStationBeacon
   id: DefaultStationBeaconViperServers
-  suffix: Серверная Вайперов # Exodus Viper localization
+  suffix: Серверная Вайперов # SS220 Viper localization
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-viper-servers

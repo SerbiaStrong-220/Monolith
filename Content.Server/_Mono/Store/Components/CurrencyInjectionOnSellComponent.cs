@@ -11,5 +11,5 @@ public sealed partial class CurrencyInjectionOnSellComponent : Component
     public ProtoId<CompanyPrototype> Company;
 
     [DataField(required: true)]
-    public Dictionary<string, FixedPoint2> Amount = new(); // Exodus: valid default before prototype loading.
+    public Dictionary<string, FixedPoint2> Amount = new(); // SS220: valid default before prototype loading.
 }

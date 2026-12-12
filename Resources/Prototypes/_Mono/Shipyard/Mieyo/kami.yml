@@ -1,15 +1,15 @@
 - type: vessel
   id: Kami
   parent: BaseVessel
-  name: ММС «Ками» # Exodus MMC localization
-  description: Лёгкий шахтёрский корабль. Оснащён двумя 20-мм орудиями, двумя шахтёрскими пульсарами и магнитом. # Exodus MMC localization
+  name: ММС «Ками» # SS220 MMC localization
+  description: Лёгкий шахтёрский корабль. Оснащён двумя 20-мм орудиями, двумя шахтёрскими пульсарами и магнитом. # SS220 MMC localization
   price: 92015
   category: Small
   group: Mieyo
   access: Mieyo
-  shuttlePath: /SharedMaps/_Mono/Shuttles/MMC/kami.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/MMC/kami.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -20,15 +20,15 @@
 
 - type: gameMap
   id: Kami
-  mapName: 'ММС «Ками»' # Exodus MMC localization
-  mapPath: /SharedMaps/_Mono/Shuttles/MMC/kami.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapName: 'ММС «Ками»' # SS220 MMC localization
+  mapPath: /SharedMaps/_Mono/Shuttles/MMC/kami.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Kami:
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Ками ММС{1}' # Exodus MMC localization
+          mapNameTemplate: 'Ками ММС{1}' # SS220 MMC localization
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

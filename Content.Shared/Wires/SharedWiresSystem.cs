@@ -18,7 +18,7 @@ public abstract partial class SharedWiresSystem : EntitySystem
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedAudioSystem Audio = default!;
     [Dependency] protected SharedToolSystem Tool = default!;
-    [Dependency] protected SharedUserInterfaceSystem UI = default!; // Exodus: generated dependency injection.
+    [Dependency] protected SharedUserInterfaceSystem UI = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

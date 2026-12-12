@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._Exodus.UserInterface.StatusIcons; // Exodus: selectable status icons.
+using Content.Client._SS220.UserInterface.StatusIcons; // SS220: selectable status icons.
 using Content.Client.Actions.UI;
 using Content.Client.Cooldown;
 using Content.Shared.Alert;
@@ -95,10 +95,10 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 return;
             _severity = severity;
 
-            RefreshIcon(); // Exodus: also refresh icons when the theme changes.
+            RefreshIcon(); // SS220: also refresh icons when the theme changes.
         }
 
-        // Exodus-begin: refresh only the icon, preserving cooldowns and other sprite layers.
+        // SS220-begin: refresh only the icon, preserving cooldowns and other sprite layers.
         private void RefreshIcon()
         {
             if (!_entityManager.TryGetComponent<SpriteComponent>(_spriteViewEntity, out var sprite))
@@ -107,7 +107,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
             if (_sprite.LayerMapTryGet((_spriteViewEntity, sprite), AlertVisualLayers.Base, out var layer, false))
                 _sprite.LayerSetSprite((_spriteViewEntity, sprite), layer, icon);
         }
-        // Exodus-end
+        // SS220-end
 
         protected override void FrameUpdate(FrameEventArgs args)
         {
@@ -130,7 +130,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 _entityManager.QueueDeleteEntity(_spriteViewEntity);
 
             _spriteViewEntity = _entityManager.Spawn(Alert.AlertViewEntity);
-            RefreshIcon(); // Exodus: use the selected status icon theme.
+            RefreshIcon(); // SS220: use the selected status icon theme.
 
             _icon.SetEntity(_spriteViewEntity);
         }
@@ -138,14 +138,14 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
         protected override void EnteredTree()
         {
             base.EnteredTree();
-            UserInterfaceManager.GetUIController<StatusIconThemeUIController>().ThemeChanged += RefreshIcon; // Exodus
+            UserInterfaceManager.GetUIController<StatusIconThemeUIController>().ThemeChanged += RefreshIcon; // SS220
             SetupIcon();
         }
 
         protected override void ExitedTree()
         {
             base.ExitedTree();
-            UserInterfaceManager.GetUIController<StatusIconThemeUIController>().ThemeChanged -= RefreshIcon; // Exodus
+            UserInterfaceManager.GetUIController<StatusIconThemeUIController>().ThemeChanged -= RefreshIcon; // SS220
 
             if (!_entityManager.Deleted(_spriteViewEntity))
                 _entityManager.QueueDeleteEntity(_spriteViewEntity);

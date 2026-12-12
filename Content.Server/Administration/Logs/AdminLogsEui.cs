@@ -60,13 +60,13 @@ public sealed partial class AdminLogsEui : BaseEui
 
         _adminManager.OnPermsChanged += OnPermsChanged;
 
-        // Exodus-begin: never load log metadata without its browse permission.
+        // SS220-begin: never load log metadata without its browse permission.
         if (!CanReadLogs)
         {
             Close();
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         var roundId = _filter.Round ?? CurrentRoundId;
         await LoadFromDb(roundId);
@@ -79,12 +79,12 @@ public sealed partial class AdminLogsEui : BaseEui
 
     private void OnPermsChanged(AdminPermsChangedEventArgs args)
     {
-        // Exodus-begin: export needs both flags even when browsing remains available.
+        // SS220-begin: export needs both flags even when browsing remains available.
         if (args.Player != Player)
             return;
 
         ExportPermissionsChanged();
-        // Exodus-end
+        // SS220-end
         if (args.Player == Player && !_adminManager.HasAdminFlag(Player, AdminFlags.Logs))
         {
             Close();
@@ -93,22 +93,22 @@ public sealed partial class AdminLogsEui : BaseEui
 
     public override EuiStateBase GetNewState()
     {
-        // Exodus-begin: avoid publishing metadata after revocation or disconnect.
+        // SS220-begin: avoid publishing metadata after revocation or disconnect.
         if (!CanReadLogs)
             return new AdminLogsEuiState(CurrentRoundId, new Dictionary<Guid, string>(), 0);
-        // Exodus-end
+        // SS220-end
         if (_isLoading)
         {
             return new AdminLogsEuiState(CurrentRoundId, new Dictionary<Guid, string>(), 0)
             {
                 IsLoading = true,
-                CanExportRoundLogs = CanExportRoundLogs // Exodus round-log export capability.
+                CanExportRoundLogs = CanExportRoundLogs // SS220 round-log export capability.
             };
         }
 
         var state = new AdminLogsEuiState(CurrentRoundId, _players, _roundLogs)
         {
-            CanExportRoundLogs = CanExportRoundLogs // Exodus round-log export capability.
+            CanExportRoundLogs = CanExportRoundLogs // SS220 round-log export capability.
         };
 
         return state;
@@ -118,12 +118,12 @@ public sealed partial class AdminLogsEui : BaseEui
     {
         base.HandleMessage(msg);
 
-        // Exodus-begin: exports have their own per-message and post-await authorization.
+        // SS220-begin: exports have their own per-message and post-await authorization.
         if (HandleExportMessage(msg))
             return;
-        // Exodus-end
+        // SS220-end
 
-        if (!CanReadLogs) // Exodus also guards a closed/disconnected EUI.
+        if (!CanReadLogs) // SS220 also guards a closed/disconnected EUI.
         {
             return;
         }
@@ -156,7 +156,7 @@ public sealed partial class AdminLogsEui : BaseEui
                 var roundId = _filter.Round ??= CurrentRoundId;
                 await LoadFromDb(roundId);
 
-                if (!CanReadLogs) // Exodus permission may change while metadata is being read.
+                if (!CanReadLogs) // SS220 permission may change while metadata is being read.
                     return;
 
                 SendLogs(true);
@@ -184,7 +184,7 @@ public sealed partial class AdminLogsEui : BaseEui
 
     private async void SendLogs(bool replace)
     {
-        // Exodus-begin: capture one request and recheck authorization after its asynchronous read.
+        // SS220-begin: capture one request and recheck authorization after its asynchronous read.
         var filter = _filter;
         List<SharedAdminLog>? logs = null;
         var stopwatch = new Stopwatch();
@@ -225,13 +225,13 @@ public sealed partial class AdminLogsEui : BaseEui
             if (logs != null)
                 _adminLogListPool.Return(logs);
         }
-        // Exodus-end
+        // SS220-end
     }
 
     public override void Closed()
     {
         base.Closed();
-        CloseExport(); // Exodus cancellation retains any lease until outstanding IO returns.
+        CloseExport(); // SS220 cancellation retains any lease until outstanding IO returns.
 
         _configuration.UnsubValueChanged(CCVars.AdminLogsClientBatchSize, ClientBatchSizeChanged);
         _adminManager.OnPermsChanged -= OnPermsChanged;
@@ -249,7 +249,7 @@ public sealed partial class AdminLogsEui : BaseEui
         var count = _adminLogs.CountLogs(roundId);
         await Task.WhenAll(round, count);
 
-        if (!CanReadLogs) // Exodus permission may change while metadata is being read.
+        if (!CanReadLogs) // SS220 permission may change while metadata is being read.
             return;
 
         var players = (await round).Players

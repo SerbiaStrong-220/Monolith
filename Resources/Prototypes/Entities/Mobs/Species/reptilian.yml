@@ -1,12 +1,12 @@
 - type: entity
   save: false
   name: Urisst' Mzhand
-  parent: BaseMobSpeciesOrganic # Exodus: claws are supplied by the genome.
+  parent: BaseMobSpeciesOrganic # SS220: claws are supplied by the genome.
   id: BaseMobReptilian
   abstract: true
   components:
-  - type: Genome # Exodus: compact native adaptations.
-    initialMutations: [GeneticGrowingClaws] # Exodus: thermal traits remain innate.
+  - type: Genome # SS220: compact native adaptations.
+    initialMutations: [GeneticGrowingClaws] # SS220: thermal traits remain innate.
   - type: HumanoidAppearance
     species: Reptilian
     hideLayersOnEquip:
@@ -51,7 +51,7 @@
     soundsId: ReptilianBodyEmotes
   - type: Damageable
     damageContainer: Biological
-    damageModifierSet: Scale # Exodus: restore innate thermal resistances.
+    damageModifierSet: Scale # SS220: restore innate thermal resistances.
   - type: MeleeWeapon
     soundHit:
       collection: AlienClaw
@@ -61,7 +61,7 @@
       types:
         Blunt: 3 # Mono
     attackRate: 1.5
-  # Exodus-begin: restore innate temperature limits and slowdown.
+  # SS220-begin: restore innate temperature limits and slowdown.
   - type: Temperature
     heatDamageThreshold: 400
     coldDamageThreshold: 285
@@ -78,7 +78,7 @@
       298: 0.8
       292: 0.6
       285: 0.4
-  # Exodus-end
+  # SS220-end
   - type: Wagging
   - type: Inventory
     speciesId: reptilian
@@ -127,7 +127,7 @@
           - MobMask
         layer:
           - MobLayer
-  # Exodus-begin: restore innate cold dependence and warming effects.
+  # SS220-begin: restore innate cold dependence and warming effects.
   - type: ThermalRegulator
     implicitHeatRegulation: 320
     metabolismHeat: 230
@@ -157,7 +157,7 @@
         damage:
           Burn: -1
           Brute: -1
-  # Exodus-end
+  # SS220-end
   # Mono edit end
 
 - type: entity

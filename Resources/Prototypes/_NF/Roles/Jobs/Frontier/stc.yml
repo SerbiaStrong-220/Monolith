@@ -16,7 +16,7 @@
   assignedCompany: Colonial
   supervisors: job-supervisors-sr
   weight: 160
-  salary: 10000 # Exodus-Salary
+  salary: 10000 # SS220-Salary
   displayWeight: 50 # Second from the top
   setPreference: true
   access:
@@ -26,16 +26,16 @@
   - Frontier
   - StationTrafficController
   special:
-  # Exodus-begin medical service coverage
+  # SS220-begin medical service coverage
   - !type:AddImplantSpecial
     implants: [ MedicalTrackingImplantGold ]
-  # Exodus-end
+  # SS220-end
   - !type:AddComponentSpecial
     components:
-    - type: NpcFactionMember # Exodus SecColossus faction
+    - type: NpcFactionMember # SS220 SecColossus faction
       factions:
       - SecColossus
-    - type: ChatRank # Exodus upstream chat prefix
+    - type: ChatRank # SS220 upstream chat prefix
       rank: cc-stc
   - !type:GiveItemOnHolidaySpecial
     holiday: FrontierBirthday

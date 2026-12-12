@@ -82,17 +82,17 @@ namespace Content.Client.Shuttles.UI
             });
         }
 
-        private void NfAddBlipToList(List<BlipData> blipDataList, bool isOutsideRadarCircle, Vector2 uiPosition, int uiXCentre, int uiYCentre, Color color, EntityUid gridUid = default) // Exodus use cached radar dependencies.
+        private void NfAddBlipToList(List<BlipData> blipDataList, bool isOutsideRadarCircle, Vector2 uiPosition, int uiXCentre, int uiYCentre, Color color, EntityUid gridUid = default) // SS220 use cached radar dependencies.
         {
             // Check if the entity has a company component and use that color if available
             Color blipColor = color;
 
             if (gridUid != default &&
-                !_shuttles.UsesFactionIffColor(gridUid) && // Exodus preserve faction and hidden-contact colors.
-                _companyQuery.TryGetComponent(gridUid, out var companyComp) && // Exodus cached query.
+                !_shuttles.UsesFactionIffColor(gridUid) && // SS220 preserve faction and hidden-contact colors.
+                _companyQuery.TryGetComponent(gridUid, out var companyComp) && // SS220 cached query.
                 !string.IsNullOrEmpty(companyComp.CompanyName))
             {
-                if (_prototype.TryIndex<CompanyPrototype>(companyComp.CompanyName, out var prototype) && prototype != null) // Exodus cached dependency.
+                if (_prototype.TryIndex<CompanyPrototype>(companyComp.CompanyName, out var prototype) && prototype != null) // SS220 cached dependency.
                 {
                     blipColor = prototype.Color;
                 }

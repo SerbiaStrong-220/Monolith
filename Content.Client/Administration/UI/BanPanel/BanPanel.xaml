@@ -49,7 +49,7 @@
                 <BoxContainer Name="ChatsContainer" Orientation="Vertical" />
             </ScrollContainer>
         </TabContainer>
-        <!-- Exodus chat ban feedback -->
+        <!-- SS220 chat ban feedback -->
         <RichTextLabel Name="ChatBanStatus" Visible="False" Margin="4" MaxWidth="550" />
         <Button Name="SubmitButton" Text="{Loc ban-panel-submit}" HorizontalExpand="True" />
     </BoxContainer>

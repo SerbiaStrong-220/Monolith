@@ -1,4 +1,4 @@
-using Content.Server.Database._Exodus.Chat; // SS220 chat bans
+using Content.Server.Database._SS220.Chat; // SS220 chat bans
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -45,7 +45,7 @@ internal static class ModelBan
             .HasIndex(bp => new { bp.RoleType, bp.RoleId, bp.BanId })
             .IsUnique();
 
-        // SS220-begin chat bans, adapted for Exodus
+        // SS220-begin chat bans, adapted for SS220
         modelBuilder.Entity<BanChat>()
             .HasIndex(b => new { b.Chat, b.BanId })
             .IsUnique();

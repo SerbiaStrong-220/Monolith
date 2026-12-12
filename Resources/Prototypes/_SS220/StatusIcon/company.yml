@@ -1,0 +1,10 @@
+- type: factionIcon
+  id: SS220HiveMember
+  priority: 11
+  visibleToGhosts: false
+  showTo:
+    tags:
+    - Chimera
+  icon:
+    sprite: /Textures/_SS220/Interface/Misc/company_icons.rsi
+    state: hive

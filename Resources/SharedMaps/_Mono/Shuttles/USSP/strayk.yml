@@ -1375,9 +1375,9 @@ entities:
     - type: Transform
       pos: 1.5,-5.5
       parent: 1
-# Exodus: USSP job spawn points remain disabled.
-# Exodus: USSP job spawn points remain disabled.
-# Exodus: USSP job spawn points remain disabled.
+# SS220: USSP job spawn points remain disabled.
+# SS220: USSP job spawn points remain disabled.
+# SS220: USSP job spawn points remain disabled.
 - proto: SubstationWallBasic
   entities:
   - uid: 183

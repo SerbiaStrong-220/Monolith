@@ -873,7 +873,7 @@ namespace Content.Server.Database.Migrations.Postgres
                         });
                 });
 
-            // Exodus
+            // SS220
             modelBuilder.Entity("Content.Server.Database.EconomyMarketQuote", b =>
                 {
                     b.Property<string>("MarketKey")
@@ -1592,7 +1592,7 @@ namespace Content.Server.Database.Migrations.Postgres
                 });
 
             // SS220-begin chat bans
-            modelBuilder.Entity("Content.Server.Database._Exodus.Chat.BanChat", b =>
+            modelBuilder.Entity("Content.Server.Database._SS220.Chat.BanChat", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1625,8 +1625,8 @@ namespace Content.Server.Database.Migrations.Postgres
                 });
 
             // SS220-end
-            // Exodus-begin: persistent economy settings
-            modelBuilder.Entity("Content.Server.Database._Exodus.Economy.MarketSettingsRecord", b =>
+            // SS220-begin: persistent economy settings
+            modelBuilder.Entity("Content.Server.Database._SS220.Economy.MarketSettingsRecord", b =>
                 {
                     b.Property<int>("Id")
                         .HasColumnType("integer")
@@ -1649,10 +1649,10 @@ namespace Content.Server.Database.Migrations.Postgres
                             t.HasCheckConstraint("EconomyMarketSettingsSingleton", "id = 1");
                         });
                 });
-            // Exodus-end
+            // SS220-end
 
-            // Exodus-begin safety deposit administration
-            modelBuilder.Entity("Content.Server.Database._Exodus.SafetyDepositBox.SafetyDepositAdminAudit", b =>
+            // SS220-begin safety deposit administration
+            modelBuilder.Entity("Content.Server.Database._SS220.SafetyDepositBox.SafetyDepositAdminAudit", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -1713,7 +1713,7 @@ namespace Content.Server.Database.Migrations.Postgres
 
                     b.ToTable("safety_deposit_admin_audit", (string)null);
                 });
-            // Exodus-end
+            // SS220-end
 
             modelBuilder.Entity("PlayerRound", b =>
                 {
@@ -2272,7 +2272,7 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Navigation("Profile");
                 });
 
-            // Exodus-begin - Unified ban model relationship.
+            // SS220-begin - Unified ban model relationship.
             modelBuilder.Entity("Content.Server.Database.Unban", b =>
                 {
                     b.HasOne("Content.Server.Database.Ban", "Ban")
@@ -2284,7 +2284,7 @@ namespace Content.Server.Database.Migrations.Postgres
 
                     b.Navigation("Ban");
                 });
-            // Exodus-end
+            // SS220-end
 
             modelBuilder.Entity("Content.Server.Database.WayfarerSafetyDepositBoxItem", b =>
                 {
@@ -2299,7 +2299,7 @@ namespace Content.Server.Database.Migrations.Postgres
                 });
 
             // SS220-begin chat bans
-            modelBuilder.Entity("Content.Server.Database._Exodus.Chat.BanChat", b =>
+            modelBuilder.Entity("Content.Server.Database._SS220.Chat.BanChat", b =>
                 {
                     b.HasOne("Content.Server.Database.Ban", "Ban")
                         .WithMany("Chats")

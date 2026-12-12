@@ -14,7 +14,7 @@
       - Item
       tags:
       - Bot # for funny bot moments
-    # Exodus: deliberately retain wall, window, catwalk and subfloor disguise targets.
+    # SS220: deliberately retain wall, window, catwalk and subfloor disguise targets.
     blacklist:
       components:
       - ChameleonDisguise # no becoming kleiner

@@ -134943,7 +134943,7 @@ entities:
       pos: 76.359085,8.601143
       parent: 5350
     - type: Paper
-      # Exodus: preserve the main-build AME terminology in the mapped note.
+      # SS220: preserve the main-build AME terminology in the mapped note.
       content: >-
         I don't know if you're trained already, so I hope this'll help.
 

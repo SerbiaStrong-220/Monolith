@@ -24,16 +24,16 @@ public sealed partial class GunSystem
         if (damageSpec == null)
             return;
 
-        // Exodus-begin: retain armor penetration while supporting upstream hitscan cartridges.
+        // SS220-begin: retain armor penetration while supporting upstream hitscan cartridges.
         _damageExamine.AddDamageExamine(
             args.Message,
             Damageable.ApplyUniversalAllModifiers(damageSpec.Value.Damage),
             armorPenetration: damageSpec.Value.ArmorPenetration,
             type: Loc.GetString(isHitscan ? "damage-hitscan" : "damage-projectile"));
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus: retain armor-penetration examination data for both projectile and upstream hitscan cartridges.
+    // SS220: retain armor-penetration examination data for both projectile and upstream hitscan cartridges.
     private (DamageSpecifier Damage, float ArmorPenetration)? GetProjectileDamage(string proto, out bool isHitscan)
     {
         isHitscan = false; // mono
@@ -60,7 +60,7 @@ public sealed partial class GunSystem
                 return null;
 
             isHitscan = true;
-            // Exodus: expose the same effective hitscan damage and armor penetration used when firing.
+            // SS220: expose the same effective hitscan damage and armor penetration used when firing.
             return (h.Damage * Damageable.UniversalHitscanDamageModifier, h.ArmorPenetration);
         }
 

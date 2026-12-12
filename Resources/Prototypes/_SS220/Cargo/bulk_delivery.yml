@@ -1,0 +1,22 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: SS220CargoDeliveryCrate
+  name: shipping crate
+  description: A shipping crate used to pack bulk supply orders.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StaticPrice
+    price: 0
+  - type: Construction
+    graph: SS220CargoDeliveryCrate
+    node: crate
+    deconstructionTarget: null
+
+# Free delivery packaging cannot be dismantled into materials.
+- type: constructionGraph
+  id: SS220CargoDeliveryCrate
+  start: crate
+  graph:
+  - node: crate
+    entity: SS220CargoDeliveryCrate
+    edges: []

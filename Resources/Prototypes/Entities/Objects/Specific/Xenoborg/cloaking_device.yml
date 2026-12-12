@@ -11,7 +11,7 @@
   - type: ComponentToggler
     parent: true
     components:
-    - type: InstantStealth # Exodus - use the layered stealth implementation
+    - type: InstantStealth # SS220 - use the layered stealth implementation
       stealth:
         minVisibility: 0.1
         lastVisibility: 0.1
@@ -40,7 +40,7 @@
   - type: ComponentToggler
     parent: true
     components:
-    - type: InstantStealth # Exodus - use the layered stealth implementation
+    - type: InstantStealth # SS220 - use the layered stealth implementation
       stealth:
         minVisibility: -1
         lastVisibility: -1

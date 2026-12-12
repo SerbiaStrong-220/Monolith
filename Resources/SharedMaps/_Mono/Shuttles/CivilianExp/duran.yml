@@ -746,7 +746,7 @@ entities:
     - type: ShipGridLock
       locked: False
     - type: BecomesStation
-      id: Duran # Exodus: match the retained vessel station ID.
+      id: Duran # SS220: match the retained vessel station ID.
     - type: ThermalSignature
     - type: ImplicitRoof
     - type: ExplosionAirtightGrid

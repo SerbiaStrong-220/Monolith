@@ -1,5 +1,5 @@
 - type: localizedDataset
   id: NamesResomiUnisex
-  values: # Exodus
+  values: # SS220
     prefix: names-resomi-unisex-dataset-
     count: 200

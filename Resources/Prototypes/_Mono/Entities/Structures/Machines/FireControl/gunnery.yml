@@ -128,9 +128,9 @@
     idleLoad: 50
     batteryRechargeRate: 2400
     batteryRechargeEfficiency: 0.95
-  - type: DisableToolUse # Exodus gunnery-server-unanchorable
+  - type: DisableToolUse # SS220 gunnery-server-unanchorable
     anchoring: false
-  - type: Anchorable # Exodus gunnery-server-unanchorable
+  - type: Anchorable # SS220 gunnery-server-unanchorable
     flags: Anchorable, Unanchorable
   - type: ShipRepairable
     repairTime: 25
@@ -281,7 +281,7 @@
   parent: [BaseStructureComputerTabletop, ComputerGunneryConsole]
   id: ComputerTabletopGunneryConsole
   components:
-  - type: Fixtures # Exodus destructible ship AI target
+  - type: Fixtures # SS220 destructible ship AI target
     fixtures:
       fix1:
         shape:

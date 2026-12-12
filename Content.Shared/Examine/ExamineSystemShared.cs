@@ -90,8 +90,8 @@ namespace Content.Shared.Examine
         [Pure]
         public virtual bool CanExamine(EntityUid examiner, MapCoordinates target, Ignored? predicate = null, EntityUid? examined = null, ExaminerComponent? examinerComp = null)
         {
-            // Exodus: alternative viewing origins may override range, but cannot bypass target restrictions.
-            var remote = new Content.Shared._Exodus.Examine.RemoteExamineEvent(target, examined);
+            // SS220: alternative viewing origins may override range, but cannot bypass target restrictions.
+            var remote = new Content.Shared._SS220.Examine.RemoteExamineEvent(target, examined);
             RaiseLocalEvent(examiner, ref remote);
             if (remote.Handled && !remote.Allowed)
                 return false;
@@ -114,7 +114,7 @@ namespace Content.Shared.Examine
                     return false;
             }
 
-            if (remote.Handled) // Exodus: the target's ExamineAttemptEvent has already been checked.
+            if (remote.Handled) // SS220: the target's ExamineAttemptEvent has already been checked.
                 return remote.Allowed;
 
             if (!examinerComp.CheckInRangeUnOccluded)

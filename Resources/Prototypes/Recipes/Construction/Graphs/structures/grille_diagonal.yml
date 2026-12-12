@@ -13,7 +13,7 @@
               amount: 2
               doAfter: 1
 
-        # Exodus-begin keep diagonal clockwork grille construction enabled
+        # SS220-begin keep diagonal clockwork grille construction enabled
         - to: clockworkGrilleDiagonal
           completed:
             - !type:SnapToGrid {} # Frontier: use default ctor
@@ -22,7 +22,7 @@
             - material: MetalRod
               amount: 2
               doAfter: 1
-        # Exodus-end
+        # SS220-end
 
     - node: grilleDiagonal
       entity: GrilleDiagonal
@@ -39,7 +39,7 @@
             - tool: Cutting
               doAfter: 0.25
 
-    # Exodus-begin keep diagonal clockwork grille graph node enabled
+    # SS220-begin keep diagonal clockwork grille graph node enabled
     - node: clockworkGrilleDiagonal
       entity: ClockworkGrilleDiagonal
       edges:
@@ -54,4 +54,4 @@
           steps:
             - tool: Cutting
               doAfter: 0.25
-    # Exodus-end
+    # SS220-end

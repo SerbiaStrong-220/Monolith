@@ -53,7 +53,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (damageSpec.Empty)
             return;
 
-        _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), type: Loc.GetString("damage-melee"));  //Exodus ArmorPiercingExamine
+        _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), type: Loc.GetString("damage-melee"));  //SS220 ArmorPiercingExamine
     }
 
     protected override bool ArcRaySuccessful(EntityUid targetUid,

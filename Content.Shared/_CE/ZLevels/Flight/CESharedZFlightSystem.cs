@@ -42,7 +42,7 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
 
         ZPhyzQuery = GetEntityQuery<CEZPhysicsComponent>();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         InitializeControllable();
@@ -180,7 +180,7 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
     [PublicAPI]
     public bool TryActivateFlight(Entity<CEZFlyerComponent?> ent, CEZPhysicsComponent? zPhys = null)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return false;
 
         if (!Resolve(ent, ref ent.Comp, false))

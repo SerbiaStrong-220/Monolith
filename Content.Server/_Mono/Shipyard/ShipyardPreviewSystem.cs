@@ -19,7 +19,7 @@ namespace Content.Server._Mono.Shipyard;
 /// <summary>
 /// This handles preview map and preview observer.
 /// </summary>
-public sealed partial class ShipyardPreviewSystem : SharedShipyardPreviewSystem // Exodus: generated dependency injection.
+public sealed partial class ShipyardPreviewSystem : SharedShipyardPreviewSystem // SS220: generated dependency injection.
 {
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MetaDataSystem _meta = default!;

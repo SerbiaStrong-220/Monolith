@@ -1,17 +1,17 @@
 using System.Numerics;
 using Content.Client.Actions;
 using Content.Client.Decals.Overlays;
-using Content.Client._Exodus.Decals; // Exodus
+using Content.Client._SS220.Decals; // SS220
 using Content.Shared.Actions;
 using Content.Shared.Decals;
-using Content.Shared.Input; // Exodus
+using Content.Shared.Input; // SS220
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
-using Robust.Shared.Map; // Exodus
-using Robust.Shared.Player; // Exodus
+using Robust.Shared.Map; // SS220
+using Robust.Shared.Player; // SS220
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Decals;
@@ -21,14 +21,14 @@ namespace Content.Client.Decals;
 public sealed partial class DecalPlacementSystem : EntitySystem
 {
     [Dependency] private IInputManager _inputManager = default!;
-    [Dependency] private IMapManager _mapManager = default!; // Exodus
+    [Dependency] private IMapManager _mapManager = default!; // SS220
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private InputSystem _inputSystem = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private IDecalPlacementManager _tool = default!; // Exodus
+    [Dependency] private IDecalPlacementManager _tool = default!; // SS220
 
     private string? _decalId;
     private Color _decalColor = Color.White;
@@ -56,7 +56,7 @@ public sealed partial class DecalPlacementSystem : EntitySystem
         CommandBinds.Builder.Bind(EngineKeyFunctions.EditorPlaceObject, new PointerStateInputCmdHandler(
             (session, coords, uid) =>
             {
-                // Exodus-Start
+                // SS220-Start
                 if (_tool.EyedropperActive)
                 {
                     _tool.SetEyedropper(false);
@@ -71,7 +71,7 @@ public sealed partial class DecalPlacementSystem : EntitySystem
                     PlaceStamp(coords);
                     return true;
                 }
-                // Exodus-End
+                // SS220-End
 
                 if (!_active || _placing || _decalId == null)
                     return false;
@@ -108,7 +108,7 @@ public sealed partial class DecalPlacementSystem : EntitySystem
             .Bind(EngineKeyFunctions.EditorCancelPlace, new PointerStateInputCmdHandler(
             (session, coords, uid) =>
             {
-                // Exodus-Start
+                // SS220-Start
                 if (_tool.EyedropperActive)
                 {
                     _tool.SetEyedropper(false);
@@ -120,7 +120,7 @@ public sealed partial class DecalPlacementSystem : EntitySystem
                     _tool.ClearStamp();
                     return true;
                 }
-                // Exodus-End
+                // SS220-End
 
                 if (!_active || _erasing)
                     return false;
@@ -138,10 +138,10 @@ public sealed partial class DecalPlacementSystem : EntitySystem
 
                 return true;
             }, true))
-            // Exodus-Start copy the decal (O - not 0) or the whole stack (Ctrl+O) under the cursor.
+            // SS220-Start copy the decal (O - not 0) or the whole stack (Ctrl+O) under the cursor.
             .Bind(ContentKeyFunctions.EditorCopyDecal, new PointerInputCmdHandler(OnCopyDecal))
             .Bind(ContentKeyFunctions.EditorCopyDecalStack, new PointerInputCmdHandler(OnCopyDecalStack))
-            // Exodus-End
+            // SS220-End
             .Register<DecalPlacementSystem>();
 
         SubscribeLocalEvent<FillActionSlotEvent>(OnFillSlot);
@@ -231,24 +231,24 @@ public sealed partial class DecalPlacementSystem : EntitySystem
         _cleanable = cleanable;
     }
 
-    // Exodus-Start: clear the active decal. This wast here for years, really?!
+    // SS220-Start: clear the active decal. This wast here for years, really?!
     public void ClearDecal()
     {
         _decalId = null;
     }
-    // Exodus-End
+    // SS220-End
 
     public void SetActive(bool active)
     {
         _active = active;
-        _tool.SetActive(active); // Exodus mirror active state so the tool manager can reset/gate itself
+        _tool.SetActive(active); // SS220 mirror active state so the tool manager can reset/gate itself
         if (_active)
             _inputManager.Contexts.SetActiveContext("editor");
         else
             _inputSystem.SetEntityContextActive();
     }
 
-    // Exodus-Start
+    // SS220-Start
     private bool OnCopyDecal(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
     {
         if (!_active)
@@ -363,5 +363,5 @@ public sealed partial class DecalPlacementSystem : EntitySystem
 
         return best;
     }
-    // Exodus-End
+    // SS220-End
 }

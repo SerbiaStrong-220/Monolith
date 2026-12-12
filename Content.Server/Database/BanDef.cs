@@ -1,4 +1,4 @@
-using Content.Shared.Database._Exodus.Chat; // SS220 chat bans
+using Content.Shared.Database._SS220.Chat; // SS220 chat bans
 using System.Collections.Immutable;
 using System.Linq;
 using System.Net;
@@ -82,7 +82,7 @@ namespace Content.Server.Database
             Unban = unban;
             ExemptFlags = exemptFlags;
 
-            // Exodus-begin validate the SS220 port at the persistence boundary too.
+            // SS220-begin validate the SS220 port at the persistence boundary too.
             if (type != BanType.Chat && chats != null)
                 throw new ArgumentException("Only chat bans can specify chats", nameof(chats));
             if (type == BanType.Chat &&
@@ -92,7 +92,7 @@ namespace Content.Server.Database
                  expirationTime - banTime > TimeSpan.FromMinutes(ChatBanLimits.MaxDurationMinutes)))
                 throw new ArgumentException("Invalid chat ban");
             Chats = chats;
-            // Exodus-end
+            // SS220-end
 
             switch (Type)
             {

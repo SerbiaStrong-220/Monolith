@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Roles
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed partial class ListRolesCommand : LocalizedCommands // Exodus: generated dependency injection.
+    public sealed partial class ListRolesCommand : LocalizedCommands // SS220: generated dependency injection.
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
 

@@ -1,4 +1,0 @@
-- type: shader
-  id: ExodusBulkMiningBeam
-  kind: source
-  path: /Textures/_Exodus/Shaders/bulk_mining_beam.swsl

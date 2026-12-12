@@ -35,15 +35,15 @@ public sealed partial class StoreMenu : DefaultWindow
 
     private List<ListingDataWithCostModifiers> _cachedListings = new();
 
-    // Exodus-begin summoning stores and territory price modifiers
+    // SS220-begin summoning stores and territory price modifiers
     private List<ListingDataWithCostModifiers> _allListings = new();
     private StoreUiMode _mode = StoreUiMode.Default;
     private bool _hasPriceModifier;
     private float _territoryPriceEffect;
     private float _summoningPriceMultiplier = 1f;
     private StoreSummoningUiData? _activeSummoning;
-    private TimeSpan _storedSummoningTime; // Exodus summoning time reserve
-    // Exodus-end
+    private TimeSpan _storedSummoningTime; // SS220 summoning time reserve
+    // SS220-end
 
     public StoreMenu()
     {
@@ -59,7 +59,7 @@ public sealed partial class StoreMenu : DefaultWindow
     {
         Balance = balance;
 
-        // Exodus-begin summoning stores reuse the balance label for territory speed modifiers
+        // SS220-begin summoning stores reuse the balance label for territory speed modifiers
         if (_mode == StoreUiMode.Summoning)
         {
             BalanceInfo.SetMarkup(GetTerritoryDiscountText());
@@ -67,7 +67,7 @@ public sealed partial class StoreMenu : DefaultWindow
             RefundButton.Visible = false;
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         WithdrawButton.Visible = true;
         RefundButton.Visible = true;
@@ -82,10 +82,10 @@ public sealed partial class StoreMenu : DefaultWindow
                 ("currency", Loc.GetString(proto.DisplayName, ("amount", 1))));
         }
 
-        // Exodus-begin territory price modifiers are shown below the regular balance
+        // SS220-begin territory price modifiers are shown below the regular balance
         if (_hasPriceModifier)
             balanceStr += "\n" + GetTerritoryDiscountText();
-        // Exodus-end
+        // SS220-end
 
         BalanceInfo.SetMarkup(balanceStr.TrimEnd());
 
@@ -102,7 +102,7 @@ public sealed partial class StoreMenu : DefaultWindow
         WithdrawButton.Disabled = disabled;
     }
 
-    // Exodus-begin summoning stores and territory price modifiers
+    // SS220-begin summoning stores and territory price modifiers
     public void SetMode(StoreUiMode mode, bool hasPriceModifier, float priceMultiplier, float summoningPriceMultiplier)
     {
         _mode = mode;
@@ -114,13 +114,13 @@ public sealed partial class StoreMenu : DefaultWindow
         UpdateSummoningStatus();
     }
 
-    public void SetSummoning(StoreSummoningUiData? summoning, TimeSpan storedTime) // Exodus summoning time reserve
+    public void SetSummoning(StoreSummoningUiData? summoning, TimeSpan storedTime) // SS220 summoning time reserve
     {
         _activeSummoning = summoning;
-        _storedSummoningTime = storedTime; // Exodus summoning time reserve
+        _storedSummoningTime = storedTime; // SS220 summoning time reserve
         UpdateSummoningStatus();
     }
-    // Exodus-end
+    // SS220-end
 
     public void UpdateListing(List<ListingDataWithCostModifiers> listings)
     {
@@ -129,13 +129,13 @@ public sealed partial class StoreMenu : DefaultWindow
         UpdateListing();
     }
 
-    // Exodus-begin summoning status needs the full listing set after limited-stock purchases
+    // SS220-begin summoning status needs the full listing set after limited-stock purchases
     public void SetAllListings(List<ListingDataWithCostModifiers> listings)
     {
         _allListings = listings;
         UpdateSummoningStatus();
     }
-    // Exodus-end
+    // SS220-end
 
     public void UpdateListing()
     {
@@ -183,13 +183,13 @@ public sealed partial class StoreMenu : DefaultWindow
         if (!listing.Categories.Contains(CurrentCategory))
             return;
 
-        // Exodus-begin summoning mode disables new purchases while one item is active and shows icons
+        // SS220-begin summoning mode disables new purchases while one item is active and shows icons
         var hasBalance = _mode == StoreUiMode.Summoning
             ? _activeSummoning == null
             : listing.CanBuyWith(Balance);
 
         var texture = GetListingTexture(listing);
-        // Exodus-end
+        // SS220-end
 
         var listingInStock = GetListingPriceString(listing);
         var discount = GetDiscountString(listing);
@@ -203,10 +203,10 @@ public sealed partial class StoreMenu : DefaultWindow
 
     private string GetListingPriceString(ListingDataWithCostModifiers listing)
     {
-        // Exodus-begin summoning stores show summon duration instead of currency cost
+        // SS220-begin summoning stores show summon duration instead of currency cost
         if (_mode == StoreUiMode.Summoning)
             return FormatDuration(GetSummoningDuration(listing));
-        // Exodus-end
+        // SS220-end
 
         var text = string.Empty;
 
@@ -238,7 +238,7 @@ public sealed partial class StoreMenu : DefaultWindow
             return string.Empty;
         }
 
-        // Exodus-begin show territory price modifiers as discount/surcharge text
+        // SS220-begin show territory price modifiers as discount/surcharge text
         var relativeModifiersSummary = listingDataWithCostModifiers.GetModifiersSummaryRelative();
         if (relativeModifiersSummary.Count > 1)
         {
@@ -279,11 +279,11 @@ public sealed partial class StoreMenu : DefaultWindow
             );
         }
 
-        // Exodus-end
+        // SS220-end
         return discountMessage;
     }
 
-    // Exodus-begin listing icons for summoning stores
+    // SS220-begin listing icons for summoning stores
     private Texture? GetListingTexture(ListingData listing)
     {
         var spriteSys = _entityManager.EntitySysManager.GetEntitySystem<SpriteSystem>();
@@ -343,15 +343,15 @@ public sealed partial class StoreMenu : DefaultWindow
 
         return false;
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin summoning duration scales with modified listing cost
+    // SS220-begin summoning duration scales with modified listing cost
     private TimeSpan GetSummoningDuration(ListingDataWithCostModifiers listing)
     {
         var seconds = listing.Cost.Values.Sum(cost => cost.Float()) * _summoningPriceMultiplier;
         return TimeSpan.FromSeconds(MathF.Ceiling(Math.Max(1f, seconds)));
     }
-    // Exodus-end
+    // SS220-end
 
     private string GetTerritoryDiscountText()
     {
@@ -365,10 +365,10 @@ public sealed partial class StoreMenu : DefaultWindow
             ("amount", FormatPercent(Math.Abs(_territoryPriceEffect))));
     }
 
-    // Exodus-begin summoning status panel
+    // SS220-begin summoning status panel
     private void UpdateSummoningStatus()
     {
-        // Exodus: show the reserve even while the gateway is idle.
+        // SS220: show the reserve even while the gateway is idle.
         SummoningStoredTimeLabel.Visible = _mode == StoreUiMode.Summoning;
         if (SummoningStoredTimeLabel.Visible)
         {
@@ -401,10 +401,10 @@ public sealed partial class StoreMenu : DefaultWindow
             SummoningStatusTitle.Text = _activeSummoning.ListingId.ToString();
             SummoningStatusIcon.Texture = null;
         }
-        // Exodus-end
+        // SS220-end
 
         SummoningStatusTimer.Text = Loc.GetString("store-ui-summoning-remaining-time",
-            ("time", FormatDuration(_activeSummoning.Remaining))); // Exodus: this is the wait after using the reserve.
+            ("time", FormatDuration(_activeSummoning.Remaining))); // SS220: this is the wait after using the reserve.
         SummoningStatusNote.Text = _activeSummoning.Paused
             ? Loc.GetString("store-ui-summoning-paused")
             : Loc.GetString("store-ui-summoning-active");
@@ -413,18 +413,18 @@ public sealed partial class StoreMenu : DefaultWindow
         var completed = Math.Clamp((_activeSummoning.Duration - _activeSummoning.Remaining).TotalSeconds / totalSeconds, 0, 1);
         SummoningProgressBar.Value = (float) completed;
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin summoning status time formatting
+    // SS220-begin summoning status time formatting
     private static string FormatDuration(TimeSpan duration)
     {
-        // Exodus: accumulated time can exceed a day; keep the total hour count.
+        // SS220: accumulated time can exceed a day; keep the total hour count.
         if (duration.TotalHours >= 1)
             return $"{(long) duration.TotalHours}:{duration.Minutes:00}:{duration.Seconds:00}";
 
         return duration.ToString(@"mm\:ss");
     }
-    // Exodus-end
+    // SS220-end
 
     private static string FormatPercent(float value)
     {
@@ -488,7 +488,7 @@ public sealed partial class StoreMenu : DefaultWindow
 
     public void UpdateRefund(bool allowRefund)
     {
-        // Exodus summoning stores do not support the refund flow
+        // SS220 summoning stores do not support the refund flow
         RefundButton.Visible = _mode != StoreUiMode.Summoning && allowRefund;
     }
 

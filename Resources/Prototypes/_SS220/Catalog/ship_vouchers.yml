@@ -1,0 +1,14 @@
+- type: listing
+  id: SS220UplinkPdvOsaVoucher
+  name: ss220-uplink-pdv-osa-voucher-name
+  description: ss220-uplink-pdv-osa-voucher-desc
+  productEntity: SS220ShipVoucherOsa
+  cost:
+    Doubloon: 198 # Same price as the existing T2 Kortik voucher, including SS220 markup.
+  categories:
+  - UplinkPdvVouchers
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkPdv

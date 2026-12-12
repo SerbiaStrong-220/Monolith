@@ -44,7 +44,7 @@ overwatch-member-coordinates-none = —
 
 overwatch-stop-watching-button = STOP WATCHING
 
-# Exodus: preserve the main-build Overwatch display titles.
+# SS220: preserve the main-build Overwatch display titles.
 overwatch-title-tsf = TIANGONG
 overwatch-title-tsfhighcomm = TIANGONG
 overwatch-title-pdv = PATROL

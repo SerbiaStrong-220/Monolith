@@ -24,7 +24,7 @@
 
             if (HasAct(ThresholdActs.Destruction))
             {
-                system.DestroyEntity(owner, cause); // Exodus
+                system.DestroyEntity(owner, cause); // SS220
             }
         }
     }

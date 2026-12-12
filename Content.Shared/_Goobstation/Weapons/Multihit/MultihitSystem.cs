@@ -10,16 +10,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Goobstation.Weapons.Multihit;
 
-public sealed partial class MultihitSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class MultihitSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private SharedHandsSystem _hands = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedMeleeWeaponSystem _melee = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedTransformSystem _transform = default!; // Exodus: generated dependency injection.
-    [Dependency] private EntityWhitelistSystem _whitelist = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedCombatModeSystem _combatMode = default!; // Exodus: generated dependency injection.
-    [Dependency] private INetManager _net = default!; // Exodus: generated dependency injection.
-    [Dependency] private ISharedPlayerManager _player = default!; // Exodus: generated dependency injection.
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
+    [Dependency] private SharedHandsSystem _hands = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedTransformSystem _transform = default!; // SS220: generated dependency injection.
+    [Dependency] private EntityWhitelistSystem _whitelist = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedCombatModeSystem _combatMode = default!; // SS220: generated dependency injection.
+    [Dependency] private INetManager _net = default!; // SS220: generated dependency injection.
+    [Dependency] private ISharedPlayerManager _player = default!; // SS220: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

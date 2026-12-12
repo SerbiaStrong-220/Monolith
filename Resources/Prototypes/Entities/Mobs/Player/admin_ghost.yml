@@ -20,11 +20,11 @@
   - type: Ghost
     canInteract: true
   - type: GhostHearing
-  - type: GhostHiding # Exodus-Better-Aghost
+  - type: GhostHiding # SS220-Better-Aghost
   - type: Hands
   - type: ComplexInteraction
   - type: Puller
-    pullingSlowdownModifier: 0 # Exodus - ignore all pulling speed penalties.
+    pullingSlowdownModifier: 0 # SS220 - ignore all pulling speed penalties.
   - type: CombatMode
  # - type: Stealth # Mono - Stealth B Gone
  #   maxVisibility: -1.5
@@ -35,10 +35,10 @@
     prototype: Aghost
     thermalVisibility: false # WD EDIT
   - type: Access
-  - type: UniversalAccess # Exodus - all current and future access levels and companies.
+  - type: UniversalAccess # SS220 - all current and future access levels and companies.
   - type: UserInterface
     interfaces:
-      # enum.SolarControlConsoleUiKey.Key: # Exodus-Better-Aghost
+      # enum.SolarControlConsoleUiKey.Key: # SS220-Better-Aghost
       #   type: SolarControlConsoleBoundUserInterface
       #ss220 add filter tts for ghost start
       enum.GhostHearingKey.Key:
@@ -48,7 +48,7 @@
         type: CommunicationsConsoleBoundUserInterface
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
-      # enum.CargoConsoleUiKey.Orders: # Exodus-Better-Aghost
+      # enum.CargoConsoleUiKey.Orders: # SS220-Better-Aghost
       #   type: CargoOrderConsoleBoundUserInterface
       enum.CrewMonitoringUIKey.Key:
         type: CrewMonitoringBoundUserInterface
@@ -57,19 +57,19 @@
         type: GeneralStationRecordConsoleBoundUserInterface
   - type: IntrinsicUI
     uis:
-      # enum.SolarControlConsoleUiKey.Key: # Exodus-Better-Aghost
+      # enum.SolarControlConsoleUiKey.Key: # SS220-Better-Aghost
       #   toggleAction: ActionAGhostShowSolar
       enum.CommunicationsConsoleUiKey.Key:
         toggleAction: ActionAGhostShowCommunications
       enum.RadarConsoleUiKey.Key:
         toggleAction: ActionAGhostShowRadar
-      # enum.CargoConsoleUiKey.Orders: # Exodus-Better-Aghost
+      # enum.CargoConsoleUiKey.Orders: # SS220-Better-Aghost
       #   toggleAction: ActionAGhostShowCargo
       enum.CrewMonitoringUIKey.Key:
         toggleAction: ActionAGhostShowCrewMonitoring
       enum.GeneralStationRecordConsoleKey.Key:
         toggleAction: ActionAGhostShowStationRecords
-  # - type: SolarControlConsole # look ma i AM the computer! # Exodus-Better-Aghost
+  # - type: SolarControlConsole # look ma i AM the computer! # SS220-Better-Aghost
   - type: CommunicationsConsole
     title: comms-console-announcement-title-centcom
     color: "#1d8bad"
@@ -82,7 +82,7 @@
     maxIffRange: null # Frontier
   - type: DetectionRangeMultiplier # Mono
     alwaysDetect: true
-  # Exodus-Better-Aghost
+  # SS220-Better-Aghost
   # - type: CargoOrderConsole
   #   taxAccounts: # Frontier
   #     Frontier: 0 # Mono - Tax Removed
@@ -105,7 +105,7 @@
   - type: SolutionScanner
   - type: IgnoreUIRange
   - type: ShowAntagIcons
-  - type: AsakimTrustedUser # Exodus-asakim-admin-access
+  - type: AsakimTrustedUser # SS220-asakim-admin-access
   - type: Inventory
     templateId: aghost
   - type: Loadout
@@ -118,7 +118,7 @@
     - Inorganic
   - type: ShowSyndicateIcons # Monolith
   - type: MovementSpeedModifier
-    baseWalkSpeed: 42  # Exodus-Better-Aghost
+    baseWalkSpeed: 42  # SS220-Better-Aghost
 
 - type: entity
   id: ActionAGhostShowSolar

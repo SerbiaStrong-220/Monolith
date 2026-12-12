@@ -9,11 +9,11 @@
 # Notes:
 # just a little loot n shoot POI. Pretty much the second POI to even exist.
 #
-# Exodus nebula-poi-migration:
+# SS220 nebula-poi-migration:
 # The original `pointOfInterest` entry was removed so that this POI no longer participates
 # in the upstream NF round-start POI roulette (NfAdventureRuleSystem → PointOfInterestSystem).
-# Exodus: it is now spawned exclusively inside blue nebulas via NebulaPoiSpawnSystem; see
-# Resources/Prototypes/_Exodus/Nebula/pois.yml for the `NebulaPoiLPBravo` entry that carries
+# SS220: it is now spawned exclusively inside blue nebulas via NebulaPoiSpawnSystem; see
+# Resources/Prototypes/_SS220/Nebula/pois.yml for the `NebulaPoiLPBravo` entry that carries
 # the addComponents (IFF, SyndicateFOB, SolarPoweredGrid) and display name.
 # The `gameMap` prototype below is kept so map validation tests / station registration still
 # resolve the LPBravo id.
@@ -21,32 +21,32 @@
 - type: gameMap
   id: LPBravo
   mapName: 'Прослушивающий Пункт Браво' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/lpbravo.yml # Exodus Nebula Update
+  mapPath: /Maps/_SS220/POI/lpbravo.yml # SS220 Nebula Update
   minPlayers: 0
   stations:
     LPBravo:
       # FIXME: no records despite shipyard console, could currently be gamed
       stationProto: StandardFrontierOutpost
-      # Exodus start - Syndicate-owned NPC target filtering
+      # SS220 start - Syndicate-owned NPC target filtering
       gridComponents:
       - type: NpcFactionMember
         factions:
         - Syndicate
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Прослушивающий Пункт Браво' # Ru-Localization
         - type: StationJobs
-          # Exodus-begin three paid operatives shared between round start and late join.
+          # SS220-begin three paid operatives shared between round start and late join.
           availableJobs:
             SyndicateOperative: [3, 3]
-          # Exodus-end
+          # SS220-end
         - type: StationDeadDropHintExempt
-        # Exodus-begin Syndicate lobby presentation.
+        # SS220-begin Syndicate lobby presentation.
         - type: ExtraStationInformation
           icon:
             sprite: Structures/Wallmounts/flags.rsi
             state: syndie_flag
           stationSubtext: frontier-lobby-bravo-subtext
           stationDescription: frontier-lobby-bravo-description
-        # Exodus-end
+        # SS220-end

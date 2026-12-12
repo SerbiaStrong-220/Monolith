@@ -11,7 +11,7 @@
   icon: "JobIconMailCarrier"
   supervisors: job-supervisors-sr
   weight: 90 # Frontier
-  salary: 7000 # Exodus-Salary
+  salary: 7000 # SS220-Salary
   displayWeight: 30 # Frontier
   assignedCompany: Colonial
   canBeAntag: false
@@ -23,7 +23,7 @@
   - Frontier # Frontier
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, MedicalTrackingImplantGold ] # Exodus medical service coverage
+    implants: [ MindShieldImplant, MedicalTrackingImplantGold ] # SS220 medical service coverage
   - !type:GiveItemOnHolidaySpecial # Frontier
     holiday: FrontierBirthday # Frontier
     prototype: FrontierBirthdayGift # Frontier

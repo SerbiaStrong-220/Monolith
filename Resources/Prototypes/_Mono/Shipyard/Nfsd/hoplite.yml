@@ -4,12 +4,12 @@
   parent: BaseVesselAntag
   name: Гоплит # Ru-Localization
   description: Патрульный шаттл, предназначенный для перехвата контрабандистов и легких вражеских кораблей, оснащённый мощными двигателями и ЭМИ-орудиями. Вооружён двумя Рубиконами, двумя плазменными пульсаторами и двумя Мародёрами. # Ru-Localization
-  price: 98907 # Exodus: expected ship and contents value; no additional markup.
+  price: 98907 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Security
   access: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/Nfsd/hoplite.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

@@ -8,12 +8,12 @@
   parent: BaseVessel
   name: Нобл # Ru-Localization
   description: Утилизаторский шаттл, оснащённый как переработчиком металлолома, так и рудоперерабатывающим оборудованием, а также четырьмя шахтёрскими  М25. В остальном он довольно скуден, если не считать термоядерный реактор. # Ru-Localization
-  price: 71053 # Exodus: expected ship and contents value; no additional markup.
+  price: 71053 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/noble.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/noble.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -25,7 +25,7 @@
 - type: gameMap
   id: Noble
   mapName: 'Нобл' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/noble.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/noble.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Noble:

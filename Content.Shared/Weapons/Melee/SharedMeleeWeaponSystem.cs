@@ -462,7 +462,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         Dirty(weaponUid, weapon);
 
         // Do this AFTER attack so it doesn't spam every tick
-        var ev = new AttemptMeleeEvent(user); // Exodus: biocode checks need the actual attacker.
+        var ev = new AttemptMeleeEvent(user); // SS220: biocode checks need the actual attacker.
         RaiseLocalEvent(weaponUid, ref ev);
 
         if (ev.Cancelled)
@@ -576,14 +576,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         Interaction.DoContactInteraction(user, target);
 
         // For stuff that cares about it being attacked.
-        var attackedEvent = new AttackedEvent(meleeUid, user, targetXform.Coordinates, target.Value); // Exodus | add target
+        var attackedEvent = new AttackedEvent(meleeUid, user, targetXform.Coordinates, target.Value); // SS220 | add target
         RaiseLocalEvent(target.Value, attackedEvent);
 
-        // Exodus-begin: reserve and settle charged damage for this actual target, with normal armor/part modifiers.
+        // SS220-begin: reserve and settle charged damage for this actual target, with normal armor/part modifiers.
         var damageResult = ApplyChargedMeleeDamage(meleeUid, user, target.Value,
             damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList,
             component.ArmorPenetration, component.ClickPartDamageMultiplier, out var modifiedDamage);
-        // Exodus-end
+        // SS220-end
 
         if (damageResult is {Empty: false})
         {
@@ -699,7 +699,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         foreach (var entity in entities)
         {
-            if (entity == user || targets.Contains(entity) || // Exodus: one hit/charge per target in a swing.
+            if (entity == user || targets.Contains(entity) || // SS220: one hit/charge per target in a swing.
                 !damageQuery.HasComponent(entity))
                 continue;
 
@@ -744,13 +744,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                 continue;
             }
 
-            var attackedEvent = new AttackedEvent(meleeUid, user, GetCoordinates(ev.Coordinates), entity); // Exodus | add target
+            var attackedEvent = new AttackedEvent(meleeUid, user, GetCoordinates(ev.Coordinates), entity); // SS220 | add target
             RaiseLocalEvent(entity, attackedEvent);
-            // Exodus-begin: reserve configured charges per target; a full discharge leaves none for later targets.
+            // SS220-begin: reserve configured charges per target; a full discharge leaves none for later targets.
             var damageResult = ApplyChargedMeleeDamage(meleeUid, user, entity,
                 damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList,
                 component.ArmorPenetration, component.HeavyPartDamageMultiplier, out _);
-            // Exodus-end
+            // SS220-end
 
             if (damageResult != null && damageResult.GetTotal() > FixedPoint2.Zero)
             {

@@ -5,9 +5,9 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Goobstation.Weapons.Multihit;
 
-public sealed partial class ActiveMultihitSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class ActiveMultihitSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private INetManager _net = default!; // Exodus: generated dependency injection.
+    [Dependency] private INetManager _net = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

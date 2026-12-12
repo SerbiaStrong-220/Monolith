@@ -1,4 +1,4 @@
-# Exodus: preserve main-build .45 Magnum display names; upstream .357 prototype IDs and mechanics remain.
+# SS220: preserve main-build .45 Magnum display names; upstream .357 prototype IDs and mechanics remain.
 - type: entity
   id: Bullet357_magnumFMJ
   name: bullet (.45 magnum)

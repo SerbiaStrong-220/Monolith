@@ -1,5 +1,5 @@
 - type: guideEntry
   id: MedicalRecipes
   name: guide-entry-medicalrecipes
-  text: "/ServerInfo/_Exodus/Guidebook/Medical/MedicalRecipes.xml" # Exodus: current lathe recipes and loading instructions.
-  filterEnabled: false # Exodus: this reference is a written guide, without searchable recipe controls.
+  text: "/ServerInfo/_SS220/Guidebook/Medical/MedicalRecipes.xml" # SS220: current lathe recipes and loading instructions.
+  filterEnabled: false # SS220: this reference is a written guide, without searchable recipe controls.

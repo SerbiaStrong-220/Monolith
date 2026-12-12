@@ -20,7 +20,7 @@
   - type: MaterialStorage
     storage:
       FuelGradePlasma: 2000 # mono
-  - type: ShipRepairable # Exodus: repair the ship variant without generating more fuel.
+  - type: ShipRepairable # SS220: repair the ship variant without generating more fuel.
     repairTo: PortableGeneratorPacmanShuttleRepaired
 
 - type: entity
@@ -33,7 +33,7 @@
   - type: MaterialStorage
     storage:
       FuelGradeUranium: 2000 # mono
-  - type: ShipRepairable # Exodus: empty repair variant.
+  - type: ShipRepairable # SS220: empty repair variant.
     repairTo: PortableGeneratorSuperPacmanShuttleRepaired
 
 - type: entity
@@ -43,14 +43,14 @@
   id: PortableGeneratorJrPacmanShuttle
   suffix: Welding Fuel, 6 kW, Ship
   components:
-  - type: SolutionContainerManager # Exodus: normalized list while adding the empty repair variant.
+  - type: SolutionContainerManager # SS220: normalized list while adding the empty repair variant.
     solutions:
       tank:
         maxVol: 500 # mono
         reagents:
         - ReagentId: WeldingFuel
           Quantity: 70 # Frontier - 35<70
-  - type: ShipRepairable # Exodus
+  - type: ShipRepairable # SS220
     repairTo: PortableGeneratorJrPacmanShuttleRepaired
 
 - type: entity
@@ -124,10 +124,10 @@
   suffix: Bananium, Rad+, 60 kW, Ship
   categories: [ HideSpawnMenu ] # Mm, start-on rad source
   components:
-  - type: MaterialStorage # Exodus: normalized list while adding the empty repair variant.
+  - type: MaterialStorage # SS220: normalized list while adding the empty repair variant.
     storage:
       FuelGradeBananium: 2500 # mono
-  - type: ShipRepairable # Exodus
+  - type: ShipRepairable # SS220
     repairTo: PortableGeneratorDKShuttleRepaired
 
 - type: entity
@@ -181,8 +181,8 @@
   id: PortableGeneratorDKJrShuttle
   suffix: Bananium, Rad-, 60 kW, Ship
   components:
-  - type: MaterialStorage # Exodus: normalized list while adding the empty repair variant.
+  - type: MaterialStorage # SS220: normalized list while adding the empty repair variant.
     storage:
       FuelGradeBananium: 1250 # mono
-  - type: ShipRepairable # Exodus
+  - type: ShipRepairable # SS220
     repairTo: PortableGeneratorDKJrShuttleRepaired

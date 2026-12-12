@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Shared._Mono.Company;
-using Content.Shared._Exodus.Company; // Exodus concern migration
+using Content.Shared._SS220.Company; // SS220 concern migration
 using Content.Shared.Preferences;
 using Robust.Client;
 using Robust.Client.Player;
@@ -20,7 +20,7 @@ namespace Content.Client.Lobby
         [Dependency] private IClientNetManager _netManager = default!;
         [Dependency] private IBaseClient _baseClient = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
-        [Dependency] private IPrototypeManager _prototypes = default!; // Exodus concern migration
+        [Dependency] private IPrototypeManager _prototypes = default!; // SS220 concern migration
 
         public event Action? OnServerDataLoaded;
 
@@ -68,11 +68,11 @@ namespace Content.Client.Lobby
             // Verify company exists if this is a humanoid profile
             if (profile is HumanoidCharacterProfile humanoidProfile)
             {
-                // Exodus-begin concern migration
+                // SS220-begin concern migration
                 var normalizedCompany = CompanyConsolidation.Normalize(humanoidProfile.Company, _prototypes);
                 if (normalizedCompany != humanoidProfile.Company)
                     profile = humanoidProfile = humanoidProfile.WithCompany(normalizedCompany);
-                // Exodus-end
+                // SS220-end
                 var protoManager = IoCManager.Resolve<IPrototypeManager>();
                 if (!string.IsNullOrEmpty(humanoidProfile.Company) &&
                     humanoidProfile.Company != "None" &&
@@ -93,14 +93,14 @@ namespace Content.Client.Lobby
             _netManager.ClientSendMessage(msg);
         }
 
-        // Exodus-Start
+        // SS220-Start
         public void UpdateCharacterLocal(ICharacterProfile profile, int slot)
         {
             // cache-only update, no network send. The server already owns this change.
             var characters = new Dictionary<int, ICharacterProfile>(Preferences.Characters) { [slot] = profile };
             Preferences = new PlayerPreferences(characters, Preferences.SelectedCharacterIndex, Preferences.AdminOOCColor);
         }
-        // Exodus-End
+        // SS220-End
 
         public void CreateCharacter(ICharacterProfile profile)
         {
@@ -153,7 +153,7 @@ namespace Content.Client.Lobby
                 {
                     var updatedProfile = profile;
 
-                    // Exodus-begin concern migration
+                    // SS220-begin concern migration
                     if (profile is HumanoidCharacterProfile legacyProfile)
                     {
                         var normalizedCompany = CompanyConsolidation.Normalize(legacyProfile.Company, _prototypes);
@@ -163,7 +163,7 @@ namespace Content.Client.Lobby
                             needsUpdate = true;
                         }
                     }
-                    // Exodus-end
+                    // SS220-end
                     if (updatedProfile is HumanoidCharacterProfile humanoidProfile &&
                         !string.IsNullOrEmpty(humanoidProfile.Company) &&
                         humanoidProfile.Company != "None" &&

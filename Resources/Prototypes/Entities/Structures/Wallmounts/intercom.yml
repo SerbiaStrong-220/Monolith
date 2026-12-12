@@ -281,7 +281,7 @@
       - IntercomElectronics
       key_slots:
       - EncryptionKeyCommon
-      - EncryptionKeyMedicalSpeak # Exodus
+      - EncryptionKeyMedicalSpeak # SS220
       - EncryptionKeyTraffic # Frontier
 
 - type: entity

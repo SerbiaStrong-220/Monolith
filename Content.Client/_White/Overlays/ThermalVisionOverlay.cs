@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client._Exodus.Stealth; // Exodus-RefactorStealthSystem
+using Content.Client._SS220.Stealth; // SS220-RefactorStealthSystem
 using Content.Shared._White.Overlays;
 using Content.Shared.Body.Components;
 using Robust.Client.GameObjects;
@@ -15,7 +15,7 @@ namespace Content.Client._White.Overlays;
 
 public sealed partial class ThermalVisionOverlay : Overlay
 {
-    [Dependency] private IPrototypeManager _protoMan = default!; // Exodus-ThermalVisionShader
+    [Dependency] private IPrototypeManager _protoMan = default!; // SS220-ThermalVisionShader
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -179,7 +179,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
     {
-        return sprite.Visible && (_stealth.GetVisibility(uid) > 0.5f); // Exodus-RefactorStealthSystem
+        return sprite.Visible && (_stealth.GetVisibility(uid) > 0.5f); // SS220-RefactorStealthSystem
     }
 
     public void ResetLight(bool checkFirstTimePredicted = true)
