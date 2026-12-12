@@ -8,7 +8,7 @@ using Content.Shared.Database;
 using Content.Shared.Explosion;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Explosion.EntitySystems;
-using Content.Shared._Exodus.ShipArmor; // Exodus dynamic armor tile protection
+using Content.Shared._SS220.ShipArmor; // SS220 dynamic armor tile protection
 using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Content.Shared.Projectiles;
@@ -67,7 +67,7 @@ public sealed partial class ExplosionSystem
 
     private List<EntityUid> _anchored = new();
 
-    private readonly List<EntityUid> _subFloorDeferred = new(); // Exodus
+    private readonly List<EntityUid> _subFloorDeferred = new(); // SS220
 
     private void OnMapRemoved(MapRemovedEvent ev)
     {
@@ -213,7 +213,7 @@ public sealed partial class ExplosionSystem
         float? temperature,
         float currentIntensity,
         EntityUid? cause,
-        ref Dictionary<EntityUid, DamageSpecifier>? groupedDamage) // Exodus: damage groups are scoped to one explosion
+        ref Dictionary<EntityUid, DamageSpecifier>? groupedDamage) // SS220: damage groups are scoped to one explosion
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size);
@@ -232,25 +232,25 @@ public sealed partial class ExplosionSystem
         // process those entities
         foreach (var (uid, xform) in list)
         {
-            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, ref groupedDamage); // Exodus: grouped damage
+            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, ref groupedDamage); // SS220: grouped damage
         }
 
         // process anchored entities
         var tileBlocked = false;
         _anchored.Clear();
         _map.GetAnchoredEntities(grid, tile, _anchored);
-        _subFloorDeferred.Clear(); // Exodus
+        _subFloorDeferred.Clear(); // SS220
         foreach (var entity in _anchored)
         {
             processed.Add(entity);
-            // Exodus-Start
+            // SS220-Start
             if (_subFloorQuery.HasComponent(entity))
             {
                 _subFloorDeferred.Add(entity);
                 continue;
             }
-            // Exodus-End
-            ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause, ref groupedDamage); // Exodus: grouped damage
+            // SS220-End
+            ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause, ref groupedDamage); // SS220: grouped damage
         }
 
         // heat the atmosphere
@@ -273,13 +273,13 @@ public sealed partial class ExplosionSystem
             }
         }
 
-        // Exodus-Start
+        // SS220-Start
         if (!tileBlocked)
         {
             foreach (var entity in _subFloorDeferred)
-                ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause, ref groupedDamage); // Exodus: grouped damage
+                ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause, ref groupedDamage); // SS220: grouped damage
         }
-        // Exodus-End
+        // SS220-End
 
         // Next, we get the intersecting entities AGAIN, but purely for throwing. This way, glass shards spawned from
         // windows will be flung outwards, and not stay where they spawned. This is however somewhat unnecessary, and a
@@ -300,7 +300,7 @@ public sealed partial class ExplosionSystem
         {
             // Here we only throw, no dealing damage. Containers n such might drop their entities after being destroyed, but
             // they should handle their own damage pass-through, with their own damage reduction calculation.
-            ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause, ref groupedDamage); // Exodus: grouped damage
+            ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause, ref groupedDamage); // SS220: grouped damage
         }
 
         return !tileBlocked;
@@ -338,7 +338,7 @@ public sealed partial class ExplosionSystem
         string id,
         float? fireStacks,
         EntityUid? cause,
-        ref Dictionary<EntityUid, DamageSpecifier>? groupedDamage) // Exodus: damage groups are scoped to one explosion
+        ref Dictionary<EntityUid, DamageSpecifier>? groupedDamage) // SS220: damage groups are scoped to one explosion
     {
         var gridBox = Box2.FromDimensions(tile * DefaultTileSize, new Vector2(DefaultTileSize, DefaultTileSize));
         var worldBox = spaceMatrix.TransformBox(gridBox);
@@ -354,7 +354,7 @@ public sealed partial class ExplosionSystem
         foreach (var (uid, xform) in state.Item1)
         {
             processed.Add(uid);
-            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, ref groupedDamage); // Exodus: grouped damage
+            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, ref groupedDamage); // SS220: grouped damage
         }
 
         if (throwForce <= 0)
@@ -368,7 +368,7 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in list)
         {
-            ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause, ref groupedDamage); // Exodus: grouped damage
+            ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause, ref groupedDamage); // SS220: grouped damage
         }
     }
 
@@ -456,13 +456,13 @@ public sealed partial class ExplosionSystem
         }
     }
 
-    // Exodus-begin: applies damage deferred by an explosion damage group.
+    // SS220-begin: applies damage deferred by an explosion damage group.
     internal void ApplyGroupedExplosionDamage(EntityUid entity, DamageSpecifier damage)
     {
         _damageableSystem.TryChangeDamage(entity, damage, ignoreResistances: true, ignoreGlobalModifiers: true,
             originFlag: DamageableSystem.DamageOriginFlag.Explosion);
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     ///     This function actually applies the explosion affects to an entity.
@@ -483,7 +483,7 @@ public sealed partial class ExplosionSystem
             GetEntitiesToDamage(uid, originalDamage, id);
             foreach (var (entity, damage) in _toDamage)
             {
-                // Exodus-begin: tail segments forward only their largest hit from this explosion.
+                // SS220-begin: tail segments forward only their largest hit from this explosion.
                 if (_tailedSegmentQuery.TryGetComponent(entity, out var segment) &&
                     segment.HeadEntity != EntityUid.Invalid &&
                     _tailedQuery.TryGetComponent(segment.HeadEntity, out var tail) &&
@@ -497,7 +497,7 @@ public sealed partial class ExplosionSystem
 
                     continue;
                 }
-                // Exodus-end
+                // SS220-end
 
                 if (_actorQuery.HasComp(entity))
                 {
@@ -600,7 +600,7 @@ public sealed partial class ExplosionSystem
             return;
 
         var tileDamage = new ShipArmorTileDamageEvent(tileRef.GridUid, tileRef.GridIndices, effectiveIntensity);
-        RaiseLocalEvent(tileRef.GridUid, ref tileDamage); // Exodus dynamic armor tile protection
+        RaiseLocalEvent(tileRef.GridUid, ref tileDamage); // SS220 dynamic armor tile protection
         if (tileDamage.Cancelled)
             return;
 
@@ -702,7 +702,7 @@ sealed class Explosion
     /// </summary>
     private readonly Dictionary<Entity<MapGridComponent>, List<(Vector2i, Tile)>> _tileUpdateDict = new();
 
-    // Exodus: redirected damage is accumulated separately for each Explosion instance.
+    // SS220: redirected damage is accumulated separately for each Explosion instance.
     private Dictionary<EntityUid, DamageSpecifier>? _groupedDamage;
     private bool _groupedDamageApplied;
 
@@ -935,7 +935,7 @@ sealed class Explosion
                     ExplosionType.Temperature,
                     _currentIntensity,
                     Cause,
-                    ref _groupedDamage); // Exodus: grouped damage
+                    ref _groupedDamage); // SS220: grouped damage
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
@@ -955,7 +955,7 @@ sealed class Explosion
                     ExplosionType.ID,
                     ExplosionType.FireStacks,
                     Cause,
-                    ref _groupedDamage); // Exodus: grouped damage
+                    ref _groupedDamage); // SS220: grouped damage
             }
 
             if (!MoveNext())
@@ -965,7 +965,7 @@ sealed class Explosion
         // Update damaged/broken tiles on the grid.
         SetTiles();
 
-        // Exodus: apply one maximum redirected hit per target after this source has finished processing.
+        // SS220: apply one maximum redirected hit per target after this source has finished processing.
         if (FinishedProcessing && !_groupedDamageApplied)
         {
             ApplyGroupedDamage();
@@ -975,7 +975,7 @@ sealed class Explosion
         return processed;
     }
 
-    // Exodus-begin: group members do not multiply forwarded explosion damage.
+    // SS220-begin: group members do not multiply forwarded explosion damage.
     private void ApplyGroupedDamage()
     {
         if (_groupedDamage is not { Count: > 0 } groupedDamage)
@@ -988,7 +988,7 @@ sealed class Explosion
 
         groupedDamage.Clear();
     }
-    // Exodus-end
+    // SS220-end
 
     private void SetTiles()
     {

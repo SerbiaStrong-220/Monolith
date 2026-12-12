@@ -7,7 +7,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that opens doors in some area around.
 /// </summary>
-public sealed partial class XAEKnockSystem : BaseXAESystem<XAEKnockComponent> // Exodus: generated dependency injection.
+public sealed partial class XAEKnockSystem : BaseXAESystem<XAEKnockComponent> // SS220: generated dependency injection.
 {
     [Dependency] private IGameTiming _timing = default!;
 

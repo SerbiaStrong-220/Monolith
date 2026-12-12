@@ -1,0 +1,32 @@
+- type: entity
+  parent: IDCardStandard
+  id: SS220AbaddonIDCard
+  name: ABADDON ID card
+  description: An identification card issued to Winter Solstice's ABADDON operatives.
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+  - type: Item
+    heldPrefix: blue
+  - type: Access
+    groups:
+    - AllAccess
+    tags:
+    - CentralCommand
+    - TsfmcEngineering
+    - NuclearOperative
+  - type: IdCard
+    jobTitle: ghost-role-information-ss220-abaddon-name
+    jobIcon: JobIconTSFMarsoc
+    companyName: TSFHighComm
+
+- type: entity
+  parent: DeathsquadPDA
+  id: SS220AbaddonPDA
+  name: ABADDON PDA
+  description: A command PDA with an ABADDON operative's ID card.
+  suffix: ABADDON
+  components:
+  - type: Pda
+    id: SS220AbaddonIDCard

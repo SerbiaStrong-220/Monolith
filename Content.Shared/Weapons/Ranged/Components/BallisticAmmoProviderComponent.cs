@@ -67,7 +67,7 @@ public sealed partial class BallisticAmmoProviderComponent : Component
     /// <summary>
     /// Monolith - fire entity ammunition in the same order it was inserted.
     /// </summary>
-    [DataField, AutoNetworkedField] // Exodus: clients must use the same ammunition order.
+    [DataField, AutoNetworkedField] // SS220: clients must use the same ammunition order.
     public bool FireInLoadOrder;
 
     /// <summary>

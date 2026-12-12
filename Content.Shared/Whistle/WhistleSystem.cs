@@ -3,7 +3,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Events;
 using JetBrains.Annotations;
 using Robust.Shared.Timing;
-using Content.Shared._Exodus.Stealth.Systems; // Exodus-RefactorStealthSystem
+using Content.Shared._SS220.Stealth.Systems; // SS220-RefactorStealthSystem
 
 namespace Content.Shared.Whistle;
 
@@ -12,7 +12,7 @@ public sealed partial class WhistleSystem : EntitySystem
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!; // Exodus-RefactorStealthSystem
+    [Dependency] private SharedStealthSystem _stealth = default!; // SS220-RefactorStealthSystem
 
     public override void Initialize()
     {
@@ -49,7 +49,7 @@ public sealed partial class WhistleSystem : EntitySystem
             _entityLookup.GetEntitiesInRange<HumanoidAppearanceComponent>(_transform.GetMapCoordinates(uid), component.Distance))
         {
             //Avoid pinging invisible entities
-            if (!_stealth.IsVisible(iterator.Owner)) //Exodus-RefactorStealthSystem
+            if (!_stealth.IsVisible(iterator.Owner)) //SS220-RefactorStealthSystem
                 continue;
 
             //We don't want to ping user of whistle

@@ -167,10 +167,10 @@
     - UniversalOrdinance
     - ResearchedExplosives
     # Mono end
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFNfsdTechfabDeprecatedEmag
@@ -226,10 +226,10 @@
     - SecurityEquipment
     - SmartGun #Smart SMG
     # Mono end
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFMercenaryTechfabDeprecatedEmag
@@ -297,10 +297,10 @@
     - UniversalShellAmmo
     - UniversalOrdinance
     # Mono end
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: PirateBountyItem # Mono
     id: Techfab
 
@@ -452,5 +452,5 @@
   - type: MaterialStorage
     storage:
       Biomass: 50
-  - type: ShipRepairable # Exodus: restoration does not replenish consumed biomass.
+  - type: ShipRepairable # SS220: restoration does not replenish consumed biomass.
     repairTo: BiogeneratorRepaired

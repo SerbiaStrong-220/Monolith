@@ -142,7 +142,7 @@ namespace Content.Client._Funkystation.Atmos
             RecipesContainer.Children.Clear();
             _buttonToRecipeId.Clear();
 
-            _nothingButton.Text = Loc.GetString("crystallizer-ui-nothing"); // Exodus-loc-changes
+            _nothingButton.Text = Loc.GetString("crystallizer-ui-nothing"); // SS220-loc-changes
             _nothingButton.HorizontalExpand = true;
             _nothingButton.Pressed = true;
 
@@ -160,7 +160,7 @@ namespace Content.Client._Funkystation.Atmos
             {
                 var button = new Button
                 {
-                    Text = Loc.GetString(recipe.Name), // Exodus-loc-changes
+                    Text = Loc.GetString(recipe.Name), // SS220-loc-changes
                     HorizontalExpand = true
                 };
 
@@ -210,17 +210,17 @@ namespace Content.Client._Funkystation.Atmos
 
             if (recipe == null)
             {
-                RequirementsContainer.AddChild(new Label { Text = Loc.GetString("crystallizer-ui-select-recipe") }); // Exodus loc changes
+                RequirementsContainer.AddChild(new Label { Text = Loc.GetString("crystallizer-ui-select-recipe") }); // SS220 loc changes
                 GasList.Children.Clear();
                 return;
             }
-            // Exodus-loc-changes-begin
+            // SS220-loc-changes-begin
             RequirementsContainer.AddChild(new Label { Text = Loc.GetString("crystallizer-ui-temperature") });
             RequirementsContainer.AddChild(new Label { Text = Loc.GetString("crystallizer-ui-min", ("temp", recipe.MinimumTemperature)) });
             RequirementsContainer.AddChild(new Label { Text = Loc.GetString("crystallizer-ui-max", ("temp", recipe.MaximumTemperature)) });
 
             RequirementsContainer.AddChild(new Label { Text = Loc.GetString("crystallizer-ui-gases") });
-            // Exodus-loc-changes-end
+            // SS220-loc-changes-end
             for (int i = 0; i < recipe.MinimumRequirements.Length && i < Atmospherics.TotalNumberOfGases; i++)
             {
                 if (recipe.MinimumRequirements[i] > 0)
@@ -229,7 +229,7 @@ namespace Content.Client._Funkystation.Atmos
                     if (Atmospherics.GasNames.TryGetValue(gas, out var gasName))
                     {
                         RequirementsContainer.AddChild(new Label {
-                            Text = Loc.GetString("crystallizer-ui-gas-amount", ("gas", gasName), ("amount", recipe.MinimumRequirements[i])) // Exodus loc changes
+                            Text = Loc.GetString("crystallizer-ui-gas-amount", ("gas", gasName), ("amount", recipe.MinimumRequirements[i])) // SS220 loc changes
                         });
                     }
                 }
@@ -237,7 +237,7 @@ namespace Content.Client._Funkystation.Atmos
 
             RequirementsContainer.AddChild(new Label { Text = " " });
             RequirementsContainer.AddChild(new Label {
-                Text = Loc.GetString(recipe.EnergyRelease > 0 ? "crystallizer-ui-exothermic" : "crystallizer-ui-endothermic") // Exodus loc changes
+                Text = Loc.GetString(recipe.EnergyRelease > 0 ? "crystallizer-ui-exothermic" : "crystallizer-ui-endothermic") // SS220 loc changes
             });
 
             // Update GasList
@@ -263,7 +263,7 @@ namespace Content.Client._Funkystation.Atmos
                         var gasLabel = new Label { Text = gasName, Margin = new Thickness(5) };
                         var gasControl = new Control { HorizontalExpand = true };
                         var molesLabel = new Label {
-                            Text = Loc.GetString("crystallizer-ui-moles", ("moles", moles.ToString("F2"))), // Exodus-loc-changes
+                            Text = Loc.GetString("crystallizer-ui-moles", ("moles", moles.ToString("F2"))), // SS220-loc-changes
                             Margin = new Thickness(5)
                         };
 

@@ -19,8 +19,8 @@ using Content.Shared._NF.Bank.BUI;
 using Content.Shared._NF.Trade;
 using Content.Shared.Mech.Components;
 using Robust.Shared.Toolshed.Commands.Math; // Mono
-using Content.Server._Exodus.Economy; // Exodus dynamic market
-using Content.Shared._Exodus.Economy; // Exodus CargoPalletAppraisalEntry
+using Content.Server._SS220.Economy; // SS220 dynamic market
+using Content.Shared._SS220.Economy; // SS220 CargoPalletAppraisalEntry
 namespace Content.Server.Cargo.Systems;
 
 public sealed partial class CargoSystem
@@ -79,8 +79,8 @@ public sealed partial class CargoSystem
         }
 
         // Frontier: per-object market modification
-        // Exodus: appraise / UI refresh — no market commit; also builds per-line listing for UI.
-        var appraisalItems = new List<CargoPalletAppraisalEntry>(); // Exodus: only allocate display rows for appraisal.
+        // SS220: appraise / UI refresh — no market commit; also builds per-line listing for UI.
+        var appraisalItems = new List<CargoPalletAppraisalEntry>(); // SS220: only allocate display rows for appraisal.
         GetPalletGoods(uid, gridUid, out var toSell, out var amount, out var noModAmount, out _, out _, out _, out _, out _, appraisalItems);
 
         amount += noModAmount;
@@ -99,7 +99,7 @@ public sealed partial class CargoSystem
 
         _uiSystem.SetUiState(uid.Owner,
             CargoPalletConsoleUiKey.Sale, // Frontier: uid<uid.Owner
-            new CargoPalletConsoleInterfaceState(DynamicMarketSystem.RoundSellPayout(amount), toSell.Count, true, tradeCrateMultiplier, otherMultiplier, appraisalItems)); // Exodus items
+            new CargoPalletConsoleInterfaceState(DynamicMarketSystem.RoundSellPayout(amount), toSell.Count, true, tradeCrateMultiplier, otherMultiplier, appraisalItems)); // SS220 items
         // End Monolith
     }
 
@@ -224,7 +224,7 @@ public sealed partial class CargoSystem
     /// GetCargoPallets(gridUid, BuySellType.Buy) to return only Buy pads
     private List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent PalletXform)> GetCargoPallets(EntityUid consoleUid, EntityUid gridUid, BuySellType requestType = BuySellType.All)
     {
-        // Exodus-begin: query nearby pallets instead of scanning every grid's pallets.
+        // SS220-begin: query nearby pallets instead of scanning every grid's pallets.
         _pads.Clear();
         _palletLookup.Clear();
         var coordinates = _transformSystem.WithEntityId(Transform(consoleUid).Coordinates, gridUid);
@@ -256,7 +256,7 @@ public sealed partial class CargoSystem
         }
 
         return _pads;
-        // Exodus-end
+        // SS220-end
     }
 
     private List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent Transform)>
@@ -286,25 +286,25 @@ public sealed partial class CargoSystem
 
     private bool SellPallets(Entity<CargoPalletConsoleComponent> consoleUid, EntityUid gridUid, out double amount, out double noMultiplierAmount, out double blackMarketTaxAmount, out double frontierTaxAmount, out double nfsdTaxAmount, out double medicalTaxAmount) // Frontier: first arg to Entity, add noMultiplierAmount
     {
-        // Exodus-begin: wait for persisted market settings before accepting goods.
+        // SS220-begin: wait for persisted market settings before accepting goods.
         amount = noMultiplierAmount = blackMarketTaxAmount = frontierTaxAmount = nfsdTaxAmount = medicalTaxAmount = 0;
         if (!_dynamicMarket.Ready)
             return false;
-        // Exodus-end
+        // SS220-end
 
-        // Exodus: price with applyImpact=false; commit market only after a real non-empty sale.
-        var marketImpactAppliedRoots = new HashSet<EntityUid>(); // Exodus: identify roots covered by the committed market transaction.
+        // SS220: price with applyImpact=false; commit market only after a real non-empty sale.
+        var marketImpactAppliedRoots = new HashSet<EntityUid>(); // SS220: identify roots covered by the committed market transaction.
         GetPalletGoods(consoleUid, gridUid, out var toSell, out amount, out noMultiplierAmount, out blackMarketTaxAmount, out frontierTaxAmount, out nfsdTaxAmount, out medicalTaxAmount, out var marketTx,
-            marketImpactAppliedRoots: marketImpactAppliedRoots); // Frontier + Exodus
+            marketImpactAppliedRoots: marketImpactAppliedRoots); // Frontier + SS220
 
         Log.Debug($"Cargo sold {toSell.Count} entities for {amount} (plus {noMultiplierAmount} without mods). (Taxes: Black Market: {blackMarketTaxAmount}, CO: {frontierTaxAmount}, TSFMC: {nfsdTaxAmount}, MD: {medicalTaxAmount})"); // Frontier: add section in parentheses
 
         if (toSell.Count == 0)
             return false;
 
-        _dynamicMarket.CommitTransaction(marketTx); // Exodus: sell pressure only on confirmed sale (not appraise)
+        _dynamicMarket.CommitTransaction(marketTx); // SS220: sell pressure only on confirmed sale (not appraise)
 
-        var ev = new EntitySoldEvent(toSell, gridUid, marketImpactAppliedRoots); // Exodus: preserve per-root pressure ownership.
+        var ev = new EntitySoldEvent(toSell, gridUid, marketImpactAppliedRoots); // SS220: preserve per-root pressure ownership.
         RaiseLocalEvent(ref ev);
 
         // Collect all container entities and their contained entities recursively
@@ -350,7 +350,7 @@ public sealed partial class CargoSystem
         }
     }
 
-    // Exodus: market-aware pallet valuation is in CargoSystem.PalletMarket.Exodus.cs.
+    // SS220: market-aware pallet valuation is in CargoSystem.PalletMarket.SS220.cs.
 
     private bool CanSell(EntityUid uid, TransformComponent xform)
     {
@@ -360,7 +360,7 @@ public sealed partial class CargoSystem
 
         // Frontier: allow selling dead mobs, Mono: and mecha
         if (_mobQuery.TryComp(uid, out var mob) && mob.CurrentState != MobState.Dead && !TryComp<MechComponent>(uid, out _) &&
-            !CanSellLivingMob(uid)) // Exodus: explicitly saleable NPC equipment may remain operational.
+            !CanSellLivingMob(uid)) // SS220: explicitly saleable NPC equipment may remain operational.
             return false;
         // End Frontier
 
@@ -399,36 +399,36 @@ public sealed partial class CargoSystem
         // End Frontier: market modifiers & immune objects
         // Mono Begin
         if (blackMarketTaxAmount > 0)
-            _bank.TrySectorDeposit(SectorBankAccount.BlackMarket, DynamicMarketSystem.RoundSellPayout(blackMarketTaxAmount), LedgerEntryType.BlackMarketSales); // Exodus: bounded economy payout
+            _bank.TrySectorDeposit(SectorBankAccount.BlackMarket, DynamicMarketSystem.RoundSellPayout(blackMarketTaxAmount), LedgerEntryType.BlackMarketSales); // SS220: bounded economy payout
         if (frontierTaxAmount > 0)
-            _bank.TrySectorDeposit(SectorBankAccount.Frontier, DynamicMarketSystem.RoundSellPayout(frontierTaxAmount), LedgerEntryType.ColonialOutpostSales); // Exodus: bounded economy payout
+            _bank.TrySectorDeposit(SectorBankAccount.Frontier, DynamicMarketSystem.RoundSellPayout(frontierTaxAmount), LedgerEntryType.ColonialOutpostSales); // SS220: bounded economy payout
         if (nfsdTaxAmount > 0)
-            _bank.TrySectorDeposit(SectorBankAccount.Nfsd, DynamicMarketSystem.RoundSellPayout(nfsdTaxAmount), LedgerEntryType.TSFMCSales); // Exodus: bounded economy payout
+            _bank.TrySectorDeposit(SectorBankAccount.Nfsd, DynamicMarketSystem.RoundSellPayout(nfsdTaxAmount), LedgerEntryType.TSFMCSales); // SS220: bounded economy payout
         if (medicalTaxAmount > 0)
-            _bank.TrySectorDeposit(SectorBankAccount.Medical, DynamicMarketSystem.RoundSellPayout(medicalTaxAmount), LedgerEntryType.MedicalSales); // Exodus: bounded economy payout
+            _bank.TrySectorDeposit(SectorBankAccount.Medical, DynamicMarketSystem.RoundSellPayout(medicalTaxAmount), LedgerEntryType.MedicalSales); // SS220: bounded economy payout
         if (blackMarketTaxAmount < 0)
         {
             blackMarketTaxAmount = -blackMarketTaxAmount;
-            _bank.TrySectorWithdraw(SectorBankAccount.BlackMarket, DynamicMarketSystem.RoundSellPayout(blackMarketTaxAmount), LedgerEntryType.BlackMarketPenalties); // Exodus: bounded economy payout
+            _bank.TrySectorWithdraw(SectorBankAccount.BlackMarket, DynamicMarketSystem.RoundSellPayout(blackMarketTaxAmount), LedgerEntryType.BlackMarketPenalties); // SS220: bounded economy payout
         }
         if (frontierTaxAmount < 0)
         {
             frontierTaxAmount = -frontierTaxAmount;
-            _bank.TrySectorWithdraw(SectorBankAccount.Frontier, DynamicMarketSystem.RoundSellPayout(frontierTaxAmount), LedgerEntryType.ColonialOutpostPenalties); // Exodus: bounded economy payout
+            _bank.TrySectorWithdraw(SectorBankAccount.Frontier, DynamicMarketSystem.RoundSellPayout(frontierTaxAmount), LedgerEntryType.ColonialOutpostPenalties); // SS220: bounded economy payout
         }
         if (nfsdTaxAmount < 0)
         {
             nfsdTaxAmount = -nfsdTaxAmount;
-            _bank.TrySectorWithdraw(SectorBankAccount.Nfsd, DynamicMarketSystem.RoundSellPayout(nfsdTaxAmount), LedgerEntryType.TSFMCPenalties); // Exodus: bounded economy payout
+            _bank.TrySectorWithdraw(SectorBankAccount.Nfsd, DynamicMarketSystem.RoundSellPayout(nfsdTaxAmount), LedgerEntryType.TSFMCPenalties); // SS220: bounded economy payout
         }
         if (medicalTaxAmount < 0)
         {
             medicalTaxAmount = -medicalTaxAmount;
-            _bank.TrySectorWithdraw(SectorBankAccount.Medical, DynamicMarketSystem.RoundSellPayout(medicalTaxAmount), LedgerEntryType.MedicalPenalties); // Exodus: bounded economy payout
+            _bank.TrySectorWithdraw(SectorBankAccount.Medical, DynamicMarketSystem.RoundSellPayout(medicalTaxAmount), LedgerEntryType.MedicalPenalties); // SS220: bounded economy payout
         }
         // Mono End
         var stackPrototype = _protoMan.Index<StackPrototype>(component.CashType);
-        _stack.Spawn(DynamicMarketSystem.RoundSellPayout(price), stackPrototype, xform.Coordinates); // Exodus: saturate oversized payout
+        _stack.Spawn(DynamicMarketSystem.RoundSellPayout(price), stackPrototype, xform.Coordinates); // SS220: saturate oversized payout
         _audio.PlayPvs(ApproveSound, uid);
         UpdatePalletConsoleInterface((uid, component)); // Frontier: EntityUid<Entity
     }
@@ -447,7 +447,7 @@ public sealed partial class CargoSystem
 /// deleted but after the price has been calculated.
 /// </summary>
 [ByRefEvent]
-// Exodus: null identifies endpoints whose goods have not contributed to a market transaction yet.
+// SS220: null identifies endpoints whose goods have not contributed to a market transaction yet.
 public readonly record struct EntitySoldEvent(
     HashSet<EntityUid> Sold,
     EntityUid Grid,

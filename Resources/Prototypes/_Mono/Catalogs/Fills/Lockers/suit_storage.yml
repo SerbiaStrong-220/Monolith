@@ -150,7 +150,7 @@
 - type: entity
   id: SuitStorageViperWL
   parent: SuitStorageBase
-  suffix: Вайперы — BROOD # Exodus Viper localization
+  suffix: Вайперы — BROOD # SS220 Viper localization
   components:
   - type: StorageFill
     contents:
@@ -162,12 +162,12 @@
     - id: ClothingShoesBootsMagSecurity
     - id: ClothingNeckViperGroupMantle
   - type: AccessReader
-    access: [ [ "Viper" ] ] # Exodus restore-viper-group
+    access: [ [ "Viper" ] ] # SS220 restore-viper-group
 
 - type: entity
   id: SuitStorageViperJackal
   parent: SuitStorageBase
-  suffix: Вайперы — JACKAL # Exodus Viper localization
+  suffix: Вайперы — JACKAL # SS220 Viper localization
   components:
   - type: StorageFill
     contents:
@@ -186,7 +186,7 @@
 - type: entity
   id: SuitStorageMieyoMining
   parent: SuitStorageBase
-  suffix: ММС, Шахтёрский # Exodus MMC localization
+  suffix: ММС, Шахтёрский # SS220 MMC localization
   components:
   - type: StorageFill
     contents:
@@ -202,7 +202,7 @@
 - type: entity
   id: SuitStorageMieyoCombat
   parent: SuitStorageBase
-  suffix: ММС, Боевой # Exodus MMC localization
+  suffix: ММС, Боевой # SS220 MMC localization
   components:
   - type: StorageFill
     contents:

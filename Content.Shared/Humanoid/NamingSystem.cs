@@ -48,7 +48,7 @@ namespace Content.Shared.Humanoid
                         ("last", GetLastName(speciesProto)), ("first", GetFirstName(speciesProto, gender)));
                 case SpeciesNaming.FirstDashMiddleDashLast:
                     return Loc.GetString("namepreset-firstdashmiddledashfirst",
-                        ("first", GetFirstName(speciesProto, gender)), ("middle", GetMiddleName(speciesProto)), ("last", GetLastName(speciesProto))); // Exodus-Kidans
+                        ("first", GetFirstName(speciesProto, gender)), ("middle", GetMiddleName(speciesProto)), ("last", GetLastName(speciesProto))); // SS220-Kidans
                 case SpeciesNaming.FirstLast:
                 default:
                     return Loc.GetString("namepreset-firstlast",
@@ -60,7 +60,7 @@ namespace Content.Shared.Humanoid
         {
             switch (gender)
             {
-                // Exodus-Kidans-Start | Crutch to make localized datasets work along with just datasets
+                // SS220-Kidans-Start | Crutch to make localized datasets work along with just datasets
                 case Gender.Male:
                     {
                         if (_prototypeManager.TryIndex<DatasetPrototype>(speciesProto.MaleFirstNames, out var dataset))
@@ -102,13 +102,13 @@ namespace Content.Shared.Humanoid
 
                         throw new Exception($"Can't get prototype for FemaleFirstNames of species prototype {speciesProto.ID}");
                     }
-                // Exodus-Kidans-End
+                // SS220-Kidans-End
             }
         }
 
         public string GetLastName(SpeciesPrototype speciesProto)
         {
-            // Exodus-Kidans-Start | Crutch to make localized datasets work along with just datasets
+            // SS220-Kidans-Start | Crutch to make localized datasets work along with just datasets
             if (_prototypeManager.TryIndex<DatasetPrototype>(speciesProto.LastNames, out var dataset))
                 return _random.Pick(dataset.Values);
 
@@ -116,14 +116,14 @@ namespace Content.Shared.Humanoid
                 return Loc.GetString(_random.Pick(localizedDataset.Values));
 
             throw new Exception($"Can't get prototype for LastNames of species prototype {speciesProto.ID}");
-            // Exodus-Kidans-End
+            // SS220-Kidans-End
         }
 
-        // Exodus-Kidans-Start
+        // SS220-Kidans-Start
         public string GetMiddleName(SpeciesPrototype speciesProto)
         {
             return Loc.GetString(_random.Pick(_prototypeManager.Index(speciesProto.MiddleNames).Values));
         }
-        // Exodus-Kidans-End
+        // SS220-Kidans-End
     }
 }

@@ -142,10 +142,10 @@
 - type: entity
   id: MachineGCSUltraCircuitboard
   parent: BaseMachineCircuitboard
-  name: aetherion-gunnery-board-name # Exodus company-fleet
-  description: aetherion-gunnery-board-description # Exodus company-fleet
+  name: aetherion-gunnery-board-name # SS220 company-fleet
+  description: aetherion-gunnery-board-description # SS220 company-fleet
   components:
-  - type: SafetyDepositRestricted # Exodus: corporate technology cannot persist in safety deposit boxes.
+  - type: SafetyDepositRestricted # SS220: corporate technology cannot persist in safety deposit boxes.
   - type: Sprite
     state: security
   - type: MachineBoard

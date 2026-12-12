@@ -44,15 +44,15 @@ public sealed partial class JukeboxComponent : Component
     public Vector2 AudioOffset = Vector2.Zero;
     // End Frontier
 
-    // Exodus-begin Volume slider to jukebox
+    // SS220-begin Volume slider to jukebox
     [DataField, AutoNetworkedField]
     public float Gain = 0.75f;
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin add category to songs
+    // SS220-begin add category to songs
     [DataField, AutoNetworkedField]
     public string PlayerCategory = "jukebox";
-    // Exodus-end
+    // SS220-end
 }
 
 [Serializable, NetSerializable]
@@ -95,10 +95,10 @@ public enum JukeboxVisualLayers : byte
     Base
 }
 
-// Exodus-begin Volume slider to jukebox
+// SS220-begin Volume slider to jukebox
 [Serializable, NetSerializable]
 public sealed class JukeboxSetGainMessage(float gain) : BoundUserInterfaceMessage
 {
     public float Gain { get; } = gain;
 }
-// Exodus-end
+// SS220-end

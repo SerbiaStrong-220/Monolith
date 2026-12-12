@@ -74,7 +74,7 @@
 
 - type: stack
   id: Lithium
-  name: materials-lithium # Exodus-FixYAML
+  name: materials-lithium # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: lithium }
   spawn: SheetLithium1
   maxCount: 100

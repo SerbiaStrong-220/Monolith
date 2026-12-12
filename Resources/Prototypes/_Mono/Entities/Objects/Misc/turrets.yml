@@ -72,7 +72,7 @@
 - type: entity
   parent: BaseWeaponBallisticTurret
   id: WeaponTurretViper
-  suffix: Вайперы # Exodus Viper localization
+  suffix: Вайперы # SS220 Viper localization
   components:
   - type: NpcFactionMember
     factions:

@@ -158,16 +158,16 @@
   - type: Access
     groups:
     - AllAccess
-    - USSPAA # Exodus
+    - USSPAA # SS220
     tags:
     - CentralCommand
     - NuclearOperative
     - SyndicateAgent
-    - Wizard # Exodus
-    - Pirate # Exodus
-    - TsfmcEngineering # Exodus
-    - GrandVizier # Exodus
-    - PDVCommand # Exodus
+    - Wizard # SS220
+    - Pirate # SS220
+    - TsfmcEngineering # SS220
+    - GrandVizier # SS220
+    - PDVCommand # SS220
     - Xenoborg
 
 - type: entity

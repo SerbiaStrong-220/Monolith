@@ -8,14 +8,14 @@
   limit: 3
   hyperwarLimit: 5
   hyperwarTimelock: 1800
-  price: 373143 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999997437 # Exodus: expected-price allowance for randomized contents.
+  price: 373143 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999997437 # SS220: expected-price allowance for randomized contents.
   purchasable: false # voucher only
   category: Large
   group: Security
   access: Armory
   shuttlePath: /SharedMaps/_Mono/Shuttles/Nfsd/andromeda.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

@@ -17,13 +17,13 @@ namespace Content.Server._Mono.Botany.PlantAnalyzer;
 
 public sealed partial class PlantAnalyzerSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
-    [Dependency] private IPrototypeManager _prototypeManager = default!; // Exodus: generated dependency injection.
-    [Dependency] private ItemToggleSystem _toggle = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedDoAfterSystem _doAfter = default!; // Exodus: generated dependency injection.
-    [Dependency] private UserInterfaceSystem _ui = default!; // Exodus: generated dependency injection.
-    [Dependency] private TransformSystem _transform = default!; // Exodus: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
+    [Dependency] private IPrototypeManager _prototypeManager = default!; // SS220: generated dependency injection.
+    [Dependency] private ItemToggleSystem _toggle = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedDoAfterSystem _doAfter = default!; // SS220: generated dependency injection.
+    [Dependency] private UserInterfaceSystem _ui = default!; // SS220: generated dependency injection.
+    [Dependency] private TransformSystem _transform = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

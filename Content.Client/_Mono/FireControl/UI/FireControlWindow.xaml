@@ -117,7 +117,7 @@
     </BoxContainer>
 
         <!-- Radar Display -->
-        <!-- Exodus-Start: Shield status -->
+        <!-- SS220-Start: Shield status -->
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="10 10 10 10">
             <!-- Shields status -->
             <BoxContainer Name="ShieldContainer" Orientation="Vertical" HorizontalExpand="True" Margin="0 0 0 10">
@@ -143,6 +143,6 @@
                 <ui:FireControlNavControl Name="NavRadar" />
             </LayoutContainer>
         </BoxContainer>
-        <!-- Exodus-End -->
+        <!-- SS220-End -->
     </BoxContainer>
 </controls:FancyWindow>

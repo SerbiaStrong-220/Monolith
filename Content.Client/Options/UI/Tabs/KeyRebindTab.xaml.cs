@@ -307,10 +307,10 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(EngineKeyFunctions.EditorRotateObject);
             AddButton(ContentKeyFunctions.EditorFlipObject);
             AddButton(ContentKeyFunctions.EditorCopyObject);
-            // Exodus-Start
+            // SS220-Start
             AddButton(ContentKeyFunctions.EditorCopyDecal);
             AddButton(ContentKeyFunctions.EditorCopyDecalStack);
-            // Exodus-End
+            // SS220-End
 
             AddHeader("ui-options-header-dev");
             AddButton(EngineKeyFunctions.ShowDebugConsole);

@@ -79,11 +79,11 @@
   name: atmos fire suit
   description: An expensive firesuit that protects against even the most deadly of station fires. Designed to protect even if the wearer is set aflame.
   components:
-  # Exodus-begin: pressure-sealed suit protection against infection.
+  # SS220-begin: pressure-sealed suit protection against infection.
   - type: VirusProtection
     vectors: Contact, Proximity, Splash
     blockChance: 0.9
-  # Exodus-end
+  # SS220-end
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/atmos_firesuit.rsi
   - type: Clothing
@@ -138,7 +138,7 @@
   name: space ninja suit
   description: This black technologically advanced, cybernetically-enhanced suit provides many abilities like invisibility or teleportation.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact, Proximity, Splash
     blockChance: 1
@@ -178,7 +178,7 @@
 #      maxInvisibilityPenalty: 1.6
 #      passiveVisibilityRate: -1 # cloak very fast
 #      movementVisibilityRate: 0.15 # only some cloak if moving
-#Exodus-RefactorStealthSystem-Begin
+#SS220-RefactorStealthSystem-Begin
     - type: InstantStealth
       stealth:
         maxVisibility: 0.1
@@ -186,7 +186,7 @@
         passiveVisibilityRate: -1
         invisibilityPenalty: 3
         maxInvisibilityPenalty: 1.6
-#Exodus-RefactorStealthSystem-End
+#SS220-RefactorStealthSystem-End
   - type: PowerCellDraw
     drawRate: 1.8 # 200 seconds on the default cell
   - type: ToggleCellDraw
@@ -313,11 +313,11 @@
   suffix: Hardsuit, DO NOT MAP
   categories: [ DoNotMap ]
   components:
-  # Exodus-begin: hardsuit protection against infection.
+  # SS220-begin: hardsuit protection against infection.
   - type: VirusProtection
     vectors: Contact, Proximity, Splash
     blockChance: 0.9
-  # Exodus-end
+  # SS220-end
   - type: PressureProtection
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000

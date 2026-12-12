@@ -9,7 +9,7 @@
       - torso
       organs:
         brain: OrganHumanBrain
-        eyes: OrganTajaranEyes # Exodus-Change
+        eyes: OrganTajaranEyes # SS220-Change
     torso:
       part: TorsoTajaran
       connections:

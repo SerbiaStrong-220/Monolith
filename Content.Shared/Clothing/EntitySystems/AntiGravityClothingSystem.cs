@@ -4,7 +4,7 @@ using Content.Shared.Inventory;
 
 namespace Content.Shared.Clothing.EntitySystems;
 
-public sealed partial class AntiGravityClothingSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class AntiGravityClothingSystem : EntitySystem // SS220: generated dependency injection.
 {
     [Dependency] SharedGravitySystem _gravity = default!;
     /// <inheritdoc/>

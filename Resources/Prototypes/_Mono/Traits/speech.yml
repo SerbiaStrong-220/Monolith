@@ -1,6 +1,6 @@
 # 1 Cost
 
-# Exodus-Accent-Remove-Start
+# SS220-Accent-Remove-Start
 # - type: trait
 #   id: BoganAccent
 #   name: trait-bogan-accent-name
@@ -9,11 +9,11 @@
 #   cost: 1
 #   components:
 #     - type: BoganAccent
-# Exodus-Accent-Remove-End
+# SS220-Accent-Remove-End
 
 # 1 Cost - Languages
 
-# Exodus
+# SS220
 # - type: trait
 #   id: MonoNekomimetic
 #   name: trait-language-nekomimetic-name
@@ -53,7 +53,7 @@
   languagesUnderstood:
   - Gary
 
-# Exodus restore Neo-Russian character trait removed upstream.
+# SS220 restore Neo-Russian character trait removed upstream.
 - type: trait
   id: MonoNovaCygniBasic
   name: trait-language-NovaCygni-name

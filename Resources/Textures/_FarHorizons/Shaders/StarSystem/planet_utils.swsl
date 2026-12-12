@@ -1,6 +1,6 @@
 // Planet physical data
 uniform highp vec2 planetPos;
-uniform highp float visibility; // Exodus
+uniform highp float visibility; // SS220
 uniform highp float planetRadius;
 uniform highp float rotationAngle;
 

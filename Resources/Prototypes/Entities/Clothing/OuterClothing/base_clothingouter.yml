@@ -57,7 +57,7 @@
     containers:
       storagebase: !type:Container
         ents: []
-      item: !type:ContainerSlot {} # Exodus
+      item: !type:ContainerSlot {} # SS220
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -126,15 +126,15 @@
       toggleable-clothing: !type:Container {}
       storagebase: !type:Container
         ents: []
-      item: !type:ContainerSlot {} # Exodus
+      item: !type:ContainerSlot {} # SS220
 
 - type: entity
   abstract: true
-  parent: [ RecyclableItemClothHardsuit, ClothingOuterBase, GeigerCounterClothing, AllowSuitStorageClothing, ClothingArmorPlate, ClothingOuterRadioSlot ] # Frontier: added RecyclableItemClothHardsuit # Mono - armor plates. # Exodus-Armor-Tweak-Radio
+  parent: [ RecyclableItemClothHardsuit, ClothingOuterBase, GeigerCounterClothing, AllowSuitStorageClothing, ClothingArmorPlate, ClothingOuterRadioSlot ] # Frontier: added RecyclableItemClothHardsuit # Mono - armor plates. # SS220-Armor-Tweak-Radio
   id: ClothingOuterHardsuitBase
   name: base hardsuit
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact, Proximity, Splash
     blockChance: 0.9
@@ -165,7 +165,7 @@
       toggleable-clothing: !type:Container {}
       storagebase: !type:Container
         ents: []
-      item: !type:ContainerSlot {} # Exodus
+      item: !type:ContainerSlot {} # SS220
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -212,7 +212,7 @@
   id: ClothingOuterEVASuitBase
   name: base EVA Suit
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact, Proximity, Splash
     blockChance: 0.9

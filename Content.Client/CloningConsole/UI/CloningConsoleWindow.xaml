@@ -3,7 +3,7 @@
             SetSize="400 400"
             MinSize="400 400">
     <TabContainer Name="MasterTabContainer">
-        <!-- Exodus-Localization next line -->
+        <!-- SS220-Localization next line -->
         <BoxContainer Name="{ Loc 'cloning-console-window-scanner-tab-name' }"
                       Orientation="Vertical"
                       VerticalExpand="True"

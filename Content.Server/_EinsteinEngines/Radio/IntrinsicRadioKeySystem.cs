@@ -28,12 +28,12 @@ public sealed class IntrinsicRadioKeySystem : EntitySystem
     private void UpdateChannels(EntityUid _, EncryptionKeyHolderComponent keyHolderComp, ref HashSet<string> channels)
     {
         channels.Clear();
-        // Exodus-Start: Use of RadioChannelEntry
+        // SS220-Start: Use of RadioChannelEntry
         foreach (var entry in keyHolderComp.Channels)
         {
             if (entry.CanSpeak)
                 channels.Add(entry.Channel.Id);
         }
-        // Exodus-End
+        // SS220-End
     }
 }

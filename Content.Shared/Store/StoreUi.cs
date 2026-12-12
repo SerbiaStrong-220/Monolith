@@ -21,22 +21,22 @@ public sealed class StoreUpdateState : BoundUserInterfaceState
 
     public readonly bool AllowRefund;
 
-    // Exodus
+    // SS220
     public readonly StoreUiMode Mode;
 
-    // Exodus
+    // SS220
     public readonly bool HasPriceModifier;
 
-    // Exodus
+    // SS220
     public readonly float PriceMultiplier;
 
-    // Exodus
+    // SS220
     public readonly float SummoningPriceMultiplier;
 
-    // Exodus
+    // SS220
     public readonly StoreSummoningUiData? ActiveSummoning;
 
-    // Exodus: reserve is visible even when no summon is active.
+    // SS220: reserve is visible even when no summon is active.
     public readonly TimeSpan StoredSummoningTime;
 
     public StoreUpdateState(
@@ -49,7 +49,7 @@ public sealed class StoreUpdateState : BoundUserInterfaceState
         float priceMultiplier = 0f,
         float summoningPriceMultiplier = 1f,
         StoreSummoningUiData? activeSummoning = null,
-        TimeSpan storedSummoningTime = default) // Exodus summoning time reserve
+        TimeSpan storedSummoningTime = default) // SS220 summoning time reserve
     {
         Listings = listings;
         Balance = balance;
@@ -60,11 +60,11 @@ public sealed class StoreUpdateState : BoundUserInterfaceState
         PriceMultiplier = priceMultiplier;
         SummoningPriceMultiplier = summoningPriceMultiplier;
         ActiveSummoning = activeSummoning;
-        StoredSummoningTime = storedSummoningTime; // Exodus summoning time reserve
+        StoredSummoningTime = storedSummoningTime; // SS220 summoning time reserve
     }
 }
 
-// Exodus
+// SS220
 [Serializable, NetSerializable]
 public enum StoreUiMode : byte
 {
@@ -72,7 +72,7 @@ public enum StoreUiMode : byte
     Summoning
 }
 
-// Exodus
+// SS220
 [Serializable, NetSerializable]
 public sealed class StoreSummoningUiData(
     ProtoId<ListingPrototype> listingId,

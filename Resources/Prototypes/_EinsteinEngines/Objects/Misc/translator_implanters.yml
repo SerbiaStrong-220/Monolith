@@ -86,7 +86,7 @@
   - type: Implanter
     implant: MofficTranslatorImplant
 
-# Exodus
+# SS220
 - type: entity
   id: ElDwarfTranslatorImplanter
   parent: [ BaseTranslatorImplanter ]
@@ -111,7 +111,7 @@
   - type: Implanter
     implant: ChittinTranslatorImplant
 
-# Exodus
+# SS220
 # - type: entity
 #   id: SiikMaasTranslatorImplanter
 #   parent: [ BaseTranslatorImplanter ]

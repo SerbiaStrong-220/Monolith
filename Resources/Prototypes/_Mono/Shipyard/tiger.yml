@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Тигр # Ru-Localization
   description: Списанный гоночный шаттл. Используется компанией Нова Шаркс как хотрод и как безумно быстрый грузовой шаттл. # Ru-Localization
-  price: 55829 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.997083664 # Exodus: expected-price allowance for randomized contents.
+  price: 55829 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.997083664 # SS220: expected-price allowance for randomized contents.
   category: Small
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/tiger.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/tiger.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Tiger
   mapName: 'Тигр' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/tiger.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/tiger.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Tiger:

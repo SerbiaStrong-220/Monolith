@@ -3,12 +3,12 @@
   parent: BaseVessel
   name: Виндрейн # Ru-Localization
   description: Огромный высококлассный корабль Горизонт Энерджи, созданный для длительных атмосферных работ и добычи газа. Является носителем с небольшим флотом газодобывающих и утилизаторских шаттлов. Оснащён большой роскошной зоной отдыха для экипажа. Рекомендуемый экипаж - 2–6 человек. # Ru-Localization
-  price: 314225 # Exodus: expected ship and contents value; no additional markup.
+  price: 314225 # SS220: expected ship and contents value; no additional markup.
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/windreign.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

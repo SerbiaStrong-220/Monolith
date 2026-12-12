@@ -43,7 +43,7 @@
   - DiseaseSwab
   - BodyBag
   - WhiteCane
-  - ClothingEyesHudChemMed # Exodus-Better-Med-Hud
+  - ClothingEyesHudChemMed # SS220-Better-Med-Hud
 
 - type: latheRecipePack
   id: RollerBedsStatic
@@ -126,9 +126,9 @@
 - type: latheRecipePack
   id: MedicalBoards
   recipes:
-  - MedicalBiofabMachineBoard # Exodus medical biofabrication research
-  - DiagnoserMachineCircuitboard # SS220 / Exodus
-  - VaccinatorMachineCircuitboard # SS220 / Exodus
+  - MedicalBiofabMachineBoard # SS220 medical biofabrication research
+  - DiagnoserMachineCircuitboard # SS220
+  - VaccinatorMachineCircuitboard # SS220
   - StasisBedMachineCircuitboard
   - CryoPodMachineCircuitboard
   - BiomassReclaimerMachineCircuitboard

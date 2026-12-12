@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Content.Client._Exodus.Camera; // Exodus: mouse wheel zoom.
+using Content.Client._SS220.Camera; // SS220: mouse wheel zoom.
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.UserInterface;
@@ -38,7 +38,7 @@ namespace Content.Client.Viewport
 
         private readonly List<CopyPixelsDelegate<Rgba32>> _queuedScreenshots = new();
 
-        // Exodus: allow world systems to consume wheel input while the pointer is over the viewport.
+        // SS220: allow world systems to consume wheel input while the pointer is over the viewport.
         public event Action<GUIMouseWheelEventArgs>? WheelScrolled;
 
         // Fire edit start
@@ -132,12 +132,12 @@ namespace Content.Client.Viewport
             RectClipContent = true;
         }
 
-        // Exodus: forward world viewport wheel input to systems such as rot construction.
+        // SS220: forward world viewport wheel input to systems such as rot construction.
         protected override void MouseWheel(GUIMouseWheelEventArgs args)
         {
             base.MouseWheel(args);
             WheelScrolled?.Invoke(args);
-            _entityManager.System<MouseWheelZoomSystem>().HandleMouseWheel(this, args); // Exodus: zoom after other wheel actions.
+            _entityManager.System<MouseWheelZoomSystem>().HandleMouseWheel(this, args); // SS220: zoom after other wheel actions.
         }
 
         protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -166,12 +166,12 @@ namespace Content.Client.Viewport
 
             DebugTools.AssertNotNull(_viewport);
 
-            // Exodus-begin disable-z-levels
+            // SS220-begin disable-z-levels
             if (Content.Shared._CE.ZLevels.Core.EntitySystems.CESharedZLevelsSystem.ZLevelsEnabled)
                 RenderZLevels(handle, _viewport!); // CrystallEdge Process multi-Z rendering
             else
                 _viewport!.Render();
-            // Exodus-end
+            // SS220-end
 
             if (_queuedScreenshots.Count != 0)
             {

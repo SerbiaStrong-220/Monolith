@@ -39,7 +39,7 @@ public static partial class GameDataScrounger
         return Directory.EnumerateFiles(path,
                 pattern ?? "*",
                 recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
-            .Select(x => ResPath.FromRelativeSystemPath(x.Remove(0, resBasePath.Length))) // Exodus: upstream PR #43227 - Make test runnable on windows in debug config again
+            .Select(x => ResPath.FromRelativeSystemPath(x.Remove(0, resBasePath.Length))) // SS220: upstream PR #43227 - Make test runnable on windows in debug config again
             .ToArray();
     }
 

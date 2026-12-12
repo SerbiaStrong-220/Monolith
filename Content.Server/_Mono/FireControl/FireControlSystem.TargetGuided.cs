@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Server._Mono.Projectiles.TargetGuided;
-using Content.Shared._Exodus.FireControl; // Exodus fire-control cursor optimization
+using Content.Shared._SS220.FireControl; // SS220 fire-control cursor optimization
 using Content.Shared._Mono.FireControl;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
@@ -24,10 +24,10 @@ public sealed partial class FireControlSystem
     /// </summary>
     private readonly Dictionary<EntityUid, EntityCoordinates> _consoleMousePositions = new();
 
-    // Exodus-begin fire-control cursor optimization
+    // SS220-begin fire-control cursor optimization
     private readonly HashSet<EntityUid> _consoleFiringWeapons = new();
     private readonly List<EntityUid> _finishedConsoleFiringWeapons = new();
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Registers handlers for events related to target guided projectiles.
@@ -36,13 +36,13 @@ public sealed partial class FireControlSystem
     {
         SubscribeLocalEvent<GunComponent, AmmoShotEvent>(OnTargetGuidedShot);
         SubscribeLocalEvent<TargetGuidedComponent, ComponentShutdown>(OnGuidedMissileShutdown);
-        SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleCursorPositionEvent>(OnConsoleCursorPosition); // Exodus fire-control cursor optimization
+        SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleCursorPositionEvent>(OnConsoleCursorPosition); // SS220 fire-control cursor optimization
     }
 
     /// <summary>
     /// Track console cursor events to update guided projectile targets.
     /// </summary>
-    private void OnConsoleCursorPosition(Entity<FireControlConsoleComponent> ent, ref FireControlConsoleCursorPositionEvent args) // Exodus fire-control cursor optimization
+    private void OnConsoleCursorPosition(Entity<FireControlConsoleComponent> ent, ref FireControlConsoleCursorPositionEvent args) // SS220 fire-control cursor optimization
     {
         if (!_consoleMousePositions.ContainsKey(ent))
             return;
@@ -75,7 +75,7 @@ public sealed partial class FireControlSystem
         if (TryComp<FireControllableComponent>(uid, out var fireControllable) &&
             fireControllable.ControllingServer is { } controllingServer)
         {
-            // Exodus-begin fire-control cursor optimization
+            // SS220-begin fire-control cursor optimization
             if (fireControllable.ActiveFiringConsole is { } firingConsole
                 && fireControllable.ActiveFiringUser == shooter
                 && TryComp<FireControlConsoleComponent>(firingConsole, out var firingConsoleComponent)
@@ -93,7 +93,7 @@ public sealed partial class FireControlSystem
                 // A shot from another source must not inherit an earlier console's cursor.
                 ClearConsoleFireSource(uid, fireControllable);
             }
-            // Exodus-end
+            // SS220-end
         }
 
         foreach (var projectileUid in args.FiredProjectiles)
@@ -205,11 +205,11 @@ public sealed partial class FireControlSystem
 
         // Clean up any console positions for consoles that no longer exist or have no active missiles
         CleanupConsolePositions();
-        CleanupConsoleFireSources(); // Exodus fire-control cursor optimization
-        ProcessPendingUiUpdates(); // Exodus fire-control event-driven UI updates
+        CleanupConsoleFireSources(); // SS220 fire-control cursor optimization
+        ProcessPendingUiUpdates(); // SS220 fire-control event-driven UI updates
     }
 
-    // Exodus-begin fire-control cursor optimization
+    // SS220-begin fire-control cursor optimization
     private void CleanupConsoleFireSources()
     {
         if (_consoleFiringWeapons.Count == 0)
@@ -236,7 +236,7 @@ public sealed partial class FireControlSystem
         foreach (var weapon in _finishedConsoleFiringWeapons)
             _consoleFiringWeapons.Remove(weapon);
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Remove any console positions that no longer have active missiles

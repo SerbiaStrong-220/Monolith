@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Обещание # Ru-Localization
   description: Старая вариация медицинского корабля, относящаяся ещё к эпохе Раскола. Оснащён всем, что только можно пожелать от медицинского судна, а также просторными жилыми помещениями для экипажа на время долгих смен. # Ru-Localization
-  price: 146444 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999480247 # Exodus: expected-price allowance for randomized contents.
+  price: 146444 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999480247 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/promise.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null

@@ -1,4 +1,4 @@
-﻿using Content.Shared._Exodus.Stealth.Systems; // Exodus-RefactorStealthSystem
+﻿using Content.Shared._SS220.Stealth.Systems; // SS220-RefactorStealthSystem
 
 namespace Content.Server.Stealth;
 

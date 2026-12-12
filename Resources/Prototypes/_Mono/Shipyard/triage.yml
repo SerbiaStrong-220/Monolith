@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Триэйдж # Ru-Localization
   description: Чрезвычайно компактный медицинский корабль, который способен удивить своей огневой мощью. # Ru-Localization
-  price: 51785 # Exodus: expected ship and contents value; no additional markup.
+  price: 51785 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Medical
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/triage.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/triage.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null
@@ -26,7 +26,7 @@
 - type: gameMap
   id: Triage
   mapName: 'Триэйдж' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/triage.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/triage.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Triage:

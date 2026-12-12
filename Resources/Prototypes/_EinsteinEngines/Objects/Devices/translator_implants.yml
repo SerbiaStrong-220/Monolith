@@ -142,7 +142,7 @@
     requires:
     - TauCetiBasic
 
-# Exodus
+# SS220
 - type: entity
   parent: BaseSubdermalImplant
   id: ElDwarfTranslatorImplant
@@ -188,7 +188,7 @@
     requires:
     - TauCetiBasic
 
-# Exodus
+# SS220
 # - type: entity
 #   parent: BaseSubdermalImplant
 #   id: SiikMaasTranslatorImplant

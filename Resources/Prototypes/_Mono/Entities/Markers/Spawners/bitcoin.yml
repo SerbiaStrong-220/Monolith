@@ -18,5 +18,5 @@
     chance: 0.75
     offset: 0.0
     rarePrototypes:
-    - BitcoinLuxurycoin # Exodus
+    - BitcoinLuxurycoin # SS220
     rareChance: 0.1

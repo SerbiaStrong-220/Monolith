@@ -16,7 +16,8 @@ class License(Validator):
         "CC0-1.0",
         "MIT",
         "Custom", # implies that the license is described in the copyright field.
-        "EXDS-RL"
+        "MPL-2.0",
+        "MPL-2.0 OR AGPL-3.0-or-later"
         ]
 
     def _is_valid(self, value):

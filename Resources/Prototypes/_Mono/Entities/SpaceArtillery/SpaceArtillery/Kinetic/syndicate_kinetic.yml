@@ -12,7 +12,7 @@
   - BallisticArtilleryTier1HP
   description: A large, twin-barrelled scatter cannon, firing bursts of canister shot to shred any incoming missiles or potential boarders. Uses a self loading mechanism similar to the anaconda handgun.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Light
   - type: StaticPrice
@@ -45,7 +45,7 @@
       collection: ShipGunGenericSmall
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
-  - type: NebulaWeaponCooldownResistance # Exodus nebula weapon cooldown
+  - type: NebulaWeaponCooldownResistance # SS220 nebula weapon cooldown
     shotCooldownResistance: 1
     reloadCooldownResistance: 1
   - type: BatterySelfRecharger
@@ -81,11 +81,11 @@
   suffix: Medium, T3
   parent:
   - BallisticArtillery
-  - ShipGunTier3HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier3HP)
-  - ShipGunExplodes5x5 # Exodus self-destruct (blast size)
+  - ShipGunTier3HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier3HP)
+  - ShipGunExplodes5x5 # SS220 self-destruct (blast size)
   description: A heavy 90mm autocannon of syndicate design, created during the corporate war. Made for shattering opponent destroyers. Uses a self loading mechanism similar to the anaconda handgun.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Heavy
   - type: StaticPrice
@@ -165,10 +165,10 @@
   suffix: Large, T4 # SS220 upstream Hydra tier
   parent:
   - BallisticArtilleryUnanchorable # SS220 upstream Hydra mounting
-  - ShipGunExplodes5x5 # Exodus self-destruct (blast size only; HP/armor stay unique below)
+  - ShipGunExplodes5x5 # SS220 self-destruct (blast size only; HP/armor stay unique below)
   description: A main cannonade of syndicate origin, the hydra is a monstrous tri-barreled battery of 220-millimeter pain, designed to shatter corpations' toughest vessels. Loads with a similar mechanism as the anaconda handgun.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Heavy
   - type: StaticPrice
@@ -198,7 +198,7 @@
         layer:
         - MachineLayer
   - type: Gun
-    projectileSpeed: 410 # Exodus: retain main-build damage outside M25/Scylla and speed balance.
+    projectileSpeed: 410 # SS220: retain main-build damage outside M25/Scylla and speed balance.
     recoil: 50 # 2x
     minAngle: 0
     maxAngle: 3
@@ -234,7 +234,7 @@
       respectZoom: true
       rotate: true
       bounds: "-2,-2,2,2"
-  # Exodus-begin: self-destruct. Blast (Explosive) comes from the ShipGunExplodes5x5
+  # SS220-begin: self-destruct. Blast (Explosive) comes from the ShipGunExplodes5x5
   # parent; the Destructible stays local because Hydra's HP (20000/15000) and armor
   # (WallDefense2, from base) match no tier. ExplodeBehavior triggers the blast.
   - type: Destructible
@@ -256,7 +256,7 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-  # Exodus-end
+  # SS220-end
   - type: ShipGunType
     shipType: Ballistic
   - type: ShipGunClass
@@ -271,11 +271,11 @@
   suffix: Capital, T5
   parent:
   - BallisticArtilleryUnanchorable
-  - ShipGunTier5HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier5HP)
-  - ShipGunExplodes5x5 # Exodus self-destruct (blast size)
+  - ShipGunTier5HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier5HP)
+  - ShipGunExplodes5x5 # SS220 self-destruct (blast size)
   description: A heavy artillery gun of syndicate origin, the leviathan is tyrannic testiment of Syndicate ingenuity, designed to send a message. Able to crack NanoTrasen battleships, and small fighters in a single shell. Loads with a similar mechanism as the anaconda handgun.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Superheavy
   - type: StaticPrice

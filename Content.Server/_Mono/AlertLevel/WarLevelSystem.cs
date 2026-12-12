@@ -1,12 +1,12 @@
-using Content.Server._Exodus.War; // Exodus: pairwise faction wars.
-using Content.Shared._Exodus.Territory; // Exodus: pairwise faction wars.
-using Robust.Shared.Prototypes; // Exodus: pairwise faction wars.
+using Content.Server._SS220.War; // SS220: pairwise faction wars.
+using Content.Shared._SS220.Territory; // SS220: pairwise faction wars.
+using Robust.Shared.Prototypes; // SS220: pairwise faction wars.
 
 namespace Content.Server._Mono.AlertLevel;
 
 public sealed partial class WarLevelSystem : EntitySystem
 {
-    // Exodus-begin: retain the legacy API while delegating state changes to the pairwise war system.
+    // SS220-begin: retain the legacy API while delegating state changes to the pairwise war system.
     private static readonly ProtoId<TerritoryFactionPrototype> LegacyDeclaringFaction = "TSFMC";
     private static readonly ProtoId<TerritoryFactionPrototype> LegacyTargetFaction = "PDV";
 
@@ -41,7 +41,7 @@ public sealed partial class WarLevelSystem : EntitySystem
 
         _factionWar.ClearAllWars();
     }
-    // Exodus-end
+    // SS220-end
 }
 
 public sealed class WarLevelChangedEvent : EntityEventArgs

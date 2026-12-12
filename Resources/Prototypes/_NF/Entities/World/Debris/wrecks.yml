@@ -172,7 +172,7 @@
         # "Mobs"
         - id: PlayerBorgDerelictGhostRole
           prob: 0.005
-        # Exodus-space-leviathan
+        # SS220-space-leviathan
         - id: SpaceLeviathanEmergencyBeacon
           prob: 0.005
         - id: PlushieRatvar # Yes

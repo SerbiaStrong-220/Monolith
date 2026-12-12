@@ -36,7 +36,7 @@ namespace Content.IntegrationTests.Tests
     {
         private const bool SkipTestMaps = true;
         private const string TestMapsPath = "/Maps/_Mono/Test/"; // Mono: _Mono
-        private const string SupercapitalMapsPath = "/Maps/_Exodus/Supercapitals/"; // Exodus: mobile POI grids.
+        private const string SupercapitalMapsPath = "/Maps/_SS220/Supercapitals/"; // SS220: mobile POI grids.
 
         // Frontier: TODO - define this to our set of maps of interest
         private static readonly string[] NoSpawnMaps =
@@ -95,7 +95,7 @@ namespace Content.IntegrationTests.Tests
             // "/Maps/Shuttles/ShuttleEvent/syndie_evacpod.yml", // Contains syndicate rubber stamp
             "/Maps/_NF/Outpost/frontier.yml", // Contains janitorial bomb suit closet
             "/Maps/_NF/POI/tinnia.yml", // Contains syndicate rubber stamp
-            "/Maps/_Exodus/POI/lpbravo.yml", // Exodus nebula update remove to Exodus folder. Contains syndicate rubber stamp
+            "/Maps/_SS220/POI/lpbravo.yml", // SS220 nebula update remove to SS220 folder. Contains syndicate rubber stamp
             "/Maps/_NF/Shuttles/Admin/fishbowl.yml", // Contains CentComm folder
             "/Maps/_Mono/Admin/minicentcomm.yml", // Admeme centcomm
             // End Frontier
@@ -114,11 +114,11 @@ namespace Content.IntegrationTests.Tests
         private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps/_Mono", "*.yml");
         private static readonly ResPath[] ShuttleMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/SharedMaps/_Mono/Shuttles", "*.yml");
 
-        // Exodus-begin: discover all supercapital grids for the grid loading test.
+        // SS220-begin: discover all supercapital grids for the grid loading test.
         private static readonly string[] SupercapitalGrids = GameDataScrounger.FilesInDirectoryInVfs(SupercapitalMapsPath, "*.yml")
             .Select(path => path.ToString())
             .ToArray();
-        // Exodus-end
+        // SS220-end
 
         private static readonly ProtoId<EntityCategoryPrototype> DoNotMapCategory = "DoNotMap";
 
@@ -126,7 +126,7 @@ namespace Content.IntegrationTests.Tests
         /// Asserts that specific files have been saved as grids and not maps.
         /// </summary>
         [Test, TestCaseSource(nameof(Grids))]
-        [TestCaseSource(nameof(SupercapitalGrids))] // Exodus: supercapitals are saved as grids.
+        [TestCaseSource(nameof(SupercapitalGrids))] // SS220: supercapitals are saved as grids.
         public async Task GridsLoadableTest(string mapFile)
         {
             await using var pair = await PoolManager.GetServerClient();
@@ -523,12 +523,12 @@ namespace Content.IntegrationTests.Tests
                     !x.MapPath.ToString().StartsWith("/Maps/_Mono/ShuttleEvent") && // Mono: skip shuttleevents (not loaded as maps)
                     !x.MapPath.ToString().StartsWith("/Maps/_Mono/POI") || // Mono: skip POIs (not loaded as maps)
 
-                    x.MapPath.ToString().StartsWith("/Maps/_Exodus") && // Exodus | not mono only
-                    !x.MapPath.ToString().StartsWith("/Maps/_Exodus/Shuttles") && // Exodus: skip shuttles (not loaded as maps)
-                    !x.MapPath.ToString().StartsWith("/Maps/_Exodus/Deprecated") && // Exodus: skip deprecated (not loaded as maps)
-                    !x.MapPath.ToString().StartsWith("/Maps/_Exodus/ShuttleEvent") && // Exodus: skip shuttleevents (not loaded as maps)
-                    !x.MapPath.ToString().StartsWith(SupercapitalMapsPath, StringComparison.Ordinal) && // Exodus: covered by GridsLoadableTest.
-                    !x.MapPath.ToString().StartsWith("/Maps/_Exodus/POI") // Exodus: skip POIs (not loaded as maps)
+                    x.MapPath.ToString().StartsWith("/Maps/_SS220") && // SS220 | not mono only
+                    !x.MapPath.ToString().StartsWith("/Maps/_SS220/Shuttles") && // SS220: skip shuttles (not loaded as maps)
+                    !x.MapPath.ToString().StartsWith("/Maps/_SS220/Deprecated") && // SS220: skip deprecated (not loaded as maps)
+                    !x.MapPath.ToString().StartsWith("/Maps/_SS220/ShuttleEvent") && // SS220: skip shuttleevents (not loaded as maps)
+                    !x.MapPath.ToString().StartsWith(SupercapitalMapsPath, StringComparison.Ordinal) && // SS220: covered by GridsLoadableTest.
+                    !x.MapPath.ToString().StartsWith("/Maps/_SS220/POI") // SS220: skip POIs (not loaded as maps)
                     )
                 // End Frontier
                 .Select(x => x.ID)

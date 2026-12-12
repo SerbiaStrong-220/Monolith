@@ -11,9 +11,9 @@ using Robust.Shared.Map;
 
 namespace Content.Server._Goobstation.Tools;
 
-public sealed partial class WeldingSparksSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class WeldingSparksSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private ToolSystem _toolSystem = default!; // Exodus: generated dependency injection.
+    [Dependency] private ToolSystem _toolSystem = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

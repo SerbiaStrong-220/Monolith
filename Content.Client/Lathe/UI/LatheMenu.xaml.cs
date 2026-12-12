@@ -146,11 +146,11 @@ public sealed partial class LatheMenu : FancyWindow
 
         var sortedRecipesToShow = recipesToShow.OrderBy(_lathe.GetRecipeName);
         _entityManager.TryGetComponent(Entity, out LatheComponent? lathe);
-        // Exodus: keep hovered buttons and their tooltips alive when only materials or the queue change.
+        // SS220: keep hovered buttons and their tooltips alive when only materials or the queue change.
         if (TryRefreshRecipeControls(sortedRecipesToShow, recipesToShow.Count, quantity, lathe))
             return;
 
-        RecipeList.DisposeAllChildren(); // Exodus: release controls when the visible recipes actually change.
+        RecipeList.DisposeAllChildren(); // SS220: release controls when the visible recipes actually change.
 
         foreach (var prototype in sortedRecipesToShow)
         {
@@ -181,7 +181,7 @@ public sealed partial class LatheMenu : FancyWindow
             var sheetVolume = _materialStorage.GetSheetVolume(proto);
 
             var sheets = adjustedAmount / (float)sheetVolume;
-            // Exodus - Inflect material units by amount.
+            // SS220 - Inflect material units by amount.
             var unit = Loc.GetString(proto.Unit, ("amount", sheets));
 
             var availableAmount = _materialStorage.GetMaterialAmount(Entity, id);
@@ -193,7 +193,7 @@ public sealed partial class LatheMenu : FancyWindow
             string tooltipText;
             if (missingSheets > 0)
             {
-                // Exodus-begin - Inflect the missing amount independently.
+                // SS220-begin - Inflect the missing amount independently.
                 var missingUnit = Loc.GetString(proto.Unit, ("amount", missingSheets));
                 tooltipText = Loc.GetString("lathe-menu-material-amount-missing",
                     ("amount", sheets),
@@ -201,7 +201,7 @@ public sealed partial class LatheMenu : FancyWindow
                     ("unit", unit),
                     ("missingUnit", missingUnit),
                     ("material", name));
-                // Exodus-end
+                // SS220-end
             }
             else
             {

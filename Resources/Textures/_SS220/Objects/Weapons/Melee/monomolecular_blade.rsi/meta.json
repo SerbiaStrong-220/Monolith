@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "MPL-2.0 OR AGPL-3.0-or-later",
+  "copyright": "for SS220 by NullReference {Discord: nrfr}",
+  "states": [
+    {
+      "name": "icon"
+    }
+  ]
+}

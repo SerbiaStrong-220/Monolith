@@ -110,7 +110,7 @@
 #      - NFPosterContrabandWyvernShipyards
       - NFPosterContrabandRatvarLives
         # Frontier: Ending
-      - PosterContrabandYesERP # Exodus-Add
+      - PosterContrabandYesERP # SS220-Add
     chance: 1
 
 - type: entity

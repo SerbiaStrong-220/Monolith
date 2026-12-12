@@ -63,10 +63,10 @@
     factions:
     - NanoTrasen
   - type: StandingState
-  - type: DoAfterInterruptionExempt # Exodus do-after-interruption-exemption
+  - type: DoAfterInterruptionExempt # SS220 do-after-interruption-exemption
     exemptions: [Movement, HandChange]
-    walkSpeedModifier: 0.8 # Exodus do-after-movement-slowdown
-    sprintSpeedModifier: 0.8 # Exodus do-after-movement-slowdown
+    walkSpeedModifier: 0.8 # SS220 do-after-movement-slowdown
+    sprintSpeedModifier: 0.8 # SS220 do-after-movement-slowdown
   - type: MobState
     allowedStates:
     - Alive

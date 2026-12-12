@@ -13,7 +13,7 @@ alert-level-unknown-instructions = Unknown.
 # Monolith: added Monolith-specific alert text
 
 # alert-level-green = Green
-# Exodus: sector codes renamed from the existing alert levels.
+# SS220: sector codes renamed from the existing alert levels.
 alert-level-green = Green
 # alert-level-green-announcement = It is now safe to return to your workplaces.
 # alert-level-green-instructions = Do your job.
@@ -35,12 +35,12 @@ alert-level-blue-end = Transition complete. Blue code is in effect. Enable ident
 alert-level-red = Red
 # alert-level-red-announcement = There is an immediate threat to the station. Security should prepare to use lethal force if necessary. Crewmembers should find a safe place to shelter in, and are advised to follow any present authorities.
 # alert-level-red-instructions = Crewmembers should find a safe place to shelter in, and are advised to follow any present authorities.
-# Exodus-begin: emergency warning without claiming authority over independent factions.
+# SS220-begin: emergency warning without claiming authority over independent factions.
 alert-level-red-announcement = A threat to the survival of the sector has been detected. Crews are advised to seek shelter and factions to coordinate their defenses.
 alert-level-red-instructions = Critical sector-wide threat. Civilian shelter and a coordinated defense are recommended.
 alert-level-red-start = Attention! This is not a drill! A sector-wide threat has been detected. Emergency transition to red code has begun. Faction commands and independent crews are advised to temporarily suspend hostilities and coordinate measures to protect the sector.
 alert-level-red-end = Red code is in effect. A critical sector-wide threat remains. Civilian crews are advised to seek shelter in safe locations and monitor announcements. Forces willing to assist in the defense are advised to coordinate with the defenders of Colossus station.
-# Exodus-end
+# SS220-end
 
 # alert-level-violet = Violet
 alert-level-violet = Violet

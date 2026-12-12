@@ -1,7 +1,7 @@
 - type: latheRecipePack
   id: MonoViperGroupDynamic
   recipes:
-  # Exodus: new upstream ships; all existing choices remain.
+  # SS220: new upstream ships; all existing choices remain.
   - ShipVoucherVGKeelback
   - ShipVoucherVGLancehead
   - ShipVoucherVGLeviathan

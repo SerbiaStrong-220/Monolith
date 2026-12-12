@@ -18,7 +18,7 @@ public sealed partial class CEZLevelMappingSystem : EntitySystem
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         SubscribeLocalEvent<CEZMapComponent, MapInitEvent>(OnMapInit);

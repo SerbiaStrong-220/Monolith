@@ -8,7 +8,7 @@ using Robust.Shared.Configuration; // EE
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Serialization;
-// Exodus: auto-pause and lifecycle dependencies live in SharedJetpackSystem.Exodus.cs.
+// SS220: auto-pause and lifecycle dependencies live in SharedJetpackSystem.SS220.cs.
 
 namespace Content.Shared.Movement.Systems;
 
@@ -33,13 +33,13 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         SubscribeLocalEvent<JetpackUserComponent, CanWeightlessMoveEvent>(OnJetpackUserCanWeightless);
         SubscribeLocalEvent<JetpackComponent, EntGotInsertedIntoContainerMessage>(OnJetpackMoved);
 
-        InitializeAutoPause(); // Exodus: watch the user's weightlessness instead of disabling jetpacks grid-wide.
+        InitializeAutoPause(); // SS220: watch the user's weightlessness instead of disabling jetpacks grid-wide.
         SubscribeLocalEvent<JetpackComponent, MapInitEvent>(OnMapInit);
     }
 
     private void OnJetpackUserWeightlessMovement(Entity<JetpackUserComponent> ent, ref RefreshWeightlessModifiersEvent args)
     {
-        if (!ent.Comp.Active) // Exodus: standby must not change movement.
+        if (!ent.Comp.Active) // SS220: standby must not change movement.
             return;
 
         // Yes this bulldozes the values but primarily for backwards compat atm.
@@ -55,7 +55,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         Dirty(uid, component);
     }
 
-    // Exodus-begin: lifecycle handlers use the persistent enabled state.
+    // SS220-begin: lifecycle handlers use the persistent enabled state.
     private void OnJetpackDropped(Entity<JetpackComponent> ent, ref DroppedEvent args)
     {
         SetEnabled(ent, false);
@@ -81,7 +81,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         SetEnabled(ent, ent.Comp.JetpackUser == null, args.Performer);
         args.Handled = true;
     }
-    // Exodus-end
+    // SS220-end
 
     private bool CanEnableOnGrid(EntityUid? gridUid)
     {
@@ -100,8 +100,8 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         args.AddAction(ref component.ToggleActionEntity, component.ToggleAction);
     }
 
-    // Exodus-begin: standby users are not flying; enabling no longer requires weightlessness.
-    // State transitions and cleanup are implemented in SharedJetpackSystem.Exodus.cs.
+    // SS220-begin: standby users are not flying; enabling no longer requires weightlessness.
+    // State transitions and cleanup are implemented in SharedJetpackSystem.SS220.cs.
     public bool IsUserFlying(EntityUid uid)
     {
         return TryComp<JetpackUserComponent>(uid, out var user) && user.Active;
@@ -111,7 +111,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     {
         return true;
     }
-    // Exodus-end
+    // SS220-end
 
     // EE: check parent
     protected virtual bool UserNotParented(EntityUid? user, JetpackComponent component)
@@ -122,7 +122,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     }
     // End EE
 
-    // Exodus: magboots now pause/resume through WeightlessnessChangedEvent.
+    // SS220: magboots now pause/resume through WeightlessnessChangedEvent.
 }
 
 [Serializable, NetSerializable]

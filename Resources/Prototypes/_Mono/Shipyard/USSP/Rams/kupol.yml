@@ -4,12 +4,12 @@
   name: М-Купол # Ru-Localization
   description: Оружейный модуль, созданный для компенсации недостаточной огневой мощи Ледокола. # Ru-Localization
   limit: 1
-  price: 92607 # Exodus: expected ship and contents value; no additional markup.
+  price: 92607 # SS220: expected ship and contents value; no additional markup.
   purchasable: false # voucher only
   category: Small
   group: Custom
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
   shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/Ledokol/Attachments/kupol.yml
   guidebookPage: Null
 

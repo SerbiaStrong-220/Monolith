@@ -13,8 +13,8 @@
   - ContractorBoxSurvival
   - RakhshanPDA
   - ContractorWallet
-  - ContractorCartridge # Exodus-Loadout-Tweak
-  - ContractorFun # Exodus
+  - ContractorCartridge # SS220-Loadout-Tweak
+  - ContractorFun # SS220
   - NFSpeciesSpecific
   - PirateTrinkets
   - PDVBelt
@@ -42,8 +42,8 @@
   - AsvaranPDA
   - NFSpeciesSpecific
   - ContractorWallet
-  - ContractorCartridge # Exodus-Loadout-Tweak
-  - ContractorFun # Exodus
+  - ContractorCartridge # SS220-Loadout-Tweak
+  - ContractorFun # SS220
   - PirateTrinkets
   - PDVBelt
   - ContractorEncryptionKey
@@ -70,8 +70,8 @@
   - GrandVizierPDA
   - NFSpeciesSpecific
   - ContractorWallet
-  - ContractorCartridge # Exodus-Loadout-Tweak
-  - ContractorFun # Exodus
+  - ContractorCartridge # SS220-Loadout-Tweak
+  - ContractorFun # SS220
   - PirateCaptainTrinkets
   - PDVBelt
   - ContractorEncryptionKey
@@ -98,8 +98,8 @@
   - PDVInfiltratorPDA
   - NFSpeciesSpecific
   - ContractorWallet
-  - ContractorCartridge # Exodus-Loadout-Tweak
-  - ContractorFun # Exodus
+  - ContractorCartridge # SS220-Loadout-Tweak
+  - ContractorFun # SS220
   - PirateTrinkets
   - PDVBelt
   - ContractorEncryptionKey
@@ -123,8 +123,8 @@
   - ContractorBoxSurvival
   - PDVDenasvarPDA
   - ContractorWallet
-  - ContractorCartridge # Exodus-Loadout-Tweak
-  - ContractorFun # Exodus
+  - ContractorCartridge # SS220-Loadout-Tweak
+  - ContractorFun # SS220
   - NFSpeciesSpecific
   - PirateTrinkets
   - PDVBelt
@@ -139,12 +139,12 @@
 - type: roleLoadout
   id: JobPDVTarkhan
   groups:
-  # Exodus-begin: equip the backpack before storage items and add standard faction accessories.
-  - ExodusTarkhanBackpack
+  # SS220-begin: equip the backpack before storage items and add standard faction accessories.
+  - SS220TarkhanBackpack
   - PDVNeck
   - PDVHud
   - PDVFace
-  # Exodus-end
+  # SS220-end
   - ContractorBoxSurvival
   - NFSpeciesSpecific
   - ContractorWallet
@@ -164,7 +164,7 @@
   - MercenaryJumpsuit
   - MercenaryGloves
   - MercenaryBackpack
-  - MercenaryOuterClothing # Exodus civilian mercenary armor and hardsuits
+  - MercenaryOuterClothing # SS220 civilian mercenary armor and hardsuits
   - MercenaryShoes
   - MercenaryFace
   - MercenaryGlasses
@@ -182,11 +182,11 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - MercenaryBalaclava # Mono
-  - CivGunCaseSpecial # Exodus civilian mercenary special weapons
+  - CivGunCaseSpecial # SS220 civilian mercenary special weapons
   - ContractorArmorPlates # Mono
-  # Exodus-begin: ordinary mercenary weapon selection.
+  # SS220-begin: ordinary mercenary weapon selection.
   - MercenaryFirearm
   - MercenaryPistol
   - MercenaryMag
-  # Exodus-end
+  # SS220-end
   canCustomizeName: true

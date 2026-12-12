@@ -4,20 +4,20 @@
   parent: LockableButton
   components:
   - type: AccessReader
-    # Exodus temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
+    # SS220 temp-ussp-mercenary-access: Mercenary access until USSP faction returns.
     access: [["Mercenary"]]
 
 - type: entity
   id: LockableButtonViper
-  suffix: Вайперы # Exodus Viper localization
+  suffix: Вайперы # SS220 Viper localization
   parent: LockableButton
   components:
   - type: AccessReader
-    access: [["Viper"]] # Exodus restore-viper-group
+    access: [["Viper"]] # SS220 restore-viper-group
 
 - type: entity
   id: LockableButtonMieyo
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   parent: LockableButton
   components:
   - type: AccessReader

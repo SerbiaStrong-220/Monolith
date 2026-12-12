@@ -19,7 +19,7 @@ namespace Content.Server.Light.Components
         /// <summary>
         /// Mono: Automatically activate on spawn
         /// </summary>
-        [DataField] // Exodus: use the field's serialized name.
+        [DataField] // SS220: use the field's serialized name.
         public bool ActivateOnSpawn;
     }
 }

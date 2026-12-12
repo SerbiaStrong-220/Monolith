@@ -500,7 +500,7 @@
   - type: Sprite
     layers:
     - state: green
-    - sprite: _Exodus/Mobs/Aliens/Asteroid/goliath.rsi # Exodus-Resprite
+    - sprite: _SS220/Mobs/Aliens/Asteroid/goliath.rsi # SS220-Resprite
       state: goliath
   - type: EntityTableSpawner
     table: !type:GroupSelector

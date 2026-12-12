@@ -5,13 +5,13 @@
   parent: BaseVesselAntag
   name: Тефида # Ru-Localization
   description: Медицинский шаттл Династии Фаэтона. Оснащён четырьмя 90-мм орудиями и двумя ракетными установками АДМХ-23 Товек. # Ru-Localization
-  price: 109238 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999849081 # Exodus: expected-price allowance for randomized contents.
+  price: 109238 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999849081 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: BlackMarket
   access: Pirate
-  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/tethys.yml # Exodus: upstream remap, existing vessel settings retained.
-  addComponents: # Exodus faction-owned shuttle target filtering
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/tethys.yml # SS220: upstream remap, existing vessel settings retained.
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF
@@ -24,7 +24,7 @@
 - type: gameMap
   id: Tethys
   mapName: 'Тефида' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/PDV/tethys.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/tethys.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Tethys:

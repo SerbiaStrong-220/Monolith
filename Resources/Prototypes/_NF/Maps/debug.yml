@@ -31,7 +31,7 @@
           availableJobs:
             Contractor: [ -1, -1 ]
             # Pilot: [ -1, -1 ]
-            Mercenary: [ -1, -1 ] # Exodus keep Mercenary selectable on the debug map
+            Mercenary: [ -1, -1 ] # SS220 keep Mercenary selectable on the debug map
             Borg: [ -1, -1]
             StationRepresentative: [ -1, -1 ]
             StationTrafficController: [ -1, -1 ]
@@ -47,7 +47,7 @@
             Brigmedic: [ -1, -1]
             # NFDetective: [ -1, -1] Mono
             Deputy: [ -1, -1]
-            Cadet: [ -1, -1] # Exodus-Cadet-Return
+            Cadet: [ -1, -1] # SS220-Cadet-Return
             # PublicAffairsLiaison: [ -1, -1] Mono
             PirateCaptain: [ -1, -1]
             PirateFirstMate: [ -1, -1]
@@ -57,14 +57,14 @@
             TsfBorg: [ -1, -1 ]
             PdvBorg: [ -1, -1 ]
             # Prisoner: [ -1, -1] # Mono
-            # Exodus-begin disable-ussp-faction
+            # SS220-begin disable-ussp-faction
             # USSPCommissar: [ -1, -1]
             # USSPSergeant: [ -1, -1]
             # USSPRifleman: [ -1, -1]
             # VGInfanteer: [ -1, -1 ]
             # VGLieutenant: [ -1, -1 ]
             # VGCommander: [ -1, -1 ]
-            # Exodus-end
+            # SS220-end
             TsfEngineer: [ -1, -1 ]
             MMCEmployee: [ -1, -1 ]
             MMCSecurity: [ -1, -1 ]

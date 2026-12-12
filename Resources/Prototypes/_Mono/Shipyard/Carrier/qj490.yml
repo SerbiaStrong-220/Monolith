@@ -1,22 +1,22 @@
 #Author: Starch(!)
 
-# Exodus: retain main-build ship configuration during upstream merge
+# SS220: retain main-build ship configuration during upstream merge
 - type: vessel
   id: QJ490
   parent: BaseVesselAntag
   name: КД-490 # Ru-Localization
   description: Оснащён четырьмя орудиями Тип-54С и малым малым боевым отсеком вооружения. # Ru-Localization
-  price: 40100 # Exodus: appraised minimum + 5%, rounded up to 100.
+  price: 40100 # SS220: appraised minimum + 5%, rounded up to 100.
   category: Small
   group: Custom
   mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj490.yml # Exodus: upstream remap, existing vessel settings retained.
-  # Exodus-begin: faction-owned fighter from the TSF carrier shipyard.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj490.yml # SS220: upstream remap, existing vessel settings retained.
+  # SS220-begin: faction-owned fighter from the TSF carrier shipyard.
   addComponents:
   - type: NpcFactionMember
     factions:
     - TSFMC
-  # Exodus-end
+  # SS220-end
   guidebookPage: Null
   class:
   - Pursuit
@@ -27,7 +27,7 @@
 - type: gameMap
   id: QJ490
   mapName: 'КД-490' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj490.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj490.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     QJ490:

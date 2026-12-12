@@ -11,13 +11,13 @@ using Content.Shared.Throwing;
 
 namespace Content.Shared._Goobstation.Dash;
 
-public sealed partial class DashActionSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class DashActionSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private SharedActionsSystem _actions = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedGravitySystem _gravity = default!; // Exodus: generated dependency injection.
-    [Dependency] private ThrowingSystem _throwing = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedTransformSystem _transform = default!; // Exodus: generated dependency injection.
-    [Dependency] private StaminaSystem _stamina = default!; // Exodus: generated dependency injection.
+    [Dependency] private SharedActionsSystem _actions = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedGravitySystem _gravity = default!; // SS220: generated dependency injection.
+    [Dependency] private ThrowingSystem _throwing = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedTransformSystem _transform = default!; // SS220: generated dependency injection.
+    [Dependency] private StaminaSystem _stamina = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

@@ -79,7 +79,7 @@
   abstract: true
   components:
   - type: Reflect
-    reflectProb: 0.6 # Exodus-Exp-Balance
+    reflectProb: 0.6 # SS220-Exp-Balance
     reflects:
       - Energy
 
@@ -315,7 +315,7 @@
         true
       NavSmash: !type:Bool # They use this option too much for my liking, but I'll keep it here as an option
         true
-  - type: NPCIgnoreStealth # Exodus
+  - type: NPCIgnoreStealth # SS220
 
 - type: entity
   id: MobHumanoidHostileAISimpleRanged
@@ -333,7 +333,7 @@
         true
       NavSmash: !type:Bool # They use this option too much for my liking, but I'll keep it here as an option
         true
-  - type: NPCIgnoreStealth # Exodus
+  - type: NPCIgnoreStealth # SS220
 
 - type: entity
   id: MobHumanoidHostileAIComplex
@@ -351,7 +351,7 @@
         true
 #      NavSmash: !type:Bool # They use this option too much for my liking, but I'll keep it here as an option
 #        true
-  - type: NPCIgnoreStealth # Exodus
+  - type: NPCIgnoreStealth # SS220
 
 # Human NPC, uses equipment, immune to vacuum/low pressure
 - type: entity
@@ -409,7 +409,7 @@
       types: {}
     damageRecovery:
       types: {}
-  - type: Tower7GTarget # Exodus-Adminbus
+  - type: Tower7GTarget # SS220-Adminbus
 
 # NonHuman NPC base, no equipment, immune to vacuum/low pressure
 - type: entity
@@ -481,7 +481,7 @@
     - DoorBumpOpener
     - CannotSuicide
   - type: FTLKnockdownImmune
-  - type: Tower7GTarget # Exodus-Adminbus
+  - type: Tower7GTarget # SS220-Adminbus
 
 # Mono edit - Faction overwriting fix
 # A simpler base for extending existing mobs (e.g. carp, kangaroos, snakes, xenos)
@@ -520,7 +520,7 @@
   - type: Hands
   - type: Carriable # Kept for consistency with other mobs
   - type: FTLKnockdownImmune
-  - type: Tower7GTarget # Exodus-Adminbus
+  - type: Tower7GTarget # SS220-Adminbus
 
 - type: entity
   suffix: Frontier, Hostile

@@ -1,7 +1,7 @@
 using System.Linq;
-using Content.Shared._Exodus.Silicons.Borgs.Components; // Exodus borg-module-duplicate-whitelist
-using Content.Server._Exodus.Silicons.Borgs;
-using Content.Shared._Exodus.Stack;
+using Content.Shared._SS220.Silicons.Borgs.Components; // SS220 borg-module-duplicate-whitelist
+using Content.Server._SS220.Silicons.Borgs;
+using Content.Shared._SS220.Stack;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Silicons.Borgs.Components;
@@ -53,10 +53,10 @@ public sealed partial class BorgSystem
 
         UninstallModule(chassis, uid, chassisComp, component);
 
-        // Exodus-begin borg module item cleanup
+        // SS220-begin borg module item cleanup
         if (TryComp<ItemBorgModuleComponent>(uid, out var itemModule))
             DeleteProvidedItems(chassis, (uid, itemModule));
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnProvideItemStartup(EntityUid uid, ItemBorgModuleComponent component, ComponentStartup args)
@@ -232,10 +232,10 @@ public sealed partial class BorgSystem
             _hands.DoPickup(chassis, hands.Hands[handId], item, hands);
             EnsureComp<UnremoveableComponent>(item);
 
-            // Exodus-begin borg-stack-split-fix
+            // SS220-begin borg-stack-split-fix
             if (HasComp<BorgModuleStackRechargerComponent>(uid))
                 EnsureComp<UnsplittableComponent>(item);
-            // Exodus-end
+            // SS220-end
 
             component.ProvidedItems.Add(handId, item);
         }
@@ -267,7 +267,7 @@ public sealed partial class BorgSystem
             if (LifeStage(item) <= EntityLifeStage.MapInitialized)
             {
                 RemComp<UnremoveableComponent>(item);
-                RemComp<UnsplittableComponent>(item); // Exodus borg-stack-split-fix
+                RemComp<UnsplittableComponent>(item); // SS220 borg-stack-split-fix
                 _container.Insert(item, component.ProvidedContainer);
             }
             _hands.RemoveHand(chassis, handId, hands);
@@ -275,7 +275,7 @@ public sealed partial class BorgSystem
         component.ProvidedItems.Clear();
     }
 
-    // Exodus-begin borg module item cleanup
+    // SS220-begin borg module item cleanup
     private void DeleteProvidedItems(EntityUid chassis, Entity<ItemBorgModuleComponent> module)
     {
         if (TerminatingOrDeleted(chassis))
@@ -293,7 +293,7 @@ public sealed partial class BorgSystem
         module.Comp.ItemsCreated = false;
         module.Comp.HandCounter = 0;
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Checks if a given module can be inserted into a borg
@@ -334,15 +334,15 @@ public sealed partial class BorgSystem
                 // if (containedItemModuleComp.Items.Count == itemModuleComp.Items.Count && // Frontier: no item check
                 //     containedItemModuleComp.Items.All(itemModuleComp.Items.Contains)) // Frontier
                 if (containedItemModuleComp.ModuleId == itemModuleComp.ModuleId && // Frontier: ID comparison
-                    !CanInsertDuplicateModulePrototype(uid, module, containedModuleUid)) // Exodus borg-module-duplicate-whitelist
+                    !CanInsertDuplicateModulePrototype(uid, module, containedModuleUid)) // SS220 borg-module-duplicate-whitelist
                 {
                     if (user != null)
                     {
-                        // Exodus-begin borg module conflict popup
+                        // SS220-begin borg module conflict popup
                         var sameProto = Prototype(module)?.ID == Prototype(containedModuleUid)?.ID;
                         var message = sameProto ? "borg-module-duplicate" : "borg-module-conflict";
                         Popup.PopupEntity(Loc.GetString(message), uid, user.Value);
-                        // Exodus-end
+                        // SS220-end
                     }
                     return false;
                 }
@@ -352,7 +352,7 @@ public sealed partial class BorgSystem
         return true;
     }
 
-    // Exodus-begin borg-module-duplicate-whitelist
+    // SS220-begin borg-module-duplicate-whitelist
     private bool CanInsertDuplicateModulePrototype(EntityUid chassis, EntityUid module, EntityUid containedModule)
     {
         if (!TryComp<BorgModulePrototypeDuplicateWhitelistComponent>(chassis, out var whitelist))
@@ -366,7 +366,7 @@ public sealed partial class BorgSystem
         return whitelist.ModulePrototypes.Contains(moduleProto) &&
                whitelist.ModulePrototypes.Contains(containedModuleProto);
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Check if a module can be removed from a borg.

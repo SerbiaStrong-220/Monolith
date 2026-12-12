@@ -86,7 +86,7 @@
 #        - id: ClothingMaskGas # Mono
         - id: JetpackBlackFilled # Frontier
         - id: ClothingShoesBootsMagAshen # Mono
-        - id: ClothingBeltUtilityFilled # Exodus
+        - id: ClothingBeltUtilityFilled # SS220
 
 #NTSRA Voidsuit
 - type: entity

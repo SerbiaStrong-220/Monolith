@@ -11,7 +11,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Administration.Commands;
 
-[AdminCommand(AdminFlags.Adminhelp)] // Exodus-AdminQoL
+[AdminCommand(AdminFlags.Adminhelp)] // SS220-AdminQoL
 public sealed partial class AGhostCommand : LocalizedCommands
 {
     [Dependency] private IEntityManager _entities = default!;

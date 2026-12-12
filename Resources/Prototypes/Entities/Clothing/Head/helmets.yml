@@ -202,7 +202,7 @@
   name: space ninja helmet
   description: What may appear to be a simple black garment is in fact a highly sophisticated nano-weave helmet. Standard issue ninja gear.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact, Proximity
     blockChance: 1

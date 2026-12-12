@@ -63,7 +63,7 @@ public sealed partial class GameTicker
         _consoleHost.UnregisterCommand("listgamerules");
     }
 
-    // Exodus-Start
+    // SS220-Start
     /// <summary>
     /// Adds a game rule to the list skipping any game rule checks, but does not
     /// start it yet, instead waiting until the rule is actually started by other code (usually roundstart)
@@ -120,7 +120,7 @@ public sealed partial class GameTicker
         rule = null;
         var ruleEntity = Spawn(ruleId, MapCoordinates.Nullspace);
 
-        if (!force && !_ruleRequirements.CheckRule(ruleEntity)) // Exodus
+        if (!force && !_ruleRequirements.CheckRule(ruleEntity)) // SS220
         {
             QueueDel(ruleEntity);
             return false;
@@ -157,7 +157,7 @@ public sealed partial class GameTicker
         rule = ruleEntity;
         return true;
     }
-    // Exodus-End
+    // SS220-End
 
     /// <summary>
     /// Game rules can be 'started' separately from being added. 'Starting' them usually
@@ -174,7 +174,7 @@ public sealed partial class GameTicker
     /// </summary>
     public bool StartGameRule(string ruleId, out EntityUid ruleEntity)
     {
-        // Exodus
+        // SS220
         ruleEntity = EntityUid.Invalid;
 
         if (!TryAddGameRule(ruleId, out var ruleEntityResult))
@@ -426,7 +426,7 @@ public sealed partial class GameTicker
             {
                 _adminLogger.Add(LogType.EventStarted, $"Unknown tried to add game rule [{rule}] via command");
             }
-            var ent = ForceAddGameRule(rule); // Exodus
+            var ent = ForceAddGameRule(rule); // SS220
 
             // Start rule if we're already in the middle of a round
             if (RunLevel == GameRunLevel.InRound)

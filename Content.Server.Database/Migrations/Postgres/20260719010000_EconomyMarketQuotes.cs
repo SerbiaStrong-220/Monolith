@@ -1,4 +1,4 @@
-// Exodus dynamic market
+// SS220 dynamic market
 using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 

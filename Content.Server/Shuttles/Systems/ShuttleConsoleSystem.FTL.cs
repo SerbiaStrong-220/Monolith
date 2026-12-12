@@ -20,7 +20,7 @@ public sealed partial class ShuttleConsoleSystem
     [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    private const float ShuttleFTLRange = 512f; // Exodus: passive shuttle FTL blocking radius.
+    private const float ShuttleFTLRange = 512f; // SS220: passive shuttle FTL blocking radius.
     private const float ShuttleFTLMassThreshold = 100f; // Mono: now a soft limit, ships under the limit just stop you from shorter distance
 
     private const float MassConstant = 50f; // Arbitrary, at this value massMultiplier = 0.65
@@ -122,7 +122,7 @@ public sealed partial class ShuttleConsoleSystem
             exclusions.Add(new ShuttleExclusionObject(GetNetCoordinates(xform.Coordinates), comp.Range, Loc.GetString("shuttle-console-exclusion")));
         }
 
-        GetFtlSuppressorExclusions(ref exclusions); // Exodus ftl-suppressor
+        GetFtlSuppressorExclusions(ref exclusions); // SS220 ftl-suppressor
     }
 
     /// <summary>
@@ -147,10 +147,10 @@ public sealed partial class ShuttleConsoleSystem
         if (!_shuttle.CanFTL(shuttleUid.Value, out var reason))
         {
             // TODO: Session popup
-            // Exodus-begin ftl-suppressor
+            // SS220-begin ftl-suppressor
             if (!string.IsNullOrEmpty(reason))
                 _popup.PopupEntity(reason, ent.Owner, PopupType.Medium);
-            // Exodus-end
+            // SS220-end
             return;
         }
 
@@ -162,14 +162,14 @@ public sealed partial class ShuttleConsoleSystem
 
         targetCoordinates = _shuttle.ClampCoordinatesToFTLRange(shuttleUid.Value, targetCoordinates);
 
-        // Exodus-begin ftl-suppressor
+        // SS220-begin ftl-suppressor
         if (!CanFTLToSuppressionField(targetCoordinates, out var suppressorRejection))
         {
             _popup.PopupEntity(Loc.GetString(suppressorRejection), ent.Owner, PopupType.Medium);
             UpdateConsoles(shuttleUid.Value);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         List<ShuttleExclusionObject>? exclusions = null;
         GetExclusions(ref exclusions);
@@ -179,14 +179,14 @@ public sealed partial class ShuttleConsoleSystem
             return;
         }
 
-        // Exodus-begin
+        // SS220-begin
         if (!CanFTLToNebula(shuttleUid.Value, targetCoordinates, targetAngle, out var nebulaRejection))
         {
             _popup.PopupEntity(Loc.GetString(nebulaRejection), ent.Owner, PopupType.Medium);
             UpdateConsoles(shuttleUid.Value);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         if (!TryComp(shuttleUid.Value, out PhysicsComponent? shuttlePhysics))
         {
@@ -240,7 +240,7 @@ public sealed partial class ShuttleConsoleSystem
                 out var massAdjustedStartupTime,
                 out var massAdjustedHyperSpaceTime);
             _shuttle.FTLToCoordinates(shuttleUid.Value, shuttleComp, adjustedCoordinates, targetAngle, massAdjustedStartupTime, massAdjustedHyperSpaceTime);
-            OnConsoleFTLStarted(shuttleUid.Value); // Exodus ftl-suppressor
+            OnConsoleFTLStarted(shuttleUid.Value); // SS220 ftl-suppressor
         }
     }
 

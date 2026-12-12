@@ -111,7 +111,7 @@ void fragment() {
         finalComposite = compositeOver(finalComposite, fgRing);
     }
 
-    finalComposite.a *= visibility; // Exodus
+    finalComposite.a *= visibility; // SS220
 
     if (finalComposite.a <= 0.001) {
         discard;

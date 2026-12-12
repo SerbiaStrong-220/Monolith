@@ -67,7 +67,7 @@ public sealed partial class MechSystem : SharedMechSystem
         SubscribeLocalEvent<MechComponent, MechExitEvent>(OnMechExit);
 
         SubscribeLocalEvent<MechComponent, DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<MechComponent, EmpPulseEvent>(OnEmpPulse); // Exodus respect EMP cancellation before draining mech batteries
+        SubscribeLocalEvent<MechComponent, EmpPulseEvent>(OnEmpPulse); // SS220 respect EMP cancellation before draining mech batteries
         SubscribeLocalEvent<MechComponent, MechEquipmentRemoveMessage>(OnRemoveEquipmentMessage);
         SubscribeLocalEvent<MechComponent, RefreshMovementSpeedModifiersEvent>(OnMechRefreshMovementSpeed); // Mono
 
@@ -319,7 +319,7 @@ public sealed partial class MechSystem : SharedMechSystem
             TryEject(uid, component);
     }
 
-    // Exodus-begin apply EMP effects only after immunity checks
+    // SS220-begin apply EMP effects only after immunity checks
     private void OnEmpPulse(Entity<MechComponent> ent, ref EmpPulseEvent args)
     {
         if (!TryComp<BatteryComponent>(ent.Comp.BatterySlot.ContainedEntity, out var battery))
@@ -329,7 +329,7 @@ public sealed partial class MechSystem : SharedMechSystem
         if (chargeDelta > 0f)
             args.Affected |= TryChangeEnergy(ent, -chargeDelta, ent.Comp);
     }
-    // Exodus-end
+    // SS220-end
 
     private void ToggleMechUi(EntityUid uid, MechComponent? component = null, EntityUid? user = null)
     {

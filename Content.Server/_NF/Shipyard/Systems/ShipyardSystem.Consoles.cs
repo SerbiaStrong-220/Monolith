@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Company; // Exodus concern migration
+using Content.Shared._SS220.Company; // SS220 concern migration
 using Content.Server.Access.Systems;
 using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
@@ -140,7 +140,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        var name = Loc.TryGetString(vessel.Name, out var localizedVesselName) ? localizedVesselName : vessel.Name; // Exodus company-fleet
+        var name = Loc.TryGetString(vessel.Name, out var localizedVesselName) ? localizedVesselName : vessel.Name; // SS220 company-fleet
 
         if (vessel.Price <= 0)
             return;
@@ -152,7 +152,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        // Exodus-begin: voucher purchases do not require a bank account
+        // SS220-begin: voucher purchases do not require a bank account
         var hasBank = TryComp<BankAccountComponent>(player, out var bank);
         if (voucher is null && !hasBank)
         {
@@ -256,7 +256,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 return;
             }
         }
-        // Exodus-end
+        // SS220-end
 
         // Add company information to the shuttle from the ID card or voucher
         string? companyName = null;
@@ -265,13 +265,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (TryComp<IdCardComponent>(targetId, out var idCardCompany) &&
             !string.IsNullOrEmpty(idCardCompany.CompanyName))
         {
-            companyName = CompanyConsolidation.Normalize(idCardCompany.CompanyName, _prototypeManager); // Exodus concern migration
+            companyName = CompanyConsolidation.Normalize(idCardCompany.CompanyName, _prototypeManager); // SS220 concern migration
         }
         // If no ID card company, try to get from voucher
         else if (TryComp<ShipyardVoucherComponent>(targetId, out var voucherCompany) &&
                  !string.IsNullOrEmpty(voucherCompany.CompanyName))
         {
-            companyName = CompanyConsolidation.Normalize(voucherCompany.CompanyName, _prototypeManager); // Exodus concern migration
+            companyName = CompanyConsolidation.Normalize(voucherCompany.CompanyName, _prototypeManager); // SS220 concern migration
         }
 
         // Apply company to ship if we found one
@@ -400,11 +400,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (!voucherUsed)
         {
             // Get the price of the ship
-            // Exodus-begin: preview the same shared reagent price used by the completed ship sale.
+            // SS220-begin: preview the same shared reagent price used by the completed ship sale.
             if (TryComp<ShuttleDeedComponent>(targetId, out var deed) && deed.ShuttleUid is { } previewShuttle &&
                 TryAppraiseShuttle(previewShuttle, out var appraisal))
-                sellValue = Content.Server._Exodus.Economy.DynamicMarketSystem.RoundSellPayout(appraisal);
-            // Exodus-end
+                sellValue = Content.Server._SS220.Economy.DynamicMarketSystem.RoundSellPayout(appraisal);
+            // SS220-end
 
             // Adjust for taxes
             sellValue = CalculateShipResaleValue((shipyardConsoleUid, component), sellValue);
@@ -453,11 +453,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         var purchaseEv = new ShipyardShuttlePurchaseEvent(shuttleUid, player); // Mono: half of this shit could be an event.
         RaiseLocalEvent(purchaseEv);
-        // Exodus-begin: keep voucher purchases working without a bank account
+        // SS220-begin: keep voucher purchases working without a bank account
         var balance = 0;
         if (hasBank)
             balance = bank!.Balance;
-        // Exodus-end
+        // SS220-end
 
         RefreshState(shipyardConsoleUid, balance, true, name, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
     }
@@ -504,14 +504,14 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         bool voucherUsed = deed.PurchasedWithVoucher;
 
-        // Exodus-begin: wait before transferring records or applying any paid sale side effects.
+        // SS220-begin: wait before transferring records or applying any paid sale side effects.
         if (!voucherUsed && !_dynamicMarket.Ready)
         {
             ConsolePopup(player, Loc.GetString("market-sale-unavailable"));
             PlayDenySound(player, uid, component);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         if (!TryComp<BankAccountComponent>(player, out var bank))
         {
@@ -551,7 +551,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        var saleResult = TrySellShuttle(stationUid, shuttleUid, uid, out var bill, paidSale: !voucherUsed); // Exodus: unpaid voucher returns cannot stock the market.
+        var saleResult = TrySellShuttle(stationUid, shuttleUid, uid, out var bill, paidSale: !voucherUsed); // SS220: unpaid voucher returns cannot stock the market.
         if (saleResult.Error != ShipyardSaleError.Success)
         {
             switch (saleResult.Error)
@@ -565,11 +565,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 case ShipyardSaleError.InvalidShip:
                     ConsolePopup(player, Loc.GetString("shipyard-console-sale-invalid-ship"));
                     break;
-                // Exodus-begin: preserve the caller's localized explanation for a rejected sale.
+                // SS220-begin: preserve the caller's localized explanation for a rejected sale.
                 case ShipyardSaleError.MessageOverwritten:
                     ConsolePopup(player, saleResult.OverwrittenMessage ?? Loc.GetString("market-sale-unavailable"));
                     break;
-                // Exodus-end
+                // SS220-end
                 default:
                     ConsolePopup(player, Loc.GetString("shipyard-console-sale-unknown-reason", ("reason", saleResult.Error.ToString())));
                     break;
@@ -642,7 +642,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (!component.Initialized)
             return;
 
-        // Exodus-begin: allow shipyard UI to refresh for bankless players
+        // SS220-begin: allow shipyard UI to refresh for bankless players
         if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
             return;
 
@@ -668,10 +668,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         int sellValue = 0;
         if (deed?.ShuttleUid != null)
         {
-            // Exodus-begin: ship appraisal previews never commit reagent market pressure.
+            // SS220-begin: ship appraisal previews never commit reagent market pressure.
             if (TryAppraiseShuttle(deed.ShuttleUid.Value, out var appraisal))
-                sellValue = Content.Server._Exodus.Economy.DynamicMarketSystem.RoundSellPayout(appraisal);
-            // Exodus-end
+                sellValue = Content.Server._SS220.Economy.DynamicMarketSystem.RoundSellPayout(appraisal);
+            // SS220-end
             sellValue = CalculateShipResaleValue((uid, component), sellValue);
         }
 
@@ -690,7 +690,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             balance = bank.Balance;
 
         RefreshState(uid, balance, true, fullName, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
-        // Exodus-end
+        // SS220-end
     }
 
     private void ConsolePopup(EntityUid uid, string text)
@@ -746,7 +746,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (args.Container.ID != component.TargetIdSlot.ID)
             return;
 
-        // Exodus-begin: allow shipyard UI to refresh for bankless players
+        // SS220-begin: allow shipyard UI to refresh for bankless players
         if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
             return;
 
@@ -773,10 +773,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             int sellValue = 0;
             if (deed?.ShuttleUid != null)
             {
-                // Exodus-begin: refresh the shared reagent quote without applying a sale.
+                // SS220-begin: refresh the shared reagent quote without applying a sale.
                 if (TryAppraiseShuttle(deed.ShuttleUid.Value, out var appraisal))
-                    sellValue = Content.Server._Exodus.Economy.DynamicMarketSystem.RoundSellPayout(appraisal);
-                // Exodus-end
+                    sellValue = Content.Server._SS220.Economy.DynamicMarketSystem.RoundSellPayout(appraisal);
+                // SS220-end
                 sellValue = CalculateShipResaleValue((uid, component), sellValue);
             }
 
@@ -795,7 +795,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 voucherUsed);
 
         }
-        // Exodus-end
+        // SS220-end
     }
 
     /// <summary>
@@ -816,13 +816,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             if (HasComp<GhostComponent>(child))
                 continue;
 
-            // Exodus - stop selling people -  begin
+            // SS220 - stop selling people -  begin
             // Check if we have a player entity that's either still around or alive and may come back
             // if (_player.TryGetSessionByEntity(child, out var session)
             //     || _mind.TryGetMind(child, out var mind, out var mindComp)
             //         && !_mind.IsCharacterDeadPhysically(mindComp))
             if (_mind.TryGetMind(child, out var mind, out var _))
-            // Exodus - stop selling people - end
+            // SS220 - stop selling people - end
             {
                 return Name(child);
             }
@@ -928,25 +928,25 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             accesses.Groups = new HashSet<ProtoId<AccessGroupPrototype>>();
         }
 
-        // Exodus-begin company-fleet
+        // SS220-begin company-fleet
         // Company on inserted ID / voucher — same source as ship CompanyComponent on purchase.
         ProtoId<CompanyPrototype>? buyerCompany = null;
         if (TryComp<IdCardComponent>(targetId, out var idCardCompany)
             && idCardCompany.CompanyName != "None")
         {
-            buyerCompany = CompanyConsolidation.Normalize(idCardCompany.CompanyName, _prototypeManager); // Exodus concern migration
+            buyerCompany = CompanyConsolidation.Normalize(idCardCompany.CompanyName, _prototypeManager); // SS220 concern migration
         }
         else if (TryComp<ShipyardVoucherComponent>(targetId, out var voucherCompany)
                  && !string.IsNullOrEmpty(voucherCompany.CompanyName)
                  && voucherCompany.CompanyName != "None")
         {
-            buyerCompany = CompanyConsolidation.Normalize(voucherCompany.CompanyName, _prototypeManager); // Exodus concern migration
+            buyerCompany = CompanyConsolidation.Normalize(voucherCompany.CompanyName, _prototypeManager); // SS220 concern migration
         }
-        // Exodus-end
+        // SS220-end
 
         foreach (var vessel in _prototypeManager.EnumeratePrototypes<VesselPrototype>())
         {
-            // Exodus-begin company-fleet
+            // SS220-begin company-fleet
             if (vessel.RequiredCompanies.Count > 0)
             {
                 if (buyerCompany is not { } company)
@@ -955,7 +955,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 var companyAllowed = false;
                 foreach (var required in vessel.RequiredCompanies)
                 {
-                    if (CompanyConsolidation.Normalize(required.Id, _prototypeManager) != company.Id) // Exodus concern migration
+                    if (CompanyConsolidation.Normalize(required.Id, _prototypeManager) != company.Id) // SS220 concern migration
                         continue;
 
                     companyAllowed = true;
@@ -965,7 +965,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 if (!companyAllowed)
                     continue;
             }
-            // Exodus-end
+            // SS220-end
 
             bool hasAccess = initialHasAccess;
             // If the vessel needs access to be bought, check the user's access.
@@ -1009,20 +1009,20 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
     private void RefreshState(EntityUid uid, int balance, bool access, string? shipDeed, int shipSellValue, EntityUid? targetId, ShipyardConsoleUiKey uiKey, bool freeListings)
     {
-        // Exodus-begin company-fleet
+        // SS220-begin company-fleet
         string? buyerCompanyId = null;
         if (TryComp<IdCardComponent>(targetId, out var idCard)
             && idCard.CompanyName != "None")
         {
-            buyerCompanyId = CompanyConsolidation.Normalize(idCard.CompanyName, _prototypeManager); // Exodus concern migration
+            buyerCompanyId = CompanyConsolidation.Normalize(idCard.CompanyName, _prototypeManager); // SS220 concern migration
         }
         else if (TryComp<ShipyardVoucherComponent>(targetId, out var voucher)
                  && !string.IsNullOrEmpty(voucher.CompanyName)
                  && voucher.CompanyName != "None")
         {
-            buyerCompanyId = CompanyConsolidation.Normalize(voucher.CompanyName, _prototypeManager); // Exodus concern migration
+            buyerCompanyId = CompanyConsolidation.Normalize(voucher.CompanyName, _prototypeManager); // SS220 concern migration
         }
-        // Exodus-end
+        // SS220-end
 
         var newState = new ShipyardConsoleInterfaceState(
             balance,
@@ -1035,8 +1035,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             uiKey.ToString(),
             freeListings,
             CalculateSellRate(uid),
-            buyerCompanyId, // Exodus company-fleet
-            GetRepairSnapshotQuote(targetId)); // Exodus: quote half of the registered model's price.
+            buyerCompanyId, // SS220 company-fleet
+            GetRepairSnapshotQuote(targetId)); // SS220: quote half of the registered model's price.
 
         _ui.SetUiState(uid, uiKey, newState);
     }

@@ -1,4 +1,4 @@
-# Exodus: retained localized construction tag names; upstream graph changes integrated.
+# SS220: retained localized construction tag names; upstream graph changes integrated.
 - type: constructionGraph
   id: HudMedSec
   start: start
@@ -22,19 +22,19 @@
             - material: Cable
               amount: 5
               doAfter: 5
-            # Exodus-begin keep radio construction requirement
+            # SS220-begin keep radio construction requirement
             - tag: Radio
               name: construction-graph-tag-radio
               icon:
                 sprite: _NF/Objects/Devices/communication.rsi # Frontier
                 state: base # Frontier
               doAfter: 5
-            # Exodus-end
+            # SS220-end
             - material: Capacitor
               amount: 1
               doAfter: 5
             - tag: MicroprocessorEconomy1
-              name: construction-graph-tag-microprocessor # Exodus: localize upstream construction requirement.
+              name: construction-graph-tag-microprocessor # SS220: localize upstream construction requirement.
               icon:
                 sprite: _Mono/Objects/Materials/bayponents.rsi
                 state: "microprocessor1"

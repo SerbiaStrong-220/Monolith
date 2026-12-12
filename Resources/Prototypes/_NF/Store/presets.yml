@@ -35,14 +35,14 @@
     - UplinkSecurityExplosives
     - UplinkSecurityBundles
     - UplinkSecurityVouchers # Mono
-    - UplinkSecurityMedical # Exodus-Rework-Sec-Medical
+    - UplinkSecurityMedical # SS220-Rework-Sec-Medical
     - UplinkSecurityMaterials
     currencyWhitelist:
     - FederationMilitaryCredit
     balance:
       FederationMilitaryCredit: 0
-  - type: TerritoryStoreDiscount # Exodus territory-store-discount
-    faction: TSFMC # Exodus territory-store-discount
+  - type: TerritoryStoreDiscount # SS220 territory-store-discount
+    faction: TSFMC # SS220 territory-store-discount
 
 # mono edit
 - type: entity
@@ -60,12 +60,12 @@
     - UplinkPdvMaterials
     - UplinkPirateExplosives
     - UplinkPdvVouchers
-    - UplinkPdvIdCards # Exodus
+    - UplinkPdvIdCards # SS220
 #    - UplinkPirateGambling
     currencyWhitelist:
     - Doubloon #Rename to Mark/Slip/Chit in code to represent blackmarket currency instead of doubloons
     balance:
       Doubloon: 0
-  - type: TerritoryStoreDiscount # Exodus territory-store-discount
-    faction: PDV # Exodus territory-store-discount
+  - type: TerritoryStoreDiscount # SS220 territory-store-discount
+    faction: PDV # SS220 territory-store-discount
 # mono edit end

@@ -123,13 +123,13 @@ public sealed partial class SalvageSystem
         {
             Announce(args.MapUid, Loc.GetString("salvage-expedition-announcement-dungeon", ("direction", directionLocalization)));
 
-            // Exodus fix announce expeditions start
+            // SS220 fix announce expeditions start
             var mission = GetMission(component.MissionParams.MissionType,
                 component.MissionParams.Difficulty,
                 component.MissionParams.Seed);
 
             Announce(args.MapUid, GetMissionDescription(mission));
-            // Exodus fix announce expeditions end
+            // SS220 fix announce expeditions end
         }
 
         component.Stage = ExpeditionStage.Running;
@@ -293,10 +293,10 @@ public sealed partial class SalvageSystem
             if (comp.Completed)
                 continue;
 
-            // Exodus fix announce expeditions start
+            // SS220 fix announce expeditions start
             if (comp.Stage is ExpeditionStage.Added)
                 continue;
-            // Exodus fix announce expeditions end
+            // SS220 fix announce expeditions end
 
             var structureAnnounce = false;
 
@@ -330,10 +330,10 @@ public sealed partial class SalvageSystem
             if (comp.Completed)
                 continue;
 
-            // Exodus fix announce expeditions start
+            // SS220 fix announce expeditions start
             if (comp.Stage is ExpeditionStage.Added)
                 continue;
-            // Exodus fix announce expeditions end
+            // SS220 fix announce expeditions end
 
             var announce = false;
 

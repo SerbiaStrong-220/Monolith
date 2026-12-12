@@ -1,4 +1,4 @@
-// Exodus: grant the economy permission once to existing host accounts.
+// SS220: grant the economy permission once to existing host accounts.
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 

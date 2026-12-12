@@ -5,7 +5,7 @@
   suffix: Generic
   description: A hood that protects the head and face from biological contaminants.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Proximity
   # SS220-End
@@ -97,7 +97,7 @@
   suffix: Virology
   description: A hood that protects the head and face from biological contaminants.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Proximity
   # SS220-End

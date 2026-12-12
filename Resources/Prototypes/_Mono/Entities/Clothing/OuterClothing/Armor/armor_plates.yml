@@ -65,11 +65,11 @@
   - type: Item
     sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
     size: Normal
-  # Exodus-begin: leviathan crafting
+  # SS220-begin: leviathan crafting
   - type: Tag
     tags:
     - ArmorPlatePierce
-  # Exodus-end: leviathan crafting
+  # SS220-end: leviathan crafting
   - type: ArmorPlateItem
     maxDurability: 150
     walkSpeedModifier: 0.90
@@ -145,11 +145,11 @@
   - type: Item
     sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
     size: Normal
-  # Exodus-begin: leviathan crafting
+  # SS220-begin: leviathan crafting
   - type: Tag
     tags:
     - ArmorPlateSpeed
-  # Exodus-end: leviathan crafting
+  # SS220-end: leviathan crafting
   - type: ArmorPlateItem
     maxDurability: 250
     walkSpeedModifier: 1.1

@@ -4,16 +4,16 @@
   id: BaseMobResomi
   abstract: true
   components:
-  - type: Genome # Exodus: fast legs and eyes remain anatomical features.
-    initialMutations: [GeneticFragileTissues, GeneticHearing] # Exodus: thermal traits remain innate.
+  - type: Genome # SS220: fast legs and eyes remain anatomical features.
+    initialMutations: [GeneticFragileTissues, GeneticHearing] # SS220: thermal traits remain innate.
    # Einstein Engines - Start - Language
   - type: LanguageKnowledge
     speaks:
     - TauCetiBasic
-    - Skechi #Exodus
+    - Skechi #SS220
     understands:
     - TauCetiBasic
-    - Skechi #Exodus
+    - Skechi #SS220
    # Einstein Engines - End
   - type: Fixtures
     fixtures:
@@ -84,8 +84,8 @@
       types:
         Slash: 5
   - type: Damageable # Resomi damage modifiers
-    damageModifierSet: GeneticResomiBaseline # Exodus: thermal resistances are innate; fragile tissues remain genetic.
-  # Exodus-begin: restore innate temperature limits and slowdown.
+    damageModifierSet: GeneticResomiBaseline # SS220: thermal resistances are innate; fragile tissues remain genetic.
+  # SS220-begin: restore innate temperature limits and slowdown.
   - type: Temperature
     coldDamageThreshold: 195.4
     heatDamageThreshold: 320.15
@@ -100,10 +100,10 @@
       272: 0.8
       242: 0.6
       196: 0.4
-  # Exodus-end
+  # SS220-end
   - type: MovementSpeedModifier
-    weightlessAcceleration: 2.5 # Birb move fast in zero-g; walk/sprint +15% is on Resomi legs (MovementBodyPart) # Exodus
-  - type: MobThresholds # Exodus resomi-hp: 90% of standard human thresholds
+    weightlessAcceleration: 2.5 # Birb move fast in zero-g; walk/sprint +15% is on Resomi legs (MovementBodyPart) # SS220
+  - type: MobThresholds # SS220 resomi-hp: 90% of standard human thresholds
     thresholds:
       0: Alive
       90: Critical

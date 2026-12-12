@@ -248,7 +248,7 @@
   equipment:
     belt: ClothingBeltSheathFilled
 
-# Exodus-begin add webbing to loadout
+# SS220-begin add webbing to loadout
 - type: loadout
   id: ContractorCombatWebbingMedical
   price: 0
@@ -260,4 +260,4 @@
   price: 0 # Mono
   equipment:
     belt: ClothingBeltMilitaryWebbing
-# Exodus-end
+# SS220-end

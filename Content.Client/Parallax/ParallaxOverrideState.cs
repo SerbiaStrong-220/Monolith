@@ -1,4 +1,4 @@
-// Exodus parallax-overrides
+// SS220 parallax-overrides
 using Content.Client.Parallax.Data;
 using Content.Shared.Parallax;
 using Robust.Shared.Prototypes;

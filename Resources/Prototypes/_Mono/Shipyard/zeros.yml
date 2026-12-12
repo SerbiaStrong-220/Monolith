@@ -10,13 +10,13 @@
   parent: BaseVessel
   name: Зерос # Ru-Localization
   description: Шаттл-закусочная, стилизованный под тягач с полуприцепом. Имеет обеденный зал с доступом из открытого космоса и небольшой грузовой отсек. # Ru-Localization
-  price: 142873 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.983619511 # Exodus: expected-price allowance for randomized contents.
+  price: 142873 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.983619511 # SS220: expected-price allowance for randomized contents.
   category: Large
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/zeros.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/zeros.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -30,7 +30,7 @@
 - type: gameMap
   id: Zeros
   mapName: 'Зерос' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/zeros.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/zeros.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Zeros:

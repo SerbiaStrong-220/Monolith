@@ -36,7 +36,7 @@ public sealed partial class GunSystem
         {
             if (gun.BurstActivated)
             {
-                // Exodus-AdminQoL-Begin: Provide user triggered auto-shooting
+                // SS220-AdminQoL-Begin: Provide user triggered auto-shooting
                 var shooter = uid;
                 if (_autoShootGunQuery.TryComp(uid, out var autoShoot) && autoShoot.User != null)
                 {
@@ -49,7 +49,7 @@ public sealed partial class GunSystem
                         shooter = parent;
                 }
                 AttemptShoot(shooter, uid, gun, gun.ShootCoordinates ?? new EntityCoordinates(uid, gun.DefaultDirection));
-                // Exodus-End
+                // SS220-End
             }
             else if (_autoShootGunQuery.TryComp(uid, out var autoShoot))
             {
@@ -64,7 +64,7 @@ public sealed partial class GunSystem
                     autoShoot.RemainingTime -= TimeSpan.FromSeconds(frameTime);
                 }
 
-                AttemptShoot(autoShoot.User ?? uid, uid, gun); // Exodus-AdminQoL: Provide user triggered auto-shooting
+                AttemptShoot(autoShoot.User ?? uid, uid, gun); // SS220-AdminQoL: Provide user triggered auto-shooting
             }
         }
     }

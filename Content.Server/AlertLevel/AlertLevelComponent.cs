@@ -46,7 +46,7 @@ public sealed partial class AlertLevelComponent : Component
                 return false;
             }
 
-            // Exodus: selectable restricts entry; disableSelection restricts leaving.
+            // SS220: selectable restricts entry; disableSelection restricts leaving.
             return !level.DisableSelection && !IsLevelLocked;
         }
     }

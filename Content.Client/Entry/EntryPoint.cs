@@ -2,7 +2,7 @@ using Content.Client._NF.Emp.Overlays; // Frontier
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
-using Content.Client.SS220.Sponsors;
+using Content.Client._SS220.Sponsors;
 using Content.Client.DebugMon;
 using Content.Client.Eui;
 using Content.Client.Fullscreen;
@@ -20,9 +20,9 @@ using Content.Client.Radiation.Overlays;
 using Content.Client.Replay;
 using Content.Client.Screenshot;
 using Content.Client.Singularity;
-using Content.Client.SS220.Discord;
-using Content.Client.SS220.JoinQueue;
-using Content.Client.SS220.TTS;
+using Content.Client._SS220.Discord;
+using Content.Client._SS220.JoinQueue;
+using Content.Client._SS220.TTS;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface;
 using Content.Client.Viewport;
@@ -45,7 +45,7 @@ using Robust.Shared.Timing;
 using Content.Client._NF.Emp.Overlays; // Frontier
 using Content.Client._Mono.Company; // Mono
 using Content.Client._Mono.MonoCoins; // Mono
-using Content.Client._Exodus.Bank; // Exodus
+using Content.Client._SS220.Bank; // SS220
 
 namespace Content.Client.Entry
 {
@@ -75,7 +75,7 @@ namespace Content.Client.Entry
         [Dependency] private GhostKickManager _ghostKick = default!;
         [Dependency] private ExtendedDisconnectInformationManager _extendedDisconnectInformation = default!;
         [Dependency] private JobRequirementsManager _jobRequirements = default!;
-        [Dependency] private Content.Client._Exodus.Chat.ChatRequirementsManager _chatRequirements = default!; // SS220 chat bans
+        [Dependency] private Content.Client._SS220.Chat.ChatRequirementsManager _chatRequirements = default!; // SS220 chat bans
         [Dependency] private ContentLocalizationManager _contentLoc = default!;
         [Dependency] private ContentReplayPlaybackManager _playbackMan = default!;
         [Dependency] private IResourceManager _resourceManager = default!;
@@ -86,7 +86,7 @@ namespace Content.Client.Entry
         [Dependency] private IEntitySystemManager _entitySystemManager = default!;
         [Dependency] private CompanyManager _companyManager = default!; // Mono
         [Dependency] private MonoCoinsManager _coinsManager = default!; // Mono
-        [Dependency] private SavingsTransferManager _savingsTransferManager = default!; // Exodus
+        [Dependency] private SavingsTransferManager _savingsTransferManager = default!; // SS220
 
         [Dependency] private SponsorsManager _sponsorsManager = default!; // Corvax-Sponsors
         [Dependency] private JoinQueueManager _queueManager = default!; // Corvax-Queue
@@ -144,11 +144,11 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("nukeopsRole");
             _prototypeManager.RegisterIgnore("ghostRoleRaffleDecider");
             _prototypeManager.RegisterIgnore("pointOfInterest"); // Frontier: worldgen-related, server-only
-            _prototypeManager.RegisterIgnore("relativePoiPlacement"); // Exodus: server-only POI placement rules.
-            _prototypeManager.RegisterIgnore("territoryProfile"); // Exodus: territory profiles use server-only gameMap prototypes
-            _prototypeManager.RegisterIgnore("corporateIncome"); // Exodus: corporate income configuration is server-only.
-            _prototypeManager.RegisterIgnore("playtimeSalary"); // Exodus: playtime savings rewards are configured server-side.
-            _prototypeManager.RegisterIgnore("radialDamageFieldProfile"); // Exodus: radial damage field profiles are server-only
+            _prototypeManager.RegisterIgnore("relativePoiPlacement"); // SS220: server-only POI placement rules.
+            _prototypeManager.RegisterIgnore("territoryProfile"); // SS220: territory profiles use server-only gameMap prototypes
+            _prototypeManager.RegisterIgnore("corporateIncome"); // SS220: corporate income configuration is server-only.
+            _prototypeManager.RegisterIgnore("playtimeSalary"); // SS220: playtime savings rewards are configured server-side.
+            _prototypeManager.RegisterIgnore("radialDamageFieldProfile"); // SS220: radial damage field profiles are server-only
 
             _componentFactory.GenerateNetIds();
             _adminManager.Initialize();
@@ -163,7 +163,7 @@ namespace Content.Client.Entry
             _playbackMan.Initialize();
             _companyManager.Initialize(); // Mono
             _coinsManager.Initialize(); // Mono
-            _savingsTransferManager.Initialize(); // Exodus
+            _savingsTransferManager.Initialize(); // SS220
 
             //AUTOSCALING default Setup!
             _configManager.SetCVar("interface.resolutionAutoScaleUpperCutoffX", 1080);

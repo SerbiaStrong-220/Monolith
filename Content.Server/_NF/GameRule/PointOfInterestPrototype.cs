@@ -64,13 +64,13 @@ public sealed partial class PointOfInterestPrototype : IPrototype, IInheritingPr
     [DataField("posY")]
     public int PositionY { get; private set; }
 
-    // Exodus-begin fixed cluster placement reservation
+    // SS220-begin fixed cluster placement reservation
     /// <summary>
     ///     Radius kept clear of other POI origins when this POI is placed.
     /// </summary>
     [DataField]
     public float PlacementClearance { get; private set; }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     ///     Components to be added to any spawned grids.

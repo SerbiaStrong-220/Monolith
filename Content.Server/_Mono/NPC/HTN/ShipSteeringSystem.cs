@@ -48,10 +48,10 @@ public sealed partial class ShipSteeringSystem : EntitySystem
     // collision evasion input consideration sectors: 24 outer, 12 inner, 1 zero-input
     private List<EvadeCandidate> _sectors = new();
 
-    // Exodus-begin stop NPC ships when their target is lost
+    // SS220-begin stop NPC ships when their target is lost
     private const float StopMaxLinearVelocity = 0.1f;
     private const float StopMaxAngularVelocity = 0.01f;
-    // Exodus-end
+    // SS220-end
 
     public override void Initialize()
     {
@@ -78,7 +78,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
             return;
         }
 
-        // Exodus-begin stop NPC ships when their target is lost
+        // SS220-begin stop NPC ships when their target is lost
         if (TerminatingOrDeleted(targetUid))
         {
             if (shipBody.LinearVelocity.LengthSquared() > StopMaxLinearVelocity * StopMaxLinearVelocity ||
@@ -98,7 +98,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
             RemCompDeferred<ShipSteererComponent>(ent);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         ent.Comp.Status = ShipSteeringStatus.Moving;
 
@@ -683,7 +683,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         var args = outerArgs.Args;
         var targetEnt = ent.Comp.Coordinates.EntityId;
 
-        // Exodus - the target can disappear while the ship is performing an emergency stop.
+        // SS220 - the target can disappear while the ship is performing an emergency stop.
         if (TerminatingOrDeleted(targetEnt))
             return;
 
@@ -745,7 +745,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false))
             ent.Comp = AddComp<ShipSteererComponent>(ent);
 
-        // Exodus - preserve the pilot-selected dampening mode while autopilot manages its own braking.
+        // SS220 - preserve the pilot-selected dampening mode while autopilot manages its own braking.
         ent.Comp.PreviousDampeningMode ??= _shuttle.NfGetInertiaDampeningMode(ent.Owner);
         ent.Comp.Coordinates = coordinates;
 
@@ -760,7 +760,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false))
             return;
 
-        // Exodus-begin immediately release the ship when its autopilot is disabled
+        // SS220-begin immediately release the ship when its autopilot is disabled
         var xform = Transform(ent);
         if (xform.GridUid is { } grid &&
             ent.Comp.PreviousDampeningMode is { } dampeningMode &&
@@ -771,7 +771,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         }
 
         RemComp<ShipSteererComponent>(ent);
-        // Exodus-end
+        // SS220-end
     }
 
     private ref struct SteeringContext

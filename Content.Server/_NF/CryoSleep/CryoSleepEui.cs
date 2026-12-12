@@ -31,10 +31,10 @@ public sealed class CryoSleepEui : BaseEui
         {
             if (choice.Button == AcceptCryoUiButton.Accept)
             {
-                // Exodus-Start
+                // SS220-Start
                 //_cryoSystem.CryoStoreBody(_body, _cryopod);
                 _cryoSystem.AcceptCryoSleep(_body, _cryopod);
-                // Exodus-End
+                // SS220-End
             }
             else
             {

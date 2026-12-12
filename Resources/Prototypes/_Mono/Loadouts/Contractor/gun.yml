@@ -1,7 +1,7 @@
 - type: loadoutGroup
   id: ContractorFirearm
   minLimit: 0
-  maxLimit: 2 # Exodus 1 > 2
+  maxLimit: 2 # SS220 1 > 2
   name: loadout-group-weapon-civilian
   loadouts:
   - ContractorMk32Loadout
@@ -11,9 +11,9 @@
   - ContractorArgentiLoadout
   - ContractorSvalinnLoadout
   - ContractorDoubleBarreledLoadout
-  - ContractorWeaponCrusherDaggerLoadout # Exodus add Crusher Dagger
-  - ContractorStunbatonLoadout # Exodus add Stunbaton
-  - ContractorTruncheonLoadout # Exodus add Truncheon
+  - ContractorWeaponCrusherDaggerLoadout # SS220 add Crusher Dagger
+  - ContractorStunbatonLoadout # SS220 add Stunbaton
+  - ContractorTruncheonLoadout # SS220 add Truncheon
   fallbacks:
   - ContractorMk32Loadout
 

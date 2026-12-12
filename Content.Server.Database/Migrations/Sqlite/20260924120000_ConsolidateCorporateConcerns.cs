@@ -1,4 +1,4 @@
-// Exodus: preserve original corporate affiliations while consolidating playable companies.
+// SS220: preserve original corporate affiliations while consolidating playable companies.
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
@@ -13,14 +13,14 @@ public sealed class ConsolidateCorporateConcerns : Migration
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.Sql("""
-            CREATE TABLE exodus_concern_profile_backup (
+            CREATE TABLE ss220_concern_profile_backup (
                 profile_id integer PRIMARY KEY REFERENCES profile(profile_id) ON DELETE CASCADE,
                 old_company text NOT NULL,
                 new_company text NOT NULL
             );
             """);
         migrationBuilder.Sql("""
-            INSERT INTO exodus_concern_profile_backup (profile_id, old_company, new_company)
+            INSERT INTO ss220_concern_profile_backup (profile_id, old_company, new_company)
             SELECT profile_id, company, CASE
                 WHEN company = 'AetherionDynamics' THEN 'Augok'
                 WHEN company = 'UllmanIndustries' THEN 'Augok'
@@ -41,13 +41,13 @@ public sealed class ConsolidateCorporateConcerns : Migration
             """);
         migrationBuilder.Sql("""
             UPDATE profile SET company = (
-                SELECT new_company FROM exodus_concern_profile_backup
+                SELECT new_company FROM ss220_concern_profile_backup
                 WHERE profile_id = profile.profile_id
-            ) WHERE profile_id IN (SELECT profile_id FROM exodus_concern_profile_backup);
+            ) WHERE profile_id IN (SELECT profile_id FROM ss220_concern_profile_backup);
             """);
 
         migrationBuilder.Sql("""
-            CREATE TABLE exodus_concern_member_backup (
+            CREATE TABLE ss220_concern_member_backup (
                 player_user_id TEXT NOT NULL,
                 old_company_id text NOT NULL,
                 owner INTEGER NOT NULL,
@@ -57,7 +57,7 @@ public sealed class ConsolidateCorporateConcerns : Migration
             );
             """);
         migrationBuilder.Sql("""
-            INSERT INTO exodus_concern_member_backup (player_user_id, old_company_id, owner, new_company_id)
+            INSERT INTO ss220_concern_member_backup (player_user_id, old_company_id, owner, new_company_id)
             SELECT player_user_id, company_id, owner, CASE
                 WHEN company_id = 'AetherionDynamics' THEN 'Augok'
                 WHEN company_id = 'UllmanIndustries' THEN 'Augok'
@@ -79,11 +79,11 @@ public sealed class ConsolidateCorporateConcerns : Migration
         migrationBuilder.Sql("""
             INSERT OR IGNORE INTO company_members (player_user_id, company_id, owner)
             SELECT player_user_id, new_company_id, MAX(owner)
-            FROM exodus_concern_member_backup
+            FROM ss220_concern_member_backup
             GROUP BY player_user_id, new_company_id;
             UPDATE company_members SET owner = 1
             WHERE company_id IN ('Augok', 'DrakeBlackArmsUSA', 'HorizonHarmonyHammerMatter', 'Buno') AND EXISTS (
-                SELECT 1 FROM exodus_concern_member_backup AS backup
+                SELECT 1 FROM ss220_concern_member_backup AS backup
                 WHERE backup.player_user_id = company_members.player_user_id
                   AND backup.new_company_id = company_members.company_id AND backup.owner = 1
             );
@@ -95,24 +95,24 @@ public sealed class ConsolidateCorporateConcerns : Migration
 
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        // Exodus: restore old memberships without deleting concern grants made after migration.
+        // SS220: restore old memberships without deleting concern grants made after migration.
         migrationBuilder.Sql("""
             UPDATE profile SET company = (
-                SELECT old_company FROM exodus_concern_profile_backup
+                SELECT old_company FROM ss220_concern_profile_backup
                 WHERE profile_id = profile.profile_id
             ) WHERE EXISTS (
-                SELECT 1 FROM exodus_concern_profile_backup AS backup
+                SELECT 1 FROM ss220_concern_profile_backup AS backup
                 WHERE backup.profile_id = profile.profile_id AND backup.new_company = profile.company
             );
             """);
         migrationBuilder.Sql("""
             INSERT OR IGNORE INTO company_members (player_user_id, company_id, owner)
             SELECT backup.player_user_id, backup.old_company_id, backup.owner AND current.owner
-            FROM exodus_concern_member_backup AS backup
+            FROM ss220_concern_member_backup AS backup
             JOIN company_members AS current ON current.player_user_id = backup.player_user_id
                 AND current.company_id = backup.new_company_id;
             """);
-        migrationBuilder.Sql("DROP TABLE exodus_concern_member_backup;");
-        migrationBuilder.Sql("DROP TABLE exodus_concern_profile_backup;");
+        migrationBuilder.Sql("DROP TABLE ss220_concern_member_backup;");
+        migrationBuilder.Sql("DROP TABLE ss220_concern_profile_backup;");
     }
 }

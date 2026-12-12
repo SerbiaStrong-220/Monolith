@@ -5,12 +5,12 @@
   parent: BaseVesselAntag
   name: Зефир # Ru-Localization
   description: Шаттл, сделанный наспех из обломков старых шаттлов. # Ru-Localization
-  price: 17866 # Exodus: expected ship and contents value; no additional markup.
+  price: 17866 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Custom
   mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
   shuttlePath: /SharedMaps/_Mono/Shuttles/Carrier/zephyr.yml
-  addComponents: # Exodus TSF faction-owned drone target filtering
+  addComponents: # SS220 TSF faction-owned drone target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

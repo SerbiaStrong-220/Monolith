@@ -7,29 +7,29 @@
   parent: BaseVessel
   name: Опустошитель # Ru-Localization
   description: Большой материнский корабль безопасности класса, созданный для быстрой нейтрализации угроз гражданам. # Ru-Localization
-  price: 914478 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999820113 # Exodus: expected-price allowance for randomized contents.
+  price: 914478 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999820113 # SS220: expected-price allowance for randomized contents.
   purchasable: false # voucher only
   category: Large
   group: Sr
   access: Security # Shouldn't be buyable with sec voucher.
   mapchecker_group_override: Security
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/Capitals/ravager.yml # Exodus
+  shuttlePath: /SharedMaps/_SS220/Shuttles/Capitals/ravager.yml # SS220
   addComponents:
-  - type: NpcFactionMember # Exodus SecColossus faction
+  - type: NpcFactionMember # SS220 SecColossus faction
     factions:
     - SecColossus
   guidebookPage: Null
   class:
   - Science
-  - Capital # Exodus
+  - Capital # SS220
   engine:
   - AME
 
 - type: gameMap
   id: Ravager
   mapName: 'Опустошитель' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/Capitals/ravager.yml # Exodus
+  mapPath: /SharedMaps/_SS220/Shuttles/Capitals/ravager.yml # SS220
   minPlayers: 0
   stations:
     Ravager:
@@ -42,6 +42,6 @@
       - type: StationJobs
         availableJobs:
           Contractor: [ 0, 0 ]
-          Mercenary: [ 0, 0 ] # Exodus keep Mercenary vessel role
+          Mercenary: [ 0, 0 ] # SS220 keep Mercenary vessel role
           Borg: [ 0, 0 ]
           SecurityGuard: [ 0, 0 ]

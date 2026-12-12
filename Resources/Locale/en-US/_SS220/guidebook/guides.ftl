@@ -1,0 +1,17 @@
+guide-entry-faction-cores = Faction Cores
+guide-entry-territory-capture = Territory Capture
+guide-entry-summoning-gateway = Interspace Gateway
+guide-entry-leviathan = Space Leviathan
+guide-entry-ss220-rule-ghost-roles-leviathan = Space Leviathan
+guide-entry-ss220-rule-ghost-roles-rot = Rot
+guide-entry-ss220-rule-ghost-roles-rot-hungry = Hungry
+guide-entry-ss220-rule-ghost-roles-abaddon = ABADDON operative
+guide-entry-ss220-rule-ghost-roles-malf-dreadnought = Malfunctioning Dreadnought
+guide-entry-ship-repair-drones = Repair drones
+guide-entry-genetics = Genetics
+guide-entry-genetics-mutations = Mutations
+guide-entry-medical-implants = Medical implants
+guide-entry-ss220-rule-three-contracts = 3. Contracts
+guide-entry-ss220-rule-codes = Alert codes
+guide-entry-ss220-rule-faction-codes = Faction alert codes
+guide-entry-ss220-rule-sector-codes = Sector alert codes

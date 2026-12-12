@@ -9,9 +9,9 @@ public sealed partial class Planet
 {
     [ViewVariables] public Vector2 Position;
     [ViewVariables] public string Name;
-    [ViewVariables] public string? RadarLabel; // Exodus: localized planet classification.
-    [ViewVariables] public ProtoId<PlanetTypePrototype> Prototype; // Exodus: configurable planet anchors.
-    [ViewVariables] public float RadarRange; // Exodus: ordinary radar visibility range.
+    [ViewVariables] public string? RadarLabel; // SS220: localized planet classification.
+    [ViewVariables] public ProtoId<PlanetTypePrototype> Prototype; // SS220: configurable planet anchors.
+    [ViewVariables] public float RadarRange; // SS220: ordinary radar visibility range.
     [ViewVariables] public float EarthMass;
     [ViewVariables] public float Radius;
     [ViewVariables] public float Rotation;
@@ -32,9 +32,9 @@ public sealed partial class Planet
     {
         Position = position;
         Name = proto.Name;
-        RadarLabel = proto.RadarLabel; // Exodus
-        Prototype = proto.ID; // Exodus
-        RadarRange = proto.RadarRange; // Exodus
+        RadarLabel = proto.RadarLabel; // SS220
+        Prototype = proto.ID; // SS220
+        RadarRange = proto.RadarRange; // SS220
         Shader = proto.Shader;
         Palette = proto.Palette;
         Rotation = proto.Rotation;

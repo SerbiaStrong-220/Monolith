@@ -10,13 +10,13 @@
     - id: UnknownShuttleNebulaApoc
     - id: UnknownShuttleWyvernApoc
     - id: UnknownShuttleRazorNApoc
-    - id: UnknownShuttleConcordXApoc # Exodus
-    - id: UnknownShuttleMantarayApoc # Exodus
-    - id: UnknownShuttleCrowApoc # Exodus
-    - id: UnknownShuttleOmenApoc # Exodus
-    - id: UnknownShuttleAzimuthApoc # Exodus-azimuth
-    - id: UnknownShuttleStratostarApoc # Exodus-stratostar
-    - id: UnknownShuttleZenithAApoc # Exodus
+    - id: UnknownShuttleConcordXApoc # SS220
+    - id: UnknownShuttleMantarayApoc # SS220
+    - id: UnknownShuttleCrowApoc # SS220
+    - id: UnknownShuttleOmenApoc # SS220
+    - id: UnknownShuttleAzimuthApoc # SS220-azimuth
+    - id: UnknownShuttleStratostarApoc # SS220-stratostar
+    - id: UnknownShuttleZenithAApoc # SS220
 
 - type: entity
   parent: BaseRandomShuttleRule
@@ -31,8 +31,8 @@
   - type: GameRule
     minPlayers: 32
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/zenith.yml # Exodus-Tweak
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/zenith.yml # SS220-Tweak
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -51,8 +51,8 @@
   - type: GameRule
     minPlayers: 10
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/zenith_e.yml # Exodus-Tweak
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/zenith_e.yml # SS220-Tweak
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -71,8 +71,8 @@
   - type: GameRule
     minPlayers: 10
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/nebula.yml # Exodus-Tweak
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/nebula.yml # SS220-Tweak
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -91,8 +91,8 @@
   - type: GameRule
     minPlayers: 10
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/wyrm.yml # Exodus-Tweak
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/wyrm.yml # SS220-Tweak
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -111,8 +111,8 @@
   - type: GameRule
     minPlayers: 30
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/wyvern.yml # Exodus-Tweak
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/wyvern.yml # SS220-Tweak
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
@@ -123,22 +123,22 @@
   id: UnknownShuttleRazorNApoc
   components:
   - type: StationEvent
-    startAnnouncement: station-event-ai-razorn-detected # Exodus
+    startAnnouncement: station-event-ai-razorn-detected # SS220
     startAudio:
-      path: /Audio/Misc/delta_alt.ogg # Exodus
+      path: /Audio/Misc/delta_alt.ogg # SS220
     weight: 3 # billions must die
     maxOccurrences: 3
   - type: GameRule
     minPlayers: 10
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/razorn.yml # Exodus
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/razorn.yml # SS220
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
       minDepartmentPlayers: 7
 
-# Exodus
+# SS220
 - type: entity
   parent: BaseRandomShuttleRule
   id: UnknownShuttleConcordXApoc
@@ -152,14 +152,14 @@
   - type: GameRule
     minPlayers: 25
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/concord_x.yml # Exodus
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/concord_x.yml # SS220
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
       minDepartmentPlayers: 6
 
-# Exodus
+# SS220
 - type: entity
   parent: BaseRandomShuttleRule
   id: UnknownShuttleMantarayApoc
@@ -173,14 +173,14 @@
   - type: GameRule
     minPlayers: 26
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/mantaray.yml # Exodus
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/mantaray.yml # SS220
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
       minDepartmentPlayers: 6
 
-# Exodus
+# SS220
 - type: entity
   parent: BaseRandomShuttleRule
   id: UnknownShuttleOmenApoc
@@ -194,14 +194,14 @@
   - type: GameRule
     minPlayers: 10
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/omen.yml
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/omen.yml
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
       minDepartmentPlayers: 2
 
-# Exodus
+# SS220
 - type: entity
   parent: BaseRandomShuttleRule
   id: UnknownShuttleCrowApoc
@@ -215,14 +215,14 @@
   - type: GameRule
     minPlayers: 28
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/crow.yml # Exodus
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/crow.yml # SS220
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant
       minDepartmentPlayers: 6
 
-# Exodus
+# SS220
 - type: entity
   parent: BaseRandomShuttleRule
   id: UnknownShuttleZenithAApoc
@@ -236,8 +236,8 @@
   - type: GameRule
     minPlayers: 32
   - type: LoadMapRule
-    gridPath: /Maps/_Exodus/ShuttleEvent/zenith_a.yml # Exodus
-  - type: GameRuleRequirements # Exodus
+    gridPath: /Maps/_SS220/ShuttleEvent/zenith_a.yml # SS220
+  - type: GameRuleRequirements # SS220
     requirements:
     - !type:JobGameRuleRequirement
       department: Combatant

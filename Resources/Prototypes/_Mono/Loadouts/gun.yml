@@ -56,7 +56,7 @@
     back:
     - SurvivalKnife
 
-# Exodus-begin add melee-weapon to loadout
+# SS220-begin add melee-weapon to loadout
 - type: loadout # Crusher Dagger
   id: ContractorWeaponCrusherDaggerLoadout
   price: 600
@@ -77,7 +77,7 @@
   storage:
     back:
     - Truncheon
-# Exodus-end
+# SS220-end
 
 # Shotguns
 
@@ -432,7 +432,7 @@
     back:
     - CombatKnife
 
-# Exodus-begin add melee-weapon to loadout
+# SS220-begin add melee-weapon to loadout
 - type: loadout # Crusher Dagger
   id: MercenaryWeaponCrusherDaggerLoadout
   price: 900
@@ -460,7 +460,7 @@
   storage:
     back:
     - Truncheon
-# Exodus-end
+# SS220-end
 
 #region Security Guard
 
@@ -468,7 +468,7 @@
 
 - type: loadout #Iroh
   id: SecurityGuardIrohLoadout
-  name: HWL FG.J "Iroh" (5.56x45mm) # Exodus change name
+  name: HWL FG.J "Iroh" (5.56x45mm) # SS220 change name
   price: 0
   inhand:
   - WeaponCaseLongIrohSecurity
@@ -574,7 +574,7 @@
     back:
     - WeaponRifleAk
 
-# Exodus-begin add melee-weapon to loadout
+# SS220-begin add melee-weapon to loadout
 - type: loadout # Stunbaton
   id: StationRepStunbatonLoadout
   price: 0
@@ -595,7 +595,7 @@
   storage:
     back:
     - CombatKnife
-# Exodus-end
+# SS220-end
 
 #region Factions
 
@@ -889,11 +889,11 @@
     back:
     - WeaponPistolViper
 
-# Exodus-begin add melee-weapon to loadout
+# SS220-begin add melee-weapon to loadout
 - type: loadout # Energy Dagger Loud
   id: FactionEnergyDaggerLoudLoadout
   price: 10000
   storage:
     back:
     - EnergyDaggerLoud
-# Exodus-end
+# SS220-end

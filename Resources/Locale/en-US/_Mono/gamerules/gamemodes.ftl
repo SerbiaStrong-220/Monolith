@@ -25,4 +25,4 @@ mono-chimera-description = Native PDV imperials threaten TSF colonial expansion 
 mono-allatonce-title = Apocalypse (ALL, 3hr)
 mono-allatonce-description = A battleground between PDV, and TSF forces alike, with ancient ADS systems and Chimera bioweapons seeping in.
 
-# Exodus: retain the main-build preset set; MonoSecret remains disabled.
+# SS220: retain the main-build preset set; MonoSecret remains disabled.

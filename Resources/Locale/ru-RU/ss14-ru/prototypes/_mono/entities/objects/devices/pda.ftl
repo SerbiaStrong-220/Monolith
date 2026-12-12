@@ -16,7 +16,7 @@ ent-TsfEngiPDA = КПК инженера КВП ТСФ
     .desc = { ent-SheriffPDA.desc }
 ent-MarsocFTLPDA = TSFMC MARSOC fire team leader PDA
     .desc = A standard TSFMC personal computer.
-# Exodus: localize the operative's PDA.
+# SS220: localize the operative's PDA.
 ent-MarsocPDA = КПК оперативника МАРСОК
     .desc = Персональный компьютер оперативника спецназа Транс-Солнечной Федерации.
 ent-BasePDVPDA = { ent-BasePDA }

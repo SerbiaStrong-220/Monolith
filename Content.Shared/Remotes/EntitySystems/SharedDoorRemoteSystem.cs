@@ -4,9 +4,9 @@ using Content.Shared.Remotes.Components;
 
 namespace Content.Shared.Remotes.EntitySystems;
 
-public abstract partial class SharedDoorRemoteSystem : EntitySystem // Exodus: generated dependency injection.
+public abstract partial class SharedDoorRemoteSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] protected SharedPopupSystem Popup = default!; // Exodus: generated dependency injection.
+    [Dependency] protected SharedPopupSystem Popup = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

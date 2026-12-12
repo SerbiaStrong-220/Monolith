@@ -74,7 +74,7 @@ public sealed partial class ChatSanitizationManager : IChatSanitizationManager
         Entry(">:i", "chatsan-annoyed"),
         Entry(":i", "chatsan-sighs"),
         Entry(":|", "chatsan-sighs"),
-        // Entry(":p", "chatsan-stick-out-tongue"), // Exodus-Fix | Remove :p replacement for comfy use of default channel shortcut
+        // Entry(":p", "chatsan-stick-out-tongue"), // SS220-Fix | Remove :p replacement for comfy use of default channel shortcut
         Entry(";p", "chatsan-stick-out-tongue"),
         Entry(":b", "chatsan-stick-out-tongue"),
         Entry("0-0", "chatsan-wide-eyed"),

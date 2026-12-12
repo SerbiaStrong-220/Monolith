@@ -1,4 +1,4 @@
-# Exodus: knock2.ogg downmixed to mono for positional playback.
+# SS220: knock2.ogg downmixed to mono for positional playback.
 - files: ["knock.ogg", "knock1.ogg", "knock2.ogg", "voidcall.ogg"]
   license: "CC-BY-NC-SA-3.0"
   copyright: "Onezero0"

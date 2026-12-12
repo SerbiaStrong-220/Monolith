@@ -59,14 +59,14 @@
           collection: MetalBreak
   - type: Anchorable
 
-# Exodus - DataFarmRefactor - Start
+# SS220 - DataFarmRefactor - Start
 - type: entity
   id: BaseDataFarmResearch
   parent: BaseDataFarm
   abstract: true
   components:
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/datafarm_research.rsi
+    sprite: _SS220/Structures/Machines/datafarm_research.rsi
     layers:
     - sprite: Structures/Piping/Atmospherics/pipe.rsi
       state: pipeStraight
@@ -129,7 +129,7 @@
   parent: BaseDataFarmIndestructible
   name: bolted data farm (Research)
   suffix: 35 PPS
-  description: A power-hungry server dedicated towards scraping data from... somewhere. This one generates research points at a rate of 35 per second. It seems to be bolted to the floor. # Exodus: match the actual production rate.
+  description: A power-hungry server dedicated towards scraping data from... somewhere. This one generates research points at a rate of 35 per second. It seems to be bolted to the floor. # SS220: match the actual production rate.
   components:
   - type: ResearchClient
   - type: ResearchPointSource
@@ -195,4 +195,4 @@
 #    needApcPower: true
 #  - type: Machine
 #    board: DataFarmCryptoCircuitboard
-#Exodus - DataFarmRefactor - End
+#SS220 - DataFarmRefactor - End

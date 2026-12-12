@@ -264,7 +264,7 @@ entities:
     - type: RadiationGridResistance
     - type: BecomesStation
       id: Talon
-    # Exodus: preserve the Syndicate repair restriction on the remapped Talon.
+    # SS220: preserve the Syndicate repair restriction on the remapped Talon.
     - type: ShipRepairRestrict
       toolWhitelist:
         tags:

@@ -2,16 +2,16 @@
 - type: vessel
   id: Betelgeuse
   parent: BaseVessel
-  # Exodus-begin: preserve main-build localization and price.
+  # SS220-begin: preserve main-build localization and price.
   name: Бетельгейзе # Ru-Localization
   description: Тесный утилизаторский шаттл, работающий на надеждах и мечтах, но оснащённый одним из самых мощных шахтёрских орудий в этом секторе. # Ru-Localization
-  price: 51458 # Exodus: expected ship and contents value; no additional markup.
-  # Exodus-end
+  price: 51458 # SS220: expected ship and contents value; no additional markup.
+  # SS220-end
   category: Small
   group: Scrap
   shuttlePath: /SharedMaps/_Mono/Shuttles/betelgeuse.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -22,7 +22,7 @@
 
 - type: gameMap
   id: Betelgeuse
-  mapName: 'Бетельгейзе' # Exodus: preserve main-build localization.
+  mapName: 'Бетельгейзе' # SS220: preserve main-build localization.
   mapPath: /SharedMaps/_Mono/Shuttles/betelgeuse.yml
   minPlayers: 0
   stations:
@@ -30,14 +30,14 @@
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Бетельгейзе{1}' # Exodus: preserve main-build naming.
+          mapNameTemplate: 'Бетельгейзе{1}' # SS220: preserve main-build naming.
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
         - type: StationJobs
           availableJobs:
             Contractor: [ 0, 0 ]
-            # Exodus-begin: preserve main-build pilot and mercenary access.
+            # SS220-begin: preserve main-build pilot and mercenary access.
             Pilot: [ 0, 0 ]
             Mercenary: [ 0, 0 ]
-            # Exodus-end
+            # SS220-end

@@ -66,7 +66,7 @@
       types:
         Blunt: 12
         Slash: 20
-        Structural: 350 # Exodus: approved upstream structural melee damage.
+        Structural: 350 # SS220: approved upstream structural melee damage.
   - type: ReplacementAccent
     accent: genericAggressive
   - type: SolutionContainerManager
@@ -117,8 +117,8 @@
         Brute: -1.2
         Burn: -1.2
         Genetic: -0.1
-  - type: TerritoryRegeneration # Exodus - opt into healing on the hive's controlled grid.
-    faction: Chimera # Exodus - no bonus for biomass or unrelated creatures.
+  - type: TerritoryRegeneration # SS220 - opt into healing on the hive's controlled grid.
+    faction: Chimera # SS220 - no bonus for biomass or unrelated creatures.
   - type: Targeting
   - type: Flammable
     fireSpread: true
@@ -160,17 +160,17 @@
     requiredLegs: 0
   - type: PlayerToolModifier
     pryTimeMultiplier: 0.4
-  # Exodus-begin restore permanent toggleable thermal vision.
+  # SS220-begin restore permanent toggleable thermal vision.
   - type: ThermalVision
     toggleAction: ToggleThermalVision
     pulseTime: 0
     lightRadius: 15
     activateSound: null
     deactivateSound: null
-  # Exodus-end
+  # SS220-end
   - type: NightVision
     relayOverlay: false
-    goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+    goggleEffect: false # SS220: natural night vision without tint or goggle mask.
     viewCircleRadius: 550
     viewCircleCount: 4
     viewCircleSpacing: 280
@@ -181,7 +181,7 @@
     guides:
     - Letoferol
   - type: MovementAlwaysTouching
-  - type: Tower7GTarget # Exodus-Adminbus
+  - type: Tower7GTarget # SS220-Adminbus
 
 - type: entity
   parent:
@@ -210,7 +210,7 @@
   - type: DoAfter
   - type: Stripping
   - type: Stamina
-    critThreshold: 250 # Exodus: approved upstream stamina critical threshold.
+    critThreshold: 250 # SS220: approved upstream stamina critical threshold.
   - type: Inventory
     templateId: chimera
   - type: Appearance
@@ -227,11 +227,11 @@
         type: StrippableBoundUserInterface
       enum.SurgeryUIKey.Key:
         type: SurgeryBui
-      # Exodus-begin built-in mass scanner.
+      # SS220-begin built-in mass scanner.
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
-      # Exodus-end
-  # Exodus-begin built-in mass scanner with handheld detection ranges.
+      # SS220-end
+  # SS220-begin built-in mass scanner with handheld detection ranges.
   - type: IntrinsicUI
     uis:
       enum.RadarConsoleUiKey.Key:
@@ -242,7 +242,7 @@
   - type: DetectionRangeMultiplier
     infraredMultiplier: 0.5
     visualMultiplier: 0.75
-  # Exodus-end
+  # SS220-end
   - type: Hands
   - type: ComplexInteraction
   - type: Ensnareable

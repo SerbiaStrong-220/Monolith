@@ -24,14 +24,14 @@
     - DraconicTranslator # Lizards
     - RootSpeakTranslator # Dionae
     - MofficTranslator # Moths
-    - ElDwarfTranslator # Dwarfes # Exodus
+    - ElDwarfTranslator # Dwarfes # SS220
     - ChittinTranslator # Chitinids and arachnids
     - GaryTranslator # Trait language
     - NovaCygniTranslator # Trait language
     #- SiikMaasTranslator # No tajara here
     #- MarishTranslator # No shadowkin here
     - NewKinPidginTranslator # Vox
-    - SkechiTranslator # Exodus resomi
+    - SkechiTranslator # SS220 resomi
 
 - type: entity
   parent: TechDiskBase
@@ -58,7 +58,7 @@
     #- SolCommonTranslator # Rogues dont have craftable freespeak translators, why should TSF?
     - RootSpeakTranslator
     - MofficTranslator
-    - ElDwarfTranslator # Exodus
+    - ElDwarfTranslator # SS220
     - ChittinTranslator
     - GaryTranslator # Trait language
     - NovaCygniTranslator # Trait language
@@ -72,7 +72,7 @@
     #- SolCommonTranslatorImplanter # Rogues dont have craftable freespeak translators, why should TSF?
     - RootSpeakTranslatorImplanter
     - MofficTranslatorImplanter
-    - ElDwarfTranslatorImplanter # Exodus
+    - ElDwarfTranslatorImplanter # SS220
     - ChittinTranslatorImplanter
     - GaryTranslatorImplanter # Trait language
     - NovaCygniTranslatorImplanter # Trait language
@@ -82,5 +82,5 @@
     - XenoTranslator
     - NewKinPidginTranslator # Vox
     - NewKinPidginTranslatorImplanter # Vox
-    - SkechiTranslator # Exodus resomi
-    - SkechiTranslatorImplanter # Exodus resomi
+    - SkechiTranslator # SS220 resomi
+    - SkechiTranslatorImplanter # SS220 resomi

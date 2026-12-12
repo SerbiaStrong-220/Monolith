@@ -11,7 +11,7 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCCombatSystem
 {
-    // private const float TargetMeleeLostRange = 14f; // Exodus: FUCK WIZDEN, I WASTED 8 HOURS OF DEBUGGING TO FIND OUT THAT THIS SHIT IS HARDCODED IN ANOTHER LOGIC DUPLICATE
+    // private const float TargetMeleeLostRange = 14f; // SS220: FUCK WIZDEN, I WASTED 8 HOURS OF DEBUGGING TO FIND OUT THAT THIS SHIT IS HARDCODED IN ANOTHER LOGIC DUPLICATE
 
     private void InitializeMelee()
     {
@@ -47,14 +47,14 @@ public sealed partial class NPCCombatSystem
 
         while (query.MoveNext(out var uid, out var comp, out _))
         {
-            // Exodus-begin: deferred removal stops combat before the component leaves entity queries.
+            // SS220-begin: deferred removal stops combat before the component leaves entity queries.
             if (!comp.Running)
                 continue;
-            // Exodus-end
+            // SS220-end
 
             if (!combatQuery.TryGetComponent(uid, out var combat) || !combat.IsInCombatMode)
             {
-                RemCompDeferred<NPCMeleeCombatComponent>(uid); // Exodus: keep the active query valid.
+                RemCompDeferred<NPCMeleeCombatComponent>(uid); // SS220: keep the active query valid.
                 continue;
             }
 
@@ -85,7 +85,7 @@ public sealed partial class NPCCombatSystem
             return;
         }
 
-        // Exodus-Start: unhardcode agro radius constant but hardcode HTN component, fair exchange
+        // SS220-Start: unhardcode agro radius constant but hardcode HTN component, fair exchange
         if (!TryComp<HTNComponent>(uid, out var htn))
         {
             component.Status = CombatStatus.TargetUnreachable;
@@ -99,7 +99,7 @@ public sealed partial class NPCCombatSystem
             component.Status = CombatStatus.TargetUnreachable;
             return;
         }
-        // Exodus-End
+        // SS220-End
 
         if (TryComp<NPCSteeringComponent>(uid, out var steering) &&
             steering.Status == SteeringStatus.NoPath)

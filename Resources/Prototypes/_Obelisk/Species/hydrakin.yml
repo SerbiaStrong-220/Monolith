@@ -5,15 +5,15 @@
 - type: species
   id: Hydrakin
   name: species-name-hydrakin
-  roundStart: true # Exodus-restore
+  roundStart: true # SS220-restore
   prototype: MobHydrakin
   sprites: MobHydrakinSprites
   defaultSkinTone: "#ffffff"
   markingLimits: MobHydrakinMarkingLimits
   dollPrototype: MobHydrakinDummy
   skinColoration: Hues
-  maleFirstNames: NamesHydrakinUnisex # Exodus-hydrakin-names
-  femaleFirstNames: NamesHydrakinUnisex # Exodus-hydrakin-names
+  maleFirstNames: NamesHydrakinUnisex # SS220-hydrakin-names
+  femaleFirstNames: NamesHydrakinUnisex # SS220-hydrakin-names
   naming: First
   sexes:
   - Unsexed

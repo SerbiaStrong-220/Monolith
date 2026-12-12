@@ -148,7 +148,7 @@
   recipeUnlocks:
   # - WeaponParticleDecelerator # Frontier - Cancer gun that skip walls
   - HoloprojectorField
-  - HoloGenericEmpty # Exodus
+  - HoloGenericEmpty # SS220
   technologyPrerequisites:
   - BasicParts
   position: 2, -1

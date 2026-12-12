@@ -1,5 +1,5 @@
 using Content.Server._NF.Radio; // Frontier
-using Content.Server._Exodus.Radio; // Exodus: allied faction radio reception.
+using Content.Server._SS220.Radio; // SS220: allied faction radio reception.
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server._EinsteinEngines.Language;
@@ -51,7 +51,7 @@ public sealed partial class RadioSystem : EntitySystem
         SubscribeLocalEvent<IntrinsicRadioTransmitterComponent, EntitySpokeEvent>(OnIntrinsicSpeak);
 
         _exemptQuery = GetEntityQuery<TelecomExemptComponent>();
-        InitializeReceptionChannels(); // Exodus: cached receiver queries for allied channels.
+        InitializeReceptionChannels(); // SS220: cached receiver queries for allied channels.
     }
 
     private void OnIntrinsicSpeak(EntityUid uid, IntrinsicRadioTransmitterComponent component, EntitySpokeEvent args)
@@ -77,7 +77,7 @@ public sealed partial class RadioSystem : EntitySystem
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
-        if (TryComp(uid, out ActorComponent? actor) && args.ChatRecipients.Add(uid)) // Exodus: deduplicate headsets and intrinsic radios.
+        if (TryComp(uid, out ActorComponent? actor) && args.ChatRecipients.Add(uid)) // SS220: deduplicate headsets and intrinsic radios.
         {
             // Einstein Engines - Languages begin
             var listener = component.Owner;
@@ -220,11 +220,11 @@ public sealed partial class RadioSystem : EntitySystem
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
-        // Exodus-begin: resolve direct allied channels once, retaining the original message and delivery checks.
+        // SS220-begin: resolve direct allied channels once, retaining the original message and delivery checks.
         var receiveChannels = new GetRadioReceiveChannelsEvent(channel);
         if (canSend)
             RaiseLocalEvent(ref receiveChannels);
-        // Exodus-end
+        // SS220-end
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
 
@@ -233,15 +233,15 @@ public sealed partial class RadioSystem : EntitySystem
 
         while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
         {
-            // Exodus-begin: accept native or directly allied reception without rebroadcasting.
+            // SS220-begin: accept native or directly allied reception without rebroadcasting.
             if (!CanReceiveChannel((receiver, radio), channel, frequency.Value, receiveChannels.AdditionalChannels))
                 continue;
-            // Exodus-end
+            // SS220-end
 
             if (!channel.LongRange
                 && !HasComp<FTLMapComponent>(transform.MapUid)
                 && transform.MapID != sourceMapId
-                && !radio.GlobalReceive) // Exodus
+                && !radio.GlobalReceive) // SS220
                 continue;
 
             // Check if within range for range-limited channels
@@ -326,7 +326,7 @@ public sealed partial class RadioSystem : EntitySystem
         {
             if (transform.MapID == mapId &&
                 power.Powered &&
-                keys.Channels.Any(c => c.Channel == channelId)) // Exodus: Use of RadioChannelEntry
+                keys.Channels.Any(c => c.Channel == channelId)) // SS220: Use of RadioChannelEntry
             {
                 return true;
             }

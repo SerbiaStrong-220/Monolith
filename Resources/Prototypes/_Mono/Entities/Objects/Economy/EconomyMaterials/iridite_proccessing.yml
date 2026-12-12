@@ -28,7 +28,7 @@
 
 - type: stack
   id: IriditeSlag
-  name: materials-iridite-slag # Exodus-FixYAML
+  name: materials-iridite-slag # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: slag }
   spawn: MaterialIriditeSlag
   maxCount: 5

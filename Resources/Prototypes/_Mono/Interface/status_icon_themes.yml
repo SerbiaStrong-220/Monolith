@@ -1,4 +1,4 @@
-# Exodus-begin: selectable Monolith status icons using the original Crescent resources.
+# SS220-begin: selectable Monolith status icons using the original Crescent resources.
 # Imported alert mapping and body indicator:
 # https://github.com/Monolith-Station/Monolith/commit/c55e373dd85f353425529aae9f786ec627fc2c98
 # Temperature sprite update (already present in Resources/Textures/_Crescent):
@@ -6,7 +6,7 @@
 # Original authors and licenses are preserved in each RSI's meta.json.
 - type: statusIconTheme
   id: Monolith
-  name: exodus-status-icon-theme-monolith
+  name: ss220-status-icon-theme-monolith
   order: 2
   partStatusPath: /Textures/_Crescent/Interface/Targeting/Status/
   alertIcons:
@@ -132,4 +132,4 @@
       state: bleed9
     - sprite: /Textures/_Crescent/Interface/Alerts/bleed.rsi
       state: bleed10
-# Exodus-end
+# SS220-end

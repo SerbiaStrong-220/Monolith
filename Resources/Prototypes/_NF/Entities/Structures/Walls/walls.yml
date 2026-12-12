@@ -15,7 +15,7 @@
       - MiningGatheringHard
   - type: MiningScannerViewable
 
-# Exodus-Begin
+# SS220-Begin
 # Separate resource wall parents avoid inheriting ShipRepairable from regular wall tiers.
 - type: entity
   parent: BaseWall
@@ -173,7 +173,7 @@
   - type: IconSmooth
     key: cobblebricks
     base: cobblebrick
-# Exodus-End
+# SS220-End
 
 - type: entity
   parent: [NFAsteroidWall, NFBaseWallIce]

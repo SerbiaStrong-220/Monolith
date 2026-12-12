@@ -1,4 +1,4 @@
-using Content.Shared.Database._Exodus.Chat; // SS220 chat bans
+using Content.Shared.Database._SS220.Chat; // SS220 chat bans
 using System.Collections.Immutable;
 using System.Net;
 using Content.Shared.Database;

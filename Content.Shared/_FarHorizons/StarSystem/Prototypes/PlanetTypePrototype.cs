@@ -8,9 +8,9 @@ public sealed partial class PlanetTypePrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;
     [DataField(required: true)] public string Name = default!;
-    // Exodus: optional localization key for the planet classification shown instead of IFF affiliation.
+    // SS220: optional localization key for the planet classification shown instead of IFF affiliation.
     [DataField] public string? RadarLabel;
-    /// <summary>Exodus: ordinary radar visibility distance in meters, independent of FTL map visibility.</summary>
+    /// <summary>SS220: ordinary radar visibility distance in meters, independent of FTL map visibility.</summary>
     [DataField] public float RadarRange = 10000f;
     [DataField(required: true)] public string Shader = default!;
     [DataField(required: true)] public float EarthMass;

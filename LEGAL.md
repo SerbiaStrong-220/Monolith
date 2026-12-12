@@ -7,13 +7,11 @@ By contributing to this repository, you agree to our Contributor License Agreeme
 **Key points of the CLA:**
 
 1. **You retain copyright** to your contributions
-2. **Your contributions are licensed under EXDS-RL** ([EXDS-RESTRICTIVE.txt](LICENSES/EXDS-RESTRICTIVE.txt))
+2. **Your contributions are available under MPL-2.0 and AGPL-3.0-or-later.**
 3. **You grant us relicensing rights** - we may relicense your contributions for future versions
 4. **The CLA may be updated** - continued contributions constitute acceptance of updated terms
 
-The full text of the CLA is available in [CLA.txt](CLA.txt). Please read it before contributing.
-
-**Important for current contributors:** Due to inherited AGPLv3 code, the project as a whole is currently distributed under AGPLv3. However, new contributions are accepted under EXDS-RL and may be relicensed in future versions once AGPLv3 dependencies are removed.
+The full text of the CLA is available in [CLA.txt](LICENSES/CLA.txt). Please read it before contributing.
 
 ## Copyright
 
@@ -22,12 +20,9 @@ The Authors retain all copyright to their respective work here submitted.
 ## Code License Timeline
 
 ### Current Licensing
-**New Contributions (after January 12, 2026):** Exodus Restrictive License (EXDS-RL).
-See [EXDS-RESTRICTIVE.txt](LICENSES/EXDS-RESTRICTIVE.txt).
+SS220 fork contributions are available under the [Mozilla Public License 2.0](LICENSES/MPL-2.0.txt) without the Exhibit B notice and under the [GNU Affero General Public License 3.0 or later](LICENSES/AGPL-3.0-or-later.txt). This notice applies to SS220 fork source files, including changes to upstream files.
 
-**Note:** Although new contributions are licensed under EXDS-RL, the project as a whole must currently be distributed under AGPLv3 due to inherited code. This will change in future versions.
-
-**Note:** The project includes upstream code from the [Monolith repository](https://github.com/Monolith-Station/Monolith), which is licensed under MPL‑2.0. When incorporating changes from Monolith (especially those made after January 12, 2026), please obtain them directly from the original repository to ensure compliance with its license terms and to avoid confusion with the EXDS‑RL licensing of new contributions in this project.
+The combined Monolith distribution is subject to AGPL-3.0-or-later due to inherited code. Existing third-party licenses and attribution notices continue to apply to their respective material.
 
 Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
@@ -50,20 +45,19 @@ See [LICENSE-MIT.txt](LICENSES/MIT.txt).
 ### Transition Commit References
 - [2fca06eaba205ae6fe3aceb8ae2a0594f0effee0](https://github.com/new-frontiers-14/frontier-station-14/commit/2fca06eaba205ae6fe3aceb8ae2a0594f0effee0) - July 1, 2024, 16:04 UTC (MIT → AGPLv3 transition)
 - [04d8ce483f638320d1b85a7aaacdf01442757363](https://github.com/Monolith-Station/Monolith/commit/04d8ce483f638320d1b85a7aaacdf01442757363) - September 2, 2025 (AGPLv3 → MPL-2.0 transition)
-- [fad16fd8f9c7123c312cb8a2f9ea808ad1007c5d](https://github.com/space-exodus/Monolith/commit/fad16fd8f9c7123c312cb8a2f9ea808ad1007c5d) - January 12, 2026 (MPL-2.0 → EXDS-RL transition)
 
 ## Distribution Requirements
 
 ### Current Releases
 All distributed versions must include:
-1. Full source code under AGPLv3
+1. Corresponding source code under AGPL-3.0-or-later
 2. Appropriate copyright notices for all components
 3. Notice that the project contains AGPLv3 code
 
 ### Future Releases (after AGPLv3 removal)
 Once all AGPL‑licensed code has been removed, future versions of the project may be distributed under multiple licensing schemes, including:
 1. MPL-2.0 (or another open source license)
-2. EXDS-RL (or other proprietary terms)
+2. Proprietary terms where permitted
 3. Dual licensing models
 
 The exact terms will be specified in each release.
@@ -75,7 +69,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## For Contributors
 
 Before submitting code, please:
-1. Read the [CLA.txt](CLA.txt)
+1. Read the [CLA.txt](LICENSES/CLA.txt)
 2. Ensure your code doesn't contain GPL/AGPL components without explicit permission
 3. Add appropriate copyright headers to new files
 

@@ -26,5 +26,5 @@
   - SuperMatterBinStockPart
   - PicoManipulatorStockPart
   - SolarAssemblyFlatpack # Mono
-  - BluespaceRPED # Exodus bluespace-rped
-  - ExodusBiohazardSprayer # Exodus biohazard control
+  - BluespaceRPED # SS220 bluespace-rped
+  - SS220BiohazardSprayer # SS220 biohazard control

@@ -1,7 +1,7 @@
-﻿<!-- Exodus: cargo terminal with bounded columns and full-height order tabs. -->
+﻿<!-- SS220: cargo terminal with bounded columns and full-height order tabs. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:market="clr-namespace:Content.Client._Exodus.Economy.UI"
+                      xmlns:market="clr-namespace:Content.Client._SS220.Economy.UI"
                       SetSize="1060 680"
                       MinSize="900 560">
     <BoxContainer Orientation="Vertical" Margin="10 8" SeparationOverride="10">

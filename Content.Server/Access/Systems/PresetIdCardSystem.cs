@@ -84,6 +84,6 @@ public sealed partial class PresetIdCardSystem : EntitySystem
 
         if (_prototypeManager.TryIndex(job.Icon, out var jobIcon))
             _cardSystem.TryChangeJobIcon(uid, jobIcon);
-        _cardSystem.TryChangeJob(uid, job); // Exodus-Salary: Fix IdCardComponent.JobPrototype property
+        _cardSystem.TryChangeJob(uid, job); // SS220-Salary: Fix IdCardComponent.JobPrototype property
     }
 }

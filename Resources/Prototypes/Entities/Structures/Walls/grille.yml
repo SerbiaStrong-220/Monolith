@@ -96,7 +96,7 @@
       repairTime: 2
       repairCost: 2
 
-# Exodus-begin clockwork grille entities
+# SS220-begin clockwork grille entities
 - type: entity
   id: ClockworkGrille
   parent: Grille
@@ -109,7 +109,7 @@
     state: ratvargrille
     layers:
     - state: ratvargrille
-    - state: electrified # Exodus: restore the layer used by the inherited electrification visualizer.
+    - state: electrified # SS220: restore the layer used by the inherited electrification visualizer.
       sprite: Effects/electricity.rsi
       map: ["enum.ElectrifiedLayers.Sparks"]
       shader: unshaded
@@ -117,13 +117,13 @@
   - type: Icon
     sprite: Structures/Walls/clockwork_grille.rsi
     state: ratvargrille
-  - type: IconSmooth # Exodus: legacy clockwork sprites have no corner states; also inherited by the diagonal grille.
+  - type: IconSmooth # SS220: legacy clockwork sprites have no corner states; also inherited by the diagonal grille.
     mode: NoSprite
   - type: Construction
     graph: ClockGrille
     node: clockGrille
     deconstructionTarget: start
-# Exodus-end
+# SS220-end
 
 - type: entity
   id: GrilleBroken
@@ -167,7 +167,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
 
-# Exodus-begin broken clockwork grille entity
+# SS220-begin broken clockwork grille entity
 - type: entity
   id: ClockworkGrilleBroken
   parent: GrilleBroken
@@ -184,7 +184,7 @@
   - type: Construction
     graph: ClockGrille
     node: clockGrilleBroken
-# Exodus-end
+# SS220-end
 
 - type: entity
   id: GrilleDiagonal
@@ -229,7 +229,7 @@
     graph: GrilleDiagonal
     node: grilleDiagonal
 
-# Exodus-begin diagonal clockwork grille entity
+# SS220-begin diagonal clockwork grille entity
 - type: entity
   id: ClockworkGrilleDiagonal
   parent: ClockworkGrille
@@ -271,4 +271,4 @@
   - type: Construction
     graph: GrilleDiagonal
     node: clockworkGrilleDiagonal
-# Exodus-end
+# SS220-end

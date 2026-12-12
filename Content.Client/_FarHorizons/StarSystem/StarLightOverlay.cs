@@ -1,7 +1,7 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Content.Client.Light;
-using Content.Client._Exodus.Nebula.Rendering; // Exodus
+using Content.Client._SS220.Nebula.Rendering; // SS220
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Content.Shared.Maps;
@@ -19,7 +19,7 @@ namespace Content.Client._FarHorizons.StarSystem;
 /// <summary>
 /// I was tempted to paste in a few verses from that one song "Fireflies", but I have restraint.
 /// </summary>
-public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cache: partial for [Dependency]
+public sealed partial class StarLightOverlay : Overlay // SS220 radar-grid-cache: partial for [Dependency]
 {
     private static readonly ProtoId<ShaderPrototype> StarLightShader = "StarLight";
 
@@ -34,7 +34,7 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
     private readonly IOverlayManager _overlayMan;
     private readonly ITileDefinitionManager _tileDefMan;
     private readonly IConfigurationManager _cfg;
-    private readonly StarSystemNebulaVisibility _nebulaVisibility; // Exodus
+    private readonly StarSystemNebulaVisibility _nebulaVisibility; // SS220
 
     private readonly SharedMapSystem _mapSystem;
     private readonly SharedTransformSystem _xformSystem;
@@ -48,11 +48,11 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
     /// It would likely be better to just inform the client of the occluding area somehow, but this is simpler for the time being.
     /// </summary>
     private readonly Dictionary<NetEntity, HashSet<Vector2i>> _remembered = new();
-    private readonly Dictionary<NetEntity, (GameTick Tick, List<Vector2i> Tiles, TimeSpan NextRebuild)> _transparent = new(); // Exodus radar-grid-cache: throttle rebuilds
-    [Dependency] private IGameTiming _timing = default!; // Exodus radar-grid-cache
+    private readonly Dictionary<NetEntity, (GameTick Tick, List<Vector2i> Tiles, TimeSpan NextRebuild)> _transparent = new(); // SS220 radar-grid-cache: throttle rebuilds
+    [Dependency] private IGameTiming _timing = default!; // SS220 radar-grid-cache
 
-    /// <summary>Exodus: continuously excavated grids re-enumerate their tiles at most this often.</summary>
-    private static readonly TimeSpan TransparentRebuildInterval = TimeSpan.FromSeconds(0.5); // Exodus radar-grid-cache
+    /// <summary>SS220: continuously excavated grids re-enumerate their tiles at most this often.</summary>
+    private static readonly TimeSpan TransparentRebuildInterval = TimeSpan.FromSeconds(0.5); // SS220 radar-grid-cache
 
     private HashSet<Vector2i> _known = new();
     private float _trustRange;
@@ -65,7 +65,7 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
 
     private readonly List<(Entity<MapGridComponent> Grid, Matrix3x2 Matrix, Vector2 StarLocal, Vector2 EyeLocal, Color Glow)> _passes = new();
     private ShaderInstance? _shader;
-    private float _visibility = 1f; // Exodus
+    private float _visibility = 1f; // SS220
 
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
     public const int ContentZIndex = BeforeLightTargetOverlay.ContentZIndex + 1;
@@ -77,7 +77,7 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
         IOverlayManager overlayMan,
         ITileDefinitionManager tileDefMan,
         IConfigurationManager cfg,
-        StarSystemNebulaVisibility nebulaVisibility) // Exodus
+        StarSystemNebulaVisibility nebulaVisibility) // SS220
     {
         _entMan = entMan;
         _mapMan = mapMan;
@@ -85,8 +85,8 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
         _overlayMan = overlayMan;
         _tileDefMan = tileDefMan;
         _cfg = cfg;
-        _nebulaVisibility = nebulaVisibility; // Exodus
-        IoCManager.InjectDependencies(this); // Exodus radar-grid-cache
+        _nebulaVisibility = nebulaVisibility; // SS220
+        IoCManager.InjectDependencies(this); // SS220 radar-grid-cache
 
         _mapSystem = entMan.System<SharedMapSystem>();
         _xformSystem = entMan.System<SharedTransformSystem>();
@@ -98,7 +98,7 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        _visibility = _nebulaVisibility.GetVisibility(args); // Exodus
+        _visibility = _nebulaVisibility.GetVisibility(args); // SS220
 
         return _visibility > 0f &&
                args.Viewport.Eye != null &&
@@ -140,7 +140,7 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
         _shader.SetParameter("ambientFloor", new Vector3(comp.AmbientFloor.R, comp.AmbientFloor.G, comp.AmbientFloor.B));
         _shader.SetParameter("boundsMin", box.BottomLeft);
         _shader.SetParameter("boundsSize", box.Size);
-        _shader.SetParameter("visibility", _visibility); // Exodus
+        _shader.SetParameter("visibility", _visibility); // SS220
 
         var worldHandle = args.WorldHandle;
 
@@ -198,14 +198,14 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
             var overStar = dist <= starRadius + grid.Comp.LocalAABB.Size.Length();
 
             var glowColor = overStar
-                ? new Color(star.Color.R * lit, star.Color.G * lit, star.Color.B * lit).WithAlpha(_visibility) // Exodus
+                ? new Color(star.Color.R * lit, star.Color.G * lit, star.Color.B * lit).WithAlpha(_visibility) // SS220
                 : Color.Transparent;
 
             var eyeLocal = (-gridRot).RotateVec(eyeWorld - gridPos);
             _passes.Add((grid, matrix, starLocal, eyeLocal, glowColor));
         }
 
-        var shadowColor = comp.AmbientFloor.WithAlpha(Math.Clamp(comp.ShadowStrength, 0f, 1f) * _visibility); // Exodus
+        var shadowColor = comp.AmbientFloor.WithAlpha(Math.Clamp(comp.ShadowStrength, 0f, 1f) * _visibility); // SS220
 
         if (shadowColor.A > 0f)
         {
@@ -347,9 +347,9 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
     {
         var net = _entMan.GetNetEntity(grid.Owner);
 
-        var now = _timing.RealTime; // Exodus radar-grid-cache
+        var now = _timing.RealTime; // SS220 radar-grid-cache
         if (_transparent.TryGetValue(net, out var cached) &&
-            (cached.Tick == grid.Comp.LastTileModifiedTick || now < cached.NextRebuild)) // Exodus radar-grid-cache: mining planetoids change every tick
+            (cached.Tick == grid.Comp.LastTileModifiedTick || now < cached.NextRebuild)) // SS220 radar-grid-cache: mining planetoids change every tick
             return cached.Tiles;
 
         var tiles = cached.Tiles ?? new List<Vector2i>();
@@ -363,7 +363,7 @@ public sealed partial class StarLightOverlay : Overlay // Exodus radar-grid-cach
                 tiles.Add(tileRef.Value.GridIndices);
         }
 
-        _transparent[net] = (grid.Comp.LastTileModifiedTick, tiles, now + TransparentRebuildInterval); // Exodus radar-grid-cache
+        _transparent[net] = (grid.Comp.LastTileModifiedTick, tiles, now + TransparentRebuildInterval); // SS220 radar-grid-cache
         return tiles;
     }
 

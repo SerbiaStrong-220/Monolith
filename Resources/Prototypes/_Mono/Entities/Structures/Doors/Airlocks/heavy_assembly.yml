@@ -130,7 +130,7 @@
 - type: entity
   parent: AirlockHeavyAssembly
   id: AirlockHeavyAssemblyMieyo
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   components:
   - type: Sprite
     sprite: _Mono/Structures/Doors/HeavyAirlocks/Standard/mieyo.rsi

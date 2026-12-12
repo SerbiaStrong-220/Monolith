@@ -69,9 +69,9 @@
   - type: ItemBorgModule
     moduleId: Security
     items:
-    - CyborgEnergySwordDouble # Exodus borg-advanced-combat-modules
+    - CyborgEnergySwordDouble # SS220 borg-advanced-combat-modules
     - WeaponBorgPulseRifle
-    - CyborgWeaponLMGGrizzly # Exodus borg-advanced-combat-modules
+    - CyborgWeaponLMGGrizzly # SS220 borg-advanced-combat-modules
   - type: BorgModuleIcon
     icon: { sprite: _Mono/Interface/Action/actions_borg.rsi, state: tsfadvanced-weapon-module }
 
@@ -126,9 +126,9 @@
   - type: ItemBorgModule
     moduleId: Security
     items:
-    - CyborgEnergyCutlass # Exodus borg-advanced-combat-modules
-    - CyborgWeaponLightMachineGunL6C # Exodus borg-advanced-combat-modules
-    - CyborgWeaponLaserTurboNF # Exodus borg-advanced-combat-modules
+    - CyborgEnergyCutlass # SS220 borg-advanced-combat-modules
+    - CyborgWeaponLightMachineGunL6C # SS220 borg-advanced-combat-modules
+    - CyborgWeaponLaserTurboNF # SS220 borg-advanced-combat-modules
   - type: BorgModuleIcon
     icon: { sprite: _Mono/Interface/Action/actions_borg.rsi, state: pdvadvanced-weapon-module }
 

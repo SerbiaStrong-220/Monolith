@@ -163,7 +163,7 @@ entities:
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
-    # Exodus: WorldGenDistanceCarver remains available in code, but is intentionally not attached to maps.
+    # SS220: WorldGenDistanceCarver remains available in code, but is intentionally not attached to maps.
     - type: DecalGrid
       chunkCollection:
         version: 2

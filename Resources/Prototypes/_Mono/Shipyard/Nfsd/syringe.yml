@@ -5,12 +5,12 @@
   parent: BaseVesselAntag
   name: Сиренж # Ru-Localization
   description: Небольшой шаттл, предназначенный для сопровождения и оказания помощи другим шаттлам ТСФ. Имеет тесный интерьер и лёгкое вооружение. # Ru-Localization
-  price: 73804 # Exodus: expected ship and contents value; no additional markup.
+  price: 73804 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Security
   access: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/Nfsd/syringe.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

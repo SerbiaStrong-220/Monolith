@@ -178,13 +178,13 @@ namespace Content.Shared.Roles
         [DataField]
         public List<ProtoId<GuideEntryPrototype>>? Guides;
 
-        // Exodus-Salary-Start
+        // SS220-Salary-Start
         [DataField]
         public int Salary = 0;
 
         [DataField]
         public TimeSpan SalaryInterval = TimeSpan.FromMinutes(20);
-        // Exodus-Salary-End
+        // SS220-Salary-End
     }
 
     /// <summary>

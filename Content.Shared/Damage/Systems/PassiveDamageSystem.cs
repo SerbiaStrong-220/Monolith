@@ -2,7 +2,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Mobs.Components;
 using Content.Shared.FixedPoint;
-using Content.Shared._Exodus.Territory; // Exodus - opt-in territory regeneration.
+using Content.Shared._SS220.Territory; // SS220 - opt-in territory regeneration.
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Damage;
@@ -49,11 +49,11 @@ public sealed partial class PassiveDamageSystem : EntitySystem
             {
                 if(allowedState == mobState.CurrentState)
                 {
-                    // Exodus-begin allow modifiers without changing the stored passive damage.
+                    // SS220-begin allow modifiers without changing the stored passive damage.
                     var ev = new ModifyPassiveDamageEvent(comp.Damage);
                     RaiseLocalEvent(uid, ref ev);
                     _damageable.TryChangeDamage(uid, ev.Damage, true, false, damage);
-                    // Exodus-end
+                    // SS220-end
                 }
             }
         }

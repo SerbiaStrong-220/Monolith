@@ -17,7 +17,7 @@
             <Label Name="EditedAtLabel"/>
             <Label Name="ExpiryTimeLabel"/>
             <TextEdit Name="NoteTextEdit" Editable="False" MinHeight="24" />
-            <!-- Exodus chat ban revocation -->
+            <!-- SS220 chat ban revocation -->
             <controls:ConfirmButton Name="ChatUnbanButton" Text="{Loc chat-ban-revoke}" Visible="False" />
             <BoxContainer Orientation="Horizontal">
                 <Button Name="EditButton" Text="{Loc admin-notes-edit}"/>

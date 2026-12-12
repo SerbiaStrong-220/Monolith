@@ -158,11 +158,11 @@ public abstract partial class SharedFlashSystem : EntitySystem
         if (attempt.Cancelled)
             return;
 
-        // Exodus-begin: physiological sensitivity stacks without removing equipment immunity.
-        var duration = new Content.Shared._Exodus.Genetics.FlashDurationModifyEvent(flashDuration);
+        // SS220-begin: physiological sensitivity stacks without removing equipment immunity.
+        var duration = new Content.Shared._SS220.Genetics.FlashDurationModifyEvent(flashDuration);
         RaiseLocalEvent(target, ref duration);
         flashDuration = duration.Duration;
-        // Exodus-end
+        // SS220-end
 
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
         if (!_statusEffectsSystem.TryAddStatusEffect<FlashedComponent>(target, FlashedKey, flashDuration, true))

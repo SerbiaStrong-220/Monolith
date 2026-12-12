@@ -145,7 +145,7 @@
         Radiation: 0.4
         Caustic: 0.5
         Poison: 0.8 # Mono
-  # Exodus start - TSFMC colonel hardsuit emergency injection
+  # SS220 start - TSFMC colonel hardsuit emergency injection
   - type: TriggerOnMobstateChange
     mobState:
     - Critical
@@ -162,10 +162,10 @@
       Quantity: 5
     - ReagentId: DexalinPlus
       Quantity: 5
-  # Exodus end
+  # SS220 end
   - type: ClothingSpeedModifier # Mono - Armor Value Changes
-    walkModifier: 1 # Exodus - no colonel hardsuit slowdown
-    sprintModifier: 1 # Exodus - no colonel hardsuit slowdown
+    walkModifier: 1 # SS220 - no colonel hardsuit slowdown
+    sprintModifier: 1 # SS220 - no colonel hardsuit slowdown
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.35
   - type: PirateBountyItem # Mono

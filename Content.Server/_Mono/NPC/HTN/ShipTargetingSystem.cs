@@ -87,11 +87,11 @@ public sealed partial class ShipTargetingSystem : EntitySystem
                 comp.WeaponCheckAccum += comp.WeaponCheckSpacing;
             }
 
-            comp.TargetUnavailable = FireWeapons(uid, shipUid.Value, targetUid, comp.Cannons, mapTarget, linVel, comp.CurrentLeadingVelocity) == ShipTargetingFireResult.TargetUnavailable; // Exodus faction NPC unavailable target fallback
+            comp.TargetUnavailable = FireWeapons(uid, shipUid.Value, targetUid, comp.Cannons, mapTarget, linVel, comp.CurrentLeadingVelocity) == ShipTargetingFireResult.TargetUnavailable; // SS220 faction NPC unavailable target fallback
         }
     }
 
-    private ShipTargetingFireResult FireWeapons(EntityUid sourceUid, EntityUid shipUid, EntityUid targetUid, List<EntityUid> cannons, MapCoordinates destMapPos, Vector2 ourVel, Vector2 otherVel) // Exodus faction NPC friendly fire prevention
+    private ShipTargetingFireResult FireWeapons(EntityUid sourceUid, EntityUid shipUid, EntityUid targetUid, List<EntityUid> cannons, MapCoordinates destMapPos, Vector2 ourVel, Vector2 otherVel) // SS220 faction NPC friendly fire prevention
     {
         var shipXform = Transform(shipUid);
         if (!_physQuery.TryComp(shipUid, out var shipBody))
@@ -115,7 +115,7 @@ public sealed partial class ShipTargetingSystem : EntitySystem
             if (!gXform.Anchored || !_gunQuery.TryComp(uid, out var gun))
                 continue;
 
-            if (!_cannon.CanAttemptFire(uid, noServer: true)) // Exodus faction NPC friendly fire prevention
+            if (!_cannon.CanAttemptFire(uid, noServer: true)) // SS220 faction NPC friendly fire prevention
                 continue;
 
             var hitTime = 0f;
@@ -173,20 +173,20 @@ public sealed partial class ShipTargetingSystem : EntitySystem
 
             var targetMapPos = destMapPos.Offset(leadBy * hitTime);
 
-            if (!CanFireWithoutFactionFriendlyFire(sourceUid, shipUid, targetUid, uid, targetMapPos)) // Exodus faction NPC friendly fire prevention
+            if (!CanFireWithoutFactionFriendlyFire(sourceUid, shipUid, targetUid, uid, targetMapPos)) // SS220 faction NPC friendly fire prevention
             {
-                friendlyFireBlocked = true; // Exodus faction NPC unavailable target fallback
+                friendlyFireBlocked = true; // SS220 faction NPC unavailable target fallback
                 continue;
             }
 
-            if (_cannon.AttemptFire(uid, uid, _transform.ToCoordinates(targetMapPos), noServer: true)) // Exodus faction NPC unavailable target fallback
+            if (_cannon.AttemptFire(uid, uid, _transform.ToCoordinates(targetMapPos), noServer: true)) // SS220 faction NPC unavailable target fallback
                 fired = true;
         }
 
         if (fired)
             return ShipTargetingFireResult.Fired;
 
-        return friendlyFireBlocked ? ShipTargetingFireResult.TargetUnavailable : ShipTargetingFireResult.NoReadyWeapons; // Exodus faction NPC unavailable target fallback
+        return friendlyFireBlocked ? ShipTargetingFireResult.TargetUnavailable : ShipTargetingFireResult.NoReadyWeapons; // SS220 faction NPC unavailable target fallback
     }
 
     private enum ShipTargetingFireResult : byte
@@ -214,7 +214,7 @@ public sealed partial class ShipTargetingSystem : EntitySystem
             ent.Comp = AddComp<ShipTargetingComponent>(ent);
 
         if (ent.Comp.Target != coordinates)
-            ent.Comp.TargetUnavailable = false; // Exodus faction NPC unavailable target fallback
+            ent.Comp.TargetUnavailable = false; // SS220 faction NPC unavailable target fallback
 
         ent.Comp.Target = coordinates;
 

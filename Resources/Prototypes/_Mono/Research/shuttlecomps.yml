@@ -16,7 +16,7 @@
   - ComputerIFFCircuitboard
   - MachineDriveCTLA25Circuitboard
   - LargeThrusterMachineCircuitboard
-  - MachineShieldMS100Circuitboard # Exodus
+  - MachineShieldMS100Circuitboard # SS220
   technologyPrerequisites:
   - Shuttlecraft
   - SuperParts

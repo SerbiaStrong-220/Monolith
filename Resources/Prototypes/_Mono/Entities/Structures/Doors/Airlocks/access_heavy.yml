@@ -158,7 +158,7 @@
   - type: Sprite
     sprite: _Mono/Structures/Doors/HeavyAirlocks/Standard/command.rsi
   - type: PaintableAirlock
-    department: Security # Exodus-Delete-Command-Department
+    department: Security # SS220-Delete-Command-Department
 
 - type: entity
   parent: AirlockHeavyCommand
@@ -195,7 +195,7 @@
 - type: entity
   parent: AirlockHeavyCommand
   id: AirlockHeavyViperLocked
-  suffix: Вайперы, Закрыто # Exodus Viper localization
+  suffix: Вайперы, Закрыто # SS220 Viper localization
   components:
   - type: Sprite
     sprite: _Mono/Structures/Doors/HeavyAirlocks/Standard/security.rsi
@@ -206,7 +206,7 @@
 - type: entity
   parent: AirlockHeavyViperLocked
   id: AirlockHeavyViperCommandLocked
-  suffix: Командование Вайперов, Закрыто # Exodus Viper localization
+  suffix: Командование Вайперов, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -215,7 +215,7 @@
 - type: entity
   parent: AirlockHeavyCommand
   id: AirlockHeavyMieyoLocked
-  suffix: Безопасность ММС, Закрыто # Exodus MMC localization
+  suffix: Безопасность ММС, Закрыто # SS220 MMC localization
   components:
   - type: Sprite
     sprite: _Mono/Structures/Doors/HeavyAirlocks/Standard/mieyo.rsi
@@ -226,7 +226,7 @@
 - type: entity
   parent: AirlockHeavyMieyoLocked
   id: AirlockHeavyMieyoLiasonLocked
-  suffix: Руководство ММС, Закрыто # Exodus MMC localization
+  suffix: Руководство ММС, Закрыто # SS220 MMC localization
   components:
   - type: Sprite
     sprite: _Mono/Structures/Doors/HeavyAirlocks/Standard/mieyo.rsi

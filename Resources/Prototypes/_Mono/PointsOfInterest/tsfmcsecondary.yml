@@ -7,8 +7,8 @@
 # Discord: ???
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Blue / Purple nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept (job
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Blue / Purple nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept (job
 # slots and lobby info live here).
 
 - type: gameMap
@@ -19,13 +19,13 @@
   stations:
     TSFMCOutpost:
       stationProto: SecurityFrontierOutpost
-      # Exodus start - Territory grid control for peripheral outpost
+      # SS220 start - Territory grid control for peripheral outpost
       gridComponents:
-      - type: NpcFactionMember # Exodus faction-owned POI target filtering
+      - type: NpcFactionMember # SS220 faction-owned POI target filtering
         factions:
         - TSFMC
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'КВП | Периферийный аванпост' # Ru-Localization
@@ -41,11 +41,11 @@
             SeniorOfficer: [ 0, 3 ]
             Brigmedic: [ 0, 1 ]
             Deputy: [ -1, -1 ]
-          # Exodus-begin: preserve the existing late-join staffing through records consoles.
+          # SS220-begin: preserve the existing late-join staffing through records consoles.
           jobLimits:
             SeniorOfficer: { min: 3 }
             Brigmedic: { min: 1 }
-          # Exodus-end
+          # SS220-end
           tags:
           - HeadOfPersonnel
           - HeadOfSecurity

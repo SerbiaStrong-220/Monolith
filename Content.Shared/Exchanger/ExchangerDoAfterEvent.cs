@@ -4,9 +4,9 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Exchanger;
 
 [Serializable, NetSerializable]
-public sealed partial class ExchangerDoAfterEvent : DoAfterEvent // Exodus - bluespace RPED target needs custom range checks
+public sealed partial class ExchangerDoAfterEvent : DoAfterEvent // SS220 - bluespace RPED target needs custom range checks
 {
-    // Exodus-begin - bluespace RPED
+    // SS220-begin - bluespace RPED
     [DataField(required: true)]
     public NetEntity ExchangeTarget { get; private set; }
 
@@ -20,5 +20,5 @@ public sealed partial class ExchangerDoAfterEvent : DoAfterEvent // Exodus - blu
     }
 
     public override DoAfterEvent Clone() => this;
-    // Exodus-end
+    // SS220-end
 }

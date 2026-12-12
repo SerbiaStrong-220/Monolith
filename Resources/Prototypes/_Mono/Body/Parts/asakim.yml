@@ -40,7 +40,7 @@
         Quantity: 10
       - ReagentId: Blood
         Quantity: 20
-  # Exodus-asakim-body-guard: only a head carrying an Asakim brain may be attached.
+  # SS220-asakim-body-guard: only a head carrying an Asakim brain may be attached.
   - type: BodySlotInsertGuard
     partSlots: [ head ]
     whitelist:
@@ -61,7 +61,7 @@
         Quantity: 5
       - ReagentId: Blood
         Quantity: 10
-  # Exodus-asakim-body-guard: only an Asakim brain may be inserted into the brain slot.
+  # SS220-asakim-body-guard: only an Asakim brain may be inserted into the brain slot.
   - type: BodySlotInsertGuard
     organSlots: [ brain ]
     whitelist:

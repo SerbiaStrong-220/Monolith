@@ -31,7 +31,7 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
-  - type: ItemToggle # Exodus
+  - type: ItemToggle # SS220
   - type: ComponentToggler
     components:
     - type: PressureProtection
@@ -40,11 +40,11 @@
     - type: TemperatureProtection
       coolingCoefficient: 0.1
       heatingCoefficient: 0.4
-    # Exodus-begin: sealed modsuit protection against infection.
+    # SS220-begin: sealed modsuit protection against infection.
     - type: VirusProtection
       vectors: Contact, Proximity, Splash
       blockChance: 0.9
-    # Exodus-end
+    # SS220-end
   - type: FireProtection
     reduction: 0.5
 
@@ -123,11 +123,11 @@
     - type: TemperatureProtection
       coolingCoefficient: 0.1
       heatingCoefficient: 0.4
-    # Exodus-begin: sealed modsuit protection against infection.
+    # SS220-begin: sealed modsuit protection against infection.
     - type: VirusProtection
       vectors: Contact, Proximity, Splash
       blockChance: 0.9
-    # Exodus-end
+    # SS220-end
   - type: FireProtection
     reduction: 0.5
 
@@ -177,11 +177,11 @@
     - type: TemperatureProtection
       coolingCoefficient: 0.1
       heatingCoefficient: 0.4
-    # Exodus-begin: sealed modsuit protection against infection.
+    # SS220-begin: sealed modsuit protection against infection.
     - type: VirusProtection
       vectors: Contact, Proximity, Splash
       blockChance: 0.9
-    # Exodus-end
+    # SS220-end
   - type: FireProtection
     reduction: 0.5
 

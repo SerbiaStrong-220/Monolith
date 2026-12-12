@@ -77,7 +77,7 @@ public sealed partial class ScuttleDeviceSystem : EntitySystem
 
     private void OnAlternateVerb(Entity<ScuttleDeviceComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanComplexInteract || (ent.Comp.RequiresAnchoring && !Transform(ent).Anchored)) // Exodus: support portable charges.
+        if (!args.CanComplexInteract || (ent.Comp.RequiresAnchoring && !Transform(ent).Anchored)) // SS220: support portable charges.
             return;
 
         var user = args.User;
@@ -129,7 +129,7 @@ public sealed partial class ScuttleDeviceSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (ent.Comp.Armed && ent.Comp.RequiresAnchoring) // Exodus: allow portable charges to be moved while armed.
+        if (ent.Comp.Armed && ent.Comp.RequiresAnchoring) // SS220: allow portable charges to be moved while armed.
             args.Cancel();
     }
 
@@ -219,7 +219,7 @@ public sealed partial class ScuttleDeviceSystem : EntitySystem
         var name = grid == null ? "Space" : _shuttles.GetIFFLabel(grid.Value) ?? "Space";
         var sender = Loc.GetString(ent.Comp.AnnounceSender);
 
-        // Exodus-begin
+        // SS220-begin
         var nukeCoords = _transform.GetMapCoordinates(ent, nukeXform);
         if (ent.Comp.GlobalAnnouncement)
         {
@@ -242,7 +242,7 @@ public sealed partial class ScuttleDeviceSystem : EntitySystem
             _sound.PlayGlobalOnStation(ent, _audio.ResolveSound(ent.Comp.ActivateSound));
             _sound.PlayGlobalOnStation(ent, _audio.ResolveSound(ent.Comp.ArmSound));
         }
-        // Exodus-end
+        // SS220-end
 
         if (ent.Comp.DoMusic)
         {
@@ -255,7 +255,7 @@ public sealed partial class ScuttleDeviceSystem : EntitySystem
         // enable the navmap beacon for people to find it
         _navMap.SetBeaconEnabled(ent, true);
 
-        if (ent.Comp.RequiresAnchoring && !nukeXform.Anchored) // Exodus: portable charges may remain unanchored.
+        if (ent.Comp.RequiresAnchoring && !nukeXform.Anchored) // SS220: portable charges may remain unanchored.
         {
             // Admin command shenanigans, just make sure.
             _transform.AnchorEntity(ent, nukeXform);
@@ -361,7 +361,7 @@ public sealed partial class ScuttleDeviceSystem : EntitySystem
     {
         var xform = Transform(ent);
 
-        _appearance.SetData(ent, NukeVisuals.Deployed, xform.Anchored || ent.Comp.Armed); // Exodus: show the armed timer on portable charges.
+        _appearance.SetData(ent, NukeVisuals.Deployed, xform.Anchored || ent.Comp.Armed); // SS220: show the armed timer on portable charges.
 
         NukeVisualState state;
         if (ent.Comp.PlayedAlertSound)

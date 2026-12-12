@@ -214,7 +214,7 @@
   - type: Stack
     stackType: LeavesTobaccoDried
     count: 1
-  - type: Tag # Exodus hookah
+  - type: Tag # SS220 hookah
     tags:
     - HookahTobacco
   - type: SolutionContainerManager
@@ -249,7 +249,7 @@
   - type: Construction
     graph: smokeableGroundTobacco
     node: ground
-  - type: Tag # Exodus hookah
+  - type: Tag # SS220 hookah
     tags:
     - Smokable
     - HookahTobacco

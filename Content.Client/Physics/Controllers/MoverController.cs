@@ -106,7 +106,7 @@ public sealed partial class MoverController : SharedMoverController
         }
 
         // Server-side should just be handled on its own so we'll just do this shizznit
-        HandleMobMovement((player, mover), frameTime, false, ref AroundColliderSet); // Exodus-ParallelMover
+        HandleMobMovement((player, mover), frameTime, false, ref AroundColliderSet); // SS220-ParallelMover
     }
 
     protected override bool CanSound()

@@ -1,0 +1,8 @@
+- type: speechSounds
+  id: Kidan
+  saySound:
+    path: /Audio/_SS220/Voice/Kidan/speak1.ogg
+  askSound:
+    path: /Audio/_SS220/Voice/Kidan/speak2.ogg
+  exclaimSound:
+    path: /Audio/_SS220/Voice/Kidan/speak3.ogg

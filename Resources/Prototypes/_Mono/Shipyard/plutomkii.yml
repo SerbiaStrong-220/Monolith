@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Плутон М2 # Ru-Localization
   description: Лёгкий грузовой скоростной шаттл производства Дрейк Индастрис. Замена легендарному Плутону. Превосходит своего предшественника по всем параметрам, а именно у него больший грузовой отсек, более прочный корпус, выше максимальная скорость и более обтекаемый дизайн. # Ru-Localization
-  price: 42559 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.986274838 # Exodus: expected-price allowance for randomized contents.
+  price: 42559 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.986274838 # SS220: expected-price allowance for randomized contents.
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/plutomkii.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

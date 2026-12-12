@@ -1,6 +1,6 @@
 using Content.Server.GameTicking;
-using Content.Shared._Exodus.Shuttles; // Exodus
-using Content.Shared._Exodus.StarSystem; // Exodus
+using Content.Shared._SS220.Shuttles; // SS220
+using Content.Shared._SS220.StarSystem; // SS220
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Content.Shared._FarHorizons.StarSystem.Prototypes;
@@ -35,7 +35,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
 
     public void SetSystem(Entity<StarSystemMapComponent> ent, ProtoId<StarSystemPrototype> system)
     {
-        // Exodus: loading another grid or restarting preset rules must not duplicate the same system.
+        // SS220: loading another grid or restarting preset rules must not duplicate the same system.
         if (ent.Comp.System == system && ent.Comp.StarSystem != null)
             return;
 
@@ -57,7 +57,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         {
             var coords = new EntityCoordinates(ent, ent.Comp.StarSystem.Star.Position);
             var spawned = SpawnAtPosition(starEnt.ID, coords);
-            // Exodus: named stellar objects accept localization keys; upstream literal names remain supported.
+            // SS220: named stellar objects accept localization keys; upstream literal names remain supported.
             var name = ent.Comp.StarSystem.Star.Name;
             _metadata.SetEntityName(spawned, Loc.TryGetString(name, out var localizedName) ? localizedName : name);
             _pvs.AddGlobalOverride(spawned);
@@ -69,7 +69,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
             {
                 var planetCoords = new EntityCoordinates(ent, planet.Position);
                 var spawnedPlanet = SpawnAtPosition(planetEnt.ID, planetCoords);
-                // Exodus-begin localized planet names and configurable classification labels.
+                // SS220-begin localized planet names and configurable classification labels.
                 var marker = EnsureComp<PlanetMarkerComponent>(spawnedPlanet);
                 marker.Planet = planet.Prototype;
                 marker.RadarRange = planet.RadarRange;
@@ -82,7 +82,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
                     affiliation.Label = label;
                     Dirty(spawnedPlanet, affiliation);
                 }
-                // Exodus-end
+                // SS220-end
                 _pvs.AddGlobalOverride(spawnedPlanet);
             }
         }

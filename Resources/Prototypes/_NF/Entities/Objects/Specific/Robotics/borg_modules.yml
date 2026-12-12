@@ -45,8 +45,8 @@
     - Gauze10Lingering
     - Bloodpack10Lingering
     - SyringeBluespace
-    - BorgAdvancedParamedicHypo # Exodus advanced-borg-hypo
-  - type: BorgModuleStackRecharger # Exodus borg-medical-recharge
+    - BorgAdvancedParamedicHypo # SS220 advanced-borg-hypo
+  - type: BorgModuleStackRecharger # SS220 borg-medical-recharge
   - type: BorgModuleIcon
     icon: { sprite: _NF/Interface/Actions/actions_borg.rsi, state: adv-paramed-module }
 

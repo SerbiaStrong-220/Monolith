@@ -12,13 +12,13 @@
     - type: GoblinAccent # Frontier
     - type: LizardAccent
     - type: MothAccent
-    - type: KidanAccent # Exodus-Kidan
+    - type: KidanAccent # SS220-Kidan
     - type: ReplacementAccent
       accent: dwarf
 
 # 1 Cost
 
-# Exodus-Accent-Remove-Start
+# SS220-Accent-Remove-Start
 # - type: trait
 #   id: SouthernAccent
 #   name: trait-southern-name
@@ -27,7 +27,7 @@
 #   cost: 1
 #   components:
 #   - type: SouthernAccent
-# Exodus-Accent-Remove-End
+# SS220-Accent-Remove-End
 
 - type: trait
   id: PirateAccent

@@ -35,7 +35,7 @@ public sealed partial class InjectorSystem : SharedInjectorSystem
 
     private bool TryUseInjector(Entity<InjectorComponent> injector, EntityUid target, EntityUid user)
     {
-        if (!CanUseNeedle(target, user)) // SS220 / Exodus: recheck after the DoAfter.
+        if (!CanUseNeedle(target, user)) // SS220: recheck after the DoAfter.
             return false;
 
         var isOpenOrIgnored = injector.Comp.IgnoreClosed || !_openable.IsClosed(target);
@@ -113,7 +113,7 @@ public sealed partial class InjectorSystem : SharedInjectorSystem
     /// </summary>
     private void InjectDoAfter(Entity<InjectorComponent> injector, EntityUid target, EntityUid user)
     {
-        if (!CanUseNeedle(target, user)) // SS220 / Exodus: avoid starting an impossible injection.
+        if (!CanUseNeedle(target, user)) // SS220: avoid starting an impossible injection.
             return;
 
         if (HasComp<BlockInjectionComponent>(target)) // DeltaV
@@ -421,14 +421,14 @@ public sealed partial class InjectorSystem : SharedInjectorSystem
     private void DrawFromBlood(Entity<InjectorComponent> injector, Entity<BloodstreamComponent> target,
         Entity<SolutionComponent> injectorSolution, FixedPoint2 transferAmount, EntityUid user)
     {
-        var drawAmount = (float)transferAmount; // Exodus formatting
+        var drawAmount = (float)transferAmount; // SS220 formatting
 
         if (SolutionContainers.ResolveSolution(target.Owner, target.Comp.ChemicalSolutionName,
                 ref target.Comp.ChemicalSolution))
         {
             var chemTemp = SolutionContainers.SplitSolution(target.Comp.ChemicalSolution.Value, drawAmount * 0.15f);
             SolutionContainers.TryAddSolution(injectorSolution, chemTemp);
-            drawAmount -= (float)chemTemp.Volume; // Exodus formatting
+            drawAmount -= (float)chemTemp.Volume; // SS220 formatting
         }
 
         if (SolutionContainers.ResolveSolution(target.Owner, target.Comp.BloodSolutionName,

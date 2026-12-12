@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Content.Server._Exodus.Nebula.Hazards; // Exodus
+using Content.Server._SS220.Nebula.Hazards; // SS220
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
-using Content.Shared._Exodus.Nebula.Components; // Exodus
+using Content.Shared._SS220.Nebula.Components; // SS220
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Shuttles.Components;
@@ -16,7 +16,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 using DependencyAttribute = Robust.Shared.IoC.DependencyAttribute;
 using DroneConsoleComponent = Content.Server.Shuttles.DroneConsoleComponent;
-using Content.Shared._Exodus.CCVar;
+using Content.Shared._SS220.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Utility;
 using System.Runtime.InteropServices;
@@ -33,8 +33,8 @@ public sealed partial class MoverController : SharedMoverController
 
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrusterSystem _thruster = default!;
-    [Dependency] private IConfigurationManager _configManager = default!; // Exodus
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus
+    [Dependency] private IConfigurationManager _configManager = default!; // SS220
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220
 
     private Dictionary<EntityUid, (ShuttleComponent, List<(EntityUid, PilotComponent, InputMoverComponent, TransformComponent)>)> _shuttlePilots = new();
 
@@ -42,15 +42,15 @@ public sealed partial class MoverController : SharedMoverController
     [Dependency] private EntityQuery<DroneConsoleComponent> _droneQuery = default!;
     [Dependency] private EntityQuery<ShuttleComponent> _shuttleQuery = default!;
     [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
-    [Dependency] private EntityQuery<NebulaPresenceComponent> _nebulaPresenceQuery = default!; // Exodus nebula thrust cache
+    [Dependency] private EntityQuery<NebulaPresenceComponent> _nebulaPresenceQuery = default!; // SS220 nebula thrust cache
 
     // Not needed for persistence; just used to save an alloc
     private readonly HashSet<EntityUid> _seenMovers = [];
     private readonly HashSet<EntityUid> _seenRelayMovers = [];
     private readonly List<Entity<InputMoverComponent>> _moversToUpdate = [];
 
-    private bool _useParallelMobMover = false; // Exodus-ParallelMover
-    private int _parallelThreadCount; // Exodus-ParallelMover
+    private bool _useParallelMobMover = false; // SS220-ParallelMover
+    private int _parallelThreadCount; // SS220-ParallelMover
 
     public override void Initialize()
     {
@@ -67,8 +67,8 @@ public sealed partial class MoverController : SharedMoverController
 
         SubscribeLocalEvent<PilotedShuttleComponent, StartCollideEvent>(PilotedShuttleRelayEvent<StartCollideEvent>); // Mono
 
-        _configManager.OnValueChanged(EXCVars.ParallelMoverUpdate, x => _useParallelMobMover = x, true); // Exodus-ParallelMover
-        _configManager.OnValueChanged(EXCVars.ParallelMoverThreads, x => _parallelThreadCount = x, true); // Exodus-ParallelMover
+        _configManager.OnValueChanged(EXCVars.ParallelMoverUpdate, x => _useParallelMobMover = x, true); // SS220-ParallelMover
+        _configManager.OnValueChanged(EXCVars.ParallelMoverThreads, x => _parallelThreadCount = x, true); // SS220-ParallelMover
     }
 
     private void OnEntityPaused(Entity<ActiveInputMoverComponent> ent, ref EntityPausedEvent args)
@@ -225,7 +225,7 @@ public sealed partial class MoverController : SharedMoverController
 
         ActiveMoverGauge.Set(_moversToUpdate.Count);
 
-        // Exodus-ParallelMover-Start
+        // SS220-ParallelMover-Start
         if (_useParallelMobMover)
         {
             SoundQueue.Clear();
@@ -278,7 +278,7 @@ public sealed partial class MoverController : SharedMoverController
                 HandleMobMovement(ent, frameTime, false, ref AroundColliderSet);
             }
         }
-        // Exodus-ParallelMover-end
+        // SS220-ParallelMover-end
 
         HandleShuttlePilot(frameTime);
 
@@ -484,16 +484,16 @@ public sealed partial class MoverController : SharedMoverController
         var horizThrust = shuttle.LinearThrust[horizIndex];
         var vertThrust = shuttle.LinearThrust[vertIndex];
 
-        // Exodus-begin
+        // SS220-begin
         if (xform.GridUid is { Valid: true } shuttleUid &&
-            _nebulaPresenceQuery.HasComp(shuttleUid)) // Exodus nebula thrust cache
+            _nebulaPresenceQuery.HasComp(shuttleUid)) // SS220 nebula thrust cache
         {
             var ev = new GetNebulaShuttleThrustEvent(shuttleUid, horizIndex, vertIndex, horizThrust, vertThrust);
             RaiseLocalEvent(ref ev);
             horizThrust = ev.HorizontalThrust;
             vertThrust = ev.VerticalThrust;
         }
-        // Exodus-end
+        // SS220-end
 
         var horizScale = MathF.Abs(horizThrust / dir.X);
         var vertScale = MathF.Abs(vertThrust / dir.Y);

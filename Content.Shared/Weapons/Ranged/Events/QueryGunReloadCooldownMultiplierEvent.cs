@@ -1,4 +1,4 @@
-// Exodus-begin nebula weapon cooldown
+// SS220-begin nebula weapon cooldown
 namespace Content.Shared.Weapons.Ranged.Events;
 
 /// <summary>
@@ -7,4 +7,4 @@ namespace Content.Shared.Weapons.Ranged.Events;
 /// </summary>
 [ByRefEvent]
 public record struct QueryGunReloadCooldownMultiplierEvent(float ReloadCooldownMultiplier = 1f);
-// Exodus-end
+// SS220-end

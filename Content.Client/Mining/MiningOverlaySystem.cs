@@ -1,5 +1,5 @@
-using Content.Client._Exodus.Mining; // Exodus
-using Content.Shared._Exodus.Mining.Components; // Exodus
+using Content.Client._SS220.Mining; // SS220
+using Content.Shared._SS220.Mining.Components; // SS220
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Player;

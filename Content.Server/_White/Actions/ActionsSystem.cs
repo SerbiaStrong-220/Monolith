@@ -13,16 +13,16 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._White.Actions;
 
-public sealed partial class ActionsSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class ActionsSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private ITileDefinitionManager _tileDef = default!; // Exodus: generated dependency injection.
+    [Dependency] private ITileDefinitionManager _tileDef = default!; // SS220: generated dependency injection.
 
-    [Dependency] private AnchorableSystem _anchorable = default!; // Exodus: generated dependency injection.
-    [Dependency] private AudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private ContainerSystem _container = default!; // Exodus: generated dependency injection.
-    [Dependency] private DoAfterSystem _doAfter = default!; // Exodus: generated dependency injection.
-    [Dependency] private MapSystem _mapSystem = default!; // Exodus: generated dependency injection.
-    [Dependency] private TransformSystem _transform = default!; // Exodus: generated dependency injection.
+    [Dependency] private AnchorableSystem _anchorable = default!; // SS220: generated dependency injection.
+    [Dependency] private AudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private ContainerSystem _container = default!; // SS220: generated dependency injection.
+    [Dependency] private DoAfterSystem _doAfter = default!; // SS220: generated dependency injection.
+    [Dependency] private MapSystem _mapSystem = default!; // SS220: generated dependency injection.
+    [Dependency] private TransformSystem _transform = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

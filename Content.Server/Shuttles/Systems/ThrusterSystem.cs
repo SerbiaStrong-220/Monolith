@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Server._Exodus.Shuttles.Components; // Exodus configurable nozzles
+using Content.Server._SS220.Shuttles.Components; // SS220 configurable nozzles
 using Content.Server.Audio;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -45,7 +45,7 @@ public sealed partial class ThrusterSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        InitializeNozzles(); // Exodus configurable nozzles
+        InitializeNozzles(); // SS220 configurable nozzles
         SubscribeLocalEvent<ThrusterComponent, ActivateInWorldEvent>(OnActivateThruster);
         SubscribeLocalEvent<ThrusterComponent, ComponentInit>(OnThrusterInit);
         SubscribeLocalEvent<ThrusterComponent, MapInitEvent>(OnMapInit);
@@ -102,17 +102,17 @@ public sealed partial class ThrusterSystem : EntitySystem
         {
             args.PushMarkup(enabled);
 
-            // Exodus: externally-handled thrusters (e.g. omni) have no nozzle direction
+            // SS220: externally-handled thrusters (e.g. omni) have no nozzle direction
             if (IsHandledExternally(uid))
                 return;
 
-            // Exodus-begin configurable nozzles
+            // SS220-begin configurable nozzles
             if (_nozzlesQuery.TryComp(uid, out var nozzles))
             {
                 ExamineNozzles((uid, nozzles), args);
                 return;
             }
-            // Exodus-end
+            // SS220-end
 
             if (component.Type == ThrusterType.Linear &&
                 EntityManager.TryGetComponent(uid, out TransformComponent? xform) &&
@@ -167,7 +167,7 @@ public sealed partial class ThrusterSystem : EntitySystem
                         if (!thrusterQuery.TryGetComponent(ent.Value, out var thruster) || !thruster.RequireSpace)
                             continue;
 
-                        if (_nozzlesQuery.HasComp(ent.Value)) // Exodus: exposure is checked for every configured nozzle.
+                        if (_nozzlesQuery.HasComp(ent.Value)) // SS220: exposure is checked for every configured nozzle.
                             continue;
 
                         // Work out if the thruster is facing this direction
@@ -213,16 +213,16 @@ public sealed partial class ThrusterSystem : EntitySystem
     /// </summary>
     private void OnRotate(EntityUid uid, ThrusterComponent component, ref MoveEvent args)
     {
-        if (IsHandledExternally(uid)) // Exodus
+        if (IsHandledExternally(uid)) // SS220
             return;
 
-        // Exodus-begin configurable nozzles
+        // SS220-begin configurable nozzles
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
         {
             RefreshNozzleThruster((uid, component, nozzles));
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         // TODO: Disable visualizer for old direction
         // TODO: Don't make them rotatable and make it require anchoring.
@@ -288,23 +288,23 @@ public sealed partial class ThrusterSystem : EntitySystem
             DebugTools.Assert(!shuttleComponent.LinearThrusters[direction].Contains(uid));
             shuttleComponent.LinearThrusters[direction].Add(uid);
 
-            // Exodus-begin nebula thrust cache
+            // SS220-begin nebula thrust cache
             if (args.ParentChanged)
                 NotifyLinearThrustChanged(args.OldPosition.EntityId);
             NotifyLinearThrustChanged(xform.GridUid);
-            // Exodus-end
+            // SS220-end
         }
     }
 
     private void OnAnchorChange(EntityUid uid, ThrusterComponent component, ref AnchorStateChangedEvent args)
     {
-        // Exodus-begin keep exposure tracking up to date even while blocked or unpowered.
+        // SS220-begin keep exposure tracking up to date even while blocked or unpowered.
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
         {
             RefreshNozzleThruster((uid, component, nozzles));
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         if (args.Anchored && CanEnable(uid, component))
         {
@@ -365,16 +365,16 @@ public sealed partial class ThrusterSystem : EntitySystem
     /// </summary>
     public void EnableThruster(EntityUid uid, ThrusterComponent component, TransformComponent? xform = null)
     {
-        if (IsHandledExternally(uid)) // Exodus
+        if (IsHandledExternally(uid)) // SS220
             return;
 
-        // Exodus-begin configurable nozzles
+        // SS220-begin configurable nozzles
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
         {
             RefreshNozzleThruster((uid, component, nozzles));
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         if (component.IsOn ||
             !Resolve(uid, ref xform))
@@ -398,7 +398,7 @@ public sealed partial class ThrusterSystem : EntitySystem
                 shuttleComponent.BaseLinearThrust[direction] += component.BaseThrust;
                 DebugTools.Assert(!shuttleComponent.LinearThrusters[direction].Contains(uid));
                 shuttleComponent.LinearThrusters[direction].Add(uid);
-                NotifyLinearThrustChanged(xform.GridUid); // Exodus nebula thrust cache
+                NotifyLinearThrustChanged(xform.GridUid); // SS220 nebula thrust cache
 
                 // Don't just add / remove the fixture whenever the thruster fires because perf
                 if (EntityManager.TryGetComponent(uid, out PhysicsComponent? physicsComponent) &&
@@ -449,23 +449,23 @@ public sealed partial class ThrusterSystem : EntitySystem
             var index = (int)dir / 2;
             var pop = shuttle.LinearThrusters[index];
             var totalThrust = 0f;
-            var effectiveCount = 0; // Exodus: omni thrusters are skipped, do not count them in the divisor
+            var effectiveCount = 0; // SS220: omni thrusters are skipped, do not count them in the divisor
 
             foreach (var ent in pop)
             {
                 if (!thrustQuery.TryGetComponent(ent, out var thruster) || !xformQuery.TryGetComponent(ent, out var xform))
                     continue;
 
-                // Exodus: externally-handled thrusters (e.g. omni) are treated as centered and must not skew center of thrust
+                // SS220: externally-handled thrusters (e.g. omni) are treated as centered and must not skew center of thrust
                 if (IsHandledExternally(ent))
                     continue;
 
                 center += xform.LocalPosition * thruster.Thrust;
                 totalThrust += thruster.Thrust;
-                effectiveCount++; // Exodus
+                effectiveCount++; // SS220
             }
 
-            if (effectiveCount > 0 && totalThrust > 0) // Exodus: guard against div-by-zero on all-omni grids
+            if (effectiveCount > 0 && totalThrust > 0) // SS220: guard against div-by-zero on all-omni grids
                 center /= effectiveCount * totalThrust;
             shuttle.CenterOfThrust[index] = center;
         }
@@ -473,7 +473,7 @@ public sealed partial class ThrusterSystem : EntitySystem
 
     public void DisableThruster(EntityUid uid, ThrusterComponent component, TransformComponent? xform = null, Angle? angle = null)
     {
-        if (IsHandledExternally(uid)) // Exodus
+        if (IsHandledExternally(uid)) // SS220
             return;
 
         if (!Resolve(uid, ref xform)) return;
@@ -485,13 +485,13 @@ public sealed partial class ThrusterSystem : EntitySystem
     /// </summary>
     public void DisableThruster(EntityUid uid, ThrusterComponent component, EntityUid? gridId, TransformComponent? xform = null, Angle? angle = null)
     {
-        // Exodus-begin configurable nozzles
+        // SS220-begin configurable nozzles
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
         {
             DisableNozzleThruster((uid, component, nozzles));
             return;
         }
-        // Exodus-end
+        // SS220-end
         if (!component.IsOn ||
             !Resolve(uid, ref xform))
         {
@@ -515,7 +515,7 @@ public sealed partial class ThrusterSystem : EntitySystem
                 shuttleComponent.BaseLinearThrust[direction] -= component.BaseThrust;
                 DebugTools.Assert(shuttleComponent.LinearThrusters[direction].Contains(uid));
                 shuttleComponent.LinearThrusters[direction].Remove(uid);
-                NotifyLinearThrustChanged(gridId); // Exodus nebula thrust cache
+                NotifyLinearThrustChanged(gridId); // SS220 nebula thrust cache
                 break;
             case ThrusterType.Angular:
                 shuttleComponent.AngularThrust -= component.Thrust;
@@ -565,10 +565,10 @@ public sealed partial class ThrusterSystem : EntitySystem
         if (!component.RequireSpace)
             return true;
 
-        // Exodus-begin configurable nozzles
+        // SS220-begin configurable nozzles
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
             return GetAvailableNozzles((uid, component, nozzles), xform) != DirectionFlag.None;
-        // Exodus-end
+        // SS220-end
 
         return NozzleExposed(xform);
     }
@@ -613,13 +613,13 @@ public sealed partial class ThrusterSystem : EntitySystem
 
     private void OnStartCollide(EntityUid uid, ThrusterComponent component, ref StartCollideEvent args)
     {
-        // Exodus-begin configurable nozzles
+        // SS220-begin configurable nozzles
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
         {
             OnNozzleStartCollide((uid, component, nozzles), ref args);
             return;
         }
-        // Exodus-end
+        // SS220-end
         if (args.OurFixtureId != BurnFixture)
             return;
 
@@ -628,13 +628,13 @@ public sealed partial class ThrusterSystem : EntitySystem
 
     private void OnEndCollide(EntityUid uid, ThrusterComponent component, ref EndCollideEvent args)
     {
-        // Exodus-begin configurable nozzles
+        // SS220-begin configurable nozzles
         if (_nozzlesQuery.TryComp(uid, out var nozzles))
         {
             OnNozzleEndCollide((uid, component, nozzles), ref args);
             return;
         }
-        // Exodus-end
+        // SS220-end
         if (args.OurFixtureId != BurnFixture)
             return;
 
@@ -660,13 +660,13 @@ public sealed partial class ThrusterSystem : EntitySystem
             if (!thrusterQuery.TryGetComponent(uid, out var comp))
                 continue;
 
-            // Exodus-begin configurable nozzles
+            // SS220-begin configurable nozzles
             if (_nozzlesQuery.TryComp(uid, out var nozzles))
             {
                 UpdateNozzleFiring((uid, comp, nozzles));
                 continue;
             }
-            // Exodus-end
+            // SS220-end
             comp.Firing = true;
             appearanceQuery.TryGetComponent(uid, out var appearance);
             _appearance.SetData(uid, ThrusterVisualState.Thrusting, true, appearance);
@@ -692,13 +692,13 @@ public sealed partial class ThrusterSystem : EntitySystem
             if (!thrusterQuery.TryGetComponent(uid, out var comp))
                 continue;
 
-            // Exodus-begin configurable nozzles
+            // SS220-begin configurable nozzles
             if (_nozzlesQuery.TryComp(uid, out var nozzles))
             {
                 UpdateNozzleFiring((uid, comp, nozzles));
                 continue;
             }
-            // Exodus-end
+            // SS220-end
             appearanceQuery.TryGetComponent(uid, out var appearance);
             comp.Firing = false;
             _appearance.SetData(uid, ThrusterVisualState.Thrusting, false, appearance);
@@ -748,7 +748,7 @@ public sealed partial class ThrusterSystem : EntitySystem
 
     private void OnRefreshParts(EntityUid uid, ThrusterComponent component, RefreshPartsEvent args)
     {
-        if (IsHandledExternally(uid)) // Exodus
+        if (IsHandledExternally(uid)) // SS220
             return;
 
         if (component.IsOn) // safely disable thruster to prevent negative thrust
@@ -783,7 +783,7 @@ public sealed partial class ThrusterSystem : EntitySystem
         return (int)Math.Log2((int)flag);
     }
 
-    // Exodus-begin: event-bus hook + registration API so externally-handled thrusters (e.g. omni) can opt out of standard handling and register thrust without mutating ShuttleComponent fields directly
+    // SS220-begin: event-bus hook + registration API so externally-handled thrusters (e.g. omni) can opt out of standard handling and register thrust without mutating ShuttleComponent fields directly
     /// <summary>
     /// Raises <see cref="ThrusterHandledExternallyEvent"/> so other systems can opt this thruster
     /// out of the standard thrust/visual handling (e.g. omnidirectional thrusters manage themselves).
@@ -799,30 +799,30 @@ public sealed partial class ThrusterSystem : EntitySystem
     /// Registers linear thrust from a thruster onto a shuttle in the given cardinal direction index.
     /// Use this instead of writing <see cref="ShuttleComponent"/> thrust fields directly.
     /// </summary>
-    public void AddLinearThrust(EntityUid shuttleUid, ShuttleComponent shuttle, int direction, float thrust, float baseThrust, EntityUid uid, bool raiseEvent = true) // Exodus nebula thrust cache
+    public void AddLinearThrust(EntityUid shuttleUid, ShuttleComponent shuttle, int direction, float thrust, float baseThrust, EntityUid uid, bool raiseEvent = true) // SS220 nebula thrust cache
     {
         shuttle.LinearThrust[direction] += thrust;
         shuttle.BaseLinearThrust[direction] += baseThrust;
         DebugTools.Assert(!shuttle.LinearThrusters[direction].Contains(uid));
         shuttle.LinearThrusters[direction].Add(uid);
         if (raiseEvent)
-            NotifyLinearThrustChanged(shuttleUid); // Exodus nebula thrust cache
+            NotifyLinearThrustChanged(shuttleUid); // SS220 nebula thrust cache
     }
 
     /// <summary>
     /// Removes previously registered linear thrust from a shuttle in the given cardinal direction index.
     /// </summary>
-    public void RemoveLinearThrust(EntityUid shuttleUid, ShuttleComponent shuttle, int direction, float thrust, float baseThrust, EntityUid uid, bool raiseEvent = true) // Exodus nebula thrust cache
+    public void RemoveLinearThrust(EntityUid shuttleUid, ShuttleComponent shuttle, int direction, float thrust, float baseThrust, EntityUid uid, bool raiseEvent = true) // SS220 nebula thrust cache
     {
         shuttle.LinearThrust[direction] -= thrust;
         shuttle.BaseLinearThrust[direction] -= baseThrust;
         DebugTools.Assert(shuttle.LinearThrusters[direction].Contains(uid));
         shuttle.LinearThrusters[direction].Remove(uid);
         if (raiseEvent)
-            NotifyLinearThrustChanged(shuttleUid); // Exodus nebula thrust cache
+            NotifyLinearThrustChanged(shuttleUid); // SS220 nebula thrust cache
     }
 
-    // Exodus-begin nebula thrust cache
+    // SS220-begin nebula thrust cache
     public void NotifyLinearThrustChanged(EntityUid? shuttleUid)
     {
         if (shuttleUid is not { Valid: true } uid)
@@ -834,16 +834,16 @@ public sealed partial class ThrusterSystem : EntitySystem
 }
 
 /// <summary>
-/// Exodus: raised on a shuttle grid when its cached linear thrust or linear thruster list changes.
+/// SS220: raised on a shuttle grid when its cached linear thrust or linear thruster list changes.
 /// </summary>
 [ByRefEvent]
 public readonly record struct ShuttleLinearThrustChangedEvent;
 
 /// <summary>
-/// Exodus: raised on a thruster to let another system claim its standard handling. If handled, the
+/// SS220: raised on a thruster to let another system claim its standard handling. If handled, the
 /// default <see cref="ThrusterSystem"/> logic (enable/disable, rotation, parts, examine, center
 /// of thrust) is skipped for that thruster.
 /// </summary>
 [ByRefEvent]
 public record struct ThrusterHandledExternallyEvent(bool Handled = false);
-// Exodus-end
+// SS220-end

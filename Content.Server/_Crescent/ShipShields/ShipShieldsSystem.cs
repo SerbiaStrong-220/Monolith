@@ -1,6 +1,6 @@
 using Content.Server.Power.Components;
 using Content.Shared._Crescent.ShipShields;
-using Content.Shared._Exodus.ShipShields; // Exodus CDM shield reserve
+using Content.Shared._SS220.ShipShields; // SS220 CDM shield reserve
 using Content.Shared._Mono.SpaceArtillery;
 using Content.Shared.Physics;
 using Content.Shared.Projectiles;
@@ -15,7 +15,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using System.Numerics;
 using Content.Server._Crescent.ShipShields.Components;
-using Content.Server._Exodus.ShipShields; // Exodus layered ship shields
+using Content.Server._SS220.ShipShields; // SS220 layered ship shields
 
 
 namespace Content.Server._Crescent.ShipShields;
@@ -34,27 +34,27 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<ShipWeaponProjectileComponent> _shipWeaponProjectileQuery;
-    private EntityQuery<ShipShieldedComponent> _shieldedQuery; // Exodus
-    // Exodus-begin shield hit absorption hot-path queries
+    private EntityQuery<ShipShieldedComponent> _shieldedQuery; // SS220
+    // SS220-begin shield hit absorption hot-path queries
     private EntityQuery<ApcPowerReceiverComponent> _apcPowerReceiverQuery;
     private EntityQuery<MapGridComponent> _mapGridQuery;
     private EntityQuery<ShipShieldEmitterComponent> _shieldEmitterQuery;
     private EntityQuery<ShipShieldVisualsComponent> _shieldVisualsQuery;
     private EntityQuery<TransformComponent> _transformQuery;
-    private EntityQuery<DirectionalShipShieldFieldComponent> _directionalShieldFieldQuery; // Exodus directional shields
-    private EntityQuery<LayeredShipShieldComponent> _layeredShieldQuery; // Exodus layered ship shields
-    // Exodus-end
-    // Exodus-begin shield deflection queue
+    private EntityQuery<DirectionalShipShieldFieldComponent> _directionalShieldFieldQuery; // SS220 directional shields
+    private EntityQuery<LayeredShipShieldComponent> _layeredShieldQuery; // SS220 layered ship shields
+    // SS220-end
+    // SS220-begin shield deflection queue
     private readonly List<QueuedShieldDeflection> _queuedShieldDeflections = new();
 
     private readonly record struct QueuedShieldDeflection(EntityUid Source, EntityUid Deflected);
-    // Exodus-end
+    // SS220-end
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        ProcessQueuedShieldDeflections(); // Exodus shield deflection queue
+        ProcessQueuedShieldDeflections(); // SS220 shield deflection queue
 
         var query = EntityQueryEnumerator<ShipShieldEmitterComponent, ApcPowerReceiverComponent>();
         while (query.MoveNext(out var uid, out var emitter, out var power))
@@ -64,15 +64,15 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             if (emitter.Accumulator < EmitterUpdateRate)
                 continue;
 
-            // Exodus-begin shield damage-overload update handling
+            // SS220-begin shield damage-overload update handling
             // Capture this before a new shield load can change the receiver state.
             var poweredBeforeLoad = power.Powered;
-            // Exodus-begin fire-control event-driven UI updates
+            // SS220-begin fire-control event-driven UI updates
             var previousDamage = emitter.Damage;
             var previousRecharging = emitter.Recharging;
             var previousOverload = emitter.OverloadAccumulator;
             var previousShield = emitter.Shield;
-            // Exodus-end
+            // SS220-end
 
             if (CalculateLoadDamage(emitter) >= emitter.MaxDraw)
                 emitter.Recharging = true;
@@ -94,13 +94,13 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             if (emitter.Recharging)
                 healed *= emitter.UnpoweredBonus;
 
-            // Exodus-begin configurable recovery after quiet shield intervals
+            // SS220-begin configurable recovery after quiet shield intervals
             var regeneration = new ShipShieldRegenerationEvent(healed,
                 poweredBeforeLoad && !power.PowerDisabled && !emitter.Recharging &&
                 previousOverload <= 0f && emitter.Shield != null);
             RaiseLocalEvent(uid, ref regeneration);
             emitter.Damage -= regeneration.Amount;
-            // Exodus-end
+            // SS220-end
 
             if (emitter.Damage < 0)
             {
@@ -118,19 +118,19 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             }
 
             var filter = _station.GetInOwningStation(uid);
-            // Exodus-begin shield overload event handling
+            // SS220-begin shield overload event handling
             HandleDamageOverload((uid, emitter), poweredBeforeLoad, IsDamageOverloaded(emitter));
-            // Exodus-end
+            // SS220-end
             AdjustEmitterLoad(uid, emitter, power);
-            // Exodus-end
-            // Exodus-shield-swap-fix-start: a ship's shield downtime is grid-wide. Don't raise a shield
+            // SS220-end
+            // SS220-shield-swap-fix-start: a ship's shield downtime is grid-wide. Don't raise a shield
             // if the grid is already shielded (prevents a second generator shadowing the active shield),
             // or if any other emitter on the grid is still serving its overload lockout. The lockout is
             // checked here at raise time, so it also blocks generators anchored/powered mid-window.
             if (!emitter.Recharging && emitter.Shield is null && emitter.OverloadAccumulator < 1
                 && !_shieldedQuery.HasComp(parent.Value)
                 && !IsGridShieldOnCooldown(parent.Value, uid))
-            // Exodus-shield-swap-fix-end
+            // SS220-shield-swap-fix-end
             {
                 var shield = ShieldEntity(parent.Value, uid);
                 if (shield != EntityUid.Invalid)
@@ -149,7 +149,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
                     _audio.PlayGlobal(emitter.PowerDownSound, filter, true, emitter.PowerUpSound.Params);
             }
 
-            // Exodus-begin fire-control event-driven UI updates
+            // SS220-begin fire-control event-driven UI updates
             if (!previousDamage.Equals(emitter.Damage)
                 || previousRecharging != emitter.Recharging
                 || !previousOverload.Equals(emitter.OverloadAccumulator)
@@ -157,11 +157,11 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             {
                 RaiseShieldStateChanged(parent);
             }
-            // Exodus-end
+            // SS220-end
         }
     }
 
-    // Exodus-begin shield damage-overload handling
+    // SS220-begin shield damage-overload handling
     private void HandleDamageOverload(
         Entity<ShipShieldEmitterComponent> ent,
         bool poweredBeforeLoad,
@@ -191,9 +191,9 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         return CalculateLoadDamage(emitter) >= emitter.MaxDraw ||
                emitter.Damage > emitter.DamageLimit;
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-shield-swap-fix-start
+    // SS220-shield-swap-fix-start
     /// <summary>
     /// A ship's shield downtime belongs to the ship, not the individual generator. Returns true if any
     /// shield emitter on the grid (other than <paramref name="ignore"/>) is still serving its overload
@@ -216,31 +216,31 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
         return false;
     }
-    // Exodus-shield-swap-fix-end
+    // SS220-shield-swap-fix-end
 
     public override void Initialize()
     {
         base.Initialize();
         _projectileQuery = GetEntityQuery<ProjectileComponent>();
         _shipWeaponProjectileQuery = GetEntityQuery<ShipWeaponProjectileComponent>();
-        _shieldedQuery = GetEntityQuery<ShipShieldedComponent>(); // Exodus
-        // Exodus-begin shield hit absorption hot-path queries
+        _shieldedQuery = GetEntityQuery<ShipShieldedComponent>(); // SS220
+        // SS220-begin shield hit absorption hot-path queries
         _apcPowerReceiverQuery = GetEntityQuery<ApcPowerReceiverComponent>();
         _mapGridQuery = GetEntityQuery<MapGridComponent>();
         _shieldEmitterQuery = GetEntityQuery<ShipShieldEmitterComponent>();
         _shieldVisualsQuery = GetEntityQuery<ShipShieldVisualsComponent>();
         _transformQuery = GetEntityQuery<TransformComponent>();
-        _directionalShieldFieldQuery = GetEntityQuery<DirectionalShipShieldFieldComponent>(); // Exodus directional shields
-        _layeredShieldQuery = GetEntityQuery<LayeredShipShieldComponent>(); // Exodus layered ship shields
-        // Exodus-end
+        _directionalShieldFieldQuery = GetEntityQuery<DirectionalShipShieldFieldComponent>(); // SS220 directional shields
+        _layeredShieldQuery = GetEntityQuery<LayeredShipShieldComponent>(); // SS220 layered ship shields
+        // SS220-end
 
         SubscribeLocalEvent<ShipShieldComponent, PreventCollideEvent>(OnPreventCollide);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentShutdown>(OnEmitterShutdown); // Mono
 
         InitializeCommands();
         InitializeEmitters();
-        InitializeShieldHitAbsorption(); // Exodus | shield hit absorption events
-        InitializeEmpProtection(); // Exodus ship shield EMP protection
+        InitializeShieldHitAbsorption(); // SS220 | shield hit absorption events
+        InitializeEmpProtection(); // SS220 ship shield EMP protection
     }
 
     private void OnPreventCollide(EntityUid uid, ShipShieldComponent component, ref PreventCollideEvent args)
@@ -255,14 +255,14 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             return;
         }
 
-        // Exodus-begin directional shield interception
+        // SS220-begin directional shield interception
         if (_directionalShieldFieldQuery.TryGetComponent(uid, out var directional) &&
             !IsProjectileInsideDirectionalShieldArc(uid, directional, args))
         {
             args.Cancelled = true;
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         //if (TryComp<TimedDespawnComponent>(args.OtherEntity, out var despawn))
         //    despawn.Lifetime += despawn.Lifetime;
@@ -283,15 +283,15 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
         if (component.Source is { } source)
         {
-            // Exodus-begin shield deflection queue
+            // SS220-begin shield deflection queue
             var deflected = args.OtherEntity;
             projectile.ProjectileSpent = true;
             _queuedShieldDeflections.Add(new QueuedShieldDeflection(source, deflected));
-            // Exodus-end
+            // SS220-end
         }
     }
 
-    // Exodus-begin shield deflection queue
+    // SS220-begin shield deflection queue
     private void ProcessQueuedShieldDeflections()
     {
         if (_queuedShieldDeflections.Count == 0)
@@ -328,11 +328,11 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         else
             _queuedShieldDeflections.RemoveRange(0, count);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnEmitterShutdown(EntityUid uid, ShipShieldEmitterComponent emitter, ComponentShutdown args) // Mono
     {
-        var grid = Transform(uid).GridUid; // Exodus fire-control event-driven UI updates
+        var grid = Transform(uid).GridUid; // SS220 fire-control event-driven UI updates
         if (emitter.Shielded != null)
         {
             UnshieldEntity(emitter.Shielded.Value);
@@ -340,7 +340,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             emitter.Shielded = null;
         }
 
-        RaiseShieldStateChanged(grid); // Exodus fire-control event-driven UI updates
+        RaiseShieldStateChanged(grid); // SS220 fire-control event-driven UI updates
     }
 
     /// <summary>
@@ -371,12 +371,12 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         if (source != null && TryComp<ShipShieldEmitterComponent>(source.Value, out var emitter))
         {
             shieldVisuals.ShieldColor = emitter.ShieldColor;
-            // Exodus-begin ship shield ripples
+            // SS220-begin ship shield ripples
             shieldVisuals.RippleWidth = emitter.RippleWidth;
             shieldVisuals.RippleSpeed = emitter.RippleSpeed;
-            shieldVisuals.RippleShader = emitter.RippleShader; // Exodus configurable animated shield shader
-            // Exodus-end
-            // Exodus-begin layered ship shield visuals
+            shieldVisuals.RippleShader = emitter.RippleShader; // SS220 configurable animated shield shader
+            // SS220-end
+            // SS220-begin layered ship shield visuals
             if (_layeredShieldQuery.TryGetComponent(source.Value, out var layered))
             {
                 var maximumLayers = Math.Max(1, layered.LayerCount);
@@ -384,7 +384,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
                 shieldVisuals.LayerThickness = layered.LayerThickness;
                 shieldVisuals.LayerGap = layered.LayerGap;
             }
-            // Exodus-end
+            // SS220-end
             Dirty(shield, shieldVisuals);
         }
 
@@ -392,7 +392,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         _transformSystem.SetCoordinates(shield, gridCenter);
         _transformSystem.SetWorldRotation(shield, _transformSystem.GetWorldRotation(entity));
 
-        // Exodus-begin directional shield geometry
+        // SS220-begin directional shield geometry
         if (source is { } shieldSource &&
             TryComp<DirectionalShipShieldEmitterComponent>(shieldSource, out var directional))
         {
@@ -405,7 +405,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
                 Transform(shieldSource).LocalRotation);
         }
         else
-        // Exodus-end
+        // SS220-end
         {
             var chain = GenerateOvalFixture(shield, "shield", shieldPhysics, mapGrid, shieldVisuals.Padding);
 

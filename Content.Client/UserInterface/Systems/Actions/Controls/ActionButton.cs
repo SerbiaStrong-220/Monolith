@@ -17,7 +17,7 @@ using Direction = Robust.Shared.Maths.Direction;
 
 namespace Content.Client.UserInterface.Systems.Actions.Controls;
 
-public sealed partial class ActionButton : Control, IEntityControl // Exodus: independent cooldown display.
+public sealed partial class ActionButton : Control, IEntityControl // SS220: independent cooldown display.
 {
     private IEntityManager _entities;
     private SpriteSystem? _spriteSys;
@@ -198,10 +198,10 @@ public sealed partial class ActionButton : Control, IEntityControl // Exodus: in
         if (_action is { Charges: not null })
         {
             var charges = FormattedMessage.FromMarkupPermissive(Loc.GetString($"Charges: {_action.Charges.Value.ToString()}/{_action.MaxCharges.ToString()}"));
-            return new ActionAlertTooltip(name, decr, charges: charges) { Cooldown = DisplayedCooldown }; // Exodus
+            return new ActionAlertTooltip(name, decr, charges: charges) { Cooldown = DisplayedCooldown }; // SS220
         }
 
-        return new ActionAlertTooltip(name, decr) { Cooldown = DisplayedCooldown }; // Exodus
+        return new ActionAlertTooltip(name, decr) { Cooldown = DisplayedCooldown }; // SS220
     }
 
     protected override void ControlFocusExited()
@@ -353,14 +353,14 @@ public sealed partial class ActionButton : Control, IEntityControl // Exodus: in
 
         UpdateBackground();
 
-        var cooldown = DisplayedCooldown; // Exodus
-        Cooldown.Visible = _action != null && cooldown != null; // Exodus
+        var cooldown = DisplayedCooldown; // SS220
+        Cooldown.Visible = _action != null && cooldown != null; // SS220
         if (_action == null)
             return;
 
-        if (cooldown != null) // Exodus
+        if (cooldown != null) // SS220
         {
-            Cooldown.FromTime(cooldown.Value.Start, cooldown.Value.End); // Exodus
+            Cooldown.FromTime(cooldown.Value.Start, cooldown.Value.End); // SS220
         }
 
         if (ActionId != null && _toggled != _action.Toggled)

@@ -12,7 +12,7 @@
     smokePrototype: NanolaminateFoam
   - type: StaticPrice
     price: 1500
-  - type: Tag # Exodus foam-trap
+  - type: Tag # SS220 foam-trap
     tags:
     - FoamGrenadeNanolaminate
 

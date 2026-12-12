@@ -1,4 +1,4 @@
-// (c) Space Exodus Team - EXDS-RL with CLA
+// (c) SS220 Team - MPL-2.0 or AGPL-3.0-or-later
 // Authors: Lokilife
 namespace Content.Server.NPC.Queries.Considerations;
 

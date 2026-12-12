@@ -19,7 +19,7 @@
       ResearchDisk10000:
         amount: 2
         defaultPrototype: ResearchDisk10000
-      MicroprocessorEconomy1: # Exodus: keep upstream board requirements with DataFarmRefactor.
+      MicroprocessorEconomy1: # SS220: keep upstream board requirements with DataFarmRefactor.
         amount: 6
         defaultPrototype: MicroprocessorEconomy1
       RadioEconomy1:
@@ -30,7 +30,7 @@
 #    graph: Datafarm
 #    node: research
 
-# Exodus - DataFarmRefactor
+# SS220 - DataFarmRefactor
 #- type: entity
 #  id: DataFarmCryptoCircuitboard
 #  parent: BaseMachineCircuitboard

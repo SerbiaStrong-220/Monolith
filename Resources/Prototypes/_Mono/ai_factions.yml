@@ -7,14 +7,14 @@
 
 - type: npcFaction
   id: TSFMC
-  name: npc-faction-name-tsfmc # Exodus - faction AI radar label
-  coreControlName: npc-faction-core-control-name-tsfmc # Exodus - faction AI radar label
+  name: npc-faction-name-tsfmc # SS220 - faction AI radar label
+  coreControlName: npc-faction-core-control-name-tsfmc # SS220 - faction AI radar label
   friendly:
-  - SecColossus # Exodus SecColossus faction
+  - SecColossus # SS220 SecColossus faction
   - TSFMCTurret
   neutral:
-  - CC # Exodus: retain civilian neutrality.
-  - NanoTrasen # Exodus
+  - CC # SS220: retain civilian neutrality.
+  - NanoTrasen # SS220
   - Cat
   - PetsNT
   - MD
@@ -26,10 +26,10 @@
   id: TSFMCTurret
   friendly:
   - TSFMC
-  - SecColossus # Exodus SecColossus faction
+  - SecColossus # SS220 SecColossus faction
   neutral:
-  - CC # Exodus: retain civilian neutrality.
-  - NanoTrasen # Exodus
+  - CC # SS220: retain civilian neutrality.
+  - NanoTrasen # SS220
   - Cat
   - PetsNT
   - SimpleNeutral
@@ -40,8 +40,8 @@
 
 - type: npcFaction
   id: USSP
-  name: npc-faction-name-ussp # Exodus - faction AI radar label
-  coreControlName: npc-faction-core-control-name-ussp # Exodus - faction AI radar label
+  name: npc-faction-name-ussp # SS220 - faction AI radar label
+  coreControlName: npc-faction-core-control-name-ussp # SS220 - faction AI radar label
   neutral:
   - CC
   - NanoTrasen
@@ -66,7 +66,7 @@
   id: MD
   friendly:
   - CC
-  - SecColossus # Exodus SecColossus faction
+  - SecColossus # SS220 SecColossus faction
   neutral:
   - CC
   - NanoTrasen

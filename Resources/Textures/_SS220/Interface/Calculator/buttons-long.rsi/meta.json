@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "MPL-2.0 OR AGPL-3.0-or-later",
+    "copyright": "Made by stalengd",
+    "size": {
+        "x": 54,
+        "y": 33
+    },
+    "states": [
+        {
+            "name": "0"
+        },
+        {
+            "name": "0_pressed"
+        },
+        {
+            "name": "equals"
+        },
+        {
+            "name": "equals_pressed"
+        }
+    ]
+}

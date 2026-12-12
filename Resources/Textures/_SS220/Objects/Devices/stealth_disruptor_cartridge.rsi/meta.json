@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "MPL-2.0 OR AGPL-3.0-or-later",
+  "copyright": "For SS220 by Renascitur (disc: renascitur)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "full"
+    },
+    {
+      "name": "empty"
+    }
+  ]
+}

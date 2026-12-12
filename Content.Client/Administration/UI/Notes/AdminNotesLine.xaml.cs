@@ -117,7 +117,7 @@ public sealed partial class AdminNotesLine : BoxContainer
             // SS220-begin chat bans
             case NoteType.ChatBan:
                 var chats = Note.BannedChats is { } bannedChats
-                    ? string.Join(", ", bannedChats.Select(Content.Shared._Exodus.Chat.ChatBanNames.Get))
+                    ? string.Join(", ", bannedChats.Select(Content.Shared._SS220.Chat.ChatBanNames.Get))
                     : string.Empty;
                 var message = Loc.GetString("chat-ban-note", ("chats", chats), ("reason", Note.Message));
                 NoteLabel.SetMessage(FormattedMessage.FromUnformatted(message));

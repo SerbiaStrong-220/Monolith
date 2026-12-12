@@ -1,6 +1,6 @@
 # 1 Cost
 
-# Exodus-Accent-Remove-Start
+# SS220-Accent-Remove-Start
 # - type: trait
 #   id: StreetpunkAccent
 #   name: trait-streetpunk-accent-name
@@ -20,4 +20,4 @@
 #   cost: 2
 #   components:
 #     - type: GoblinAccent
-# Exodus-Accent-Remove-End
+# SS220-Accent-Remove-End

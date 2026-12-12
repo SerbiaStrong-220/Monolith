@@ -5,13 +5,13 @@
   parent: BaseVesselAntag
   name: Велдер # Ru-Localization
   description: Многоцелевой, утилитарный, но тесный шаттл, задуманный как универсальный инструмент для ремонта шаттлов и добычи ресурсов. Способен обнаруживать замаскированные шаттлы. # Ru-Localization
-  price: 99532 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.953882575 # Exodus: expected-price allowance for randomized contents.
+  price: 99532 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.953882575 # SS220: expected-price allowance for randomized contents.
   category: Small
   group: Security
   access: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/Nfsd/welder.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

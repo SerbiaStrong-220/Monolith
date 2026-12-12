@@ -1,9 +1,9 @@
-using Content.Server._Exodus.Adminbus.WebAPI; // Exodus-WebAPI
-using Content.Server._Exodus.GuideGenerator; // Exodus
-using Content.Server._Exodus.Economy; // Exodus market persistence
+using Content.Server._SS220.Adminbus.WebAPI; // SS220-WebAPI
+using Content.Server._SS220.GuideGenerator; // SS220
+using Content.Server._SS220.Economy; // SS220 market persistence
 using Content.Server._Mono.Company; // Mono
 using Content.Server._Mono.MonoCoins; // Mono
-using Content.Server._Exodus.Bank; // Exodus
+using Content.Server._SS220.Bank; // SS220
 using Content.Server._NF.Auth;
 using Content.Server.Acz;
 using Content.Server.Administration;
@@ -30,9 +30,9 @@ using Content.Server.Players.RateLimiting;
 using Content.Server.Preferences.Managers;
 using Content.Server.ServerInfo;
 using Content.Server.ServerUpdates;
-using Content.Server.SS220.Discord;
-using Content.Server.SS220.JoinQueue;
-using Content.Server.SS220.TTS;
+using Content.Server._SS220.Discord;
+using Content.Server._SS220.JoinQueue;
+using Content.Server._SS220.TTS;
 using Content.Server.Voting.Managers;
 using Content.Shared.CCVar;
 using Content.Shared.Kitchen;
@@ -89,7 +89,7 @@ namespace Content.Server.Entry
             factory.RegisterIgnore(IgnoredComponents.List);
 
             prototypes.RegisterIgnore("parallax");
-            prototypes.RegisterIgnore("spriteFont"); // Exodus Calculator
+            prototypes.RegisterIgnore("spriteFont"); // SS220 Calculator
 
             ServerContentIoC.Register();
 
@@ -122,7 +122,7 @@ namespace Content.Server.Entry
                 logManager.GetSawmill("Storage").Level = LogLevel.Info;
                 logManager.GetSawmill("db.ef").Level = LogLevel.Info;
 
-                // IoCManager.Resolve<IAdminLogManager>().Initialize(); // Exodus: Move from Init to PostInit
+                // IoCManager.Resolve<IAdminLogManager>().Initialize(); // SS220: Move from Init to PostInit
                 IoCManager.Resolve<IConnectionManager>().Initialize();
                 _dbManager.Init();
                 IoCManager.Resolve<IServerPreferencesManager>().Init();
@@ -143,7 +143,7 @@ namespace Content.Server.Entry
                 _ttsManager.Initialize(); // Corvax-TTS
                 _discordPlayerManager.Initialize(); // SS220 discord player manager
                 _joinQueueManager.Initialize(); // Corvax-Queue
-                IoCManager.Resolve<WebAPI>().Initialize(); // Exodus-WebAPI
+                IoCManager.Resolve<WebAPI>().Initialize(); // SS220-WebAPI
             }
         }
 
@@ -151,7 +151,7 @@ namespace Content.Server.Entry
         {
             base.PostInit();
 
-            IoCManager.Resolve<IAdminLogManager>().Initialize(); // Exodus: Move from Init to PostInit
+            IoCManager.Resolve<IAdminLogManager>().Initialize(); // SS220: Move from Init to PostInit
             IoCManager.Resolve<IChatSanitizationManager>().Initialize();
             IoCManager.Resolve<IChatManager>().Initialize();
             var configManager = IoCManager.Resolve<IConfigurationManager>();
@@ -160,7 +160,7 @@ namespace Content.Server.Entry
             if (!string.IsNullOrEmpty(dest))
             {
                 var resPath = new ResPath(dest).ToRootedPath();
-                // Exodus-Begin
+                // SS220-Begin
                 // They're kinda broken and wasn't updated for years because nobody was using them
                 // so they're commented out for vessels data generation
 
@@ -174,7 +174,7 @@ namespace Content.Server.Entry
                 var file = resourceManager.UserData.OpenWriteText(resPath.WithName("vessels_" + dest));
                 VesselsJsonGenerator.PublishJson(file);
                 file.Flush();
-                // Exodus-End
+                // SS220-End
                 IoCManager.Resolve<IBaseServer>().Shutdown("Data generation done");
             }
             else
@@ -191,7 +191,7 @@ namespace Content.Server.Entry
 
                 IoCManager.Resolve<CompanyManager>().Initialize(); // Mono
                 IoCManager.Resolve<MonoCoinsManager>().Initialize(); // Mono
-                IoCManager.Resolve<SavingsTransferManager>().Initialize(); // Exodus
+                IoCManager.Resolve<SavingsTransferManager>().Initialize(); // SS220
                 IoCManager.Resolve<IGameMapManager>().Initialize();
                 IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<GameTicker>().PostInitialize();
                 IoCManager.Resolve<IBanManager>().Initialize();
@@ -226,10 +226,10 @@ namespace Content.Server.Entry
         protected override void Dispose(bool disposing)
         {
             _playTimeTracking?.Shutdown();
-            // Exodus-begin: entity systems shut down after the database, so flush the market first.
+            // SS220-begin: entity systems shut down after the database, so flush the market first.
             if (_sysMan != null && _sysMan.TryGetEntitySystem<DynamicMarketSystem>(out var market))
                 market.FlushForShutdown();
-            // Exodus-end
+            // SS220-end
             _dbManager?.Shutdown();
             IoCManager.Resolve<ServerApi>().Shutdown();
 

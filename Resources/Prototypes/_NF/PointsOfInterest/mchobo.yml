@@ -9,8 +9,8 @@
 # Notes:
 # Dumping ground of broken dreams and broken ships.
 # Based on the McCargo built by Dvir01 (https://github.com/dvir001) and ruined with drunken pride by Tych0.
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Green nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Green nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: McHobo
@@ -20,10 +20,10 @@
   stations:
     McHobo:
       stationProto: DeadDropRecordsFrontierOutpost
-      # Exodus start - Territory for McHobo
+      # SS220 start - Territory for McHobo
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: "Заброшенный МакХобольдс" # Ru-Localization

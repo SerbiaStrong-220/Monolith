@@ -3,12 +3,12 @@
   name: job-name-vg-commander
   description: job-description-vg-commander
   playTimeTracker: JobVGCommander
-  # Exodus-begin enable-viper-group
+  # SS220-begin enable-viper-group
   whitelisted: false
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 144000 # 40 hrs
-  # Exodus-end
+  # SS220-end
   startingGear: ViperCommanderGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

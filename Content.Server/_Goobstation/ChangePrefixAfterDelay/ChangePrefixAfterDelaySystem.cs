@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Goobstation.ChangePrefixAfterDelay;
 
-public sealed partial class ChangePrefixAfterDelaySystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class ChangePrefixAfterDelaySystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private ClothingSystem _clothing = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedItemSystem _item = default!; // Exodus: generated dependency injection.
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
+    [Dependency] private ClothingSystem _clothing = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedItemSystem _item = default!; // SS220: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

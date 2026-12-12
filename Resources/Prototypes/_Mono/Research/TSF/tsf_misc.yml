@@ -78,7 +78,7 @@
   tier: 3
   cost: 80000
   recipeUnlocks:
-  # Exodus: new upstream ships; all existing choices remain.
+  # SS220: new upstream ships; all existing choices remain.
   - ShipVoucherLudaRecipe
   - FlyssaVoucherTSF
   - AltairVoucherTSF
@@ -139,8 +139,8 @@
   cost: 10000
   recipeUnlocks:
   - BasicBorgCombatModuleTSF
-  - CyborgEndoskeletonTSF # Exodus faction-borg-endoskeletons
-  - BorgIFFTSF # Exodus faction-borg-endoskeletons
+  - CyborgEndoskeletonTSF # SS220 faction-borg-endoskeletons
+  - BorgIFFTSF # SS220 faction-borg-endoskeletons
   technologyPrerequisites:
   - UniversalMaterialResearchT1
   position: 4, -11

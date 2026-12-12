@@ -5,15 +5,15 @@
   id: BaseMobMoth
   abstract: true
   components:
-  - type: Genome # Exodus: cocoon is genetic; thermal traits remain innate.
-    initialMutations: [GeneticCocoon] # Exodus
+  - type: Genome # SS220: cocoon is genetic; thermal traits remain innate.
+    initialMutations: [GeneticCocoon] # SS220
   - type: CEZFlyer # Mono: z-level flight
     flightSpeed: 0.35
     flightMoveSpeedModifier: 0.35
     hoverStaminaDrain: 4
   - type: CEControllableFlight
-    addUpAction: false # Exodus-disable-moth-z-flight-actions
-    addDownAction: false # Exodus-disable-moth-z-flight-actions
+    addUpAction: false # SS220-disable-moth-z-flight-actions
+    addDownAction: false # SS220-disable-moth-z-flight-actions
     startFlightDoAfter: 2
   - type: HumanoidAppearance
     species: Moth
@@ -31,7 +31,7 @@
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological
-    damageModifierSet: Moth # Exodus: restore innate thermal resistances.
+    damageModifierSet: Moth # SS220: restore innate thermal resistances.
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Speech
@@ -70,7 +70,7 @@
     weightlessAcceleration: 1.5 # Move around more easily in space.
     weightlessFriction: 1
     baseWeightlessModifier: 1
-  # Exodus-begin: restore innate burning sensitivity and temperature adaptation.
+  # SS220-begin: restore innate burning sensitivity and temperature adaptation.
   - type: Flammable
     damage:
       types:
@@ -91,7 +91,7 @@
       289: 0.8
       275: 0.6
       250: 0.4
-  # Exodus-end
+  # SS220-end
   - type: Sprite # sprite again because we want different layer ordering
     noRot: true
     drawdepth: Mobs

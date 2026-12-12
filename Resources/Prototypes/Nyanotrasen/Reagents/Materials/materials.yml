@@ -1,8 +1,8 @@
 - type: material
   id: Bluespace
-  name: materials-bluespace # Exodus-Localization
+  name: materials-bluespace # SS220-Localization
   unit: materials-unit-crystal
   icon: { sprite: /Textures/Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
   color: "#53a9ff"
   stackEntity: MaterialBluespace
-  price: 40 # Exodus: was 15 — crystals/parts undervalued vs function
+  price: 40 # SS220: was 15 — crystals/parts undervalued vs function

@@ -1,6 +1,6 @@
 - type: crystallizerRecipe
   id: PlasticRecipe
-  name: crystallizer-recipe-plastic # Exodus
+  name: crystallizer-recipe-plastic # SS220
   minimumTemperature: 500
   maximumTemperature: 800
   energyRelease: -200
@@ -23,8 +23,8 @@
 
 - type: crystallizerRecipe
   id: Iridite
-  name: crystallizer-recipe-iridite # Exodus
-  craftDuration: 180 # Exodus: seconds of processing per sheet.
+  name: crystallizer-recipe-iridite # SS220
+  craftDuration: 180 # SS220: seconds of processing per sheet.
   minimumTemperature: 4900
   maximumTemperature: 14000
   energyRelease: -1290
@@ -48,12 +48,12 @@
 
 - type: crystallizerRecipe
   id: Plastitanium
-  name: crystallizer-recipe-plastitanium # Exodus
+  name: crystallizer-recipe-plastitanium # SS220
   minimumTemperature: 7920
   maximumTemperature: 8150
   energyRelease: 1840
   products:
-    SheetPlastitanium10: 5 # Exodus plastitanium crystallizing
+    SheetPlastitanium10: 5 # SS220 plastitanium crystallizing
   dangerous: true
   minimumRequirements:
   - 35     # oxygen
@@ -71,7 +71,7 @@
 
 - type: crystallizerRecipe
   id: Plasteel
-  name: crystallizer-recipe-plasteel # Exodus
+  name: crystallizer-recipe-plasteel # SS220
   minimumTemperature: 1750
   maximumTemperature: 2500
   energyRelease: -2040
@@ -94,7 +94,7 @@
 
 - type: crystallizerRecipe
   id: Plasma
-  name: crystallizer-recipe-plasma # Exodus
+  name: crystallizer-recipe-plasma # SS220
   minimumTemperature: 40
   maximumTemperature: 60
   energyRelease: 60
@@ -117,9 +117,9 @@
 
 - type: crystallizerRecipe
   id: Telecrystal
-  name: crystallizer-recipe-telecrystal # Exodus
-  minimumTemperature: 10 # Exodus
-  maximumTemperature: 25 # Exodus
+  name: crystallizer-recipe-telecrystal # SS220
+  minimumTemperature: 10 # SS220
+  maximumTemperature: 25 # SS220
   energyRelease: 1040
   products:
     Telecrystal1: 1
@@ -140,7 +140,7 @@
 
 - type: crystallizerRecipe
   id: Diamond
-  name: crystallizer-recipe-diamond # Exodus
+  name: crystallizer-recipe-diamond # SS220
   minimumTemperature: 34800
   maximumTemperature: 37200
   energyRelease: -4250

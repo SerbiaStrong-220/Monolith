@@ -241,7 +241,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             _draggin = false;
     }
 
-    // Exodus-Start
+    // SS220-Start
     // protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
     //     => _draggin ? DragMode.None : base.GetDragModeFor(relativeMousePos);
     protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
@@ -253,7 +253,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
         return _draggin ? DragMode.None : base.GetDragModeFor(relativeMousePos);
     }
-    // Exodus-End
+    // SS220-End
     #endregion
 
     /// <summary>

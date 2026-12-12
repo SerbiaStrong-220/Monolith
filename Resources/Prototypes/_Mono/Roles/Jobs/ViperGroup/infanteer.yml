@@ -3,12 +3,12 @@
   name: job-name-vg-infanteer
   description: job-description-vg-infanteer
   playTimeTracker: JobVGInfanteer
-  # Exodus-begin enable-viper-group
+  # SS220-begin enable-viper-group
   whitelisted: false
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 108000 # 30 hrs
-  # Exodus-end
+  # SS220-end
   startingGear: ViperRadioGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

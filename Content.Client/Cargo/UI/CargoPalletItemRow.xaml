@@ -1,4 +1,4 @@
-<!-- Exodus: per-item line on sell pallet appraisal -->
+<!-- SS220: per-item line on sell pallet appraisal -->
 <PanelContainer xmlns="https://spacestation14.io"
                 Access="Public"
                 StyleClasses="PanelBackgroundLight"

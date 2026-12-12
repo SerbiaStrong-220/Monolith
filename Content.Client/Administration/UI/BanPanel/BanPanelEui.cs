@@ -25,7 +25,7 @@ public sealed class BanPanelEui : BaseEui
             return;
         }
 
-        BanPanel.UpdateChatBanStatus(s.Busy, s.Error); // Exodus chat ban feedback
+        BanPanel.UpdateChatBanStatus(s.Busy, s.Error); // SS220 chat ban feedback
         BanPanel.UpdateBanFlag(s.HasBan);
         BanPanel.UpdatePlayerData(s.PlayerName);
     }

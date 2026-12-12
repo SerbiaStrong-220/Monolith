@@ -15,13 +15,13 @@ namespace Content.Server._Mono.Speech.EntitySystems;
 /// <summary>
 /// Handles contextual speech triggered by entity events.
 /// </summary>
-public sealed partial class ContextualSpeechSystem : EntitySystem // Exodus: support generated dependency injection.
+public sealed partial class ContextualSpeechSystem : EntitySystem // SS220: support generated dependency injection.
 {
-    // Exodus-begin: dependencies are assigned by the source generator.
+    // SS220-begin: dependencies are assigned by the source generator.
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
-    // Exodus-end
+    // SS220-end
 
     private readonly Dictionary<ProtoId<LocalizedDatasetPrototype>, LocalizedDatasetPrototype> _cachedDatasets = new();
 
@@ -36,7 +36,7 @@ public sealed partial class ContextualSpeechSystem : EntitySystem // Exodus: sup
         SubscribeLocalEvent<ContextualSpeechComponent, MobStateChangedEvent>(OnMobStateChanged);
     }
 
-    // Exodus-begin: use entity/component pairs for imported event handlers.
+    // SS220-begin: use entity/component pairs for imported event handlers.
     private void OnPickedUp(Entity<ContextualSpeechComponent> ent, ref PickedUpEvent args)
     {
         var speechEvent = new SpeechTriggerEvent(SpeechTrigger.PickedUp);
@@ -89,7 +89,7 @@ public sealed partial class ContextualSpeechSystem : EntitySystem // Exodus: sup
 
         _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, hideChat: true, ignoreActionBlocker: true);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnProtoReload(PrototypesReloadedEventArgs args)
     {

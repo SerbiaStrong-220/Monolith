@@ -7,7 +7,7 @@
   description: Contains the necessary data for a shipyard console to produce a certain design.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Misc/lpcnew.rsi # Exodus-Fix
+    sprite: _Mono/Objects/Misc/lpcnew.rsi # SS220-Fix
     state: icon
   - type: ShipyardVoucher
     destroyOnEmpty: true
@@ -21,7 +21,7 @@
   description: Contains the necessary data for a shipyard console to produce a certain design.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Misc/lpcnew.rsi # Exodus-Fix
+    sprite: _Mono/Objects/Misc/lpcnew.rsi # SS220-Fix
     state: icon
   - type: ShipyardVoucher
     redemptionsLeft: 12 # Lowest cooldown is half an hour. It's unlikely it'll be met, but hey.
@@ -32,7 +32,7 @@
   parent: BaseShipLPCOneUse
   id: ShipVoucherFrontierIronMan
   name: Ironman LPC
-  description: Allows purchase of one free Baeg, Framework or Guppy from the Shipyard. Destroyed on sale. # Exodus: retain old voucher choices.
+  description: Allows purchase of one free Baeg, Framework or Guppy from the Shipyard. Destroyed on sale. # SS220: retain old voucher choices.
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -45,7 +45,7 @@
       shader: unshaded
   - type: ShipyardVoucher
     vessels:
-    # Exodus: new upstream ships; all existing choices remain.
+    # SS220: new upstream ships; all existing choices remain.
     - Guppy
     - Baeg
     - Framework
@@ -78,7 +78,7 @@
     consoleType: Security
     companyName: TSF
     vessels:
-    # Exodus: new upstream ships; all existing choices remain.
+    # SS220: new upstream ships; all existing choices remain.
     - Seax
     - Xiphos
     - Paladin
@@ -241,7 +241,7 @@
     companyName: TSF
     vessels:
     - Aldebaran
-    - Termite # Exodus tsfcm-termite
+    - Termite # SS220 tsfcm-termite
   - type: StaticPrice
     vendPrice: 800000
 
@@ -266,15 +266,15 @@
     companyName: TSF
     vessels:
     - Aldebaran
-    - Termite # Exodus tsfcm-termite
+    - Termite # SS220 tsfcm-termite
     - Tarantula
     - Spica
     - Mercury
     - Sentinel
-    - SentinelF # Exodus tsfcm-sentinel-f
+    - SentinelF # SS220 tsfcm-sentinel-f
     - Dagger
     - Calypso
-    - Razorback # Exodus voucher-only TSF vessel
+    - Razorback # SS220 voucher-only TSF vessel
 
 # end T1
 
@@ -350,7 +350,7 @@
     consoleType: Security
     companyName: TSF
     vessels:
-    # Exodus: new upstream ships; all existing choices remain.
+    # SS220: new upstream ships; all existing choices remain.
     - Banshee
     - Cinquedea
     - Andromeda
@@ -410,7 +410,7 @@
   - type: StaticPrice
     vendPrice: 800000
 
-# Exodus: Restore the Fujian voucher required by the TSF catalogue and shipyard.
+# SS220: Restore the Fujian voucher required by the TSF catalogue and shipyard.
 - type: entity
   parent: BaseShipLPCRenewable
   id: ShipVoucherFujian
@@ -520,12 +520,12 @@
     consoleType: BlackMarket
     companyName: PDV
     vessels:
-    # Exodus: new upstream ships; all existing choices remain.
+    # SS220: new upstream ships; all existing choices remain.
     - Bazalt
     - Gadfly
     - Ontos
-    - Kresta # Exodus: additional upstream T0 ships; retain every existing voucher option.
-    - Kynda # Exodus
+    - Kresta # SS220: additional upstream T0 ships; retain every existing voucher option.
+    - Kynda # SS220
     - Hazel
     - Eris
     - Tethys
@@ -630,7 +630,7 @@
     companyName: PDV
     vessels:
     - Scorpion
-    - Scarab # Exodus rename-callisto-to-scarab - alternative Scorpion voucher vessel
+    - Scarab # SS220 rename-callisto-to-scarab - alternative Scorpion voucher vessel
   - type: StaticPrice
     vendPrice: 20000
 
@@ -684,7 +684,7 @@
   - type: StaticPrice
     vendPrice: 20000
 
-# Exodus: Restore the Layak voucher required by the PDV catalogue and shipyard.
+# SS220: Restore the Layak voucher required by the PDV catalogue and shipyard.
 - type: entity
   parent: BaseShipLPCRenewable
   id: ShipVoucherLayak
@@ -737,9 +737,9 @@
     - Garm
     - Kalisto
     - Metis
-    - Enceladus # Exodus enceladus
-    - Prowler # Exodus voucher-only PDV vessel
-    - Layak # Exodus voucher-only PDV vessel
+    - Enceladus # SS220 enceladus
+    - Prowler # SS220 voucher-only PDV vessel
+    - Layak # SS220 voucher-only PDV vessel
 # end T1
 
 # start T2
@@ -844,7 +844,7 @@
   - type: StaticPrice
     vendPrice: 195000
 
-# Exodus: Restore the Kortik-R voucher required by the PDV catalogue and shipyard.
+# SS220: Restore the Kortik-R voucher required by the PDV catalogue and shipyard.
 - type: entity
   parent: BaseShipLPCRenewable
   id: ShipVoucherKortikT2
@@ -890,13 +890,13 @@
     consoleType: BlackMarket
     companyName: PDV
     vessels:
-    # Exodus: new upstream ships; all existing choices remain.
+    # SS220: new upstream ships; all existing choices remain.
     - Osa
     - MotleyAnne
     - Europa
     - Vulture
     - Ganymede
-    - KortikR # Exodus voucher-only PDV vessel
+    - KortikR # SS220 voucher-only PDV vessel
 # end T2
 
 # start T3
@@ -926,7 +926,7 @@
   - type: StaticPrice
     vendPrice: 325000
 
-# Exodus: Restore the Kortik-EM voucher required by the PDV catalogue and shipyard.
+# SS220: Restore the Kortik-EM voucher required by the PDV catalogue and shipyard.
 - type: entity
   parent: BaseShipLPCRenewable
   id: ShipVoucherKortik

@@ -6,7 +6,7 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Medium
   - type: Damageable
@@ -67,7 +67,7 @@
     priority: 1
   - type: ThermalSignature # at least most have a thermal signature when firing
   - type: Gun
-    useUserPosition: false # Exodus artillery fix
+    useUserPosition: false # SS220 artillery fix
     selectedMode: FullAuto
     availableModes:
     - FullAuto
@@ -102,7 +102,7 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Medium
   - type: Damageable
@@ -149,7 +149,7 @@
       rotate: true
       bounds: "-1,-1,1,1"
   - type: Gun
-    useUserPosition: false # Exodus artillery fix
+    useUserPosition: false # SS220 artillery fix
     fireRate: 3
     selectedMode: FullAuto
     availableModes:
@@ -203,7 +203,7 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Medium
   - type: Damageable
@@ -251,7 +251,7 @@
       rotate: true
       bounds: "-1,-1,1,1"
   - type: Gun
-    useUserPosition: false # Exodus artillery fix
+    useUserPosition: false # SS220 artillery fix
     fireRate: 3
     selectedMode: FullAuto
     availableModes:

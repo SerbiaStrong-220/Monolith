@@ -2,7 +2,7 @@ using Content.Server.Atmos.Components;
 using Content.Server.Destructible; // Mono
 using Content.Server.Fluids.EntitySystems;
 using Content.Server._Mono.NPC.HTN; // Mono
-using Content.Server._Exodus.NPC; // Exodus
+using Content.Server._SS220.NPC; // SS220
 using Content.Server.NPC.Queries;
 using Content.Server.NPC.Queries.Considerations;
 using Content.Server.NPC.Queries.Curves;
@@ -24,13 +24,13 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components; // Mono
-using Content.Shared.NPC.Prototypes; // Exodus
+using Content.Shared.NPC.Prototypes; // SS220
 using Content.Shared.NPC.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Physics;
 using Content.Shared.Tools.Systems;
-using Content.Shared.Turrets; // Exodus upstream-turret-targeting
+using Content.Shared.Turrets; // SS220 upstream-turret-targeting
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -45,9 +45,9 @@ using Robust.Shared.Timing;
 using Content.Shared.Atmos.Components;
 using System.Linq;
 using Content.Shared.StatusEffect; // Frontier
-using Content.Shared._Exodus.Stealth.Systems; // Exodus
-using Content.Shared._Exodus.Stealth.Components; // Exodus
-using Content.Shared._Exodus.NPC.Components; // Exodus
+using Content.Shared._SS220.Stealth.Systems; // SS220
+using Content.Shared._SS220.Stealth.Components; // SS220
+using Content.Shared._SS220.NPC.Components; // SS220
 using Content.Server.NPC.Components;
 
 namespace Content.Server.NPC.Systems;
@@ -57,7 +57,7 @@ namespace Content.Server.NPC.Systems;
 /// </summary>
 public sealed partial class NPCUtilitySystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!; // Exodus
+    [Dependency] private IGameTiming _timing = default!; // SS220
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ContainerSystem _container = default!;
     [Dependency] private DrinkSystem _drink = default!;
@@ -78,17 +78,17 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private DestructibleSystem _destructible = default!; // Mono
     [Dependency] private GunSystem _gun = default!; // Mono
     [Dependency] private NPCCombatSystem _npcCombat = default!;
-    [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!; // Exodus upstream-turret-targeting
-    [Dependency] private SharedStealthSystem _stealth = default!; // Exodus
+    [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!; // SS220 upstream-turret-targeting
+    [Dependency] private SharedStealthSystem _stealth = default!; // SS220
 
     private EntityQuery<PuddleComponent> _puddleQuery;
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery; // Mono
     private EntityQuery<RequireProjectileTargetComponent> _requireTargetQuery; // Mono
     private EntityQuery<NpcFactionMemberComponent> _factionQuery; // Mono
-    private EntityQuery<FactionAiControlledGridComponent> _factionAiGridQuery; // Exodus
-    private EntityQuery<FactionNpcAiCoreComponent> _factionAiCoreQuery; // Exodus
-    private EntityQuery<ShipNpcUnavailableTargetsComponent> _shipUnavailableTargetsQuery; // Exodus
+    private EntityQuery<FactionAiControlledGridComponent> _factionAiGridQuery; // SS220
+    private EntityQuery<FactionNpcAiCoreComponent> _factionAiCoreQuery; // SS220
+    private EntityQuery<ShipNpcUnavailableTargetsComponent> _shipUnavailableTargetsQuery; // SS220
 
     private ObjectPool<HashSet<EntityUid>> _entPool =
         new DefaultObjectPool<HashSet<EntityUid>>(new SetPolicy<EntityUid>(), 256);
@@ -106,9 +106,9 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         _physicsQuery = GetEntityQuery<PhysicsComponent>(); // Mono
         _requireTargetQuery = GetEntityQuery<RequireProjectileTargetComponent>(); // Mono
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>(); // Mono
-        _factionAiGridQuery = GetEntityQuery<FactionAiControlledGridComponent>(); // Exodus
-        _factionAiCoreQuery = GetEntityQuery<FactionNpcAiCoreComponent>(); // Exodus
-        _shipUnavailableTargetsQuery = GetEntityQuery<ShipNpcUnavailableTargetsComponent>(); // Exodus
+        _factionAiGridQuery = GetEntityQuery<FactionAiControlledGridComponent>(); // SS220
+        _factionAiCoreQuery = GetEntityQuery<FactionNpcAiCoreComponent>(); // SS220
+        _shipUnavailableTargetsQuery = GetEntityQuery<ShipNpcUnavailableTargetsComponent>(); // SS220
     }
 
     /// <summary>
@@ -419,7 +419,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
 
                 return 0f;
             }
-            // Exodus-begin upstream turret target settings
+            // SS220-begin upstream turret target settings
             case TurretTargetingCon:
             {
                 if (!TryComp<TurretTargetSettingsComponent>(owner, out var turretTargetSettings) ||
@@ -428,7 +428,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
 
                 return 0f;
             }
-            // Exodus-end
+            // SS220-end
             case TargetOnFireCon:
                 {
                     if (TryComp(targetUid, out FlammableComponent? fire) && fire.OnFire)
@@ -445,7 +445,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                 return _statusEffectsSystem.HasStatusEffect(targetUid, "Stun") ? 1f : 0f;
             }
             // End Frontier
-            // Exodus-Start
+            // SS220-Start
             case TargetVisibleCon visibleCon:
             {
                 if (HasComp<NPCIgnoreStealthComponent>(owner))
@@ -458,20 +458,20 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                 var visibility = _stealth.GetVisibility(targetUid);
                 return visibility >= visibleCon.VisibilityThreshold ? 1f : 0f;
             }
-            // Exodus-End
+            // SS220-End
             // Mono
             case TargetIsAliveOrNACon:
             {
                 return !TryComp<MobStateComponent>(targetUid, out var mobState) || _mobState.IsAlive(targetUid, mobState) ? 1f : 0f;
             }
-            // Exodus-begin faction-aware NPC core targeting
+            // SS220-begin faction-aware NPC core targeting
             case TargetShipNpcPriorityCon:
             {
                 return TryComp<ShipNpcTargetComponent>(targetUid, out var target)
                     ? Math.Clamp(target.Priority, 0f, 1f)
                     : 0f;
             }
-            // Exodus-end
+            // SS220-end
             default:
                 throw new NotImplementedException();
         }
@@ -580,10 +580,10 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             {
                 var xform = Transform(owner);
                 var ownGrid = xform.GridUid;
-                // Exodus-begin faction-aware ship NPC targeting
+                // SS220-begin faction-aware ship NPC targeting
                 var hasFactionSource = TryGetFactionSource(owner, ownGrid, out var factionSource, out var sourceFaction, out var sourceCore);
                 _shipUnavailableTargetsQuery.TryGetComponent(owner, out var unavailableTargets);
-                // Exodus-end
+                // SS220-end
                 foreach (var (target, targetComp) in _lookup.GetEntitiesInRange<ShipNpcTargetComponent>(_transform.GetMapCoordinates(xform), shuttlesQuery.Range))
                 {
                     var targetXform = Transform(target);
@@ -595,16 +595,16 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                         || (_transform.GetWorldPosition(target) - _transform.GetWorldPosition(xform)).Length() > shuttlesQuery.Range
                         || targetComp.NeedPower && !this.IsPowered(target, EntityManager)
                         || targetGrid != null && _whitelistSystem.IsBlacklistPass(shuttlesQuery.Blacklist, targetGrid.Value)
-                        || targetComp.FactionCoresOnly && sourceCore == null // Exodus faction-only NPC targets
-                        || IsShipTargetTemporarilyUnavailable(unavailableTargets, target)) // Exodus faction NPC unavailable target fallback
+                        || targetComp.FactionCoresOnly && sourceCore == null // SS220 faction-only NPC targets
+                        || IsShipTargetTemporarilyUnavailable(unavailableTargets, target)) // SS220 faction NPC unavailable target fallback
                     {
                         continue;
                     }
 
-                    // Exodus-begin faction-aware ship NPC targeting
+                    // SS220-begin faction-aware ship NPC targeting
                     if (hasFactionSource && IsFriendlyNpcTarget(factionSource, sourceFaction, sourceCore, target, targetGrid))
                         continue;
-                    // Exodus-end
+                    // SS220-end
 
                     entities.Add(target);
                 }
@@ -615,7 +615,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         }
     }
 
-    // Exodus-begin faction NPC unavailable target fallback
+    // SS220-begin faction NPC unavailable target fallback
     private bool IsShipTargetTemporarilyUnavailable(ShipNpcUnavailableTargetsComponent? unavailableTargets, EntityUid target)
     {
         if (unavailableTargets == null || !unavailableTargets.Targets.TryGetValue(target, out var unavailableUntil))
@@ -627,7 +627,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         unavailableTargets.Targets.Remove(target);
         return false;
     }
-    // Exodus-end
+    // SS220-end
 
     private void RecursiveAdd(EntityUid uid, HashSet<EntityUid> entities)
     {
@@ -642,7 +642,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         }
     }
 
-    // Exodus-begin faction-aware ship NPC targeting
+    // SS220-begin faction-aware ship NPC targeting
     private bool IsFriendlyNpcTarget(
         EntityUid source,
         NpcFactionMemberComponent? sourceFaction,
@@ -723,7 +723,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         return (sourceCore != null && sourceCore.IgnoredFactions.Contains(targetFaction)) ||
                _npcFaction.IsFactionFriendlyOrSame(targetFaction, (source, sourceFaction));
     }
-    // Exodus-end
+    // SS220-end
 
     private void Filter(NPCBlackboard blackboard, HashSet<EntityUid> entities, UtilityQueryFilter filter)
     {

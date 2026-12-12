@@ -130,7 +130,7 @@
   unit: materials-unit-sheet
   icon: { sprite: /Textures/_Mono/Objects/Materials/plastitanium.rsi, state: plastitanium }
   color: "#5c5c5c"
-  price: 3 # Exodus plastitanium price rebalance, 300/sheet
+  price: 3 # SS220 plastitanium price rebalance, 300/sheet
   properties: # FH edit
     electrical: 3
     thermal: 5
@@ -209,7 +209,7 @@
   unit: materials-unit-sheet
   icon: { sprite: /Textures/_Mono/Objects/Materials/fissiles.rsi, state: uranium }
   color: "#8a8568"
-  price: 100 # 10000/sheet # Exodus-Price-Rebalance
+  price: 100 # 10000/sheet # SS220-Price-Rebalance
   properties: # FH edit
     electrical: 4
     thermal: 3
@@ -254,14 +254,14 @@
   - type: Material
   - type: RadiationReceiver
   - type: RadiationSource
-    intensity: 0.4 # Exodus: restore pre-#4343 fissile criticality balance.
+    intensity: 0.4 # SS220: restore pre-#4343 fissile criticality balance.
   - type: ChainRadiation
-    baseIntensity: 0.4 # Exodus: restore pre-#4343 fissile criticality balance.
-    coefficient: 0.1 # Exodus: critical mass at 25.
-    explosionThreshold: 10 # Exodus: pre-#4343 value.
+    baseIntensity: 0.4 # SS220: restore pre-#4343 fissile criticality balance.
+    coefficient: 0.1 # SS220: critical mass at 25.
+    explosionThreshold: 10 # SS220: pre-#4343 value.
     totalIntensity: 15000
-    intensitySlope: 2000 # Exodus: pre-#4343 value.
-    maxIntensity: 4000 # Exodus: pre-#4343 value.
+    intensitySlope: 2000 # SS220: pre-#4343 value.
+    maxIntensity: 4000 # SS220: pre-#4343 value.
   - type: Appearance
   - type: PhysicalComposition
     materialComposition:
@@ -286,7 +286,7 @@
 - type: entity
   parent: SheetUraniumFissile
   id: SheetUraniumFissile3
-  suffix: 3 # Exodus: match the actual stack size.
+  suffix: 3 # SS220: match the actual stack size.
   components:
   - type: Stack
     count: 3
@@ -409,7 +409,7 @@
     - SafetyDepositBlacklist # lmao no
   - type: Item
     sprite: Objects/Materials/Sheets/glass.rsi
-    heldPrefix: plastitaniumglass # Exodus: use the in-hand states provided by glass.rsi.
+    heldPrefix: plastitaniumglass # SS220: use the in-hand states provided by glass.rsi.
   - type: Stack
     stackType: PdvComposite
     count: 30

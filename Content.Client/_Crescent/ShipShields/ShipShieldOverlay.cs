@@ -1,4 +1,4 @@
-using Content.Client._Exodus.ShipShields; // Exodus ship shield ripples
+using Content.Client._SS220.ShipShields; // SS220 ship shield ripples
 using Content.Shared._Crescent.ShipShields;
 using Robust.Client.ResourceManagement;
 using Robust.Client.Graphics;
@@ -15,7 +15,7 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._Crescent.ShipShields;
 
-public sealed partial class ShipShieldOverlay : Overlay // Exodus ship shield ripples
+public sealed partial class ShipShieldOverlay : Overlay // SS220 ship shield ripples
 {
     private readonly FixtureSystem _fixture;
     private readonly SharedPhysicsSystem _physics;
@@ -36,7 +36,7 @@ public sealed partial class ShipShieldOverlay : Overlay // Exodus ship shield ri
         _shieldTexture = _resourceCache.GetTexture("/Textures/_Crescent/ShipShields/shieldtex.png");
 
         _unshadedShader = prototypeManager.Index<ShaderPrototype>("unshaded").Instance();
-        _rippleRenderer = new ShipShieldRippleRenderer(prototypeManager); // Exodus ship shield ripples
+        _rippleRenderer = new ShipShieldRippleRenderer(prototypeManager); // SS220 ship shield ripples
 
         ZIndex = 8;
     }
@@ -70,11 +70,11 @@ public sealed partial class ShipShieldOverlay : Overlay // Exodus ship shield ri
             if (!args.WorldAABB.Intersects(worldBounds))
                 continue;
 
-            DrawShield(handle, chain, transform, _shieldTexture, visuals, _verts); // Exodus layered ship shield visuals
+            DrawShield(handle, chain, transform, _shieldTexture, visuals, _verts); // SS220 layered ship shield visuals
         }
     }
 
-    // Exodus-begin layered ship shield visuals
+    // SS220-begin layered ship shield visuals
     private void DrawShield(
         DrawingHandleWorld handle,
         ChainShape chain,
@@ -83,13 +83,13 @@ public sealed partial class ShipShieldOverlay : Overlay // Exodus ship shield ri
         ShipShieldVisualsComponent visuals,
         List<DrawVertexUV2D> verts)
     {
-        // Exodus-begin ship shield ripples
+        // SS220-begin ship shield ripples
         if (visuals.RippleWidth > 0f)
         {
             DrawRipplingShield(handle, chain, transform, visuals);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         var layerCount = Math.Max(1, visuals.LayerCount);
         var layerThickness = Math.Max(0.05f, visuals.LayerThickness);
@@ -122,7 +122,7 @@ public sealed partial class ShipShieldOverlay : Overlay // Exodus ship shield ri
 
         // Mono Update: Just use transform.Position for world position already for corners
 
-        for (var i = 1; i < chain.Vertices.Length; i++) // Exodus include the final segment of the shield contour
+        for (var i = 1; i < chain.Vertices.Length; i++) // SS220 include the final segment of the shield contour
         {
             var leftBaseVertex = VertexToWorldPos(chain.Vertices[i - 1], transform);
             var rightBaseVertex = VertexToWorldPos(chain.Vertices[i], transform);
@@ -171,5 +171,5 @@ public sealed partial class ShipShieldOverlay : Overlay // Exodus ship shield ri
         cornerPos = Vector2.Normalize(cornerPos) * offset;
         return Vector2.Subtract(vertexPos, cornerPos);
     }
-    // Exodus-end layered ship shield visuals
+    // SS220-end layered ship shield visuals
 }

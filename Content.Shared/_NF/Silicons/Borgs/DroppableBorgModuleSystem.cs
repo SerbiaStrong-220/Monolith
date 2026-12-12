@@ -108,13 +108,13 @@ public sealed partial class DroppableBorgModuleSystem : EntitySystem
                 _hands.TryGetHand(chassis, handId, out var hand, hands);
                 if (hand?.HeldEntity is { } item)
                 {
-                    // Exodus-begin: teardown must not replace a deleted item with its placeholder.
+                    // SS220-begin: teardown must not replace a deleted item with its placeholder.
                     _placeholder.SetEnabled(item, false);
                     if (!TerminatingOrDeleted(item))
                         QueueDel(item);
-                    // Exodus-end
+                    // SS220-end
                 }
-                // Exodus: a held item or placeholder may already be gone during module deletion.
+                // SS220: a held item or placeholder may already be gone during module deletion.
                 _hands.RemoveHand(chassis, handId, hands);
             }
             return;

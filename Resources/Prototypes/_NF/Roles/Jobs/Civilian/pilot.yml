@@ -5,12 +5,12 @@
   playTimeTracker: JobPilot
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 14400 # Exodus 4 hours
+    time: 14400 # SS220 4 hours
   icon: "JobIconPilot"
   supervisors: job-supervisors-hire
   weight: 2 # Prioritize station & department jobs
   displayWeight: 30 # Second from the top
-  # Exodus: retain the existing selectable role (setPreference defaults to true).
+  # SS220: retain the existing selectable role (setPreference defaults to true).
   accessGroups: # Frontier
   - GeneralAccess
   special:

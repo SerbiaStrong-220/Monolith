@@ -12,7 +12,7 @@
 #    cantUnderstand: false
 #    baseTranslator: TranslatorForeigner
 
-# Exodus
+# SS220
 # - type: trait
 #   id: SiikMaas
 #   name: trait-language-SiikMaas-name
@@ -130,7 +130,7 @@
   languagesUnderstood:
     - NovuNederic
 
-# Exodus | commented out due to missing traits functions, waiting till upcoming traits system update
+# SS220 | commented out due to missing traits functions, waiting till upcoming traits system update
 # - type: trait
 #   id: Azaziba
 #   name: trait-language-azaziba-name

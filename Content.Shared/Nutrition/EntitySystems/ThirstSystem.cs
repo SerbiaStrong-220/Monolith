@@ -1,5 +1,5 @@
 using Content.Shared.Alert;
-using Content.Shared._Exodus.Nutrition; // Exodus
+using Content.Shared._SS220.Nutrition; // SS220
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Nutrition.Components;
@@ -23,7 +23,7 @@ public sealed partial class ThirstSystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedJetpackSystem _jetpack = default!;
-    [Dependency] private NeedsActivationSystem _needsActivation = default!; // Exodus
+    [Dependency] private NeedsActivationSystem _needsActivation = default!; // SS220
 
     [ValidatePrototypeId<SatiationIconPrototype>]
     private const string ThirstIconOverhydratedId = "ThirstIconOverhydrated";
@@ -210,10 +210,10 @@ public sealed partial class ThirstSystem : EntitySystem
 
             thirst.NextUpdateTime += thirst.UpdateRate;
 
-            // Exodus-begin: keep the timer current without consuming a waiting body's water.
+            // SS220-begin: keep the timer current without consuming a waiting body's water.
             if (!_needsActivation.AreNeedsActive(uid))
                 continue;
-            // Exodus-end
+            // SS220-end
 
             ModifyThirst(uid, thirst, -thirst.ActualDecayRate);
             var calculatedThirstThreshold = GetThirstThreshold(thirst, thirst.CurrentThirst);

@@ -1,6 +1,6 @@
 shipyard-direction-message = Ваш { $shipName } расположен на расстоянии { $distance } метров, направление - { $direction }!
 ship-access-denied = Вам нужен доступ шаттла для этого.
-# Exodus
+# SS220
 ship-voucher-cooldown-active = Перезарядка ваучера ещё активна, осталось { NATURALFIXED($remainingTime, 1) } мин.!
 voucher-current-redemptions = У этого ваучера осталось [color=yellow]{ $count }[/color] использований.
 voucher-infinite-redemptions = У этого ваучера [color=yellow]бесконечные[/color] использования.

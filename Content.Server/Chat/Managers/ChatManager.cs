@@ -285,10 +285,10 @@ internal sealed partial class ChatManager : IChatManager
 
     private void SendOOC(ICommonSession player, string message)
     {
-        // Exodus-begin: account punishments also apply to lobby OOC.
+        // SS220-begin: account punishments also apply to lobby OOC.
         if (!_chatBans.CanSendChat(player, ChatChannel.OOC))
             return;
-        // Exodus-end
+        // SS220-end
 
         if (_adminManager.IsAdmin(player))
         {

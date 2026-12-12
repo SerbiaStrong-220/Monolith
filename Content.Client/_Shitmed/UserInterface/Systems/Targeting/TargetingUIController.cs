@@ -36,7 +36,7 @@ public sealed partial class TargetingUIController : UIController, IOnStateEntere
         if (TargetingControl == null)
             return;
 
-        RefreshGeneticFormVisibility(); // Exodus
+        RefreshGeneticFormVisibility(); // SS220
 
         if (_targetingComponent != null)
             TargetingControl.SetBodyPartsVisible(_targetingComponent.Target);
@@ -48,7 +48,7 @@ public sealed partial class TargetingUIController : UIController, IOnStateEntere
 
         if (TargetingControl != null)
         {
-            RefreshGeneticFormVisibility(); // Exodus
+            RefreshGeneticFormVisibility(); // SS220
 
             if (_targetingComponent != null)
                 TargetingControl.SetBodyPartsVisible(_targetingComponent.Target);

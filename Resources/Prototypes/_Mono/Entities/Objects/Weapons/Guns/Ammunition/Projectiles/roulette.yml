@@ -10,9 +10,9 @@
       color: "#ffffff00"
   - type: Projectile
     impactEffect: null
-    damage: # Exodus: explicitly override inherited bullet damage for blanks.
+    damage: # SS220: explicitly override inherited bullet damage for blanks.
       types:
         Piercing: 0
     soundHit: null
-  - type: Tracer # Exodus: the blank discharge has no visible projectile.
+  - type: Tracer # SS220: the blank discharge has no visible projectile.
     color: "#ffffff00"

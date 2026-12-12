@@ -10,7 +10,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact;
 
 public abstract partial class SharedXenoArtifactSystem
 {
-    [Dependency] private EntityTableSystem _entityTable =  default!; // Exodus: generated dependency injection.
+    [Dependency] private EntityTableSystem _entityTable =  default!; // SS220: generated dependency injection.
 
     private EntityQuery<XenoArtifactComponent> _xenoArtifactQuery;
     private EntityQuery<XenoArtifactNodeComponent> _nodeQuery;

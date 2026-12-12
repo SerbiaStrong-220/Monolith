@@ -70,7 +70,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
             component.OpenOnMove,
             component.EnteringRange,
             component.NextInternalOpenAttempt,
-            component.OpenOnActivate); // Exodus: synchronize activation behavior.
+            component.OpenOnActivate); // SS220: synchronize activation behavior.
     }
 
     protected void OnHandleState(EntityUid uid, SharedEntityStorageComponent component, ref ComponentHandleState args)
@@ -83,7 +83,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         component.OpenOnMove = state.OpenOnMove;
         component.EnteringRange = state.EnteringRange;
         component.NextInternalOpenAttempt = state.NextInternalOpenAttempt;
-        component.OpenOnActivate = state.OpenOnActivate; // Exodus: match server activation behavior.
+        component.OpenOnActivate = state.OpenOnActivate; // SS220: match server activation behavior.
     }
 
     protected virtual void OnComponentInit(EntityUid uid, SharedEntityStorageComponent component, ComponentInit args)
@@ -100,7 +100,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
 
     protected void OnInteract(EntityUid uid, SharedEntityStorageComponent component, ActivateInWorldEvent args)
     {
-        if (args.Handled || !args.Complex || !component.OpenOnActivate) // Exodus: leave activation available for machine UIs.
+        if (args.Handled || !args.Complex || !component.OpenOnActivate) // SS220: leave activation available for machine UIs.
             return;
 
         args.Handled = true;
@@ -285,7 +285,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         RaiseLocalEvent(uid, ref afterev);
     }
 
-    public bool Insert(EntityUid toInsert, EntityUid container, SharedEntityStorageComponent? component = null, bool mergeStacks = true) // Exodus: allow whole-stack insertion without partial transfers.
+    public bool Insert(EntityUid toInsert, EntityUid container, SharedEntityStorageComponent? component = null, bool mergeStacks = true) // SS220: allow whole-stack insertion without partial transfers.
     {
         if (!ResolveStorage(container, ref component))
             return false;
@@ -299,7 +299,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         _joints.RecursiveClearJoints(toInsert);
 
         // Try to stack
-        if (mergeStacks && _stackQuery.TryGetComponent(toInsert, out var insertStack)) // Exodus: bulk delivery accounts for complete batches only.
+        if (mergeStacks && _stackQuery.TryGetComponent(toInsert, out var insertStack)) // SS220: bulk delivery accounts for complete batches only.
         {
             var toInsertCount = insertStack.Count;
 

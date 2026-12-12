@@ -14,7 +14,7 @@ public static class MarketDataExtensions
     /// <param name="marketDataList">The market data list to modify.</param>
     /// <param name="estimatedPrice">The estimated price by the pricing system.</param>
     /// <param name="stackPrototypeId">The stack prototype id for this prototype if any.</param>
-    // Exodus-begin: validate the whole stock change before mutating quantities or prices.
+    // SS220-begin: validate the whole stock change before mutating quantities or prices.
     public static bool Upsert(this List<MarketData> marketDataList,
         string entityPrototypeId,
         int increaseAmount,
@@ -67,7 +67,7 @@ public static class MarketDataExtensions
         prototypeMarketData.Quantity = (int) newQuantity;
         return true;
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Moves a MarketData item from the source list to the target list.
@@ -79,7 +79,7 @@ public static class MarketDataExtensions
     {
         var marketData = sourceList.FirstOrDefault(md => md.Prototype == prototypeId);
         if (marketData != null &&
-            targetList.Upsert(marketData.Prototype, marketData.Quantity, marketData.Price, marketData.StackPrototype)) // Exodus: retain source when destination rejects the transfer.
+            targetList.Upsert(marketData.Prototype, marketData.Quantity, marketData.Price, marketData.StackPrototype)) // SS220: retain source when destination rejects the transfer.
         {
             sourceList.Remove(marketData);
         }

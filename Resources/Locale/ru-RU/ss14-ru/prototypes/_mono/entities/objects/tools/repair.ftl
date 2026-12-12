@@ -11,6 +11,6 @@ ent-ShipRepairDeviceRecharging = { ent-ShipRepairDeviceBase }
 ent-ShipRepairDeviceAdmin = { ent-ShipRepairDeviceBase }
     .suffix = Admin
     .desc = { ent-ShipRepairDeviceBase.desc }
-# Exodus: translation ShipRepairDeviceRedacted has been moved into Resources/Locale/ru-RU/_Exodus/prototypes/entities/objects/tools/repair.ftl
+# SS220: translation ShipRepairDeviceRedacted has been moved into Resources/Locale/ru-RU/_SS220/prototypes/entities/objects/tools/repair.ftl
 ent-ShipRepairDeviceAmmo = ship repair matter
     .desc = Ammo cartridge for a ship repair device.

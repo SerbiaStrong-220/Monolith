@@ -9,7 +9,7 @@ using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Preferences;
-using Content.Shared.SS220.TTS;
+using Content.Shared._SS220.TTS;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -168,7 +168,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         if (!Resolve(source, ref sourceHumanoid) || !Resolve(target, ref targetHumanoid))
             return;
 
-        ApplyAppearance((target, targetHumanoid), sourceHumanoid); // Exodus: also supports detached appearance snapshots.
+        ApplyAppearance((target, targetHumanoid), sourceHumanoid); // SS220: also supports detached appearance snapshots.
     }
 
     /// <summary>
@@ -533,7 +533,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 
         humanoid.Voice = voiceId;
         comp.VoicePrototypeId = voiceId;
-        Dirty(uid, comp); // Exodus: synchronize voices changed by profiles, pools and cloning.
+        Dirty(uid, comp); // SS220: synchronize voices changed by profiles, pools and cloning.
     }
     // Corvax-TTS-End
 

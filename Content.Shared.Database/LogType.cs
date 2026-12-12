@@ -495,13 +495,13 @@ public enum LogType
     /// Events relating to midi playback.
     /// </summary>
     Instrument = 103,
-    // Exodus-Begin
+    // SS220-Begin
     AutoUnstuck = 104,
     Movement = 105,
     /// <summary>
     /// A lobby transfer between a character's main bank account and savings.
     /// </summary>
     SavingsTransfer = 106,
-    Virology = 107, // SS220 / Exodus: infection, mutation, suppression and vaccination.
-    // Exodus-End
+    Virology = 107, // SS220: infection, mutation, suppression and vaccination.
+    // SS220-End
 }

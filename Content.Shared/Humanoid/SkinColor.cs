@@ -26,10 +26,10 @@ public static class SkinColor
     public const float MinFeathersValue = 36f / 100;
     public const float MaxFeathersValue = 55f / 100;
 
-    // Exodus-Kidans-Start
+    // SS220-Kidans-Start
     public const float MinChitinValue = 30f / 100;
     public const float MaxChitinValue = 90f / 100;
-    // Exodus-Kidans-End
+    // SS220-Kidans-End
 
     public static Color ValidHumanSkinTone => Color.FromHsv(new Vector4(0.07f, 0.2f, 1f, 1f));
 
@@ -181,7 +181,7 @@ public static class SkinColor
         return Color.FromHsv(newColor);
     }
 
-    // Exodus-Kidans-Start
+    // SS220-Kidans-Start
     /// <summary>
     ///     Converts a Color proportionally to the allowed kidan color range.
     ///     Will NOT preserve the specific input color even if it is within the allowed kidan color range.
@@ -196,7 +196,7 @@ public static class SkinColor
 
         return Color.FromHsv(newColor);
     }
-    // Exodus-Kidans-End
+    // SS220-Kidans-End
 
     // /// <summary>
     // ///      Ensures the input Color is within the allowed vox color range.
@@ -214,7 +214,7 @@ public static class SkinColor
         return Color.FromHsv(hsv);
     }
 
-    // Exodus-Kidans-Start
+    // SS220-Kidans-Start
     /// <summary>
     ///      Ensures the input Color is within the allowed kidan color range.
     /// </summary>
@@ -228,7 +228,7 @@ public static class SkinColor
 
         return Color.FromHsv(hsv);
     }
-    // Exodus-Kidans-End
+    // SS220-Kidans-End
 
     /// <summary>
     ///     Verify if this color is a valid vox feather coloration, or not.
@@ -251,7 +251,7 @@ public static class SkinColor
         return true;
     }
 
-    // Exodus-Kidans-Start
+    // SS220-Kidans-Start
     /// <summary>
     ///     Verify if this color is a valid kidan chitin coloration, or not.
     /// </summary>
@@ -262,7 +262,7 @@ public static class SkinColor
         var hsv = Color.ToHsv(color);
         return hsv.Z >= MinChitinValue && hsv.Z <= MaxChitinValue;
     }
-    // Exodus-Kidans-End
+    // SS220-Kidans-End
 
 /// Goobstation Section Start - Tajaran
     /// <summary>
@@ -351,7 +351,7 @@ public static class SkinColor
             HumanoidSkinColor.Hues => VerifyHues(color),
             HumanoidSkinColor.VoxFeathers => VerifyVoxFeathers(color),
             HumanoidSkinColor.AnimalFur => VerifyAnimalFur(color),
-            HumanoidSkinColor.KidanChitin => VerifyKidanChitin(color), // Exodus-Kidans
+            HumanoidSkinColor.KidanChitin => VerifyKidanChitin(color), // SS220-Kidans
             _ => false,
         };
     }
@@ -365,7 +365,7 @@ public static class SkinColor
             HumanoidSkinColor.Hues => MakeHueValid(color),
             HumanoidSkinColor.VoxFeathers => ClosestVoxColor(color),
             HumanoidSkinColor.AnimalFur => ClosestAnimalFurColor(color),
-            HumanoidSkinColor.KidanChitin => ClosestKidanColor(color), // Exodus-Kidans
+            HumanoidSkinColor.KidanChitin => ClosestKidanColor(color), // SS220-Kidans
             _ => color
         };
     }
@@ -378,5 +378,5 @@ public enum HumanoidSkinColor : byte
     VoxFeathers, // Vox feathers are limited to a specific color range
     TintedHues, //This gives a color tint to a humanoid's skin (10% saturation with full hue range).
     AnimalFur, // Goob - Tajaran
-    KidanChitin, // Exodus-Kidans
+    KidanChitin, // SS220-Kidans
 }

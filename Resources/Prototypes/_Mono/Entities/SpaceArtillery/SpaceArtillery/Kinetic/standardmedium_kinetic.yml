@@ -5,12 +5,12 @@
   name: AK570 57mm autocannon
   parent:
   - BallisticArtilleryMagazine
-  - ShipGunTier2HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier2HP)
-  - ShipGunExplodes3x3 # Exodus self-destruct (blast size)
+  - ShipGunTier2HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier2HP)
+  - ShipGunExplodes3x3 # SS220 self-destruct (blast size)
   suffix: Medium, T2
   description: A dual-barrel, heavy 57mm autocannon firing general-purpose APHE rounds, effective for sustained fire against medium targets. Can be remotely activated or linked up to a GCS.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Light
   - type: StaticPrice
@@ -35,7 +35,7 @@
     projectileSpeed: 320
     minAngle: 0
     maxAngle: 3
-    burstCooldown: 0.4 # Exodus: retain main-build balance outside M25/Scylla.
+    burstCooldown: 0.4 # SS220: retain main-build balance outside M25/Scylla.
     burstFireRate: 10
     shotsPerBurst: 2
     selectedMode: Burst
@@ -84,12 +84,12 @@
   name: ADBP-7 DRAVON 90mm Autocannon
   parent:
   - BallisticArtilleryMagazine
-  - ShipGunTier2HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier2HP)
-  - ShipGunExplodes3x3 # Exodus self-destruct (blast size)
+  - ShipGunTier2HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier2HP)
+  - ShipGunExplodes3x3 # SS220 self-destruct (blast size)
   suffix: Medium, T2
   description: A single-barrel autocannon made by Aetherion Dynamics. Medium artillery piece with high impact but relatively low fire rate, firing HEAT shells to damage ship armor and systems. Can be remotely activated or linked up to a GCS.
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Medium
   - type: StaticPrice
@@ -106,7 +106,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    fireRate: 1.5 # Exodus: retain main-build balance outside M25/Scylla.
+    fireRate: 1.5 # SS220: retain main-build balance outside M25/Scylla.
     recoil: 10 # 2/5x
     projectileSpeed: 300
     minAngle: 0

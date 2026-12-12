@@ -47,7 +47,7 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
         SubscribeLocalEvent<ESGunComponentAttachmentComponent, EntGotRemovedFromContainerMessage>(OnCompAttachmentUnequip); // Mono
         SubscribeLocalEvent<ESGunRecoilAttachmentComponent, ExaminedEvent>(OnAttachmentExamined); // Mono
 
-        InitializeWieldModifiers(); // Exodus
+        InitializeWieldModifiers(); // SS220
         _attachmentQuery = GetEntityQuery<ESGunAttachmentComponent>();
     }
 

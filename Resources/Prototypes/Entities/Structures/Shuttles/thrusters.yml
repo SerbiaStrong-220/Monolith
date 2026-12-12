@@ -69,7 +69,7 @@
   components:
   - type: Machine
     board: ThrusterMachineCircuitboard
-  - type: NebulaThrustResistance # Exodus nebula thrust resistance
+  - type: NebulaThrustResistance # SS220 nebula thrust resistance
     resistance: 0.1
   - type: Destructible
     thresholds:

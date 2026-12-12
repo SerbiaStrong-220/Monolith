@@ -251,10 +251,10 @@
   id: GeneratorRTG
   name: RTG
   description: A Radioisotope Thermoelectric Generator for long term power.
-  suffix: 10kW # Exodus: retain main-build RTG output.
+  suffix: 10kW # SS220: retain main-build RTG output.
   components:
   - type: PowerSupplier
-    supplyRate: 10000 # Exodus: retain main-build RTG output.
+    supplyRate: 10000 # SS220: retain main-build RTG output.
     heatSignatureRatio: 16 # Mono
   - type: ThermalSignature # Mono
   - type: Sprite
@@ -307,10 +307,10 @@
   id: GeneratorRTGDamaged
   name: damaged RTG
   description: A Radioisotope Thermoelectric Generator for long term power. This one has damaged shielding.
-  suffix: 10kW # Exodus: retain main-build RTG output.
+  suffix: 10kW # SS220: retain main-build RTG output.
   components:
   - type: PowerSupplier
-    supplyRate: 10000 # Exodus: retain main-build RTG output.
+    supplyRate: 10000 # SS220: retain main-build RTG output.
   - type: Sprite
     sprite: Structures/Power/Generation/rtg.rsi
     layers:
@@ -343,12 +343,12 @@
             max: 5
           SheetUranium1:
             min: 1
-            max: 4 # Exodus
-      - !type:WeightedSpawnEntityBehavior # Exodus
-        weightedEntityTable: "RTGPlutoniumDropTable" # Exodus
-        spawnOffset: 0.5 # Exodus
-        minSpawn: 1 # Exodus
-        maxSpawn: 1 # Exodus
+            max: 4 # SS220
+      - !type:WeightedSpawnEntityBehavior # SS220
+        weightedEntityTable: "RTGPlutoniumDropTable" # SS220
+        spawnOffset: 0.5 # SS220
+        minSpawn: 1 # SS220
+        maxSpawn: 1 # SS220
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   # Mono - no board so it's probably fine?

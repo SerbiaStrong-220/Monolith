@@ -21,7 +21,7 @@ using Content.Shared.Database;
 using Content.Shared.Explosion;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Explosion.EntitySystems;
-using Content.Shared._Exodus.Tailed; // Exodus: aggregate explosion damage from linked tail segments
+using Content.Shared._SS220.Tailed; // SS220: aggregate explosion damage from linked tail segments
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Projectiles;
@@ -40,7 +40,7 @@ using Content.Shared.Maps;
 using Content.Shared.GameTicking; // Mono
 using Robust.Shared.Map.Components;
 using Content.Shared.Tiles; // Frontier: safe zone
-using Content.Shared.SubFloor; // Exodus
+using Content.Shared.SubFloor; // SS220
 using Robust.Shared.Timing; // Mono
 
 // Mono
@@ -88,9 +88,9 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
     private EntityQuery<DestructibleComponent> _destructibleQuery;
     private EntityQuery<DamageableComponent> _damageableQuery;
     private EntityQuery<AirtightComponent> _airtightQuery;
-    private EntityQuery<SubFloorHideComponent> _subFloorQuery; // Exodus
-    private EntityQuery<TailedEntityComponent> _tailedQuery; // Exodus
-    private EntityQuery<TailedEntitySegmentComponent> _tailedSegmentQuery; // Exodus
+    private EntityQuery<SubFloorHideComponent> _subFloorQuery; // SS220
+    private EntityQuery<TailedEntityComponent> _tailedQuery; // SS220
+    private EntityQuery<TailedEntitySegmentComponent> _tailedSegmentQuery; // SS220
 
     /// <summary>
     ///     "Tile-size" for space when there are no nearby grids to use as a reference.
@@ -147,9 +147,9 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         _destructibleQuery = GetEntityQuery<DestructibleComponent>();
         _damageableQuery = GetEntityQuery<DamageableComponent>();
         _airtightQuery = GetEntityQuery<AirtightComponent>();
-        _subFloorQuery = GetEntityQuery<SubFloorHideComponent>(); // Exodus
-        _tailedQuery = GetEntityQuery<TailedEntityComponent>(); // Exodus
-        _tailedSegmentQuery = GetEntityQuery<TailedEntitySegmentComponent>(); // Exodus
+        _subFloorQuery = GetEntityQuery<SubFloorHideComponent>(); // SS220
+        _tailedQuery = GetEntityQuery<TailedEntityComponent>(); // SS220
+        _tailedSegmentQuery = GetEntityQuery<TailedEntitySegmentComponent>(); // SS220
 
         _prototypeManager.PrototypesReloaded += ReloadExplosionPrototypes;
     }

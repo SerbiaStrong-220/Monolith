@@ -10,11 +10,11 @@ public sealed class CargoConsoleApproveOrderMessage : BoundUserInterfaceMessage
 {
     public int OrderId;
 
-    public int? ExpectedPrice; // Exodus: approve only the total shown to the player.
+    public int? ExpectedPrice; // SS220: approve only the total shown to the player.
 
-    public CargoConsoleApproveOrderMessage(int orderId, int? expectedPrice = null) // Exodus
+    public CargoConsoleApproveOrderMessage(int orderId, int? expectedPrice = null) // SS220
     {
         OrderId = orderId;
-        ExpectedPrice = expectedPrice; // Exodus
+        ExpectedPrice = expectedPrice; // SS220
     }
 }

@@ -98,8 +98,8 @@ namespace Content.Server.Body.Systems
                 if (_gameTiming.CurTime < metab.NextUpdate)
                     continue;
 
-                // Exodus: query temporary metabolic modifiers without accumulating changes to the base interval.
-                var modifier = new Content.Shared._Exodus.Virology.GetMetabolicMultiplierEvent();
+                // SS220: query temporary metabolic modifiers without accumulating changes to the base interval.
+                var modifier = new Content.Shared._SS220.Virology.GetMetabolicMultiplierEvent();
                 RaiseLocalEvent(_organQuery.CompOrNull(uid)?.Body ?? uid, ref modifier);
                 metab.NextUpdate += metab.UpdateInterval * Math.Clamp(modifier.Multiplier, 0.05f, 20f);
                 TryMetabolize((uid, metab));
@@ -152,8 +152,8 @@ namespace Content.Server.Body.Systems
             int reagents = 0;
             foreach (var (reagent, quantity) in list)
             {
-                // SS220 / Exodus: match the reagent prototype independently of blood and vaccine metadata.
-                var attempt = new Content.Shared._Exodus.Virology.ReagentMetabolismAttemptEvent(reagent.Prototype);
+                // SS220: match the reagent prototype independently of blood and vaccine metadata.
+                var attempt = new Content.Shared._SS220.Virology.ReagentMetabolismAttemptEvent(reagent.Prototype);
                 RaiseLocalEvent(ent.Comp2?.Body ?? solutionEntityUid.Value, ref attempt);
                 if (attempt.Cancelled)
                     continue;
@@ -187,12 +187,12 @@ namespace Content.Server.Body.Systems
                     if (!proto.Metabolisms.TryGetValue(group.Id, out var entry))
                         continue;
 
-                    var rate = entry.MetabolismRate * group.MetabolismRateModifier * ent.Comp1.MetabolismRateModifier; // Exodus-GlobalMetabolizerModifier-End
+                    var rate = entry.MetabolismRate * group.MetabolismRateModifier * ent.Comp1.MetabolismRateModifier; // SS220-GlobalMetabolizerModifier-End
 
                     // Remove $rate, as long as there's enough reagent there to actually remove that much
                     mostToRemove = FixedPoint2.Clamp(rate, 0, quantity);
 
-                    float scale = (float)mostToRemove / (float)rate; // Exodus formatting
+                    float scale = (float)mostToRemove / (float)rate; // SS220 formatting
 
                     // if it's possible for them to be dead, and they are,
                     // then we shouldn't process any effects, but should probably

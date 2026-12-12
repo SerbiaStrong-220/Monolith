@@ -7,8 +7,8 @@
 # Discord: _starch_
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Purple nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Purple nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: AutomatedTanker

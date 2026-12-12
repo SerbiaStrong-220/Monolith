@@ -152,7 +152,7 @@
     1: 0
     2: 0.5
     3: 0.5
-  uiName: Вайперы # Exodus Viper localization
+  uiName: Вайперы # SS220 Viper localization
 
 - type: techDiscipline
   id: Mieyo
@@ -165,4 +165,4 @@
     1: 0
     2: 0.5
     3: 0.5
-  uiName: ММС # Exodus MMC localization
+  uiName: ММС # SS220 MMC localization

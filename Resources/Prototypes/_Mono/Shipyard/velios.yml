@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Велиос # Ru-Localization
   description: Медицинский шаттл многофункционального назначения. Включает медотсек, криокапсулу, операционную и отсек для спасательного снаряжения. Несмотря на большие размеры и усиленные пластиатновые стены, двигатели обеспечивают достаточную скорость для быстрого реагирования на медицинские вызовы. # Ru-Localization
-  price: 87921 # Exodus: expected ship and contents value; no additional markup.
+  price: 87921 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Medical
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/velios.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/velios.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Velios
   mapName: 'Велиос' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/velios.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/velios.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Velios:

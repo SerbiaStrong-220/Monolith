@@ -152,7 +152,7 @@
   - type: ActivatableUI
     key: enum.StoreUiKey.Key
   - type: Store
-    categories: # Exodus-begin syndicate ship vouchers
+    categories: # SS220-begin syndicate ship vouchers
     - UplinkWeaponry
     - UplinkAmmo
     - UplinkExplosives
@@ -167,12 +167,12 @@
     - UplinkSyndicateShips
     currencyWhitelist:
     - Telecrystal
-    # Exodus-end syndicate ship vouchers
+    # SS220-end syndicate ship vouchers
     balance:
       Telecrystal: 25 # Mono
   - type: AccessReader
     access: [["NuclearOperative"], ["SyndicateAgent"]]
-  - type: Tag # Exodus syndicate ship vouchers
+  - type: Tag # SS220 syndicate ship vouchers
     tags:
     - SyndicateUplink
 
@@ -512,7 +512,7 @@
 - type: entity
   parent: NFVendingMachineCart
   id: MonoVendingMachineCartMieyo
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   components:
   - type: VendingMachine
     pack: MonoPTechMieyoInventory
@@ -642,7 +642,7 @@
   - type: MarketModifier #Mono
     mod: 3 #Mono 10 (damn) >> 3
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/VendingMachines/civimed.rsi # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/civimed.rsi # SS220-Resprite
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]

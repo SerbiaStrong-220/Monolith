@@ -15,7 +15,7 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<NightVisionComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<NightVisionComponent, MapInitEvent>(OnMapInit); // Exodus: defer action creation until map initialization.
+        SubscribeLocalEvent<NightVisionComponent, MapInitEvent>(OnMapInit); // SS220: defer action creation until map initialization.
         SubscribeLocalEvent<NightVisionComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<NightVisionComponent, GotEquippedEvent>(OnCompEquip);
         SubscribeLocalEvent<NightVisionComponent, GotUnequippedEvent>(OnCompUnequip);
@@ -32,7 +32,7 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
         RefreshOverlay(ent);
     }
 
-    // Exodus-begin: uninitialized entities must not spawn or save action entities.
+    // SS220-begin: uninitialized entities must not spawn or save action entities.
     private void OnMapInit(Entity<NightVisionComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.RelayOverlay)
@@ -40,7 +40,7 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
 
         _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnRemove(Entity<NightVisionComponent> ent, ref ComponentRemove args)
     {

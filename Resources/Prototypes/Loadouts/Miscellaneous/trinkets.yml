@@ -1,5 +1,5 @@
 # Timers
-# - type: loadoutEffectGroup # Exodus-Delete-Command-Department
+# - type: loadoutEffectGroup # SS220-Delete-Command-Department
 #   id: Command
 #   effects:
 #   - !type:JobRequirementLoadoutEffect
@@ -89,7 +89,7 @@
 
 - type: loadout
   id: CigarCase
-  # effects: # Exodus-Delete-Command-Department
+  # effects: # SS220-Delete-Command-Department
   # - !type:GroupLoadoutEffect
   #   proto: Command
   storage:
@@ -98,7 +98,7 @@
 
 - type: loadout
   id: CigarGold
-  # effects: # Exodus-Delete-Command-Department
+  # effects: # SS220-Delete-Command-Department
   # - !type:GroupLoadoutEffect
   #   proto: Command
   storage:
@@ -256,7 +256,7 @@
 
 - type: loadout
   id: TowelColorDarkBlue
-  # effects: # Exodus-Delete-Command-Department
+  # effects: # SS220-Delete-Command-Department
   # - !type:JobRequirementLoadoutEffect
   #   requirement:
   #     !type:DepartmentTimeRequirement

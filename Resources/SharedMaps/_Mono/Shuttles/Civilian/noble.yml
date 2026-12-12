@@ -75,7 +75,7 @@ entities:
     - type: Fixtures
       fixtures: {}
     - type: BecomesStation
-      id: Noble # Exodus: match the retained vessel station ID.
+      id: Noble # SS220: match the retained vessel station ID.
     - type: OccluderTree
     - type: Shuttle
       dampingModifier: 0.25

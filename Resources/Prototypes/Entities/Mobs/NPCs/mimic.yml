@@ -14,10 +14,10 @@
     - SimpleHostile
   - type: Sprite
     drawdepth: Mobs
-    sprite: _Exodus/Structures/Machines/VendingMachines/cola.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cola.rsi  # SS220-Resprite
     state: normal
   - type: Icon
-    sprite: _Exodus/Structures/Machines/VendingMachines/cola.rsi  # Exodus-Resprite
+    sprite: _SS220/Structures/Machines/VendingMachines/cola.rsi  # SS220-Resprite
     state: normal
   - type: Fixtures
     fixtures:

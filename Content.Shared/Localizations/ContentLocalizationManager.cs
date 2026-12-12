@@ -11,8 +11,8 @@ namespace Content.Shared.Localizations
 
         // If you want to change your codebase's language, do it here.
 
-        private const string Culture = "ru-RU"; // Exodus-Localization
-        private const string FallbackCulture = "en-US"; // Exodus-Localization
+        private const string Culture = "ru-RU"; // SS220-Localization
+        private const string FallbackCulture = "en-US"; // SS220-Localization
 
         /// <summary>
         /// Custom format strings used for parsing and displaying minutes:seconds timespans.
@@ -28,12 +28,12 @@ namespace Content.Shared.Localizations
         public void Initialize()
         {
             var culture = new CultureInfo(Culture);
-            var fallbackCulture = new CultureInfo(FallbackCulture); // Exodus-Localization
+            var fallbackCulture = new CultureInfo(FallbackCulture); // SS220-Localization
 
             _loc.LoadCulture(culture);
-            _loc.LoadCulture(fallbackCulture); // Exodus-Localization
-            _loc.SetFallbackCluture(fallbackCulture); // Exodus-Localization
-            _loc.AddFunction(culture, "MANY", FormatMany); // Exodus-Localization
+            _loc.LoadCulture(fallbackCulture); // SS220-Localization
+            _loc.SetFallbackCluture(fallbackCulture); // SS220-Localization
+            _loc.AddFunction(culture, "MANY", FormatMany); // SS220-Localization
             _loc.AddFunction(culture, "PRESSURE", FormatPressure);
             _loc.AddFunction(culture, "POWERWATTS", FormatPowerWatts);
             _loc.AddFunction(culture, "POWERJOULES", FormatPowerJoules);
@@ -56,7 +56,7 @@ namespace Content.Shared.Localizations
 
             _loc.AddFunction(cultureEn, "MAKEPLURAL", FormatMakePlural);
             _loc.AddFunction(cultureEn, "MANY", FormatMany);
-            // Exodus: same formatting functions for en-US fallback strings.
+            // SS220: same formatting functions for en-US fallback strings.
             _loc.AddFunction(cultureEn, "PRESSURE", FormatPressure);
             _loc.AddFunction(cultureEn, "POWERWATTS", FormatPowerWatts);
             _loc.AddFunction(cultureEn, "POWERJOULES", FormatPowerJoules);

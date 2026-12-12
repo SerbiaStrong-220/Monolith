@@ -5,8 +5,8 @@ using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using Robust.Client.GameObjects;
 using Content.Shared._NF.Bank.Components; // Frontier
-using Content.Shared._Exodus.Economy; // Exodus
-using Robust.Shared.Prototypes; // Exodus
+using Content.Shared._SS220.Economy; // SS220
+using Robust.Shared.Prototypes; // SS220
 
 namespace Content.Client.VendingMachines
 {
@@ -20,7 +20,7 @@ namespace Content.Client.VendingMachines
 
         // Frontier: market price modifier & balance
         private UserInterfaceSystem _uiSystem = default!;
-        private Dictionary<EntProtoId, int?> _prices = new(); // Exodus: server quotes replace local price estimates.
+        private Dictionary<EntProtoId, int?> _prices = new(); // SS220: server quotes replace local price estimates.
         [ViewVariables]
         private int _balance = 0;
         [ViewVariables]
@@ -35,7 +35,7 @@ namespace Content.Client.VendingMachines
         {
             base.Open();
 
-            // Exodus: prices arrive in the server UI state.
+            // SS220: prices arrive in the server UI state.
             _uiSystem = EntMan.System<UserInterfaceSystem>();
 
             _menu = this.CreateWindowCenteredLeft<VendingMachineMenu>();
@@ -55,7 +55,7 @@ namespace Content.Client.VendingMachines
             _cachedInventory = system.GetAllInventory(Owner);
 
             // Frontier: state, market modifier, balance status
-            _balance = 0; // Exodus: do not retain the balance of a previous UI actor.
+            _balance = 0; // SS220: do not retain the balance of a previous UI actor.
             var uiUsers = _uiSystem.GetActors(Owner, UiKey);
             foreach (var uiUser in uiUsers)
             {
@@ -75,10 +75,10 @@ namespace Content.Client.VendingMachines
             }
             // End Frontier
 
-            _menu?.Populate(_cachedInventory, _prices, _balance, cashSlotValue); // Exodus: display authoritative prices.
+            _menu?.Populate(_cachedInventory, _prices, _balance, cashSlotValue); // SS220: display authoritative prices.
         }
 
-        // Exodus-begin
+        // SS220-begin
         protected override void UpdateState(BoundUserInterfaceState state)
         {
             base.UpdateState(state);
@@ -89,7 +89,7 @@ namespace Content.Client.VendingMachines
             if (_menu != null)
                 Refresh();
         }
-        // Exodus-end
+        // SS220-end
 
         private void OnItemSelected(GUIBoundKeyEventArgs args, ListData data)
         {
@@ -99,7 +99,7 @@ namespace Content.Client.VendingMachines
             if (data is not VendorItemsListData { ItemIndex: var itemIndex })
                 return;
 
-            // Exodus-begin: never submit an unknown or unavailable quote.
+            // SS220-begin: never submit an unknown or unavailable quote.
             if (itemIndex < 0 || itemIndex >= _cachedInventory.Count)
                 return;
 
@@ -109,7 +109,7 @@ namespace Content.Client.VendingMachines
                 return;
 
             SendMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID, price));
-            // Exodus-end
+            // SS220-end
         }
 
         protected override void Dispose(bool disposing)

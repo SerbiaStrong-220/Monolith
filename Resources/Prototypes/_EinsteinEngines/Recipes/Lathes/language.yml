@@ -91,7 +91,7 @@
     Plasma: 50
     Silver: 5
 
-# Exodus
+# SS220
 - type: latheRecipe
   id: ElDwarfTranslator
   result: ElDwarfTranslator
@@ -112,7 +112,7 @@
     Plastic: 50
     Gold: 50
 
-# Exodus
+# SS220
 # - type: latheRecipe
 #   id: SiikMaasTranslator
 #   result: SiikMaasTranslator
@@ -243,7 +243,7 @@
     Gold: 50
     Silver: 50
 
-# Exodus
+# SS220
 - type: latheRecipe
   id: ElDwarfTranslatorImplanter
   result: ElDwarfTranslatorImplanter
@@ -266,7 +266,7 @@
     Gold: 50
     Silver: 50
 
-# Exodus
+# SS220
 # - type: latheRecipe
 #   id: SiikMaasTranslatorImplanter
 #   result: SiikMaasTranslatorImplanter

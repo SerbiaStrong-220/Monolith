@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Server._Exodus.Worldgen; // Exodus relative POI placement
+using Content.Server._SS220.Worldgen; // SS220 relative POI placement
 using Content.Server._NF.Trade;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
@@ -9,7 +9,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Maps;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components; // Exodus relative POI grid loading
+using Robust.Shared.Map.Components; // SS220 relative POI grid loading
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Server._NF.Station.Systems;
@@ -23,11 +23,11 @@ namespace Content.Server._NF.GameRule;
 //[Access(typeof(NfAdventureRuleSystem))]
 public sealed partial class PointOfInterestSystem : EntitySystem
 {
-    // Exodus-begin paired faction POI spawn
+    // SS220-begin paired faction POI spawn
     private const string PairedFactionPoiGroup = "PairedFactionPoi";
 
     private ISawmill _sawmill = Logger.GetSawmill("poi");
-    // Exodus-end
+    // SS220-end
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -38,34 +38,34 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     [Dependency] private StationRenameWarpsSystems _renameWarps = default!;
     [Dependency] private StationSystem _station = default!;
 
-    // Exodus-begin fixed cluster placement reservation
+    // SS220-begin fixed cluster placement reservation
     private readonly List<PoiPlacement> _stationPlacements = new();
 
     private readonly record struct PoiPlacement(Vector2 Coordinates, float Clearance);
-    // Exodus-end
+    // SS220-end
 
     public override void Initialize()
     {
         base.Initialize();
 
-        InitializeRelativePlacement(); // Exodus relative POI placement
+        InitializeRelativePlacement(); // SS220 relative POI placement
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
-        _stationPlacements.Clear(); // Exodus fixed cluster placement reservation
+        _stationPlacements.Clear(); // SS220 fixed cluster placement reservation
     }
 
-    // Exodus-begin fixed cluster placement reservation
+    // SS220-begin fixed cluster placement reservation
     private void AddStationPlacement(Vector2 coords, PointOfInterestPrototype prototype)
     {
         _stationPlacements.Add(new PoiPlacement(coords, MathF.Max(0f, prototype.PlacementClearance)));
     }
-    // Exodus-end
+    // SS220-end
 
-    // Exodus-begin paired faction POI spawn
+    // SS220-begin paired faction POI spawn
     public void GeneratePairedFactionPois(MapId mapUid, List<PointOfInterestPrototype> pairedPrototypes, out List<EntityUid> pairedStations)
     {
         pairedStations = new List<EntityUid>();
@@ -121,7 +121,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             var proto = pairedPrototypes[i];
             var offset = offsets[i];
 
-            if (QueueRelativePoi(mapUid, proto, pairedStations)) // Exodus relative POI placement
+            if (QueueRelativePoi(mapUid, proto, pairedStations)) // SS220 relative POI placement
                 continue;
 
             if (TrySpawnPoiGrid(mapUid, proto, offset, out var pairedUid) && pairedUid is { Valid: true } paired)
@@ -134,7 +134,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             _sawmill.Warning($"Failed to spawn paired faction POI {proto.ID}.");
         }
     }
-    // Exodus-end
+    // SS220-end
 
     public void GenerateDepots(MapId mapUid, List<PointOfInterestPrototype> depotPrototypes, out List<EntityUid> depotStations)
     {
@@ -160,7 +160,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (proto.SpawnGamePreset.Length > 0 && !proto.SpawnGamePreset.Contains(currentPreset))
                 continue;
 
-            // Exodus-begin territory-poi-spread
+            // SS220-begin territory-poi-spread
             float mod = float.Max(_cfg.GetCVar(NFCCVars.POIDistanceModifier), 0.1f);
             int minD = (int)(proto.MinimumDistance * mod);
             int maxD = int.Max((int)(proto.MaximumDistance * mod), minD);
@@ -171,7 +171,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             var minimumSeparation = float.Max(_cfg.GetCVar(NFCCVars.MinPOIDistance) * mod, 0f);
             if (!IsPlacementValid(offset, proto.PlacementClearance, minimumSeparation))
                 offset = GetRandomPOICoord(proto);
-            // Exodus-end
+            // SS220-end
             rotationOffset += rotation;
             // Append letter to depot name.
 
@@ -180,7 +180,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 overrideName += $" {(char)('A' + i)}"; // " A" ... " Z"
             else
                 overrideName += $" {i + 1}"; // " 27", " 28"...
-            if (QueueRelativePoi(mapUid, proto, depotStations, overrideName, i)) // Exodus relative POI placement
+            if (QueueRelativePoi(mapUid, proto, depotStations, overrideName, i)) // SS220 relative POI placement
                 continue;
             if (TrySpawnPoiGrid(mapUid, proto, offset, out var depotUid, overrideName: overrideName) && depotUid is { Valid: true } depot)
             {
@@ -194,7 +194,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                         destComp.DestinationProto = "CargoOther";
                 }
                 depotStations.Add(depot);
-                AddStationPlacement(offset, proto); // Exodus fixed cluster placement reservation
+                AddStationPlacement(offset, proto); // SS220 fixed cluster placement reservation
             }
         }
     }
@@ -223,21 +223,21 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (marketsAdded >= marketCount)
                 break;
 
-            // Exodus-begin relative POI placement: selected copies still count towards the pool limit.
+            // SS220-begin relative POI placement: selected copies still count towards the pool limit.
             if (QueueRelativePoi(mapUid, proto, marketStations))
             {
                 marketsAdded++;
                 continue;
             }
-            // Exodus-end
+            // SS220-end
 
-            var offset = GetRandomPOICoord(proto); // Exodus fixed offsets and placement collision
+            var offset = GetRandomPOICoord(proto); // SS220 fixed offsets and placement collision
 
             if (TrySpawnPoiGrid(mapUid, proto, offset, out var marketUid) && marketUid is { Valid: true } market)
             {
                 marketStations.Add(market);
                 marketsAdded++;
-                AddStationPlacement(offset, proto); // Exodus fixed cluster placement reservation
+                AddStationPlacement(offset, proto); // SS220 fixed cluster placement reservation
             }
         }
     }
@@ -266,30 +266,30 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (optionalsAdded >= optionalCount)
                 break;
 
-            // Exodus-begin relative POI placement
+            // SS220-begin relative POI placement
             if (QueueRelativePoi(mapUid, proto, optionalStations))
                 continue;
-            // Exodus-end
+            // SS220-end
 
-            var offset = GetRandomPOICoord(proto); // Exodus fixed offsets and placement collision
+            var offset = GetRandomPOICoord(proto); // SS220 fixed offsets and placement collision
 
             if (TrySpawnPoiGrid(mapUid, proto, offset, out var optionalUid) && optionalUid is { Valid: true } uid)
             {
                 optionalStations.Add(uid);
-                AddStationPlacement(offset, proto); // Exodus fixed cluster placement reservation
+                AddStationPlacement(offset, proto); // SS220 fixed cluster placement reservation
             }
         }
     }
 
     public void GenerateRequireds(MapId mapUid, List<PointOfInterestPrototype> requiredPrototypes, out List<EntityUid> requiredStations,
-        List<EntityUid>? output = null) // Exodus keep deferred results in the owning rule's list.
+        List<EntityUid>? output = null) // SS220 keep deferred results in the owning rule's list.
     {
         //Stations are required are ones that are vital to function but otherwise still follow a generic random spawn logic
         //Traditionally these would be stations like Expedition Lodge, NFSD station, Prison/Courthouse POI, etc.
         //There are no limit to these, and any prototype marked alwaysSpawn = true will get pulled out of any list that isnt Markets/Depots
         //And will always appear every time, and also will not be included in other optional/dynamic lists
 
-        requiredStations = output ?? new List<EntityUid>(); // Exodus deferred POI output
+        requiredStations = output ?? new List<EntityUid>(); // SS220 deferred POI output
 
         if (_ticker.CurrentPreset is null)
             return;
@@ -301,18 +301,18 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (proto.SpawnGamePreset.Length > 0 && !proto.SpawnGamePreset.Contains(currentPreset))
                 continue;
 
-            if (QueueRelativePoi(mapUid, proto, requiredStations)) // Exodus relative POI placement
+            if (QueueRelativePoi(mapUid, proto, requiredStations)) // SS220 relative POI placement
                 continue;
-            var offset = GetRandomPOICoord(proto); // Exodus fixed offsets and placement collision
+            var offset = GetRandomPOICoord(proto); // SS220 fixed offsets and placement collision
             var reservedBeforeLoad = proto.PlacementClearance > 0f;
             if (reservedBeforeLoad)
-                AddStationPlacement(offset, proto); // Exodus fixed worldgen field remains reserved if its map fails to load
+                AddStationPlacement(offset, proto); // SS220 fixed worldgen field remains reserved if its map fails to load
 
             if (TrySpawnPoiGrid(mapUid, proto, offset, out var requiredUid) && requiredUid is { Valid: true } uid)
             {
                 requiredStations.Add(uid);
                 if (!reservedBeforeLoad)
-                    AddStationPlacement(offset, proto); // Exodus fixed cluster placement reservation
+                    AddStationPlacement(offset, proto); // SS220 fixed cluster placement reservation
             }
         }
     }
@@ -345,14 +345,14 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 var chance = _random.NextFloat(0, 1);
                 if (chance <= proto.SpawnChance)
                 {
-                    if (QueueRelativePoi(mapUid, proto, uniqueStations)) // Exodus relative POI placement
+                    if (QueueRelativePoi(mapUid, proto, uniqueStations)) // SS220 relative POI placement
                         break;
-                    var offset = GetRandomPOICoord(proto); // Exodus fixed offsets and placement collision
+                    var offset = GetRandomPOICoord(proto); // SS220 fixed offsets and placement collision
 
                     if (TrySpawnPoiGrid(mapUid, proto, offset, out var optionalUid) && optionalUid is { Valid: true } uid)
                     {
                         uniqueStations.Add(uid);
-                        AddStationPlacement(offset, proto); // Exodus fixed cluster placement reservation
+                        AddStationPlacement(offset, proto); // SS220 fixed cluster placement reservation
                         break;
                     }
                 }
@@ -360,19 +360,19 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         }
     }
 
-    // Exodus: relative placement shares station/component/warp setup with ordinary POIs.
+    // SS220: relative placement shares station/component/warp setup with ordinary POIs.
     private bool TrySpawnPoiGrid(MapId mapUid, PointOfInterestPrototype proto, Vector2 offset, out EntityUid? gridUid, string? overrideName = null,
         RelativePoiPlacementPrototype? relative = null)
     {
         gridUid = null;
-        // Exodus-begin relative POI placement
+        // SS220-begin relative POI placement
         Entity<MapGridComponent>? loadedGrid;
         var success = relative == null
             ? _map.TryLoadGrid(mapUid, proto.GridPath, out loadedGrid, offset: offset, rot: _random.NextAngle())
             : _relativePoi.TryLoadRelativeGrid(mapUid, proto.GridPath, relative, proto.PlacementClearance, null, out loadedGrid);
         if (!success || loadedGrid == null)
             return false;
-        // Exodus-end
+        // SS220-end
         gridUid = loadedGrid.Value;
         List<EntityUid> gridList = [loadedGrid.Value];
 
@@ -397,14 +397,14 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 _renameWarps.SyncWarpPointsToGrids(gridList, forceAdminOnly: hideWarp);
         }
 
-        _relativePoi.Register(loadedGrid.Value.Owner, new(false, proto.ID), proto.PlacementClearance); // Exodus relative POI anchor
+        _relativePoi.Register(loadedGrid.Value.Owner, new(false, proto.ID), proto.PlacementClearance); // SS220 relative POI anchor
         return true;
     }
 
     private Vector2 GetRandomPOICoord(PointOfInterestPrototype prototype)
     {
         int numRetries = int.Max(_cfg.GetCVar(NFCCVars.POIPlacementRetries), 1);
-        // Exodus-begin territory-poi-spread and fixed-placement collision
+        // SS220-begin territory-poi-spread and fixed-placement collision
         float modifier = float.Max(_cfg.GetCVar(NFCCVars.POIDistanceModifier), 0.1f);
         float minRange = prototype.MinimumDistance * modifier;
         float maxRange = float.Max(prototype.MaximumDistance * modifier, minRange);
@@ -434,13 +434,13 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         return _random.NextVector2(minRange, maxRange);
     }
 
-    private bool IsPlacementValid(Vector2 coordinates, float clearance, float minimumSeparation, Vector2? anchorOrigin = null) // Exodus relative anchor exemption
+    private bool IsPlacementValid(Vector2 coordinates, float clearance, float minimumSeparation, Vector2? anchorOrigin = null) // SS220 relative anchor exemption
     {
         clearance = MathF.Max(0f, clearance);
 
         foreach (var placement in _stationPlacements)
         {
-            if (anchorOrigin is { } anchor && Vector2.DistanceSquared(placement.Coordinates, anchor) < 0.01f) // Exodus anchor clearance is checked against the actual grid separately.
+            if (anchorOrigin is { } anchor && Vector2.DistanceSquared(placement.Coordinates, anchor) < 0.01f) // SS220 anchor clearance is checked against the actual grid separately.
                 continue;
             var requiredSeparation = MathF.Max(minimumSeparation, clearance + placement.Clearance);
             if (Vector2.DistanceSquared(placement.Coordinates, coordinates) < requiredSeparation * requiredSeparation)
@@ -449,5 +449,5 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
         return true;
     }
-    // Exodus-end
+    // SS220-end
 }

@@ -7,7 +7,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
 /// <summary>
 /// System for xeno artifact trigger that requires death of some mob near artifact.
 /// </summary>
-public sealed partial class XATDeathSystem : BaseXATSystem<XATDeathComponent> // Exodus: generated dependency injection.
+public sealed partial class XATDeathSystem : BaseXATSystem<XATDeathComponent> // SS220: generated dependency injection.
 {
     [Dependency] private SharedTransformSystem _transform = default!;
 

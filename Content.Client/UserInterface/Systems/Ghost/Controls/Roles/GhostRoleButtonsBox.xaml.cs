@@ -26,10 +26,10 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                 var button = new GhostRoleEntryButtons(role);
                 button.RequestButton.OnPressed += _ => OnRoleSelected?.Invoke(role);
 
-                // Exodus-begin ghost-role-follow-toggle
+                // SS220-begin ghost-role-follow-toggle
                 if (button.FollowButton.Visible)
                     button.FollowButton.OnPressed += _ => OnRoleFollow?.Invoke(role);
-                // Exodus-end
+                // SS220-end
 
                 if (!hasAccess)
                 {

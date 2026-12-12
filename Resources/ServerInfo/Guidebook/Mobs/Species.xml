@@ -1,4 +1,4 @@
-<!-- Exodus: retained localized species captions and localized the upstream Feroxi entry. -->
+<!-- SS220: retained localized species captions and localized the upstream Feroxi entry. -->
 <Document>
   # Расы
 
@@ -44,8 +44,8 @@
     <GuideEntityEmbed Entity="MobYowie" Caption="Йови"/>
   </Box>
 
-  <!-- Exodus: races restricted to ghost roles and events. -->
+  <!-- SS220: races restricted to ghost roles and events. -->
   # Недоступные расы
-  Некоторые разумные виды нельзя выбрать на старте раунда. Подробнее — в разделе [textlink="Недоступные расы" link="ExodusUnavailableSpecies"].
+  Некоторые разумные виды нельзя выбрать на старте раунда. Подробнее — в разделе [textlink="Недоступные расы" link="SS220UnavailableSpecies"].
 
 </Document>

@@ -23,7 +23,7 @@
   parent: [BaseStructureComputerTabletop, ComputerShuttle] # Shuttle
   id: ComputerTabletopShuttle
   components:
-  - type: Fixtures # Exodus destructible ship AI target
+  - type: Fixtures # SS220 destructible ship AI target
     fixtures:
       fix1:
         shape:
@@ -54,7 +54,7 @@
   parent: [BaseStructureComputerTabletop, ComputerShuttleAntag] # Shuttle
   id: ComputerTabletopShuttleAntag
   components:
-  - type: Fixtures # Exodus destructible ship AI target
+  - type: Fixtures # SS220 destructible ship AI target
     fixtures:
       fix1:
         shape:

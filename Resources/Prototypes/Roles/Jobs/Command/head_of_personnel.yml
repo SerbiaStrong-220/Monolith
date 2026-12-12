@@ -13,7 +13,7 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 36000 # 10 hrs
-    # - !type:DepartmentTimeRequirement # Exodus-Delete-Command-Department
+    # - !type:DepartmentTimeRequirement # SS220-Delete-Command-Department
     #   department: Command
     #   time: 36000 # 10 hours
   weight: 20

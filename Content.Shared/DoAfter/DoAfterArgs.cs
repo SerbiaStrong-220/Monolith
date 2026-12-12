@@ -119,7 +119,7 @@ public sealed partial class DoAfterArgs
     [DataField]
     public bool BreakOnMove;
 
-    // Exodus do-after-movement-slowdown
+    // SS220 do-after-movement-slowdown
     [DataField]
     public bool ApplyMovementSlowdown;
 
@@ -276,12 +276,12 @@ public sealed partial class DoAfterArgs
         BreakOnHandChange = other.BreakOnHandChange;
         BreakOnDropItem = other.BreakOnDropItem;
         BreakOnMove = other.BreakOnMove;
-        ApplyMovementSlowdown = other.ApplyMovementSlowdown; // Exodus do-after-movement-slowdown
+        ApplyMovementSlowdown = other.ApplyMovementSlowdown; // SS220 do-after-movement-slowdown
         BreakOnWeightlessMove = other.BreakOnWeightlessMove;
         MovementThreshold = other.MovementThreshold;
         DistanceThreshold = other.DistanceThreshold;
-        RangeProvider = other.RangeProvider; // Exodus - preserve the extended-range requirement across state copies.
-        PredictSound = other.PredictSound; // Exodus: preserve sound routing for server-only interactions.
+        RangeProvider = other.RangeProvider; // SS220 - preserve the extended-range requirement across state copies.
+        PredictSound = other.PredictSound; // SS220: preserve sound routing for server-only interactions.
         BreakOnDamage = other.BreakOnDamage;
         DamageThreshold = other.DamageThreshold;
         RequireCanInteract = other.RequireCanInteract;

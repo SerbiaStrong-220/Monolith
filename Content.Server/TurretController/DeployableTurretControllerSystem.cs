@@ -16,8 +16,8 @@ namespace Content.Server.TurretController;
 
 public sealed partial class DeployableTurretControllerSystem : SharedDeployableTurretControllerSystem
 {
-    [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!; // Exodus: generated dependency injection.
-    [Dependency] private DeviceNetworkSystem _deviceNetwork = default!; // Exodus: generated dependency injection.
+    [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!; // SS220: generated dependency injection.
+    [Dependency] private DeviceNetworkSystem _deviceNetwork = default!; // SS220: generated dependency injection.
 
     public const string CmdSetArmamemtState = "set_armament_state";
     public const string CmdSetAccessExemptions = "set_access_exemption";

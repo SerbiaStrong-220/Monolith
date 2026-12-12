@@ -6,15 +6,15 @@
 - type: vessel
   id: Venom
   parent: BaseVessel
-  name: Вайперы «Веном» # Exodus Viper localization
-  description: Средний эсминец с возможностями задержания. Вооружён главным орудием CYREXA, четырьмя 90-мм автопушками DRAVON и двумя АК-570. # Exodus Viper localization
-  price: 144700 # Exodus: appraised minimum, rounded up to 100.
+  name: Вайперы «Веном» # SS220 Viper localization
+  description: Средний эсминец с возможностями задержания. Вооружён главным орудием CYREXA, четырьмя 90-мм автопушками DRAVON и двумя АК-570. # SS220 Viper localization
+  price: 144700 # SS220: appraised minimum, rounded up to 100.
   category: Medium
   group: Viper
   access: Viper
-  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/venom.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/venom.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -26,15 +26,15 @@
 
 - type: gameMap
   id: Venom
-  mapName: 'Вайперы «Веном»' # Exodus Viper localization
-  mapPath: /SharedMaps/_Mono/Shuttles/VG/venom.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapName: 'Вайперы «Веном»' # SS220 Viper localization
+  mapPath: /SharedMaps/_Mono/Shuttles/VG/venom.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Venom:
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Веном MIL{1}' # Exodus Viper localization
+          mapNameTemplate: 'Веном MIL{1}' # SS220 Viper localization
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

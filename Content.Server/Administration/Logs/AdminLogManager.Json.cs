@@ -33,11 +33,11 @@ public sealed partial class AdminLogManager
         _sawmill.Debug($"Admin log converters found: {string.Join(" ", converterNames)}");
     }
 
-    private (JsonDocument Json, HashSet<Guid> Players, HashSet<EntityUid> Entities) ToJson( // Exodus-AdminQoL: Log player position for every log entry
+    private (JsonDocument Json, HashSet<Guid> Players, HashSet<EntityUid> Entities) ToJson( // SS220-AdminQoL: Log player position for every log entry
         Dictionary<string, object?> properties)
     {
         var players = new HashSet<Guid>();
-        var entities = new HashSet<EntityUid>(); // Exodus-AdminQoL
+        var entities = new HashSet<EntityUid>(); // SS220-AdminQoL
         var parsed = new Dictionary<string, object?>();
 
         foreach (var key in properties.Keys)
@@ -62,7 +62,7 @@ public sealed partial class AdminLogManager
                 _ => null
             };
 
-            if (entityId is { Valid: true } uid) // Exodus-AdminQoL
+            if (entityId is { Valid: true } uid) // SS220-AdminQoL
                 entities.Add(uid);
 
             if (_entityManager.TryGetComponent(entityId, out ActorComponent? actor))
@@ -75,6 +75,6 @@ public sealed partial class AdminLogManager
             }
         }
 
-        return (JsonSerializer.SerializeToDocument(parsed, _jsonOptions), players, entities); // Exodus-AdminQoL
+        return (JsonSerializer.SerializeToDocument(parsed, _jsonOptions), players, entities); // SS220-AdminQoL
     }
 }

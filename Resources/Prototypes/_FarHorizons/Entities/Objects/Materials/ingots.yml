@@ -5,7 +5,7 @@
   description: Ingots of pure fissile plutonium. A byproduct of nuclear fission reactors. # Mono
   suffix: Full
   components:
-  # Exodus: allow plutonium in safety deposit boxes.
+  # SS220: allow plutonium in safety deposit boxes.
   - type: Material
   - type: PhysicalComposition
     materialComposition:
@@ -47,12 +47,12 @@
     signature: 150000 # 0.1x fissile uranium - more in bulk due to how its obtained
   - type: RadiationReceiver # Mono
   - type: ChainRadiation # Mono
-    baseIntensity: 0.4 # Exodus: restore pre-upstream-merge plutonium criticality balance.
-    coefficient: 0.1 # Exodus: old value.
-    explosionThreshold: 10 # Exodus: old value.
+    baseIntensity: 0.4 # SS220: restore pre-upstream-merge plutonium criticality balance.
+    coefficient: 0.1 # SS220: old value.
+    explosionThreshold: 10 # SS220: old value.
     totalIntensity: 15000
-    intensitySlope: 2000 # Exodus: old value.
-    maxIntensity: 4000 # Exodus: old value.
+    intensitySlope: 2000 # SS220: old value.
+    maxIntensity: 4000 # SS220: old value.
   - type: DamageOnLand # Mono
     damage:
       types:

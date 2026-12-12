@@ -6,7 +6,7 @@
   isVisibleLanguage: true
   speech:
     color: "#f58c9aee" # Bright red, to push this energy through
-    fontId: "Veles" # Exodus
+    fontId: "Veles" # SS220
     allowRadio: true # It's actually ok, since message wrap overrides are broken for radio, yipee?
     requireSpeech: false
     messageWrapOverrides:
@@ -99,7 +99,7 @@
 #   isVisibleLanguage: true
 #   speech:
 #     color: "#d6a36eee" # Goob Edit - Make more unique from Vulpkanin
-#     fontId: "Veles" # Exodus
+#     fontId: "Veles" # SS220
 #   obfuscation:
 #     !type:SyllableObfuscation
 #     minSyllables: 2 # this is mostly based on the name generator, 2-4 is there so it goes here too
@@ -168,7 +168,7 @@
 #     - mrro
 #     - mrra
 
-# Exodus
+# SS220
 # # Tajaran sign language. Crucially, only tajara can "speak" it, due to need for tajara body language
 # # (if they cut off your tail or ears you shouldn't be able to speak it, but well)
 # - type: language
@@ -203,7 +203,7 @@
 #     replacement:
 #     - "" # basically we can't get around this, so let's pretend that it's alright while crying
 
-# Exodus
+# SS220
 # # One of 5 languages that Tajara could speak, this one is your classic "The Nobility Language", also should have no translators availible
 # # Short name is Yas
 # # To quote: "The traditional language of the tajaran nobility"
@@ -281,7 +281,7 @@
 #     - mrero
 #     - mrara
 
-# Exodus
+# SS220
 # # One of 5 languages that Tajara could speak, this one is the dialect lingo
 # # Short name is Del
 # # To quote: "A dialect developed by the Zhan-Khazan communities, commonly used in religious

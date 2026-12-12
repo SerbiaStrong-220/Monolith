@@ -344,11 +344,11 @@
       Coal: 100
   - type: Item
     heldPrefix: coal
-  - type: Tag # Exodus hookah
+  - type: Tag # SS220 hookah
     tags:
     - Ore
     - HookahCoal
-  - type: HookahCoal # Exodus hookah
+  - type: HookahCoal # SS220 hookah
 
 - type: entity
   parent: Coal

@@ -1,14 +1,14 @@
-using Content.Server._Exodus.War; // Exodus: pairwise faction wars.
+using Content.Server._SS220.War; // SS220: pairwise faction wars.
 using Content.Server.Administration;
-using Content.Shared._Exodus.Territory; // Exodus: pairwise faction wars.
+using Content.Shared._SS220.Territory; // SS220: pairwise faction wars.
 using Content.Shared.Administration;
 using JetBrains.Annotations;
 using Robust.Shared.Console;
-using Robust.Shared.Prototypes; // Exodus: pairwise faction wars.
+using Robust.Shared.Prototypes; // SS220: pairwise faction wars.
 
 namespace Content.Server._Mono.AlertLevel.Commands
 {
-    // Exodus: restore the upstream manual war-level control without enabling automatic portstrikes.
+    // SS220: restore the upstream manual war-level control without enabling automatic portstrikes.
     [UsedImplicitly]
     [AdminCommand(AdminFlags.Fun)]
     public sealed partial class SetWarLevelCommand : LocalizedCommands
@@ -19,7 +19,7 @@ namespace Content.Server._Mono.AlertLevel.Commands
 
         public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
         {
-            // Exodus-begin: optional directional faction pair.
+            // SS220-begin: optional directional faction pair.
             return args.Length switch
             {
                 1 => CompletionResult.FromHintOptions(CompletionHelper.Booleans,
@@ -30,12 +30,12 @@ namespace Content.Server._Mono.AlertLevel.Commands
                     LocalizationManager.GetString("cmd-setwarlevel-hint-3")),
                 _ => CompletionResult.Empty,
             };
-            // Exodus-end
+            // SS220-end
         }
 
         public override void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            // Exodus-begin: retain one-argument TSFMC/PDV control and support explicit faction pairs.
+            // SS220-begin: retain one-argument TSFMC/PDV control and support explicit faction pairs.
             if (args.Length != 1 && args.Length != 3)
             {
                 shell.WriteError(LocalizationManager.GetString("shell-wrong-arguments-number"));
@@ -92,10 +92,10 @@ namespace Content.Server._Mono.AlertLevel.Commands
                 : factionWar.TryEndWar(declarer, target, actor, force: true);
 
             WriteResult(shell, pairResult, postWar, resultDeclarer, resultTarget);
-            // Exodus-end
+            // SS220-end
         }
 
-        // Exodus-begin: pairwise faction war command helpers.
+        // SS220-begin: pairwise faction war command helpers.
         private string[] GetFactionOptions()
         {
             var factionWar = _entitySystems.GetEntitySystem<FactionWarSystem>();
@@ -140,6 +140,6 @@ namespace Content.Server._Mono.AlertLevel.Commands
             else
                 shell.WriteError(message);
         }
-        // Exodus-end
+        // SS220-end
     }
 }

@@ -157,10 +157,10 @@
         !type:CableDeviceNode
         nodeGroupID: MVPower
         enabled: false
-  # Exodus-QOL-Start
+  # SS220-QOL-Start
   - type: MaterialStorageMagnetPickup
     range: 1
-  # Exodus-QOL-End
+  # SS220-QOL-End
 
 - type: entity
   name: SKR CR-class Z-pinch nuclear fusion reactor
@@ -258,7 +258,7 @@
   - type: MaterialStorage
     storage:
       FuelGradePlasma: 2500
-  - type: ShipRepairable # Exodus: restore the ship variant with an empty fuel store.
+  - type: ShipRepairable # SS220: restore the ship variant with an empty fuel store.
     repairTo: GeneratorCRPinchShuttleRepaired
 
 # Stealth gen
@@ -352,7 +352,7 @@
   - type: MaterialStorage
     storage:
       FuelGradePlasma: 25000
-  - type: ShipRepairable # Exodus: empty repair variant.
+  - type: ShipRepairable # SS220: empty repair variant.
     repairTo: GeneratorSterlingShuttleRepaired
 
 # identical but different name for larp lol
@@ -372,5 +372,5 @@
   - type: MaterialStorage
     storage:
       FuelGradePlasma: 25000
-  - type: ShipRepairable # Exodus: empty repair variant, retaining the PDV version.
+  - type: ShipRepairable # SS220: empty repair variant, retaining the PDV version.
     repairTo: GeneratorSterlingPDVShuttleRepaired

@@ -21,13 +21,13 @@ namespace Content.Client.PDA
         [Dependency] private IClipboardManager _clipboard = null!;
         [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private IEntitySystemManager _entitySystem = default!;
-        // Exodus-add-exp-time-to-pda-start
+        // SS220-add-exp-time-to-pda-start
         [Dependency] private IEntityManager _entManager = default!;
         [Dependency] private IPlayerManager _player = default!;
-        // Exodus-add-exp-time-to-pda-end
+        // SS220-add-exp-time-to-pda-end
 
         private readonly ClientGameTicker _gameTicker;
-        private readonly SharedTransformSystem _transform; // Exodus-add-exp-time-to-pda
+        private readonly SharedTransformSystem _transform; // SS220-add-exp-time-to-pda
 
         public const int HomeView = 0;
         public const int ProgramListView = 1;
@@ -56,7 +56,7 @@ namespace Content.Client.PDA
         {
             IoCManager.InjectDependencies(this);
             _gameTicker = _entitySystem.GetEntitySystem<ClientGameTicker>();
-            _transform = _entitySystem.GetEntitySystem<SharedTransformSystem>(); // Exodus-add-exp-time-to-pda
+            _transform = _entitySystem.GetEntitySystem<SharedTransformSystem>(); // SS220-add-exp-time-to-pda
             RobustXamlLoader.Load(this);
 
             ViewContainer.OnChildAdded += control => control.Visible = false;
@@ -222,7 +222,7 @@ namespace Content.Client.PDA
             StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
                 ("time", stationTime.ToString("hh\\:mm\\:ss"))));
 
-            SetExpeditionTime(); // Exodus-add-exp-time-to-pda
+            SetExpeditionTime(); // SS220-add-exp-time-to-pda
 
             var alertLevel = state.PdaOwnerInfo.StationAlertLevel;
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
@@ -240,16 +240,16 @@ namespace Content.Client.PDA
                 ("instructions", _instructions))
             );
             // Begin DeltaV additions
-            // Exodus-begin: only update the label when the PDA state contains a date.
+            // SS220-begin: only update the label when the PDA state contains a date.
             if (state.PdaOwnerInfo.CurrentDate is { } curDate)
             {
-                _currentDate = curDate.ToString("dd/MM/yyyy"); // Exodus: keep the compact numeric date format.
+                _currentDate = curDate.ToString("dd/MM/yyyy"); // SS220: keep the compact numeric date format.
                 CurrentDateLabel.SetMarkup(Loc.GetString(
                     "comp-pda-ui-current-date",
                     ("date", _currentDate)
                 ));
             }
-            // Exodus-end
+            // SS220-end
             // End DeltaV additions
 
             // Mono
@@ -414,10 +414,10 @@ namespace Content.Client.PDA
             StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
                 ("time", stationTime.ToString("hh\\:mm\\:ss"))));
 
-            SetExpeditionTime(); // Exodus-add-exp-time-to-pda
+            SetExpeditionTime(); // SS220-add-exp-time-to-pda
         }
 
-        // Exodus-add-exp-time-to-pda-start
+        // SS220-add-exp-time-to-pda-start
         private void SetExpeditionTime()
         {
             if (_player.LocalEntity == null)
@@ -439,6 +439,6 @@ namespace Content.Client.PDA
 
             ExpeditionTimeButton.Visible = true;
         }
-        // Exodus-add-exp-time-to-pda-end
+        // SS220-add-exp-time-to-pda-end
     }
 }

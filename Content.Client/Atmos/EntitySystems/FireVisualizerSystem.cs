@@ -16,7 +16,7 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
     {
         base.Initialize();
 
-        // Exodus: the fire light needs an initialized parent before it can be spawned.
+        // SS220: the fire light needs an initialized parent before it can be spawned.
         SubscribeLocalEvent<FireVisualsComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<FireVisualsComponent, ComponentShutdown>(OnShutdown);
     }
@@ -29,7 +29,7 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
             component.LightEntity = null;
         }
 
-        // Exodus: the layer may not exist if startup skipped an entity without Sprite or Appearance.
+        // SS220: the layer may not exist if startup skipped an entity without Sprite or Appearance.
         if (TryComp<SpriteComponent>(uid, out var sprite) &&
             sprite.LayerMapTryGet(FireVisualLayers.Fire, out var layer))
         {
@@ -37,7 +37,7 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
         }
     }
 
-    // Exodus-begin - defer child light creation until the burning entity has initialized.
+    // SS220-begin - defer child light creation until the burning entity has initialized.
     private void OnStartup(Entity<FireVisualsComponent> ent, ref ComponentStartup args)
     {
         var (uid, component) = ent;
@@ -52,7 +52,7 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
 
         UpdateAppearance(uid, component, sprite, appearance);
     }
-    // Exodus-end
+    // SS220-end
 
     protected override void OnAppearanceChange(EntityUid uid, FireVisualsComponent component, ref AppearanceChangeEvent args)
     {

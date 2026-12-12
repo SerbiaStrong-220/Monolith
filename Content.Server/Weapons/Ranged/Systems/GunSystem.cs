@@ -87,13 +87,13 @@ public sealed partial class GunSystem : SharedGunSystem
     {
         userImpulse = true;
 
-        // Exodus-begin fire control weapon audio
+        // SS220-begin fire control weapon audio
         // Fire-control shots are only initiated on the server, so their operator has not predicted the sound locally.
         // Do not exclude them from the PVS audio broadcast.
         var audioUser = HasComp<FireControllableComponent>(gunUid) ? null : user;
-        // Exodus-end
+        // SS220-end
 
-        if (user != null && gun.UseUserPosition) // Exodus
+        if (user != null && gun.UseUserPosition) // SS220
         {
             var selfEvent = new SelfBeforeGunShotEvent(user.Value, (gunUid, gun), ammo);
             RaiseLocalEvent(user.Value, selfEvent);
@@ -161,7 +161,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     else
                     {
                         userImpulse = false;
-                        Audio.PlayPredicted(gun.SoundEmpty, gunUid, audioUser); // Exodus fire control weapon audio
+                        Audio.PlayPredicted(gun.SoundEmpty, gunUid, audioUser); // SS220 fire control weapon audio
                     }
 
                     // Something like ballistic might want to leave it in the container still
@@ -183,10 +183,10 @@ public sealed partial class GunSystem : SharedGunSystem
                         break;
                     CreateAndFireProjectiles(ent.Value, offset);
 
-                    // Exodus-begin: retain physical hitscan casings with the upstream unified firing path.
+                    // SS220-begin: retain physical hitscan casings with the upstream unified firing path.
                     if (hitscanammo.CasingPrototype != null)
                         Spawn(hitscanammo.CasingPrototype, fromEnt);
-                    // Exodus-end
+                    // SS220-end
                     Del(ent);
                     break;
 
@@ -226,7 +226,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 shotProjectiles.Add(ammoEnt);
             }
             MuzzleFlash(gunUid, muzzle, mapDirection.ToAngle(), user);
-            Audio.PlayPredicted(sound ?? gun.SoundGunshotModified, gunUid, audioUser); // Exodus: preserve fire-control broadcast audio.
+            Audio.PlayPredicted(sound ?? gun.SoundGunshotModified, gunUid, audioUser); // SS220: preserve fire-control broadcast audio.
         }
     }
 

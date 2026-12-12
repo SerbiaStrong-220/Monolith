@@ -12,10 +12,10 @@
   id: TradeMall
   parent: [BasePOI, BaseRepairablePOI]
   name: "Торговый Центр" # Ru-Localization
-  minimumDistance: 12500 # Exodus-nebula-update
-  maximumDistance: 17500 # Exodus-nebula-update
+  minimumDistance: 12500 # SS220-nebula-update
+  maximumDistance: 17500 # SS220-nebula-update
   spawnGroup: MarketStation
-  gridPath: /Maps/_Exodus/POI/trademall.yml # Exodus
+  gridPath: /Maps/_SS220/POI/trademall.yml # SS220
   addComponents:
   - type: IFF
     color: "#37C837"
@@ -25,21 +25,21 @@
   - type: SolarPoweredGrid
     trackOnInit: true
     doNotCull: true
-  # Exodus: WorldGenDistanceCarver remains available in code, but is intentionally not attached to POIs.
-  # Exodus: anti-chimera towers are reserved for Colossus Central.
+  # SS220: WorldGenDistanceCarver remains available in code, but is intentionally not attached to POIs.
+  # SS220: anti-chimera towers are reserved for Colossus Central.
 
 - type: gameMap
   id: TradeMall
   mapName: "Торговый Центр" # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/trademall.yml # Exodus
+  mapPath: /Maps/_SS220/POI/trademall.yml # SS220
   minPlayers: 0
   stations:
     TradeMall:
       stationProto: MarketFrontierOutpost
-      # Exodus start - Territory for Trade Mall
+      # SS220 start - Territory for Trade Mall
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationCargoOrderDatabase
           capacity: 60

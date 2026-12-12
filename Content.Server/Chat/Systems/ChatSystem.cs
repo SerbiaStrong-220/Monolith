@@ -29,8 +29,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
 using Content.Shared.Players.RateLimiting;
 using Content.Shared.Radio;
-using Content.Shared.Silicons.StationAi; // Exodus ai-rename
-using Content.Shared.SS220.TTS;
+using Content.Shared.Silicons.StationAi; // SS220 ai-rename
+using Content.Shared._SS220.TTS;
 using Content.Shared.Station.Components;
 using Content.Shared.Whitelist;
 using Robust.Server.Player;
@@ -75,7 +75,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private DiscordChatLink _discordLink = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
     [Dependency] private CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
-    [Dependency] private SharedStationAiSystem _stationAiSystem = default!; // Exodus ai-rename
+    [Dependency] private SharedStationAiSystem _stationAiSystem = default!; // SS220 ai-rename
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -83,7 +83,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     public static readonly SoundSpecifier DefaultAnnouncementSound
          = new SoundPathSpecifier("/Audio/Announcements/announce.ogg");
     public static readonly SoundSpecifier CentComAnnouncementSound // (SS220) Corvax-Announcements
-        = DefaultAnnouncementSound; // Exodus: use the bundled announcement sound instead of the missing Corvax asset.
+        = DefaultAnnouncementSound; // SS220: use the bundled announcement sound instead of the missing Corvax asset.
 
     public const float DefaultObfuscationFactor = 0.2f; // Percentage of symbols in a whispered message that can be seen even by "far" listeners
     public readonly Color DefaultSpeakColor = Color.White; // Einstein Engines - Language
@@ -348,11 +348,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!_critLoocEnabled && _mobStateSystem.IsCritical(source))
             return;
 
-        // Exodus-begin: check the final channel after dead-player LOOC routing.
+        // SS220-begin: check the final channel after dead-player LOOC routing.
         var channel = sendType == InGameOOCChatType.Dead ? ChatChannel.Dead : ChatChannel.LOOC;
         if (!_chatBans.CanSendChat(player, channel))
             return;
-        // Exodus-end
+        // SS220-end
 
         switch (sendType)
         {
@@ -871,11 +871,11 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         // get the entity's apparent name (if no override provided).
         var ent = Identity.Entity(source, EntityManager);
-        // Exodus-begin ai-rename: use core name for AI emotes
+        // SS220-begin ai-rename: use core name for AI emotes
         if (nameOverride == null
             && _stationAiSystem.TryGetCore(source, out var aiCore))
             nameOverride = Name(aiCore.Owner);
-        // Exodus-end
+        // SS220-end
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
 
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.

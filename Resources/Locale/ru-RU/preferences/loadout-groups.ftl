@@ -167,5 +167,5 @@ loadout-group-psychologist-jumpsuit = Psychologist jumpsuit
 loadout-group-boxer-jumpsuit = Boxer jumpsuit
 loadout-group-boxer-gloves = Boxer gloves
 
-# Вся локализация лодаутов должна быть в папке нашего проекта(Exodus), а не тут.
+# Вся локализация лодаутов должна быть в папке нашего проекта(SS220), а не тут.
 

@@ -43,7 +43,7 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-  - type: ToggleCellDraw # Exodus-Work-Without-Battery-Fix
+  - type: ToggleCellDraw # SS220-Work-Without-Battery-Fix
 
 # Normal translator with medium power cell in it.
 - type: entity
@@ -240,7 +240,7 @@
     - TauCetiBasic
     setLanguageOnInteract: false
 
-# Exodus
+# SS220
 - type: entity
   id: ElDwarfTranslator
   parent: [ TranslatorPoweredBase ]
@@ -292,7 +292,7 @@
     - TauCetiBasic
     - Chittin
 
- # Exodus
+ # SS220
 # - type: entity
 #   id: SiikMaasTranslator
 #   parent: [ TranslatorPoweredBase ]

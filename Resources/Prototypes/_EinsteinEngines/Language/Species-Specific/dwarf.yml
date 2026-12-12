@@ -5,8 +5,8 @@
   id: ElDwarf
   isVisibleLanguage: true
   speech:
-    fontId: "Mihey" # Exodus
-    color: "#c45f49" # Exodus
+    fontId: "Mihey" # SS220
+    color: "#c45f49" # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 2

@@ -24,14 +24,14 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
         SubscribeLocalEvent<ActiveJetpackComponent, ComponentShutdown>(OnJetpackDeactivated);
     }
 
-    // Exodus-begin: fuel permits enabling; the shared system separately decides when to fly.
+    // SS220-begin: fuel permits enabling; the shared system separately decides when to fly.
     protected override bool CanEnable(Entity<JetpackComponent> ent, EntityUid user)
     {
         return base.CanEnable(ent, user) &&
                TryComp<GasTankComponent>(ent, out var gasTank) &&
                gasTank.Air.TotalMoles >= ent.Comp.MoleUsage;
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Adds radar blip to jetpacks when they are activated - Mono
@@ -65,7 +65,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
         while (query.MoveNext(out var uid, out var active, out var comp, out var gasTankComp))
         {
-            if (!active.Running || _timing.CurTime < active.TargetTime) // Exodus: deferred pause stops fuel use immediately.
+            if (!active.Running || _timing.CurTime < active.TargetTime) // SS220: deferred pause stops fuel use immediately.
                 continue;
 
             var gasTank = (uid, gasTankComp);
@@ -88,7 +88,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
         foreach (var (uid, comp) in toDisable)
         {
-            SetEnabled((uid, comp), false); // Exodus: use the remembered owner, including while paused.
+            SetEnabled((uid, comp), false); // SS220: use the remembered owner, including while paused.
         }
     }
 }

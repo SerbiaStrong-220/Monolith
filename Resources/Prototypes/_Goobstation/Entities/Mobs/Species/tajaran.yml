@@ -4,8 +4,8 @@
   id: BaseMobTajaran
   abstract: true
   components:
-  - type: Genome # Exodus: native night vision remains outside genetics.
-    initialMutations: [GeneticQuietStep] # Exodus: thermal traits remain innate.
+  - type: Genome # SS220: native night vision remains outside genetics.
+    initialMutations: [GeneticQuietStep] # SS220: thermal traits remain innate.
   - type: Hunger
     baseDecayRate: 0.02083333332 # 25% more than default #Mono its not actually 25% but about 15.74%, 0.0225 would be 25% more than base
   - type: Thirst
@@ -29,7 +29,7 @@
     prototype: Tajaran
     requiredLegs: 2
   - type: Damageable
-    damageModifierSet: Tajaran # Exodus: restore innate thermal resistances.
+    damageModifierSet: Tajaran # SS220: restore innate thermal resistances.
   - type: SlowOnDamage
     speedModifierThresholds:
       60: 0.85  # 0.7 is base speed.
@@ -40,22 +40,22 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  # Exodus-Change-Start    
+  # SS220-Change-Start
   #- type: NightVision 
   #  activateSound: null
   #  deactivateSound: null
-  # Exodus-Change-End 
-  # Exodus-begin upstream PNV Gen 3
+  # SS220-Change-End
+  # SS220-begin upstream PNV Gen 3
   - type: NightVision
     relayOverlay: false
-    goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+    goggleEffect: false # SS220: natural night vision without tint or goggle mask.
     viewCircleRadius: 450
     viewCircleCount: 4
     viewCircleSpacing: 280
     action: ActionToggleNightVision
-    phosphorColor: "#E6E6E6" # Exodus: colorless Tajaran PNV
+    phosphorColor: "#E6E6E6" # SS220: colorless Tajaran PNV
     lightingColor: "#FFFFFF32"
-  # Exodus-end
+  # SS220-end
   - type: MeleeWeapon
     soundHit:
       collection: Punch
@@ -95,21 +95,21 @@
       Female: FemaleFelinid
       Unsexed: MaleFelinid
   - type: Felinid # real
-  # Exodus: quiet steps are supplied by GeneticQuietStep.
+  # SS220: quiet steps are supplied by GeneticQuietStep.
   - type: LanguageKnowledge
     speaks:
     - TauCetiBasic
-    - SiikTajr # Exodus
+    - SiikTajr # SS220
     understands:
     - TauCetiBasic
-    - SiikTajr # Exodus
+    - SiikTajr # SS220
   - type: Tag
     tags:
     - CanPilot
     - FootstepSound
     - DoorBumpOpener
     - Humanoid
-  # Exodus-begin: restore innate temperature limits and damage.
+  # SS220-begin: restore innate temperature limits and damage.
   - type: Temperature
     coldDamageThreshold: 248.15
     currentTemperature: 311.76  # Body temperature of cat
@@ -119,12 +119,12 @@
     coldDamage:
       types:
         Cold: 0.65
-  # Exodus-end
+  # SS220-end
   - type: ThermalRegulator
     normalBodyTemperature: 311.76
   - type: Inventory
     speciesId: reptilian
-    # Exodus-Start
+    # SS220-Start
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -147,8 +147,8 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
-    # Exodus-End
-  - type: Wagging # Exodus
+    # SS220-End
+  - type: Wagging # SS220
   - type: Reactive
     groups:
       Flammable: [ Touch ]

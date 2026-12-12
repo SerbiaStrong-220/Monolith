@@ -5,13 +5,13 @@
   parent: BaseVesselAntag
   name: Скорпион # Ru-Localization
   description: Необычный вариант шаттла, использующий комбинацию ракетных пусковых установок и двух крупнокалиберных пушек. # Ru-Localization
-  price: 173207 # Exodus: expected ship and contents value; no additional markup.
+  price: 173207 # SS220: expected ship and contents value; no additional markup.
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket
   access: Pirate
-  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/scorpion.yml # Exodus: upstream remap, existing vessel settings retained.
-  addComponents: # Exodus faction-owned shuttle target filtering
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/scorpion.yml # SS220: upstream remap, existing vessel settings retained.
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF
@@ -26,7 +26,7 @@
 - type: gameMap
   id: Scorpion
   mapName: 'Скорпион'
-  mapPath: /SharedMaps/_Mono/Shuttles/PDV/scorpion.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/scorpion.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Scorpion:

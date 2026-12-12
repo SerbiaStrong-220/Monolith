@@ -1,5 +1,5 @@
 using Content.Shared.Store;
-using Content.Shared._Exodus.Store; // Exodus summoning time updates
+using Content.Shared._SS220.Store; // SS220 summoning time updates
 using JetBrains.Annotations;
 using System.Linq;
 using Content.Shared.Store.Components;
@@ -22,23 +22,23 @@ public sealed class StoreBoundUserInterface : BoundUserInterface
     [ViewVariables]
     private HashSet<ListingDataWithCostModifiers> _listings = new();
 
-    // Exodus
+    // SS220
     [ViewVariables]
     private StoreUiMode _mode = StoreUiMode.Default;
 
-    // Exodus
+    // SS220
     [ViewVariables]
     private bool _hasPriceModifier;
 
-    // Exodus
+    // SS220
     [ViewVariables]
     private float _priceMultiplier;
 
-    // Exodus
+    // SS220
     [ViewVariables]
     private float _summoningPriceMultiplier = 1f;
 
-    // Exodus
+    // SS220
     [ViewVariables]
     private bool _summoningBusy;
 
@@ -88,7 +88,7 @@ public sealed class StoreBoundUserInterface : BoundUserInterface
         switch (state)
         {
             case StoreUpdateState msg:
-                // Exodus
+                // SS220
                 var listingsChanged = !ListingsEqual(_listings, msg.Listings);
                 var modeChanged = _mode != msg.Mode ||
                                   _hasPriceModifier != msg.HasPriceModifier ||
@@ -106,7 +106,7 @@ public sealed class StoreBoundUserInterface : BoundUserInterface
 
                 _menu?.SetMode(msg.Mode, msg.HasPriceModifier, msg.PriceMultiplier, msg.SummoningPriceMultiplier);
                 _menu?.UpdateBalance(msg.Balance);
-                _menu?.SetSummoning(msg.ActiveSummoning, msg.StoredSummoningTime); // Exodus summoning time reserve
+                _menu?.SetSummoning(msg.ActiveSummoning, msg.StoredSummoningTime); // SS220 summoning time reserve
 
                 if (listingsChanged || modeChanged || busyChanged)
                     UpdateListingsWithSearchFilter();
@@ -116,7 +116,7 @@ public sealed class StoreBoundUserInterface : BoundUserInterface
         }
     }
 
-    // Exodus-begin summoning timers update without rebuilding the catalog
+    // SS220-begin summoning timers update without rebuilding the catalog
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
         base.ReceiveMessage(message);
@@ -133,7 +133,7 @@ public sealed class StoreBoundUserInterface : BoundUserInterface
         _summoningBusy = busy;
         UpdateListingsWithSearchFilter();
     }
-    // Exodus-end
+    // SS220-end
 
     private void UpdateListingsWithSearchFilter()
     {
@@ -151,7 +151,7 @@ public sealed class StoreBoundUserInterface : BoundUserInterface
         _menu.UpdateListing(filteredListings.ToList());
     }
 
-    // Exodus
+    // SS220
     private static bool ListingsEqual(HashSet<ListingDataWithCostModifiers> left, HashSet<ListingDataWithCostModifiers> right)
     {
         if (left.Count != right.Count)

@@ -12,7 +12,7 @@
     - sprite: Objects/Materials/Shards/shard.rsi
       state: shard1
       map: [ "enum.DamageStateVisualLayers.Base" ]
-    # Exodus-begin: show the size of a shard stack with existing shard sprites.
+    # SS220-begin: show the size of a shard stack with existing shard sprites.
     - sprite: Objects/Materials/Shards/shard.rsi
       state: shard2
       offset: "0.08,0.06"
@@ -23,7 +23,7 @@
       offset: "-0.08,-0.06"
       map: ["stack-many"]
       visible: false
-    # Exodus-end
+    # SS220-end
   - type: RandomSprite
     available:
     - enum.DamageStateVisualLayers.Base:
@@ -88,7 +88,7 @@
     damage:
       types:
         Piercing: 5
-  # Exodus-begin: consume individual shards while retaining the stack.
+  # SS220-begin: consume individual shards while retaining the stack.
   - type: StackItem
     consumeOnTrigger: true
     layerThresholds:
@@ -102,7 +102,7 @@
     interfaces:
       enum.StackCustomSplitUiKey.Key:
         type: StackCustomSplitBoundUserInterface
-  # Exodus-end
+  # SS220-end
   - type: StaticPrice
     price: 0
   - type: Scalpel # Shitmed
@@ -119,8 +119,8 @@
   name: glass shard
   description: A small piece of glass.
   components:
-  - type: Stack # Exodus
-    stackType: GlassShard # Exodus
+  - type: Stack # SS220
+    stackType: GlassShard # SS220
   - type: Sprite
     color: "#bbeeff"
   - type: ToolRefinable
@@ -152,8 +152,8 @@
   name: reinforced glass shard
   description: A small piece of reinforced glass.
   components:
-  - type: Stack # Exodus
-    stackType: ReinforcedGlassShard # Exodus
+  - type: Stack # SS220
+    stackType: ReinforcedGlassShard # SS220
   - type: Sprite
     color: "#96cdef"
   - type: MeleeWeapon
@@ -190,8 +190,8 @@
   name: plasma glass shard
   description: A small piece of plasma glass.
   components:
-  - type: Stack # Exodus
-    stackType: PlasmaGlassShard # Exodus
+  - type: Stack # SS220
+    stackType: PlasmaGlassShard # SS220
   - type: Sprite
     color: "#FF72E7"
   - type: MeleeWeapon
@@ -230,8 +230,8 @@
   name: uranium glass shard
   description: A small piece of uranium glass.
   components:
-  - type: Stack # Exodus
-    stackType: UraniumGlassShard # Exodus
+  - type: Stack # SS220
+    stackType: UraniumGlassShard # SS220
   - type: Sprite
     color: "#8eff7a"
   - type: MeleeWeapon
@@ -272,8 +272,8 @@
   name: clockwork glass shard
   description: A small piece of brass-infused glass.
   components:
-  - type: Stack # Exodus
-    stackType: ClockworkGlassShard # Exodus
+  - type: Stack # SS220
+    stackType: ClockworkGlassShard # SS220
   - type: Sprite
     color: "#e0aa36"
   - type: ToolRefinable

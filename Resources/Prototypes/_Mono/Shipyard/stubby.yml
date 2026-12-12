@@ -10,13 +10,13 @@
   parent: BaseVessel
   name: Стабби # Ru-Localization
   description: Бронированный лёгкий шаттл с минимальным медицинским оборудованием. Тесноват, но юркий и живучий, как пёс. # Ru-Localization
-  price: 38585 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999893129 # Exodus: expected-price allowance for randomized contents.
+  price: 38585 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999893129 # SS220: expected-price allowance for randomized contents.
   category: Small
   group: Medical
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/stubby.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/stubby.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null
@@ -28,7 +28,7 @@
 - type: gameMap
   id: Stubby
   mapName: 'Стабби' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/stubby.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/stubby.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Stubby:

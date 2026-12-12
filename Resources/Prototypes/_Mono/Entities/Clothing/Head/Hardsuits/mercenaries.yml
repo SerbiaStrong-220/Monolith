@@ -22,8 +22,8 @@
   - type: FlashImmunity
   - type: ToggleableVisuals
   - type: PointLight
-    radius: 10 # Exodus: match the PDV SCAF flashlight.
-    energy: 5 # Exodus: match the PDV SCAF flashlight.
+    radius: 10 # SS220: match the PDV SCAF flashlight.
+    energy: 5 # SS220: match the PDV SCAF flashlight.
     color: "#e24242"
   - type: RadarConsole
     followEntity: true
@@ -68,6 +68,6 @@
         Slash: 0.9
         Piercing: 0.8
   - type: PointLight
-    radius: 10 # Exodus: match the PDV SCAF flashlight.
-    energy: 5 # Exodus: match the PDV SCAF flashlight.
+    radius: 10 # SS220: match the PDV SCAF flashlight.
+    energy: 5 # SS220: match the PDV SCAF flashlight.
     color: "#FF0040" # mono

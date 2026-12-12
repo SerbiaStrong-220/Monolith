@@ -4,8 +4,8 @@
   isVisibleLanguage: true
   speech:
     color: "#597d35"
-    fontId: "Kompost" # Exodus
-    fontSize: 14 # Exodus
+    fontId: "Kompost" # SS220
+    fontSize: 14 # SS220
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1

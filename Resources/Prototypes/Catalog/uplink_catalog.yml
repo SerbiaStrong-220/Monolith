@@ -738,9 +738,9 @@
   productEntity: StealthBox
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 # Exodus - stealth box discount
+    Telecrystal: 10 # SS220 - stealth box discount
   cost:
-    Telecrystal: 25 # Exodus - stealth box price
+    Telecrystal: 25 # SS220 - stealth box price
   categories:
   - UplinkDeception
 
@@ -751,9 +751,9 @@
   productEntity: ChameleonProjector
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 60 # Exodus - triple chameleon projector price
+    Telecrystal: 60 # SS220 - triple chameleon projector price
   cost:
-    Telecrystal: 105 # Exodus - triple chameleon projector price
+    Telecrystal: 105 # SS220 - triple chameleon projector price
   categories:
   - UplinkDeception
 

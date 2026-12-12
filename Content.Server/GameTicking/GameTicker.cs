@@ -3,7 +3,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Database;
-using Content.Server._Exodus.GameTicking.Requirements; // Exodus
+using Content.Server._SS220.GameTicking.Requirements; // SS220
 using Content.Server.Ghost;
 using Content.Server.Maps;
 using Content.Server.Players.PlayTimeTracking;
@@ -65,7 +65,7 @@ namespace Content.Server.GameTicking
         [Dependency] private MetaDataSystem _metaData = default!;
         [Dependency] private SharedRoleSystem _roles = default!;
         [Dependency] private ServerDbEntryManager _dbEntryManager = default!;
-        [Dependency] private GameRuleRequirementsSystem _ruleRequirements = default!; // Exodus
+        [Dependency] private GameRuleRequirementsSystem _ruleRequirements = default!; // SS220
 
         [ViewVariables] private bool _initialized;
         [ViewVariables] private bool _postInitialized;
@@ -88,7 +88,7 @@ namespace Content.Server.GameTicking
             InitializeStatusShell();
             InitializeCVars();
             InitializePlayer();
-            InitializePaidJobs(); // Exodus paid lobby roles
+            InitializePaidJobs(); // SS220 paid lobby roles
             InitializeLobbyBackground();
             InitializeGamePreset();
             DebugTools.Assert(_prototypeManager.Index<JobPrototype>(FallbackOverflowJob).Name == FallbackOverflowJobName,

@@ -1,9 +1,9 @@
-// using Content.Client._Mono.Shipyard; // Exodus disable shipyard-preview
+// using Content.Client._Mono.Shipyard; // SS220 disable shipyard-preview
 using Content.Client._NF.Shipyard.UI;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared._NF.Shipyard.BUI;
 using Content.Shared._NF.Shipyard.Events;
-using Content.Shared._Exodus.Shipyard; // Exodus: paid SRD snapshots.
+using Content.Shared._SS220.Shipyard; // SS220: paid SRD snapshots.
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client._NF.Shipyard.BUI;
@@ -12,7 +12,7 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
 {
     private ShipyardConsoleMenu? _menu;
     private ShipyardRulesPopup? _rulesWindow;
-    // [Dependency] private ShipyardPreviewSystem _preview = default!; // Exodus disable shipyard-preview
+    // [Dependency] private ShipyardPreviewSystem _preview = default!; // SS220 disable shipyard-preview
     public int Balance { get; private set; }
 
     public int? ShipSellValue { get; private set; }
@@ -42,9 +42,9 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
         _menu.OnSellShip += SellShip;
         _menu.OnUnassignDeed += UnassignDeed;
         _menu.OnRenameShip += RenameShip;
-        _menu.OnRepairSnapshot += quote => SendMessage(new ShipyardRepairSnapshotMessage(quote)); // Exodus
+        _menu.OnRepairSnapshot += quote => SendMessage(new ShipyardRepairSnapshotMessage(quote)); // SS220
         _menu.TargetIdButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent("ShipyardConsole-targetId"));
-        // _menu.OnPreviewShip += PreviewShip; // Exodus disable shipyard-preview
+        // _menu.OnPreviewShip += PreviewShip; // SS220 disable shipyard-preview
     }
 
     private void Populate(List<string> availablePrototypes, List<string> unavailablePrototypes, bool freeListings, bool validId)
@@ -108,7 +108,7 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
         SendMessage(new ShipyardConsoleRenameMessage(newName));
     }
 
-    // Exodus-begin disable shipyard-preview
+    // SS220-begin disable shipyard-preview
     // private void PreviewShip(ButtonEventArgs args)
     // {
     //     if (args.Button.Parent?.Parent?.Parent is not VesselRow row || row.Vessel == null) // Mono - another .parent? - this is really fucking stupid
@@ -120,5 +120,5 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
     //     SendMessage(new ShipyardConsolePreviewMessage());
     //     _preview.TryPreviewGrid(vessel);
     // }
-    // Exodus-end
+    // SS220-end
 }

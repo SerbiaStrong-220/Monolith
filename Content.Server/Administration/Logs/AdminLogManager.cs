@@ -114,7 +114,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
             LogsSent.Set(0);
         }
 
-        _transformSystem = _entityManager.System<TransformSystem>(); // Exodus-AdminQoL
+        _transformSystem = _entityManager.System<TransformSystem>(); // SS220-AdminQoL
     }
 
     public async Task Shutdown()
@@ -338,7 +338,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
             return;
         }
 
-        // Exodus-AdminQoL-Begin: Log player position for every log entry
+        // SS220-AdminQoL-Begin: Log player position for every log entry
         var (json, players, entities) = ToJson(handler.Values);
         var message = handler.ToStringAndClear();
 
@@ -361,7 +361,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
                 break;
             }
         }
-        // Exodus-AdminQoL-End
+        // SS220-AdminQoL-End
 
         Add(type, impact, message, json, players);
     }

@@ -129,7 +129,7 @@
       xOffset: 0
   - !type:TargetIsAliveOrNACon
     curve: !type:BoolCurve
-  - !type:TargetShipNpcPriorityCon # Exodus faction-aware NPC core targeting
+  - !type:TargetShipNpcPriorityCon # SS220 faction-aware NPC core targeting
     curve: !type:QuadraticCurve
       slope: 1
       exponent: 1

@@ -8,7 +8,7 @@
   showInVote: false # Mono
   rules:
     - NFAdventure
-    - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+    - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
     - BasicStationEventScheduler
     - BluespaceEventScheduler
     - BluespaceDungeonEventScheduler
@@ -16,7 +16,7 @@
     - SmugglingEventScheduler
     - FrontierRoundstartVariation
     - MonoAISTCShuttleSpawnerScheduler # Mono
-    # - MonoAsakimSTCShuttleSpawnerScheduler # Mono # Exodus-Delete-Asakim-From-Random-Spawn
+    # - MonoAsakimSTCShuttleSpawnerScheduler # Mono # SS220-Delete-Asakim-From-Random-Spawn
 
 - type: gamePreset
   id: NFPirate
@@ -28,7 +28,7 @@
   showInVote: false # Mono
   rules:
     - NFAdventure
-    - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+    - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
     - BasicStationEventScheduler
     - BluespaceEventScheduler
     - BluespaceDungeonEventScheduler
@@ -36,4 +36,4 @@
     - SmugglingEventScheduler
     - FrontierRoundstartVariation
     - MonoAISTCShuttleSpawnerScheduler # Mono
-    # - MonoAsakimSTCShuttleSpawnerScheduler # Mono # Exodus-Delete-Asakim-From-Random-Spawn
+    # - MonoAsakimSTCShuttleSpawnerScheduler # Mono # SS220-Delete-Asakim-From-Random-Spawn

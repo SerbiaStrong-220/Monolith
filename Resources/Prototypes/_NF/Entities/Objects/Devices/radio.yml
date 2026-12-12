@@ -28,7 +28,7 @@
   - type: Tag  # Mono
     tags:
     - HandicommsBounty
-    - Radio # Exodus
+    - Radio # SS220
   # Nuclear-14-Start
   - type: ActivatableUI
     key: enum.HandheldRadioUiKey.Key

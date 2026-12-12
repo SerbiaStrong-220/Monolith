@@ -110,7 +110,7 @@ public sealed partial class CEZLevelsSystem
 
     private void OnViewerInit(Entity<CEZLevelViewerComponent> ent, ref MapInitEvent args)
     {
-        // Exodus: Temporarily disable the player action for looking at the Z-level above.
+        // SS220: Temporarily disable the player action for looking at the Z-level above.
         // _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.ActionId);
         _meta.AddFlag(ent, MetaDataFlags.ExtraTransformEvents);
     }

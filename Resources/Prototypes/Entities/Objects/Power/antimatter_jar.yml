@@ -3,7 +3,7 @@
 - type: entity
   parent: BaseItem
   id: AmeJar
-  name: AME fuel jar # Exodus: preserve main-build AME terminology.
+  name: AME fuel jar # SS220: preserve main-build AME terminology.
   description: A hermetically sealed jar containing antimatter for use in an antimatter reactor. Do not trigger its release mechanism.
   components:
   - type: Item

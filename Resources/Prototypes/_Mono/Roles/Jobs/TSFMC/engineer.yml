@@ -4,13 +4,13 @@
   description: job-description-tsf-engineer
   playTimeTracker: JobTsfEngineer
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 21600 # 6 hours # mono
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 7200 # 2 hours # Exodus
-    # Exodus-Rework-Time-Roles-End
+      time: 7200 # 2 hours # SS220
+    # SS220-Rework-Time-Roles-End
   startingGear: TsfEngiGear
   icon: JobIconTSFEngi
   supervisors: job-supervisors-sergeant
@@ -46,11 +46,11 @@
 #    pocket2: Magazine45_ACPPistolFMJ
   storage:
     back:
-    - BaseSecurityUplinkRadioTsfEngineer # Exodus: TSF engineer uplink
+    - BaseSecurityUplinkRadioTsfEngineer # SS220: TSF engineer uplink
     - RadioHandheldNF
     - NanolaminateFoamGrenade
     - NanolaminateFoamGrenade
     - RCDRecharging
     - NFPouchUtility
-    # Exodus: keep the TSF engineer's dedicated uplink instead of adding the Deputy uplink.
+    # SS220: keep the TSF engineer's dedicated uplink instead of adding the Deputy uplink.
     - BookTSFSOP

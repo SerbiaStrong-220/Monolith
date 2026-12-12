@@ -8,7 +8,7 @@
       state: security
     - type: MachineBoard
       prototype: ShieldGeneratorSmall
-      flatpackable: true # Exodus restore MS-100 flatpacking
+      flatpackable: true # SS220 restore MS-100 flatpacking
       stackRequirements:
         Glass: 10
         Steel: 10

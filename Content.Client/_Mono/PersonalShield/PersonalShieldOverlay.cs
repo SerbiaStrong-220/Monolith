@@ -25,7 +25,7 @@ public sealed partial class PersonalShieldOverlay : Overlay
     private readonly SpriteSystem _sprite;
     private readonly InventorySystem _inventory;
     private readonly ShaderPrototype _shaderProto;
-    private readonly EntityQuery<PersonalShieldComponent> _shieldQuery; // Exodus: cached lookup during shader cleanup.
+    private readonly EntityQuery<PersonalShieldComponent> _shieldQuery; // SS220: cached lookup during shader cleanup.
 
     private readonly Dictionary<EntityUid, ShaderInstance> _shaders = new();
     private readonly List<EntityUid> _stale = new();
@@ -38,7 +38,7 @@ public sealed partial class PersonalShieldOverlay : Overlay
         _transform = _entManager.System<SharedTransformSystem>();
         _sprite = _entManager.System<SpriteSystem>();
         _inventory = _entManager.System<InventorySystem>();
-        _shieldQuery = _entManager.GetEntityQuery<PersonalShieldComponent>(); // Exodus
+        _shieldQuery = _entManager.GetEntityQuery<PersonalShieldComponent>(); // SS220
         var protoMan = IoCManager.Resolve<IPrototypeManager>();
         _shaderProto = protoMan.Index(ShaderId);
     }
@@ -125,7 +125,7 @@ public sealed partial class PersonalShieldOverlay : Overlay
     {
         foreach (var (uid, shader) in _shaders)
         {
-            if (_shieldQuery.HasComponent(uid)) // Exodus
+            if (_shieldQuery.HasComponent(uid)) // SS220
                 continue;
 
             shader.Dispose();

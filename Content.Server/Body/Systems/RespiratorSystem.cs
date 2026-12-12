@@ -1,5 +1,5 @@
 using Content.Server.Administration.Logs;
-using Content.Server._Exodus.Body; // Exodus - alternative respiratory organs.
+using Content.Server._SS220.Body; // SS220 - alternative respiratory organs.
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Shared._Shitmed.Body.Components; // Shitmed Change
@@ -20,7 +20,7 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.Database;
 using Content.Shared.EntityEffects;
-using Content.Shared.FixedPoint; // Exodus - configurable automatic gasp threshold.
+using Content.Shared.FixedPoint; // SS220 - configurable automatic gasp threshold.
 using Content.Shared.Mobs.Systems;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
@@ -45,13 +45,13 @@ public sealed partial class RespiratorSystem : EntitySystem
 
     private static readonly ProtoId<MetabolismGroupPrototype> GasId = new("Gas");
 
-    private EntityQuery<DamageableComponent> _damageableQuery; // Exodus - cached lookup for the gasp threshold.
+    private EntityQuery<DamageableComponent> _damageableQuery; // SS220 - cached lookup for the gasp threshold.
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _damageableQuery = GetEntityQuery<DamageableComponent>(); // Exodus - cached lookup for the gasp threshold.
+        _damageableQuery = GetEntityQuery<DamageableComponent>(); // SS220 - cached lookup for the gasp threshold.
 
         // We want to process lung reagents before we inhale new reagents.
         UpdatesAfter.Add(typeof(MetabolizerSystem));
@@ -85,8 +85,8 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (_mobState.IsDead(uid) || HasComp<BreathingImmunityComponent>(uid)) // Shitmed: BreathingImmunity
                 continue;
 
-            // Exodus-begin: independently supplied respiratory adaptations.
-            var respirationAttempt = new Content.Shared._Exodus.Genetics.RespirationAttemptEvent();
+            // SS220-begin: independently supplied respiratory adaptations.
+            var respirationAttempt = new Content.Shared._SS220.Genetics.RespirationAttemptEvent();
             RaiseLocalEvent(uid, ref respirationAttempt);
             if (respirationAttempt.Cancelled)
             {
@@ -94,15 +94,15 @@ public sealed partial class RespiratorSystem : EntitySystem
                 respirator.SuffocationCycles = 0;
                 continue;
             }
-            // Exodus-end
+            // SS220-end
 
             UpdateSaturation(uid, -(float) respirator.UpdateInterval.TotalSeconds, respirator);
 
-            // Exodus-begin - alternative lungs still use the normal saturation and suffocation pipeline.
+            // SS220-begin - alternative lungs still use the normal saturation and suffocation pipeline.
             var respiration = new RespirationAttemptEvent();
             RaiseLocalEvent(uid, ref respiration);
-            // Exodus-end
-            if (!respiration.Handled && !_mobState.IsIncapacitated(uid) && !HasComp<DebrainedComponent>(uid)) // Exodus; Shitmed Change - Cannot breathe in crit or when no brain.
+            // SS220-end
+            if (!respiration.Handled && !_mobState.IsIncapacitated(uid) && !HasComp<DebrainedComponent>(uid)) // SS220; Shitmed Change - Cannot breathe in crit or when no brain.
             {
                 switch (respirator.Status)
                 {
@@ -119,7 +119,7 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             if (respirator.Saturation < respirator.SuffocationThreshold)
             {
-                // Exodus - only gate the emote; suffocation damage and alerts must still be processed.
+                // SS220 - only gate the emote; suffocation damage and alerts must still be processed.
                 if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown &&
                     HasGaspEmoteDamage((uid, respirator)))
                 {
@@ -137,7 +137,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         }
     }
 
-    // Exodus-begin - damage threshold for automatic gasping.
+    // SS220-begin - damage threshold for automatic gasping.
     private bool HasGaspEmoteDamage(Entity<RespiratorComponent> ent)
     {
         if (ent.Comp.GaspEmoteDamageThreshold <= FixedPoint2.Zero)
@@ -147,7 +147,7 @@ public sealed partial class RespiratorSystem : EntitySystem
                damageable.Damage.DamageDict.TryGetValue(ent.Comp.GaspEmoteDamageType, out var damage) &&
                damage >= ent.Comp.GaspEmoteDamageThreshold;
     }
-    // Exodus-end
+    // SS220-end
 
     public void Inhale(EntityUid uid, BodyComponent? body = null)
     {
@@ -241,12 +241,12 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        // Exodus-begin - use the same breathing rules for internals and atmosphere checks.
+        // SS220-begin - use the same breathing rules for internals and atmosphere checks.
         var alternative = new CanBreatheGasEvent(gas);
         RaiseLocalEvent(ent, ref alternative);
         if (alternative.Result is { } result)
             return result;
-        // Exodus-end
+        // SS220-end
 
         var organs = _bodySystem.GetBodyOrganEntityComps<LungComponent>((ent, null));
         if (organs.Count == 0)

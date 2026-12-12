@@ -51,7 +51,7 @@
   - type: TradeCrate
     valueAtDestination: 7500
     valueElsewhere: 1500 # DO NOT PUT OVER 2K OR INFINITE MONEY EXPLOIT
-    expressDeliveryDuration: 1740 # Exodus - 29 minutes
+    expressDeliveryDuration: 1740 # SS220 - 29 minutes
     expressOnTimeBonus: 1500
     expressLatePenalty: 5500 # 0/2000
   - type: Icon
@@ -90,7 +90,7 @@
 - type: entity
   parent: [ CrateTradeBaseSecureContraband, BaseFactionGearTaxedT2 ]
   id: CrateTradeContrabandSecure1
-  # Exodus: use the inherited main-build Syndicate contraband crate name and description.
+  # SS220: use the inherited main-build Syndicate contraband crate name and description.
   #categories: [ HideSpawnMenu ]
   components:
   - type: Icon
@@ -159,7 +159,7 @@
 - type: entity
   parent: [ CrateTradeBaseSecureContraband, BaseFactionGearTaxedT2 ]
   id: CrateTradeContrabandSecure3
-  # Exodus: use the inherited main-build Syndicate contraband crate name.
+  # SS220: use the inherited main-build Syndicate contraband crate name.
   categories: [ HideSpawnMenu ]
   components:
   - type: Icon
@@ -192,7 +192,7 @@
 - type: entity
   parent: [ CrateTradeBaseSecureContraband, BaseFactionGearTaxedT2 ]
   id: CrateTradeContrabandSecure4
-  name: Donk Co. contraband crate # Exodus: preserve main-build dead-drop name.
+  name: Donk Co. contraband crate # SS220: preserve main-build dead-drop name.
   categories: [ HideSpawnMenu ]
   components:
   - type: Icon
@@ -225,7 +225,7 @@
 - type: entity
   parent: [ CrateTradeBaseSecureContraband, BaseFactionGearTaxedT3 ] # the only t3
   id: CrateTradeContrabandSecure5
-  name: Cybersun Industries contraband crate # Exodus: preserve main-build dead-drop name.
+  name: Cybersun Industries contraband crate # SS220: preserve main-build dead-drop name.
   categories: [ HideSpawnMenu ]
   components:
   - type: Icon

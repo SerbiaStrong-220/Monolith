@@ -1,0 +1,27 @@
+# Shared cloud shader with different currents for each parallax depth.
+- type: shader
+  id: SS220NebulaCloudFar
+  kind: source
+  path: /Textures/_SS220/Shaders/nebula_cloud.swsl
+  params:
+    strength: 0.010
+    speed: 0.065
+    phase: 0.0
+
+- type: shader
+  id: SS220NebulaCloudMid
+  kind: source
+  path: /Textures/_SS220/Shaders/nebula_cloud.swsl
+  params:
+    strength: 0.016
+    speed: 0.085
+    phase: 2.1
+
+- type: shader
+  id: SS220NebulaCloudNear
+  kind: source
+  path: /Textures/_SS220/Shaders/nebula_cloud.swsl
+  params:
+    strength: 0.022
+    speed: 0.105
+    phase: 4.2

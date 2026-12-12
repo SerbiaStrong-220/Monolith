@@ -455,10 +455,10 @@
   - type: CartridgeAmmo
     proto: CleanerGrenadeLaunched
     deleteOnSpawn: true
-  # Exodus-begin: match the grenade casing appraisal; recipe fallback exceeds the janitorial supply price.
+  # SS220-begin: match the grenade casing appraisal; recipe fallback exceeds the janitorial supply price.
   - type: StaticPrice
     price: 30
-  # Exodus-end
+  # SS220-end
 
 - type: entity
   parent: SmokeGrenade
@@ -493,7 +493,7 @@
   - type: Tag
     tags:
     - GrenadeLaunchable
-    - FoamGrenadeAluminium # Exodus foam-trap
+    - FoamGrenadeAluminium # SS220 foam-trap
   - type: CartridgeAmmo
     proto: MetalFoamGrenadeLaunched
     deleteOnSpawn: true

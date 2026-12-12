@@ -1,0 +1,27 @@
+{
+    "version": 1,
+    "license": "MPL-2.0 OR AGPL-3.0-or-later",
+    "copyright": "made by Askolot (discord:788252896016990219)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "a_cap",
+            "directions": 4
+        },
+        {
+            "name": "spot",
+            "directions": 4
+        },
+        {
+            "name": "stripes_thin",
+            "directions": 4
+        },
+        {
+            "name": "stripes",
+            "directions": 4
+        }
+    ]
+}

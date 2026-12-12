@@ -43,11 +43,11 @@
             <ContainerButton Name="StationTimeButton">
                 <RichTextLabel Name="StationTimeLabel" Access="Public"/>
             </ContainerButton>
-            <!-- Exodus-add-exp-time-to-pda-start -->
+            <!-- SS220-add-exp-time-to-pda-start -->
             <ContainerButton Name="ExpeditionTimeButton">
                 <RichTextLabel Name="ExpeditionTimeLabel" Access="Public"/>
             </ContainerButton>
-            <!-- Exodus-add-exp-time-to-pda-end -->
+            <!-- SS220-add-exp-time-to-pda-end -->
             <!-- Begin DeltaV changes -->
             <ContainerButton Name="CurrentDateButton">
                 <RichTextLabel Name="CurrentDateLabel" Access="Public"/>

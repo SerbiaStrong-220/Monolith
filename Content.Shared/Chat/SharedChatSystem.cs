@@ -28,7 +28,7 @@ public abstract partial class SharedChatSystem : EntitySystem
     public const char DefaultChannelKey = 'р'; // RU-Localization
 
     [ValidatePrototypeId<RadioChannelPrototype>]
-    public const string CommonChannel = "Common"; // Exodus
+    public const string CommonChannel = "Common"; // SS220
 
     public static string DefaultChannelPrefix = $"{RadioChannelPrefix}{DefaultChannelKey}";
 

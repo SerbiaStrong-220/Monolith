@@ -71,7 +71,7 @@
     sprite: Structures/Decoration/banner.rsi
     state: banner-red
 
-# Exodus-begin disable-ussp-faction
+# SS220-begin disable-ussp-faction
 #USSP
 #
 #- type: entity
@@ -106,7 +106,7 @@
 #  - type: Sprite
 #    sprite: Structures/Decoration/banner.rsi
 #    state: banner-red
-# Exodus-end
+# SS220-end
 
 #MD
 
@@ -164,7 +164,7 @@
     - sprite: Mobs/Silicon/chassis.rsi
       state: robot_e
 
-# Exodus-begin enable-viper-group
+# SS220-begin enable-viper-group
 # Viper Group
 
 - type: entity
@@ -199,7 +199,7 @@
   - type: Sprite
     sprite: Structures/Decoration/banner.rsi
     state: banner-red
-# Exodus-end
+# SS220-end
 
 # Mieyo
 

@@ -2,13 +2,13 @@
   id: WeaponTurretShard
   name: Light mass driver "Shard"
   parent:
-  - BallisticArtilleryUnanchorable # Exodus
-  - ShipGunTier1HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier1HP)
-  - ShipGunExplodes3x3 # Exodus self-destruct (blast size)
+  - BallisticArtilleryUnanchorable # SS220
+  - ShipGunTier1HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier1HP)
+  - ShipGunExplodes3x3 # SS220 self-destruct (blast size)
   description: Ultralight mass driver weapon of unknown origin, designated "Shard" during initial reverse engineering attempts. Light damage, but long range and little upkeep to mount on ships.
   suffix: Drone T1
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Light
   - type: StaticPrice
@@ -66,7 +66,7 @@
   description: Appears to be a heavily modified "Shard" mass driver. Unstable and rarely found in the wild.
   suffix: Drone T2
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Light
   - type: StaticPrice
@@ -112,13 +112,13 @@
   id: WeaponTurretPinhole
   name: Pinhole-class railgun
   parent:
-  - BallisticArtilleryUnanchorable # Exodus
-  - ShipGunTier2HpExploding # Exodus self-destruct (HP, was BallisticArtilleryTier2HP)
-  - ShipGunExplodes3x3 # Exodus self-destruct (blast size)
+  - BallisticArtilleryUnanchorable # SS220
+  - ShipGunTier2HpExploding # SS220 self-destruct (HP, was BallisticArtilleryTier2HP)
+  - ShipGunExplodes3x3 # SS220 self-destruct (blast size)
   description: Mass driver weapon of unknown origin. Reverse engineering attempts have indicated extremely high projectile velocity and high-mass projectiles with unresolved ship-pushing payload.
   suffix: Drone T2
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Ballistic
     size: Heavy
   - type: StaticPrice

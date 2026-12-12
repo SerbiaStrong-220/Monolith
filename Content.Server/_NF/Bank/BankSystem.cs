@@ -62,7 +62,7 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <param name="mobUid">The UID that the bank account is attached to, typically the player controlled mob</param>
     /// <param name="amount">The integer amount of which to decrease the bank account</param>
     /// <returns>true if the transaction was successful, false if it was not</returns>
-    public bool TryBankWithdraw(EntityUid mobUid, int amount, bool dry = false) // Exodus: dry withdrawal
+    public bool TryBankWithdraw(EntityUid mobUid, int amount, bool dry = false) // SS220: dry withdrawal
     {
         if (amount <= 0)
         {
@@ -101,9 +101,9 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        if (TryBankWithdraw(session, prefs, profile, amount, out var newBalance, dry: dry)) // Exodus: do not pass dry as spendLongTerm.
+        if (TryBankWithdraw(session, prefs, profile, amount, out var newBalance, dry: dry)) // SS220: do not pass dry as spendLongTerm.
         {
-            if (dry) // Exodus: dry withdrawal
+            if (dry) // SS220: dry withdrawal
                 return true;
 
             bank.Balance = newBalance.Value;
@@ -168,7 +168,7 @@ public sealed partial class BankSystem : SharedBankSystem
             toLongTerm = taxedAway;
         }
 
-        // Exodus-Begin: savings deposit fix
+        // SS220-Begin: savings deposit fix
         if (toSector <= 0)
         {
             if (toLongTerm <= 0)
@@ -187,7 +187,7 @@ public sealed partial class BankSystem : SharedBankSystem
 
         _log.Info($"{mobUid} deposited {amount} (sector: {toSector}, savings: {toLongTerm})");
         return true;
-        // Exodus-End
+        // SS220-End
     }
 
     /// <summary>
@@ -201,7 +201,7 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <param name="newBalance">The new value of the bank account.</param>
     /// <param name="spendLongTerm">Whether to also, and preferentially, spend long-term currency.</param>
     /// <returns>true if the transaction was successful, false if it was not.  When successful, newBalance contains the character's new balance.</returns>
-    public bool TryBankWithdraw(ICommonSession session, PlayerPreferences prefs, HumanoidCharacterProfile profile, int amount, [NotNullWhen(true)] out int? newBalance, bool spendLongTerm = false, bool dry = false) // Exodus: dry withdrawal
+    public bool TryBankWithdraw(ICommonSession session, PlayerPreferences prefs, HumanoidCharacterProfile profile, int amount, [NotNullWhen(true)] out int? newBalance, bool spendLongTerm = false, bool dry = false) // SS220: dry withdrawal
     {
         newBalance = null; // Default return
         if (amount <= 0)
@@ -243,14 +243,14 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        // Exodus-Begin: dry withdrawal
+        // SS220-Begin: dry withdrawal
         newBalance = balance;
 
         if (dry)
             return true;
 
         _prefsManager.SetProfile(session.UserId, index, newProfile);
-        // Exodus-End
+        // SS220-End
 
         // Update any active admin UI with new balance
         RaiseLocalEvent(new BalanceChangedEvent(session, newBalance.Value));
@@ -341,7 +341,7 @@ public sealed partial class BankSystem : SharedBankSystem
         return true;
     }
 
-    // Exodus-begin: offline deposits support compensating refunds for persistent purchases.
+    // SS220-begin: offline deposits support compensating refunds for persistent purchases.
     /// <summary>
     /// Attempts to add money to an offline character's bank account.
     /// This method works with offline players by directly modifying their preferences and saving to the database.
@@ -383,7 +383,7 @@ public sealed partial class BankSystem : SharedBankSystem
         _log.Info($"Offline player {userId} deposited {amount}");
         return true;
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Retrieves a character's balance via its in-game entity, if it has one.

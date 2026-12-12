@@ -172,7 +172,7 @@ public sealed partial class DockingScreen : BoxContainer
 
     public void UpdateState(EntityUid? shuttle, DockingInterfaceState state)
     {
-        // Exodus-begin: autopilot mode changes must not recreate unchanged dock controls.
+        // SS220-begin: autopilot mode changes must not recreate unchanged dock controls.
         if (!DockStateMatches(shuttle, state))
         {
             Docks = state.Docks;
@@ -180,7 +180,7 @@ public sealed partial class DockingScreen : BoxContainer
             DockingControl.GridEntity = shuttle;
             BuildDocks(shuttle);
         }
-        // Exodus-end
+        // SS220-end
 
         // Enable the undock all button only if there are docked ports
         var hasDockedPorts = false;

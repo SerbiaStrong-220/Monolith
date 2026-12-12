@@ -4,12 +4,12 @@
     - type: WorldController
     - type: BiomeSelection
       biomes:
-        # Exodus-begin fixed INSO-357k and LINEAR-21 resource fields
-        - ExodusClusterA
-        - ExodusWildsCore
-        - ExodusWilds
-        - ExodusWildsOutskirts
-        # Exodus-end
+        # SS220-begin fixed INSO-357k and LINEAR-21 resource fields
+        - SS220ClusterA
+        - SS220WildsCore
+        - SS220Wilds
+        - SS220WildsOutskirts
+        # SS220-end
         - NFAsteroidsNear
         - NFAsteroidsMid
         - NFAsteroidsFar

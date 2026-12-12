@@ -64,9 +64,9 @@
 
 - type: entity
   parent: BaseBitcoin
-  id: BitcoinLuxurycoin # Exodus
-  name: Luxurycoin™ # Exodus
-  description: An absurdly valuable and rare bitcoin, made up of tons of high(?)-quality code and generic systems. Highly volatile. # Exodus
+  id: BitcoinLuxurycoin # SS220
+  name: Luxurycoin™ # SS220
+  description: An absurdly valuable and rare bitcoin, made up of tons of high(?)-quality code and generic systems. Highly volatile. # SS220
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/bitcoin.rsi

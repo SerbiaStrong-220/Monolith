@@ -4,17 +4,17 @@
   description: job-description-tsf-marsoc
   playTimeTracker: JobTsfMarsoc
   requirements:
-  # Exodus-begin: faction veteran requirements use existing job playtime.
+  # SS220-begin: faction veteran requirements use existing job playtime.
   - !type:DepartmentTimeRequirement
-    department: ExodusTSFPlaytime
+    department: SS220TSFPlaytime
     time: 360000 # 100 hours in TSF roles
   - !type:OverallPlaytimeRequirement
     time: 720000 # 200 hours overall, including faction playtime
-  # Exodus-end
+  # SS220-end
   startingGear: MarsocOperativeGearHyperwarRole
   icon: JobIconTSFMarsoc
-  supervisors: job-supervisors-exodus-marsoc # Exodus local and high command hierarchy
-  alwaysUseSpawner: true # Exodus use the base's dedicated marker for late joins too.
+  supervisors: job-supervisors-ss220-marsoc # SS220 local and high command hierarchy
+  alwaysUseSpawner: true # SS220 use the base's dedicated marker for late joins too.
   weight: 45
   displayWeight: 45
   assignedCompany: TSF
@@ -31,13 +31,13 @@
       factions:
       - TSFMC
     - type: ChatRank
-      rank: exodus-marsoc-rank # Exodus localized base role; reinforcement ranks are unchanged.
-    # Exodus-begin: issue the species-appropriate survival box after the fixed backpack is equipped.
+      rank: ss220-marsoc-rank # SS220 localized base role; reinforcement ranks are unchanged.
+    # SS220-begin: issue the species-appropriate survival box after the fixed backpack is equipped.
     - type: Loadout
-      roleLoadout: [ExodusMarsocSurvival]
-    # Exodus-end
+      roleLoadout: [SS220MarsocSurvival]
+    # SS220-end
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, TrackingImplant, BluespaceLifelineImplant ] # Exodus match reinforcement implants for the lobby operative.
+    implants: [ MindShieldImplant, TrackingImplant, BluespaceLifelineImplant ] # SS220 match reinforcement implants for the lobby operative.
   - !type:AddLanguageSpecial
     languagesSpoken:
     - SolCommon
@@ -46,15 +46,15 @@
 
 - type: startingGear
   id: MarsocOperativeGearHyperwarRole
-  # Exodus: neck and wallet equipment are supplied by the lobby loadout; the backpack is fixed starting gear.
+  # SS220: neck and wallet equipment are supplied by the lobby loadout; the backpack is fixed starting gear.
   equipment:
     jumpsuit: ClothingUniformTsfmcMopp
-    back: ClothingBackpackERTLeader # Exodus: always issue the backpack, independent of saved loadout groups.
+    back: ClothingBackpackERTLeader # SS220: always issue the backpack, independent of saved loadout groups.
     eyes: ClothingEyesHudNfsd
-    ears: ClothingHeadsetAltTsfmcCommander # Exodus Colonel's headset without the CentCom channel; reinforcement gear is unchanged.
+    ears: ClothingHeadsetAltTsfmcCommander # SS220 Colonel's headset without the CentCom channel; reinforcement gear is unchanged.
     gloves: ClothingHandsGlovesTacticalCombatBlack
     outerClothing: ClothingOuterHardsuitM86Mk4
-    suitstorage: WeaponEnergyHalberdMARSOC # Exodus: issue the halberd on the lobby operative's rear armor mount.
+    suitstorage: WeaponEnergyHalberdMARSOC # SS220: issue the halberd on the lobby operative's rear armor mount.
     shoes: ClothingShoesBootsMagAdv
     id: MarsocPDA
     pocket1: CrowbarPocket
@@ -62,7 +62,7 @@
     belt: ClothingBeltWebbingsNormalTSFMC
   inhand:
   - UndeterminedTSFMarsocKit
-  # Exodus-begin: fixed backpack contents are inserted after the backpack is equipped.
+  # SS220-begin: fixed backpack contents are inserted after the backpack is equipped.
   storage:
     back:
     - BaseSecurityUplinkRadioOfficer
@@ -71,4 +71,4 @@
     - BoxMagazine45_ACPFMJ
     - ArmorPlatePierce
     - EncryptionKeyTraffic
-  # Exodus-end
+  # SS220-end

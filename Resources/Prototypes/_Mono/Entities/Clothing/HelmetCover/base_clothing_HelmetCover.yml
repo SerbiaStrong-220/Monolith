@@ -15,7 +15,7 @@
     tags:
     - Kevlar
   - type: StaticPrice
-    price: 20 # Exodus
+    price: 20 # SS220
     vendPrice: 1700
 
 #not that awful solution

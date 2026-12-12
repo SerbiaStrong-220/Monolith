@@ -1,6 +1,6 @@
 using System.Numerics;
-using Content.Client._Exodus.Decals; // Exodus
-using Content.Shared.Decals; // Exodus
+using Content.Client._SS220.Decals; // SS220
+using Content.Shared.Decals; // SS220
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -15,8 +15,8 @@ public sealed partial class DecalPlacementOverlay : Overlay
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private IMapManager _mapManager = default!;
-    [Dependency] private IPrototypeManager _protoMan = default!; // Exodus
-    [Dependency] private IDecalPlacementManager _tool = default!; // Exodus
+    [Dependency] private IPrototypeManager _protoMan = default!; // SS220
+    [Dependency] private IDecalPlacementManager _tool = default!; // SS220
     private readonly DecalPlacementSystem _placement;
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;
@@ -34,7 +34,7 @@ public sealed partial class DecalPlacementOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        // Exodus-Start
+        // SS220-Start
         if (_tool.EyedropperActive)
         {
             DrawEyedropper(args);
@@ -46,7 +46,7 @@ public sealed partial class DecalPlacementOverlay : Overlay
             DrawStamp(args);
             return;
         }
-        // Exodus-End
+        // SS220-End
 
         var (decal, snap, rotation, color) = _placement.GetActiveDecal();
 
@@ -86,7 +86,7 @@ public sealed partial class DecalPlacementOverlay : Overlay
         handle.SetTransform(Matrix3x2.Identity);
     }
 
-    // Exodus-Start preview of the copied decal stack.
+    // SS220-Start preview of the copied decal stack.
     private void DrawStamp(in OverlayDrawArgs args)
     {
         var mouseScreenPos = _inputManager.MouseScreenPosition;
@@ -150,5 +150,5 @@ public sealed partial class DecalPlacementOverlay : Overlay
         handle.DrawLine(pos + new Vector2(0f, -arm - pad), pos + new Vector2(0f, -gap + pad), color);
         handle.DrawLine(pos + new Vector2(0f, gap - pad), pos + new Vector2(0f, arm + pad), color);
     }
-    // Exodus-End
+    // SS220-End
 }

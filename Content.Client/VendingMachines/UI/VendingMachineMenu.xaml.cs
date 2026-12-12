@@ -70,7 +70,7 @@ namespace Content.Client.VendingMachines.UI
 
             button.AddChild(new VendingMachineItem(protoID, text));
 
-            button.Disabled = !canPurchase; // Exodus: unknown prices cannot be purchased.
+            button.Disabled = !canPurchase; // SS220: unknown prices cannot be purchased.
             button.ToolTip = text;
             button.StyleBoxOverride = _styleBox;
         }
@@ -79,7 +79,7 @@ namespace Content.Client.VendingMachines.UI
         /// Populates the list of available items on the vending machine interface
         /// and sets icons based on their prototypes
         /// </summary>
-        public void Populate(List<VendingMachineInventoryEntry> inventory, IReadOnlyDictionary<EntProtoId, int?> prices, int balance, int? cashSlotBalance) // Exodus: authoritative server prices
+        public void Populate(List<VendingMachineInventoryEntry> inventory, IReadOnlyDictionary<EntProtoId, int?> prices, int balance, int? cashSlotBalance) // SS220: authoritative server prices
         {
             UpdateBalance(balance); // Frontier
             UpdateCashSlotBalance(cashSlotBalance); // Frontier
@@ -122,7 +122,7 @@ namespace Content.Client.VendingMachines.UI
                 }
 
                 var itemName = Identity.Name(dummy, _entityManager);
-                // Exodus-begin: the server includes the purchase floor and current market pressure.
+                // SS220-begin: the server includes the purchase floor and current market pressure.
                 var available = prices.TryGetValue(entry.ID, out var price) && price.HasValue;
                 var priceText = available
                     ? BankSystemExtensions.ToSpesoString(price!.Value)
@@ -130,12 +130,12 @@ namespace Content.Client.VendingMachines.UI
                 var itemText = entry.Amount != uint.MaxValue
                     ? Loc.GetString("vending-machine-market-item", ("price", priceText), ("name", itemName), ("amount", entry.Amount))
                     : Loc.GetString("vending-machine-market-item-unlimited", ("price", priceText), ("name", itemName));
-                // Exodus-end
+                // SS220-end
 
                 if (itemText.Length > longestEntry.Length)
                     longestEntry = itemText;
 
-                listData.Add(new VendorItemsListData(prototype!.ID, itemText, i, available && entry.Amount > 0)); // Exodus
+                listData.Add(new VendorItemsListData(prototype!.ID, itemText, i, available && entry.Amount > 0)); // SS220
             }
 
             VendingContents.PopulateList(listData);
@@ -143,7 +143,7 @@ namespace Content.Client.VendingMachines.UI
             SetSizeAfterUpdate(longestEntry.Length, inventory.Count);
         }
 
-        // Exodus: price estimation moved to the server purchase quote.
+        // SS220: price estimation moved to the server purchase quote.
 
         // Frontier
         public void UpdateBalance(int balance)
@@ -167,4 +167,4 @@ namespace Content.Client.VendingMachines.UI
     }
 }
 
-public record VendorItemsListData(EntProtoId ItemProtoID, string ItemText, int ItemIndex, bool CanPurchase = true) : ListData; // Exodus
+public record VendorItemsListData(EntProtoId ItemProtoID, string ItemText, int ItemIndex, bool CanPurchase = true) : ListData; // SS220

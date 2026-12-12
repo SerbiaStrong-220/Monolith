@@ -6,15 +6,15 @@
   placement:
     mode: SnapgridCenter
   components:
-  # Exodus-begin: open the virology guide from the machine's context menu.
+  # SS220-begin: open the virology guide from the machine's context menu.
   - type: GuideHelp
     guides:
     - Virology
     - Medical
-  # Exodus-end
-  # SS220 / Exodus-begin
+  # SS220-end
+  # SS220-begin
   - type: Sprite
-    sprite: _Exodus/Structures/Machines/vaccinator.rsi
+    sprite: _SS220/Structures/Machines/vaccinator.rsi
     snapCardinals: true
     layers:
     - state: icon
@@ -30,9 +30,9 @@
     - state: vial_installed_empty
       map: ["enum.VaccinatorVisualLayers.Vial"]
       visible: false
-  # SS220 / Exodus-end
+  # SS220-end
   - type: Appearance
-  # SS220 / Exodus-begin
+  # SS220-begin
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:
@@ -50,7 +50,7 @@
           "Tricordrazine": { visible: true, state: vial_installed_tricordrazine }
           "Blood": { visible: true, state: vial_installed_blood }
   - type: VaccinatorBufferVisuals
-  # SS220 / Exodus-end
+  # SS220-end
   - type: Machine
     board: VaccinatorMachineCircuitboard
   - type: ContainerContainer
@@ -59,7 +59,7 @@
       machine_parts: !type:Container
       vaccinatorSlot: !type:ContainerSlot # SS220
   - type: RequireProjectileTarget
-  # SS220 / Exodus-begin
+  # SS220-begin
   - type: Vaccinator
   - type: ItemSlots
     slots:
@@ -78,4 +78,4 @@
     interfaces:
       enum.VaccinatorUiKey.Key:
         type: VaccinatorBoundUserInterface
-  # SS220 / Exodus-end
+  # SS220-end

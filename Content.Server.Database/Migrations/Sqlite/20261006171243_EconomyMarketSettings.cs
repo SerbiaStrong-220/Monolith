@@ -1,4 +1,4 @@
-// Exodus persistent economy settings
+// SS220 persistent economy settings
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable

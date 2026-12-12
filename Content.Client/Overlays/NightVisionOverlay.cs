@@ -14,7 +14,7 @@ public sealed partial class NightVisionOverlay : Overlay
 
     private static readonly ProtoId<ShaderPrototype> Shader = "NightVision";
 
-    // Exodus: minimal phosphor smoothing filter parameters.
+    // SS220: minimal phosphor smoothing filter parameters.
     private static readonly float[] MinimalBlurOffsets = [0.0f, 1.0f, 2.0f];
     private static readonly float[] MinimalBlurWeights = [0.96f, 0.01f, 0.0f];
 

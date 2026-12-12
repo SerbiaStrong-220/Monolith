@@ -1,15 +1,15 @@
 # Based on Sevastopol by starch70 (Github) from Monolith
-# Edited and currently maintained by Space Exodus
+# Edited and currently maintained by Space SS220
 
 # Notes:
 - type: pointOfInterest
   id: Sevastopol
   parent: BasePOI
   name: 'Дата-центр Севастополь' # Ru-Localization
-  minimumDistance: 17500 # Exodus-nebula-update
-  maximumDistance: 25000 # Exodus-nebula-update
+  minimumDistance: 17500 # SS220-nebula-update
+  maximumDistance: 25000 # SS220-nebula-update
   spawnGroup: Required
-  gridPath: /Maps/_Exodus/POI/sevastopol.yml # Exodus
+  gridPath: /Maps/_SS220/POI/sevastopol.yml # SS220
   addComponents:
   - type: IFF
     color: "#009dff"
@@ -17,16 +17,16 @@
 - type: gameMap
   id: Sevastopol
   mapName: 'Дата-центр Севастополь' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/sevastopol.yml # Exodus
+  mapPath: /Maps/_SS220/POI/sevastopol.yml # SS220
   minPlayers: 0
   stations:
     Sevastopol:
       stationProto: RecordsFrontierOutpostCargo
-      # Exodus start - Territory for DC Sevastopol
+      # SS220 start - Territory for DC Sevastopol
       gridComponents:
-      - type: InitRepairSnapshot # Exodus sevastopol-srd-snapshot
+      - type: InitRepairSnapshot # SS220 sevastopol-srd-snapshot
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Дата-центр Севастополь' # Ru-Localization

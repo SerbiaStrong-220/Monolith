@@ -50,7 +50,7 @@ selectable-set-pdvtarkhan-wspr-kit-desc =
     - an access breaker
     - and a combat medkit.
 
-# Exodus-begin: XLR-556 replaces the MARSOC Fenghuang kit.
+# SS220-begin: XLR-556 replaces the MARSOC Fenghuang kit.
 selectable-set-tsfmarsoc-fenghuang-kit-name = XLR-556 kit
 selectable-set-tsfmarsoc-fenghuang-kit-desc =
     A kit with:
@@ -59,7 +59,7 @@ selectable-set-tsfmarsoc-fenghuang-kit-desc =
     - a 70-round box of 5.56x45mm FMJ
     - a jaws of life
     - and a combat medkit.
-# Exodus-end
+# SS220-end
 
 selectable-set-tsfmarsoc-shenzhen-kit-name = Shenzhen kit
 selectable-set-tsfmarsoc-shenzhen-kit-desc =

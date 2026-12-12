@@ -13,8 +13,8 @@ public sealed partial class FultonBeaconComponent : Component
     public SoundSpecifier? LinkSound = new SoundPathSpecifier("/Audio/Items/beep.ogg");
 
     /// <summary>
-    /// Maximum deployment distance from the beacon, in meters. Exodus: synchronized for prediction.
+    /// Maximum deployment distance from the beacon, in meters. SS220: synchronized for prediction.
     /// </summary>
-    [DataField, AutoNetworkedField] // Exodus
+    [DataField, AutoNetworkedField] // SS220
     public float MaxRange = 200f;
 }

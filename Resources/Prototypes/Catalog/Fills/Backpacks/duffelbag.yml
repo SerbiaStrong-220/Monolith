@@ -78,7 +78,7 @@
   parent: ClothingBackpackDuffelSyndicateBundle
   id: ClothingBackpackDuffelSyndicateFilledRevolver
   name: Python bundle
-  description: "Go loud and proud with a fully loaded 45_magnum Python, bundled with two speed loaders." # Exodus: preserve main-build terminology.
+  description: "Go loud and proud with a fully loaded 45_magnum Python, bundled with two speed loaders." # SS220: preserve main-build terminology.
   components:
   - type: StorageFill
     contents:

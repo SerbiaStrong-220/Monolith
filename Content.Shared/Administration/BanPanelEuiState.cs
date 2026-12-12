@@ -1,4 +1,4 @@
-using Content.Shared.Database._Exodus.Chat; // SS220 chat bans
+using Content.Shared.Database._SS220.Chat; // SS220 chat bans
 using System.Net;
 using Content.Shared.Database;
 using Content.Shared.Eui;
@@ -13,8 +13,8 @@ public sealed class BanPanelEuiState : EuiStateBase
 {
     public string PlayerName { get; set; }
     public bool HasBan { get; set; }
-    public bool Busy { get; set; } // Exodus chat ban feedback
-    public string? Error { get; set; } // Exodus chat ban feedback
+    public bool Busy { get; set; } // SS220 chat ban feedback
+    public string? Error { get; set; } // SS220 chat ban feedback
 
     public BanPanelEuiState(string playerName, bool hasBan)
     {

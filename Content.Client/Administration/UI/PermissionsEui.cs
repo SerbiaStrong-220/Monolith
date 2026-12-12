@@ -415,7 +415,7 @@ namespace Content.Client.Administration.UI
                     // Can only grant out perms you also have yourself.
                     // Primarily intended to prevent people giving themselves +HOST with +PERMISSIONS but generalized.
                     var disable = !ui._adminManager.HasFlag(flag);
-                    // Exodus: display the independent economy permission with its configured name.
+                    // SS220: display the independent economy permission with its configured name.
                     var flagName = flag == AdminFlags.EconomyDB
                         ? Loc.GetString("permissions-eui-flag-economydb")
                         : flag.ToString().ToUpper();
@@ -589,7 +589,7 @@ namespace Content.Client.Administration.UI
                     // Can only grant out perms you also have yourself.
                     // Primarily intended to prevent people giving themselves +HOST with +PERMISSIONS but generalized.
                     var disable = !ui._adminManager.HasFlag(flag);
-                    // Exodus: display the independent economy permission with its configured name.
+                    // SS220: display the independent economy permission with its configured name.
                     var flagName = flag == AdminFlags.EconomyDB
                         ? Loc.GetString("permissions-eui-flag-economydb")
                         : flag.ToString().ToUpper();

@@ -52,7 +52,7 @@ public abstract partial class CESharedZLevelsSystem : EntitySystem
     {
         base.Initialize();
 
-        if (!ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         _config.OnValueChanged(CCVars.ZLevelsPhysicsClientSimulation, i => _clientSimulation = i, true);

@@ -1,4 +1,4 @@
-# Exodus: SpeciesPrototype references localized datasets.
+# SS220: SpeciesPrototype references localized datasets.
 - type: localizedDataset
   id: NamesFeroxiFirstMale
   values:

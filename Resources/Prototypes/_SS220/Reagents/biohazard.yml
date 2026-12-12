@@ -1,0 +1,16 @@
+- type: reagent
+  id: SS220BiohazardNeutralizer
+  name: reagent-name-ss220-biohazard-neutralizer
+  group: Special
+  desc: reagent-desc-ss220-biohazard-neutralizer
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: bitter
+  color: "#80d8c880"
+  tileReactions:
+  - !type:RemoveAnchoredEntitiesTileReaction
+    tileRadius: 1
+    whitelist:
+      components:
+      - ChimeraCleanable
+      tags:
+      - RotVine

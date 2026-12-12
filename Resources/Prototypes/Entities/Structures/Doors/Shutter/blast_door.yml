@@ -111,7 +111,7 @@
           bounds: "-0.45,-0.45,0.45,0.45"
         density: 55
         mask:
-        - FullTileMask # Exodus
+        - FullTileMask # SS220
   - type: Transform
     noRot: true
   - type: Construction

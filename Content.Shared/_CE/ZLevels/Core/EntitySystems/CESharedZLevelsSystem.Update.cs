@@ -19,7 +19,7 @@ public abstract partial class CESharedZLevelsSystem
 
         UpdateCalls = 0;
 
-        if (!ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         if (_net.IsClient && !_clientSimulation)

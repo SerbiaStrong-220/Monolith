@@ -44,12 +44,12 @@ public sealed partial class DroneControlSystem : EntitySystem
         SubscribeLocalEvent<DroneControlConsoleComponent, DroneConsoleTargetMessage>(OnTargetMsg);
 
         SubscribeLocalEvent<DroneControlComponent, DeviceNetworkPacketEvent>(OnPacketReceived);
-        SubscribeLocalEvent<DroneControlComponent, MapInitEvent>(OnMapInit); // Exodus dronovoz
+        SubscribeLocalEvent<DroneControlComponent, MapInitEvent>(OnMapInit); // SS220 dronovoz
 
         _controlQuery = GetEntityQuery<DroneControlComponent>();
     }
 
-    // Exodus dronovoz begin
+    // SS220 dronovoz begin
     private void OnMapInit(Entity<DroneControlComponent> ent, ref MapInitEvent _)
     {
         if (ent.Comp.WorkingGrid != null)
@@ -61,7 +61,7 @@ public sealed partial class DroneControlSystem : EntitySystem
 
         ent.Comp.WorkingGrid = grid.Value;
     }
-    // Exodus end
+    // SS220 end
 
     private void OnGetSources(Entity<DroneControlConsoleComponent> ent, ref GetRadarSourcesEvent args)
     {
@@ -178,7 +178,7 @@ public sealed partial class DroneControlSystem : EntitySystem
 
     private void UpdateState(EntityUid console)
     {
-        var nav = _shuttleConsole.GetNavState(console, _shuttleConsole.GetAllDocks(), _shuttleConsole.GetAllGrapLinks()); // Exodus - ShuttleHooks
+        var nav = _shuttleConsole.GetNavState(console, _shuttleConsole.GetAllDocks(), _shuttleConsole.GetAllGrapLinks()); // SS220 - ShuttleHooks
 
         var drones = new List<(NetEntity, NetEntity)>();
         var toRemove = new List<EntityUid>();
@@ -190,7 +190,7 @@ public sealed partial class DroneControlSystem : EntitySystem
                 continue;
 
             if (!_controlQuery.TryComp(device, out var comp)
-                || (comp.WorkingGrid != null && xform.GridUid != comp.WorkingGrid)) // Exodus dronovoz
+                || (comp.WorkingGrid != null && xform.GridUid != comp.WorkingGrid)) // SS220 dronovoz
             {
                 toRemove.Add(device);
                 continue;
@@ -243,11 +243,11 @@ public sealed partial class DroneControlSystem : EntitySystem
                 if (!_controlQuery.TryComp(controller, out var controlComp) || controlComp.Autolinked)
                     continue;
 
-                // Exodus dronovoz begin
+                // SS220 dronovoz begin
                 if (controlComp.WorkingGrid != null
                     && withXform.GridUid != controlComp.WorkingGrid)
                     continue;
-                // Exodus end
+                // SS220 end
 
                 controlComp.Autolinked = true;
                 newDrones.Add(controller);

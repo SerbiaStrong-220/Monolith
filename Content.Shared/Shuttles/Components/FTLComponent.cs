@@ -15,7 +15,7 @@ namespace Content.Shared.Shuttles.Components;
 public sealed partial class FTLComponent : Component
 {
     // TODO Full game save / add datafields
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // Exodus-FixFTLErrors
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // SS220-FixFTLErrors
     public FTLState State = FTLState.Available;
 
     /// <summary>
@@ -24,14 +24,14 @@ public sealed partial class FTLComponent : Component
     [DataField("linkedShuttle")]
     public EntityUid? LinkedShuttle;
 
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // Exodus-FixFTLErrors
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // SS220-FixFTLErrors
     public StartEndTime StateTime;
 
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // Exodus-FixFTLErrors
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // SS220-FixFTLErrors
     public float StartupTime = 0f;
 
     // Because of sphagetti, actual travel time is Math.Max(TravelTime, DefaultArrivalTime)
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // Exodus-FixFTLErrors
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // SS220-FixFTLErrors
     public float TravelTime = 0f;
 
     [DataField]

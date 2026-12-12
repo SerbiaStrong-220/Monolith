@@ -18,14 +18,14 @@ namespace Content.Shared.Turrets;
 
 public abstract partial class SharedDeployableTurretSystem : EntitySystem
 {
-    [Dependency] private SharedPopupSystem _popup = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
-    [Dependency] private UseDelaySystem _useDelay = default!; // Exodus: generated dependency injection.
-    [Dependency] private AccessReaderSystem _accessReader = default!; // Exodus: generated dependency injection.
-    [Dependency] private DamageableSystem _damageable = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedPhysicsSystem _physics = default!; // Exodus: generated dependency injection.
-    [Dependency] private SharedWiresSystem _wires = default!; // Exodus: generated dependency injection.
-    [Dependency] private IGameTiming _timing = default!; // Exodus: generated dependency injection.
+    [Dependency] private SharedPopupSystem _popup = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
+    [Dependency] private UseDelaySystem _useDelay = default!; // SS220: generated dependency injection.
+    [Dependency] private AccessReaderSystem _accessReader = default!; // SS220: generated dependency injection.
+    [Dependency] private DamageableSystem _damageable = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedPhysicsSystem _physics = default!; // SS220: generated dependency injection.
+    [Dependency] private SharedWiresSystem _wires = default!; // SS220: generated dependency injection.
+    [Dependency] private IGameTiming _timing = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

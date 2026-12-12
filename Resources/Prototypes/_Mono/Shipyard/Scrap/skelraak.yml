@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: VOX-Skelraak
   description: An imposing near-capital warship of Vox design - Featuring a nitrogen atmosphere. It comes equipped with a dizzying array of weaponry, centered around a spinally mounted Leviathan Siege Cannon. It struggles when used outside of fleet engagements, as Vox raiding fleets typically include countless escorts - A ship of this class is reserved for experienced Vox captains.
-  price: 399500 # Exodus: appraised minimum + 5%, rounded up to 100.
+  price: 399500 # SS220: appraised minimum + 5%, rounded up to 100.
   category: large
   group: Scrap
   access: Mercenary
   shuttlePath: /SharedMaps/_Mono/Shuttles/Scrap/skelraak.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -42,5 +42,5 @@
         - type: StationJobs
           availableJobs:
             Contractor: [ 0, 0 ]
-            Pilot: [ 0, 0 ] # Exodus: retain main-build vessel roles.
-            Mercenary: [ 0, 0 ] # Exodus: retain main-build vessel roles.
+            Pilot: [ 0, 0 ] # SS220: retain main-build vessel roles.
+            Mercenary: [ 0, 0 ] # SS220: retain main-build vessel roles.

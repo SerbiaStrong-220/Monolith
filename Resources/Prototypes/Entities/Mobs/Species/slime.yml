@@ -4,8 +4,8 @@
   id: BaseMobSlimePerson
   abstract: true
   components:
-  - type: Genome # Exodus: native, reversible slime transformation ability.
-    initialMutations: [GeneticSlime] # Exodus
+  - type: Genome # SS220: native, reversible slime transformation ability.
+    initialMutations: [GeneticSlime] # SS220
   - type: Hunger
   - type: Thirst
   - type: Carriable # Carrying system from nyanotrasen.

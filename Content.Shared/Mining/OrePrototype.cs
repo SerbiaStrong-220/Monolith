@@ -26,7 +26,7 @@ public sealed partial class OrePrototype : IPrototype
     public SpriteSpecifier? OreSprite;
 }
 
-// Exodus-Start: a way to balance ore drop
+// SS220-Start: a way to balance ore drop
 // Raised on damage origin
 [ByRefEvent]
 public record struct MaxOreYieldModifierEvent
@@ -42,4 +42,4 @@ public record struct MaxOreYieldModifierEvent
         Modifier *= modifier;
     }
 }
-// Exodus-End
+// SS220-End

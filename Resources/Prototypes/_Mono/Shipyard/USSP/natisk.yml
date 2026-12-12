@@ -8,8 +8,8 @@
   price: 53500
   category: Medium
   group: Ussp
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
   shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/natisk.yml
   guidebookPage: Null
   class:
@@ -31,9 +31,9 @@
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
-        # Exodus-begin disable-ussp-faction
+        # SS220-begin disable-ussp-faction
         # - type: StationJobs
         #   availableJobs:
         #    USSPSergeant: [ 0, 0 ]
         #    USSPRifleman: [ 0, 0 ]
-        # Exodus-end
+        # SS220-end

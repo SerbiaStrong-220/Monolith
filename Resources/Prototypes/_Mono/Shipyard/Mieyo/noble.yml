@@ -1,15 +1,15 @@
 - type: vessel
   id: MieyoNoble
   parent: BaseVessel
-  name: ММС-SKR «Мэйё-Нобл» # Exodus MMC localization
-  description: Более тяжёлый шахтёрский корабль с четырьмя шахтёрскими пульсарами и магнитом, но без средств самообороны и с плохой бронёй. # Exodus MMC localization
+  name: ММС-SKR «Мэйё-Нобл» # SS220 MMC localization
+  description: Более тяжёлый шахтёрский корабль с четырьмя шахтёрскими пульсарами и магнитом, но без средств самообороны и с плохой бронёй. # SS220 MMC localization
   price: 94365
   category: Small
   group: Mieyo
   access: Mieyo
   shuttlePath: /SharedMaps/_Mono/Shuttles/Mieyo/noble.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -20,7 +20,7 @@
 
 - type: gameMap
   id: MieyoNoble
-  mapName: 'ММС-SKR «Мэйё-Нобл»' # Exodus MMC localization
+  mapName: 'ММС-SKR «Мэйё-Нобл»' # SS220 MMC localization
   mapPath: /SharedMaps/_Mono/Shuttles/Mieyo/noble.yml
   minPlayers: 0
   stations:
@@ -28,7 +28,7 @@
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Мэйё-Нобл ММС{1}' # Exodus MMC localization
+          mapNameTemplate: 'Мэйё-Нобл ММС{1}' # SS220 MMC localization
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

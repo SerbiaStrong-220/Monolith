@@ -1,7 +1,7 @@
 using Content.Server._Mono.Store.Components;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Store.Systems;
-using Content.Server.Cargo.Systems; // Exodus: reuse the completed sale event.
+using Content.Server.Cargo.Systems; // SS220: reuse the completed sale event.
 using Content.Shared._Mono.Company;
 using Content.Shared.FixedPoint;
 using Content.Shared.Store.Components;
@@ -17,7 +17,7 @@ public sealed partial class CurrencyInjectionSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<EntitySoldEvent>(OnEntitiesSold); // Exodus: no currency mutation while previewing a pallet.
+        SubscribeLocalEvent<EntitySoldEvent>(OnEntitiesSold); // SS220: no currency mutation while previewing a pallet.
     }
 
     public void InjectCurrency(ProtoId<CompanyPrototype> company, Dictionary<string, FixedPoint2> amount)

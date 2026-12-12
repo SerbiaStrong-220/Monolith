@@ -8,13 +8,13 @@ namespace Content.Shared._WF.SafetyDepositBox.Components;
 /// <summary>
 /// A physical box that stores items and can be deposited into a console for persistence.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Exodus: synchronize safe examine fields.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // SS220: synchronize safe examine fields.
 public sealed partial class SafetyDepositBoxComponent : Component
 {
     /// <summary>
     /// Unique ID for this deposit box, assigned when purchased.
     /// </summary>
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // Exodus: the client needs the persistent ID for examine.
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // SS220: the client needs the persistent ID for examine.
     public Guid? BoxId;
 
     /// <summary>
@@ -32,7 +32,7 @@ public sealed partial class SafetyDepositBoxComponent : Component
     /// <summary>
     /// Display name of the owner.
     /// </summary>
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // Exodus: only the display name, never account ownership data.
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)] // SS220: only the display name, never account ownership data.
     public string? OwnerName;
 
     /// <summary>

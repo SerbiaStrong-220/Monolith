@@ -151,7 +151,7 @@
   objectType: Item
 
 # Xenoborg Repaired mothership pinpointer
-# Exodus: name, description, and icon are inherited from the target entity prototype.
+# SS220: name, description, and icon are inherited from the target entity prototype.
 - type: construction
   id: RepairMothershipPinpointer
   graph: RepairMothershipPinpointer

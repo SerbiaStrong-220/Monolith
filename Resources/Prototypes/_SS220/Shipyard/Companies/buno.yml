@@ -1,0 +1,41 @@
+- type: vessel
+  id: BunoRevizor
+  parent: BaseVessel
+  name: company-vessel-buno-revizor-name
+  description: company-vessel-buno-revizor-description
+  price: 472259 # SS220: expected ship and contents value; no additional markup.
+  category: Small
+  group: Shipyard
+  requiredCompanies:
+  - Buno
+  shuttlePath: /SharedMaps/_SS220/Shuttles/Companies/buno/revizor.yml
+  addComponents:
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  class:
+  - Mercenary
+  engine:
+  - AME
+  limit: 4
+
+- type: gameMap
+  id: BunoRevizor
+  mapName: 'КОРПУС Ревизор'
+  mapPath: /SharedMaps/_SS220/Shuttles/Companies/buno/revizor.yml
+  isGrid: true
+  minPlayers: 0
+  stations:
+    BunoRevizor:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Ревизор{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]
+          Pilot: [ 0, 0 ]
+          Mercenary: [ 0, 0 ]

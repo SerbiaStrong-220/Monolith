@@ -1,4 +1,4 @@
-# Exodus: item translations and ammo-loader attributes are defined in _Lua/prototypes/shipgun-ammo-loader.ftl.
+# SS220: item translations and ammo-loader attributes are defined in _Lua/prototypes/shipgun-ammo-loader.ftl.
 ent-LightFighterOrdinanceGPOProjectile = GPO-L 50kg Unguided Bomb
     .desc = Just passing by.
 ent-LightFighterOrdinanceZenithProjectile = ASM(LF) "Zenith" Anti-Ship Warhead

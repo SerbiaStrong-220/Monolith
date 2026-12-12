@@ -58,11 +58,11 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
 
             if (coordinates != null && angle != null)
             {
-                state = _console.GetNavState(uid, docks, _console.GetAllGrapLinks(), coordinates.Value, angle.Value); // Exodus - ShuttleHooks
+                state = _console.GetNavState(uid, docks, _console.GetAllGrapLinks(), coordinates.Value, angle.Value); // SS220 - ShuttleHooks
             }
             else
             {
-                state = _console.GetNavState(uid, docks, _console.GetAllGrapLinks()); // Exodus - ShuttleHooks
+                state = _console.GetNavState(uid, docks, _console.GetAllGrapLinks()); // SS220 - ShuttleHooks
             }
 
             // Frontier: ghost radar restrictions

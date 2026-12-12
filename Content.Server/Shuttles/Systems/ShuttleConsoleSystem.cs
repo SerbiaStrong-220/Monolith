@@ -30,9 +30,9 @@ using Content.Server.Station.Components;
 using Content.Shared._Mono.FireControl;
 using Content.Shared._Mono.Ships.Components;
 using Content.Shared.Verbs;
-using Content.Shared._Exodus.BUIStates; // Exodus
-using Content.Shared._Exodus.SpaceArtillery.Components; //Exodus
-using Content.Server._Exodus.SpaceArtillery; // Exodus
+using Content.Shared._SS220.BUIStates; // SS220
+using Content.Shared._SS220.SpaceArtillery.Components; //SS220
+using Content.Server._SS220.SpaceArtillery; // SS220
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Shuttles.Systems;
@@ -111,7 +111,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         InitializeFTL();
 
         InitializeNFDrone(); // Frontier: add our drone subscriptions
-        InitializeShieldUi(); // Exodus - shield health
+        InitializeShieldUi(); // SS220 - shield health
     }
 
     private void OnFtlDestStartup(EntityUid uid, FTLDestinationComponent component, ComponentStartup args)
@@ -134,7 +134,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         RefreshShuttleConsoles();
     }
 
-    // Exodus - ShuttleHooks - Start
+    // SS220 - ShuttleHooks - Start
     private void OnShipGrapple(ShipGrappleEvent ev)
     {
         RefreshShuttleConsoles();
@@ -144,7 +144,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     {
         RefreshShuttleConsoles();
     }
-    // Exodus - ShuttleHooks - End
+    // SS220 - ShuttleHooks - End
 
     /// <summary>
     /// Refreshes all the shuttle console data for a particular grid.
@@ -231,7 +231,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     private bool TryPilot(EntityUid user, EntityUid uid)
     {
-        // Exodus: living grid controllers reserve piloting without replacing another pilot on rejection.
+        // SS220: living grid controllers reserve piloting without replacing another pilot on rejection.
         var attempt = new ShuttlePilotAttemptEvent(user, uid, Transform(uid).GridUid);
         RaiseLocalEvent(ref attempt);
         if (attempt.Cancelled)
@@ -431,12 +431,12 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         if (shuttleGridUid != null && entity != null)
         {
-            navState = GetNavState(entity.Value, dockState.Docks, GetAllGrapLinks()); // Exodus - ShuttleHooks
+            navState = GetNavState(entity.Value, dockState.Docks, GetAllGrapLinks()); // SS220 - ShuttleHooks
             mapState = GetMapState(shuttleGridUid.Value);
         }
         else
         {
-            navState = new NavInterfaceState(0f, null, null, new Dictionary<NetEntity, List<DockingPortState>>(), new List<GrapplingLinkState>(), InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: inertia dampening); // Exodus - ShuttleHooks
+            navState = new NavInterfaceState(0f, null, null, new Dictionary<NetEntity, List<DockingPortState>>(), new List<GrapplingLinkState>(), InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: inertia dampening); // SS220 - ShuttleHooks
             mapState = new ShuttleMapInterfaceState(
                 FTLState.Invalid,
                 default,
@@ -446,7 +446,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         if (_ui.HasUi(consoleUid, ShuttleConsoleUiKey.Key))
         {
-            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState)); // Exodus - shield health delta
+            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState)); // SS220 - shield health delta
         }
     }
 
@@ -454,7 +454,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     {
         base.Update(frameTime);
 
-        ProcessShieldUiUpdates(); // Exodus - shield health
+        ProcessShieldUiUpdates(); // SS220 - shield health
 
         var toRemove = new ValueList<(EntityUid, PilotComponent)>();
         var query = EntityQueryEnumerator<PilotComponent>();
@@ -480,10 +480,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     {
         base.HandlePilotShutdown(uid, component, args);
         RemovePilot(uid, component);
-        // Exodus-begin
+        // SS220-begin
         var stopped = new ShuttlePilotStoppedEvent();
         RaiseLocalEvent(uid, ref stopped);
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnConsoleShutdown(EntityUid uid, ShuttleConsoleComponent component, ComponentShutdown args)
@@ -554,10 +554,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// <summary>
     /// Specific for a particular shuttle.
     /// </summary>
-    public NavInterfaceState GetNavState(Entity<RadarConsoleComponent?, TransformComponent?> entity, Dictionary<NetEntity, List<DockingPortState>> docks, List<GrapplingLinkState> grapLinks) // Exodus - ShuttleHooks
+    public NavInterfaceState GetNavState(Entity<RadarConsoleComponent?, TransformComponent?> entity, Dictionary<NetEntity, List<DockingPortState>> docks, List<GrapplingLinkState> grapLinks) // SS220 - ShuttleHooks
     {
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2, false))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null, docks, grapLinks, Shared._NF.Shuttles.Events.InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: add inertia dampening // Exodus - ShuttleHooks
+            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, null, null, docks, grapLinks, Shared._NF.Shuttles.Events.InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: add inertia dampening // SS220 - ShuttleHooks
 
         // Get port names from the console component if available
         var portNames = new Dictionary<string, string>();
@@ -569,7 +569,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         return GetNavState(
             entity,
             docks,
-            grapLinks, // Exodus - ShuttleHooks
+            grapLinks, // SS220 - ShuttleHooks
             entity.Comp2.Coordinates,
             entity.Comp2.LocalRotation,
             portNames);
@@ -578,20 +578,20 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public NavInterfaceState GetNavState(
         Entity<RadarConsoleComponent?, TransformComponent?> entity,
         Dictionary<NetEntity, List<DockingPortState>> docks,
-        List<GrapplingLinkState> grapLinks, // Exodus - ShuttleHooks
+        List<GrapplingLinkState> grapLinks, // SS220 - ShuttleHooks
         EntityCoordinates coordinates,
         Angle angle,
         Dictionary<string, string>? portNames = null)
     {
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2, false))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, GetNetCoordinates(coordinates), angle, docks, grapLinks, InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: add inertial dampening // Exodus - ShutlleHooks
+            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, GetNetCoordinates(coordinates), angle, docks, grapLinks, InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: add inertial dampening // SS220 - ShutlleHooks
 
         return new NavInterfaceState(
             entity.Comp1.MaxRange,
             GetNetCoordinates(coordinates),
             angle,
             docks,
-            grapLinks, // Exodus - ShuttleHooks
+            grapLinks, // SS220 - ShuttleHooks
             _shuttle.NfGetInertiaDampeningMode(entity), // Frontier: inertia dampening
             entity.Comp1.HideTarget, // Frontier
             entity.Comp1.Target, // Frontier
@@ -762,7 +762,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         jobSlotsComp.OwningStation = null;
     }
 
-    //Exodus - ShuttleHooks - Start
+    //SS220 - ShuttleHooks - Start
     public List<GrapplingLinkState> GetAllGrapLinks()
     {
         var result = new List<GrapplingLinkState>();
@@ -777,5 +777,5 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         return result;
     }
-    //Exodus - ShuttleHooks - End
+    //SS220 - ShuttleHooks - End
 }

@@ -270,12 +270,12 @@ public sealed partial class TemperatureSystem : EntitySystem
 
         if (temperature.CurrentTemperature >= heatDamageThreshold)
         {
-            // Exodus-begin: temperature immunity is independent of ordinary damage resistance.
-            var attempt = new Content.Shared._Exodus.Genetics.TemperatureDamageAttemptEvent(true);
+            // SS220-begin: temperature immunity is independent of ordinary damage resistance.
+            var attempt = new Content.Shared._SS220.Genetics.TemperatureDamageAttemptEvent(true);
             RaiseLocalEvent(uid, ref attempt);
             if (attempt.Cancelled)
                 return;
-            // Exodus-end
+            // SS220-end
             if (!temperature.TakingDamage)
             {
                 _adminLogger.Add(LogType.Temperature, $"{ToPrettyString(uid):entity} started taking high temperature damage");
@@ -288,20 +288,20 @@ public sealed partial class TemperatureSystem : EntitySystem
         }
         else if (temperature.CurrentTemperature <= coldDamageThreshold)
         {
-            // Exodus-begin: preserve cold adaptation and environmental habitat defenses.
-            var attempt = new Content.Shared._Exodus.Genetics.TemperatureDamageAttemptEvent(false);
+            // SS220-begin: preserve cold adaptation and environmental habitat defenses.
+            var attempt = new Content.Shared._SS220.Genetics.TemperatureDamageAttemptEvent(false);
             RaiseLocalEvent(uid, ref attempt);
             if (attempt.Cancelled)
                 return;
 
-            var environmentAttempt = new Content.Server._Exodus.Body.EnvironmentDamageAttemptEvent(Content.Server._Exodus.Body.EnvironmentHazard.Cold);
+            var environmentAttempt = new Content.Server._SS220.Body.EnvironmentDamageAttemptEvent(Content.Server._SS220.Body.EnvironmentHazard.Cold);
             RaiseLocalEvent(uid, ref environmentAttempt);
             if (environmentAttempt.Cancelled)
             {
                 temperature.TakingDamage = false;
                 return;
             }
-            // Exodus-end
+            // SS220-end
             if (!temperature.TakingDamage)
             {
                 _adminLogger.Add(LogType.Temperature, $"{ToPrettyString(uid):entity} started taking low temperature damage");

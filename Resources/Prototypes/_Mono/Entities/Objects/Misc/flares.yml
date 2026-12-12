@@ -112,7 +112,7 @@
   name: emergency flare
   parent: Flare
   id: FlareActivated
-  categories: [ HideSpawnMenu ] # Exodus: projectile variant.
+  categories: [ HideSpawnMenu ] # SS220: projectile variant.
   description: A flare that produces a very bright light for a short while. Point the flame away from yourself.
   components:
   - type: ExpendableLight
@@ -159,7 +159,7 @@
     deleteOnSpawn: true
   - type: ExtendDescription
     descriptionList:
-    - description: exodus-signal-flare-requires-launcher # Exodus localization
+    - description: ss220-signal-flare-requires-launcher # SS220 localization
       color: "#4f94ad"
       requireDetailRange: true
 

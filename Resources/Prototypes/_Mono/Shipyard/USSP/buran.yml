@@ -6,14 +6,14 @@
   name: Буран # Ru-Localization
   description: Фрегат СССП с огромной бортовой огневой мощью и толстой бронёй. Слава великому комиссариату! # Ru-Localization
   limit: 2
-  price: 326642 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999966502 # Exodus: expected-price allowance for randomized contents.
+  price: 326642 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999966502 # SS220: expected-price allowance for randomized contents.
   purchasable: false # voucher only
   category: Large
   group: Ussp
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
-  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/buran.yml # Exodus: upstream remap, existing vessel settings retained. # Exodus
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
+  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/buran.yml # SS220: upstream remap, existing vessel settings retained. # SS220
   guidebookPage: ShipyardNFROperation
   class:
   - Frigate
@@ -23,7 +23,7 @@
 - type: gameMap
   id: Buran
   mapName: 'Буран' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/USSP/buran.yml # Exodus: upstream remap, existing vessel settings retained. # Exodus
+  mapPath: /SharedMaps/_Mono/Shuttles/USSP/buran.yml # SS220: upstream remap, existing vessel settings retained. # SS220
   minPlayers: 0
   stations:
     Buran:
@@ -37,9 +37,9 @@
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
-        # Exodus-begin disable-ussp-faction
+        # SS220-begin disable-ussp-faction
         # - type: StationJobs
         #   availableJobs:
         #    USSPSergeant: [ 0, 0 ]
         #    USSPRifleman: [ 0, 0 ]
-        # Exodus-end
+        # SS220-end

@@ -5,13 +5,13 @@
   parent: BaseVesselUSSPAntag
   name: Ремонтник # Ru-Localization
   description: Инженерно-добывающий корабль СССП, спроектированный народным производственным союзом. Оснащён модулем БСС, картошкой с маслом и алкоголем в холодильнике. # Ru-Localization
-  price: 123034 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.997205734 # Exodus: expected-price allowance for randomized contents.
+  price: 123034 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.997205734 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Ussp
-  access: Mercenary # Exodus temp-ussp-mercenary-access
-  # access: USSP # Exodus temp-ussp-mercenary-access
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/USSP/remontnik.yml # Exodus-Tweak
+  access: Mercenary # SS220 temp-ussp-mercenary-access
+  # access: USSP # SS220 temp-ussp-mercenary-access
+  shuttlePath: /SharedMaps/_SS220/Shuttles/USSP/remontnik.yml # SS220-Tweak
   guidebookPage: Null
   class:
   - Engineering
@@ -22,7 +22,7 @@
 - type: gameMap
   id: Remontnik
   mapName: 'Ремонтник' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/USSP/remontnik.yml # Exodus-Tweak
+  mapPath: /SharedMaps/_SS220/Shuttles/USSP/remontnik.yml # SS220-Tweak
   minPlayers: 0
   stations:
     Remontnik:
@@ -33,9 +33,9 @@
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
-        # Exodus-begin disable-ussp-faction
+        # SS220-begin disable-ussp-faction
         # - type: StationJobs
         #   availableJobs:
         #    USSPSergeant: [ 0, 0 ]
         #    USSPRifleman: [ 0, 0 ]
-        # Exodus-end
+        # SS220-end

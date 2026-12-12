@@ -4,8 +4,8 @@
   id: NewKinPidgin
   isVisibleLanguage: true
   speech:
-    color: "#e919ee" # Exodus
-    fontId: Blackcraft # Exodus
+    color: "#e919ee" # SS220
+    fontId: Blackcraft # SS220
     fontSize: 12
   obfuscation:
     !type:SyllableObfuscation

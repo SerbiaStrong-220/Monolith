@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Client.UserInterface.Screens;
-using Content.Shared._Exodus.CCVar; // Exodus: selectable status icons.
-using Content.Shared._Exodus.Hud; // Exodus: selectable status icons.
+using Content.Shared._SS220.CCVar; // SS220: selectable status icons.
+using Content.Shared._SS220.Hud; // SS220: selectable status icons.
 using Content.Shared._Mono.CCVar;
 using Content.Shared.CCVar;
 using Content.Shared.HUD;
@@ -47,7 +47,7 @@ public sealed partial class MiscTab : Control
         Control.AddOptionDropDown(CVars.InterfaceTheme, DropDownHudTheme, themeEntries);
         Control.AddOptionDropDown(CCVars.UILayout, DropDownHudLayout, layoutEntries);
 
-        // Exodus-begin: selectable status icons.
+        // SS220-begin: selectable status icons.
         var statusIconThemes = _prototypeManager.EnumeratePrototypes<StatusIconThemePrototype>().ToList();
         statusIconThemes.Sort((left, right) => left.Order.CompareTo(right.Order));
         var statusIconEntries = new List<OptionDropDownCVar<string>.ValueOption>();
@@ -57,17 +57,17 @@ public sealed partial class MiscTab : Control
         }
 
         Control.AddOptionDropDown(EXCVars.StatusIconTheme, DropDownStatusIconTheme, statusIconEntries);
-        // Exodus-end
+        // SS220-end
 
         Control.AddOptionCheckBox(CVars.DiscordEnabled, DiscordRich);
         Control.AddOptionCheckBox(CCVars.ShowOocPatronColor, ShowOocPatronColor);
         Control.AddOptionCheckBox(CCVars.LoocAboveHeadShow, ShowLoocAboveHeadCheckBox);
         Control.AddOptionCheckBox(CCVars.HudHeldItemShow, ShowHeldItemCheckBox);
-        Control.AddOptionCheckBox(EXCVars.MouseWheelZoomEnabled, MouseWheelZoomCheckBox); // Exodus: mouse wheel zoom.
+        Control.AddOptionCheckBox(EXCVars.MouseWheelZoomEnabled, MouseWheelZoomCheckBox); // SS220: mouse wheel zoom.
         Control.AddOptionCheckBox(CCVars.CombatModeIndicatorsPointShow, ShowCombatModeIndicatorsCheckBox);
         Control.AddOptionCheckBox(CCVars.OpaqueStorageWindow, OpaqueStorageWindowCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatEnableFancyBubbles, FancySpeechBubblesCheckBox);
-        Control.AddOptionCheckBox(EXCVars.ChatTypewriterEnabled, TypewriterSpeechBubblesCheckBox); // Exodus: gradual speech text.
+        Control.AddOptionCheckBox(EXCVars.ChatTypewriterEnabled, TypewriterSpeechBubblesCheckBox); // SS220: gradual speech text.
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);
         Control.AddOptionCheckBox(CCVars.LogInChat, LogInChatCheckBox);
         Control.AddOptionCheckBox(CCVars.CoalesceIdenticalMessages, CoalesceIdenticalMessagesCheckBox);

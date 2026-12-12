@@ -60,7 +60,7 @@ namespace Content.Server.SizeAttribute
             if (scale <= 0f && density <= 0f)
                 return;
 
-            // Exodus | Removing width&height properties
+            // SS220 | Removing width&height properties
             // _entityManager.EnsureComponent<ScaleVisualsComponent>(uid);
 
             // var appearanceComponent = _entityManager.EnsureComponent<AppearanceComponent>(uid);

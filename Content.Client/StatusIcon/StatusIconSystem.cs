@@ -3,7 +3,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Ghost;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
-using Content.Shared._Exodus.Stealth.Systems; // Exodus-RefactorStealthSystem
+using Content.Shared._SS220.Stealth.Systems; // SS220-RefactorStealthSystem
 using Content.Shared.Whitelist;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -21,7 +21,7 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!; // Exodus-RefactorStealthSystem
+    [Dependency] private SharedStealthSystem _stealth = default!; // SS220-RefactorStealthSystem
 
     private bool _globalEnabled;
     private bool _localEnabled;
@@ -85,7 +85,7 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
         if (data.HideInContainer && (ent.Comp.Flags & MetaDataFlags.InContainer) != 0)
             return false;
 
-        if (data.HideOnStealth && !_stealth.IsVisible(ent.Owner)) //Exodus-RefactorStealthSystem
+        if (data.HideOnStealth && !_stealth.IsVisible(ent.Owner)) //SS220-RefactorStealthSystem
             return false;
 
         if (TryComp<SpriteComponent>(ent, out var sprite) && !sprite.Visible)

@@ -1,15 +1,15 @@
 - type: species
   id: Chitinid
   name: species-name-chitinid
-  roundStart: true # Exodus-restore
+  roundStart: true # SS220-restore
   prototype: MobChitinid
   sprites: MobChitinidSprites
   defaultSkinTone: "#ffda93"
   markingLimits: MobChitinidMarkingLimits
   dollPrototype: MobChitinidDummy
   skinColoration: Hues
-  maleFirstNames: NamesChitinidFirstMale # Exodus-chitinid-names
-  femaleFirstNames: NamesChitinidFirstFemale # Exodus-chitinid-names
+  maleFirstNames: NamesChitinidFirstMale # SS220-chitinid-names
+  femaleFirstNames: NamesChitinidFirstFemale # SS220-chitinid-names
   naming: First
 
 - type: speciesBaseSprites
@@ -30,10 +30,10 @@
     RLeg: MobChitinidRLeg
     LFoot: MobChitinidLFoot
     RFoot: MobChitinidRFoot
-    LArmExtension: MobChitinidLArm2 # Exodus: chitinid lower arms
-    RArmExtension: MobChitinidRArm2 # Exodus: chitinid lower arms
-    LHandExtension: MobChitinidLHand2 # Exodus: chitinid lower hands
-    RHandExtension: MobChitinidRHand2 # Exodus: chitinid lower hands
+    LArmExtension: MobChitinidLArm2 # SS220: chitinid lower arms
+    RArmExtension: MobChitinidRArm2 # SS220: chitinid lower arms
+    LHandExtension: MobChitinidLHand2 # SS220: chitinid lower hands
+    RHandExtension: MobChitinidRHand2 # SS220: chitinid lower hands
 
 - type: humanoidBaseSprite
   id: MobChitinidEyes

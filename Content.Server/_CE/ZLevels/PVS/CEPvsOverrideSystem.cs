@@ -13,7 +13,7 @@ public sealed partial class CEPvsOverrideSystem : EntitySystem
     [Dependency] private PvsOverrideSystem _pvs = default!;
     public override void Initialize()
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         SubscribeLocalEvent<CEPvsOverrideComponent, ComponentStartup>(OnPvsStartup);

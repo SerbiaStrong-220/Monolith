@@ -8,7 +8,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
-using Content.Shared.SS220.TTS;
+using Content.Shared._SS220.TTS;
 using Content.Shared.Traits;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
@@ -33,7 +33,7 @@ namespace Content.Shared.Preferences
 
         public const int MaxNameLength = 32;
         public const int MaxLoadoutNameLength = 32;
-        public const int MaxDescLength = 2048; // Exodus-More-Symbols-In-Character-Desc (512->2048)
+        public const int MaxDescLength = 2048; // SS220-More-Symbols-In-Character-Desc (512->2048)
 
         public const int DefaultBalance = 75000;
 
@@ -295,7 +295,7 @@ namespace Content.Shared.Preferences
                 Age = age,
                 Gender = gender,
                 Species = species,
-                Voice = voiceId, // Exodus: retain the voice selected for the randomized sex.
+                Voice = voiceId, // SS220: retain the voice selected for the randomized sex.
                 Appearance = HumanoidCharacterAppearance.Random(species, sex),
             };
         }
@@ -606,7 +606,7 @@ namespace Content.Shared.Preferences
             name = name.Trim();
 
             if (configManager.GetCVar(CCVars.RestrictedNames) && Species != "IPC")
-            {   /* Exodus-Fix-For-Russian-Letters-Start
+            {   /* SS220-Fix-For-Russian-Letters-Start
                  *name = Regex.Replace(name, @"[^\u0041-\u005A,\u0061-\u007A,\u00C0-\u00D6,\u00D8-\u00F6,\u00F8-\u00FF,\u0100-\u017F, -]", string.Empty);
                  * 0041-005A  Basic Latin: Uppercase Latin Alphabet
                  * 0061-007A  Basic Latin: Lowercase Latin Alphabet
@@ -616,7 +616,7 @@ namespace Content.Shared.Preferences
                  * 0100-017F  Latin Extended A: European Latin
                  */
                 name = RestrictedNameRegex.Replace(name, string.Empty);
-                // Exodus-Fix-For-Russian-Letters-End
+                // SS220-Fix-For-Russian-Letters-End
             }
 
             if (configManager.GetCVar(CCVars.ICNameCase))
@@ -704,7 +704,7 @@ namespace Content.Shared.Preferences
             Appearance = appearance;
             SpawnPriority = spawnPriority;
 
-            Company = Content.Shared._Exodus.Company.CompanyConsolidation.Normalize(Company, prototypeManager); // Exodus concern migration
+            Company = Content.Shared._SS220.Company.CompanyConsolidation.Normalize(Company, prototypeManager); // SS220 concern migration
             // Check if the company exists, if not set to "None"
             if (!string.IsNullOrEmpty(Company) &&
                 Company != "None" &&
@@ -771,10 +771,10 @@ namespace Content.Shared.Preferences
             var groups = new Dictionary<string, int>();
             var result = new List<ProtoId<TraitPrototype>>();
 
-            // Exodus-begin: count all drawbacks first without changing the relative order of advantages.
+            // SS220-begin: count all drawbacks first without changing the relative order of advantages.
             traits = traits.OrderBy(trait =>
                 protoManager.TryIndex(trait, out var prototype) && prototype.Cost < 0 ? 0 : 1);
-            // Exodus-end
+            // SS220-end
 
             foreach (var trait in traits)
             {

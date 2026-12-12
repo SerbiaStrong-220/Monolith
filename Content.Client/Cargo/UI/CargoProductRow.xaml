@@ -1,4 +1,4 @@
-﻿<!-- Exodus: two-line catalog card; the price never competes with the product name. -->
+﻿<!-- SS220: two-line catalog card; the price never competes with the product name. -->
 <PanelContainer xmlns="https://spacestation14.io"
                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 HorizontalExpand="True">

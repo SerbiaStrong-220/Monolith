@@ -152,7 +152,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
         return true;
     }
 
-    // Exodus-Salary-Start: Fix IdCardComponent.JobPrototype property
+    // SS220-Salary-Start: Fix IdCardComponent.JobPrototype property
     /// <remarks>
     /// Only changes JobPrototype in id card. To update job title use TryChangeJobTitle
     /// </remarks>
@@ -166,7 +166,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
 
         return true;
     }
-    // Exodus-Salary-End
+    // SS220-Salary-End
 
     public bool TryChangeJobIcon(EntityUid uid, JobIconPrototype jobIcon, IdCardComponent? id = null, EntityUid? player = null)
     {

@@ -1,12 +1,12 @@
 using Content.Shared._FarHorizons.CCVar;
 using Content.Shared._FarHorizons.StarSystem;
-using Content.Client._Exodus.Nebula; // Exodus
-using Content.Client._Exodus.Nebula.Rendering; // Exodus
+using Content.Client._SS220.Nebula; // SS220
+using Content.Client._SS220.Nebula.Rendering; // SS220
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing; // Exodus
+using Robust.Shared.Timing; // SS220
 
 namespace Content.Client._FarHorizons.StarSystem;
 
@@ -16,10 +16,10 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
 
-    // Exodus-begin hide stellar backgrounds inside nebulas
+    // SS220-begin hide stellar backgrounds inside nebulas
     [Dependency] private NebulaSystem _nebula = default!;
     [Dependency] private IGameTiming _timing = default!;
-    // Exodus-end
+    // SS220-end
 
     [Dependency] private IMapManager _mapMan = default!;
     [Dependency] private ITileDefinitionManager _tileDefMan = default!;
@@ -29,24 +29,24 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
     private PlanetOverlay _planetOverlay = default!;
     private AsteroidBeltOverlay _beltOverlay = default!;
     private StarLightOverlay _starLightOverlay = default!;
-    private StarSystemNebulaVisibility _nebulaVisibility = default!; // Exodus
+    private StarSystemNebulaVisibility _nebulaVisibility = default!; // SS220
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<StarSystemMapComponent, AfterAutoHandleStateEvent>(OnStateChanged);
-        // Exodus-begin hide stellar backgrounds inside nebulas
+        // SS220-begin hide stellar backgrounds inside nebulas
         _nebulaVisibility = new StarSystemNebulaVisibility(_nebula, _timing);
         _starOverlay = new(EntityManager, _protoMan, _nebulaVisibility);
         _planetOverlay = new(EntityManager, _protoMan, _nebulaVisibility);
         _beltOverlay = new(EntityManager, _protoMan, _nebulaVisibility);
         _starLightOverlay = new(EntityManager, _mapMan, _protoMan, _overlayMan, _tileDefMan, _cfg, _nebulaVisibility);
-        // Exodus-end
+        // SS220-end
 
         _cfg.OnValueChanged(FHCCVars.RenderStarSystem, EnsureStarSystem, true);
     }
 
-    // Exodus-begin remove overlays that cache entity systems when the client disconnects.
+    // SS220-begin remove overlays that cache entity systems when the client disconnects.
     public override void Shutdown()
     {
         base.Shutdown();
@@ -54,7 +54,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         EnsureStarSystem(false);
         _starLightOverlay.ResetMemory();
     }
-    // Exodus-end
+    // SS220-end
 
     private void EnsureStarSystem(bool enabled)
     {

@@ -8,7 +8,7 @@ comms-console-menu-broadcast-button = Broadcast
 # Frontier: station<sector
 comms-console-menu-broadcast-button-tooltip = Broadcast your message to wall-mounted screens around the sector. Note: They fit only ten characters!
 # Frontier: station<sector
-# Exodus: sector code transitions.
+# SS220: sector code transitions.
 comms-console-menu-alert-level-button-tooltip = Change the sector code. The new code takes effect after the second announcement.
 comms-console-menu-call-shuttle = Call emergency shuttle
 comms-console-menu-recall-shuttle = Recall emergency shuttle

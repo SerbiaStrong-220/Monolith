@@ -10,7 +10,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that damages entities from whitelist in area.
 /// </summary>
-public sealed partial class XAEDamageInAreaSystem : BaseXAESystem<XAEDamageInAreaComponent> // Exodus: generated dependency injection.
+public sealed partial class XAEDamageInAreaSystem : BaseXAESystem<XAEDamageInAreaComponent> // SS220: generated dependency injection.
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;

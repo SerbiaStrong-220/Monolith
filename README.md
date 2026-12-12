@@ -1,14 +1,14 @@
-<p align="center"><img alt="Space Exodus" height="300" src="https://raw.githubusercontent.com/space-exodus/Monolith/0ddfa161945b7dda8c9cea018b7e72066225fae6/Resources/Textures/_Exodus/Logo/logo.png?raw=true" /><img alt="Monolith" height="50" src="https://raw.githubusercontent.com/Monolith-Station/Monolith/89d435f0d2c54c4b0e6c3b1bf4493c9c908a6ac7/Resources/Textures/_Mono/Logo/logo.png?raw=true" /></p>
+<p align="center"><img alt="SS220 Monolith" height="300" src="Resources/Textures/_SS220/Logo/logo.png" /></p>
 
-"Exodus: Monolith" это репозиторий англоязычного фронтира [Monolith](https://github.com/Monolith-Station/Monolith) который работает на движке [Robust Toolbox](https://github.com/space-wizards/RobustToolbox) от Space Wizards написанном на C#.
+"Monolith (SS220)" это репозиторий англоязычного фронтира [Monolith](https://github.com/Monolith-Station/Monolith) который работает на движке [Robust Toolbox](https://github.com/space-wizards/RobustToolbox) от Space Wizards написанном на C#.
 
 
-Это основной репозиторий проекта "SS220 Exodus: Monolith".
+Это основной репозиторий проекта "Monolith (SS220)".
 
-Если вы хотите создавать или размещать контент для "SS220 Exodus: Monolith", вам нужен именно этот репозиторий. Он содержит как RobustToolbox, так и набор контента для разработки нового контента.
+Если вы хотите создавать или размещать контент для "Monolith (SS220)", вам нужен именно этот репозиторий. Он содержит как RobustToolbox, так и набор контента для разработки нового контента.
 ## Links
 
-[Discord-сервер SS220 Exodus: Monolith](https://discord.com/invite/ss220) | [Discord-сервер Monolith](https://discord.gg/mxY4h2JuUw) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/)
+[Discord-сервер Monolith (SS220)](https://discord.com/invite/ss220) | [Discord-сервер Monolith](https://discord.gg/mxY4h2JuUw) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/)
 
 
 ## Участие в разработке

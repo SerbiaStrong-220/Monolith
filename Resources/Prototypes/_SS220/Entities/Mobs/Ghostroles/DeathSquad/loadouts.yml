@@ -1,0 +1,36 @@
+- type: startingGear
+  id: SS220DeathSquadGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitDeathSquad
+    back: ClothingBackpackSS220Abaddon
+    mask: ClothingMaskGasDeathSquad
+    eyes: ClothingEyesGlassesSS220Abaddon
+    ears: ClothingHeadsetAltCentCom
+    gloves: ClothingHandsGlovesSS220Abaddon
+    outerClothing: ClothingOuterHardsuitSS220Abaddon
+    shoes: ClothingShoesBootsMagSS220Abaddon
+    id: SS220AbaddonPDA
+    pocket2: BaseSecurityUplinkRadioOfficer
+    belt: ClothingBeltSS220Abaddon
+  storage:
+    back:
+    - AccessBreaker
+    - Hypospray
+    - StasiziumAutoInjector
+    - StasiziumAutoInjector
+    - StasiziumAutoInjector
+    - StasiziumAutoInjector
+    - StasiziumAutoInjector
+    - SS220BiohazardSprayerAbaddon
+    - SS220BiohazardSprayerAbaddon
+    - SS220BiohazardSprayerAbaddon
+    - WeaponMurasamaSS220Abaddon
+    - EnergyShield
+    - BoxMRE
+    - WeaponLRC21PPLSS220Abaddon
+    - WeaponHeavyPulseCannonSS220Abaddon
+    - WeaponPulseAnnihilatorSS220Abaddon
+    - SpaceLeviathanChitinArmorPlate
+    - SpaceLeviathanChitinArmorPlate
+    - SpaceLeviathanChitinArmorPlate
+    - SpaceLeviathanChitinArmorPlate

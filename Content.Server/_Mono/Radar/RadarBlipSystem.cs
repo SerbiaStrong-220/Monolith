@@ -1,8 +1,8 @@
 using System.Numerics;
-using Content.Server._Mono.Projectiles.TargetGuided; // Exodus upstream-missile-radar-vectors
-using Content.Server._Mono.Projectiles.TargetSeeking; // Exodus upstream-missile-radar-vectors
-using Content.Shared._Exodus.Nebula.Components; // Exodus nebula-ftl-map
-using Content.Shared._Exodus.Shuttles; // Exodus bluespace-map-blips
+using Content.Server._Mono.Projectiles.TargetGuided; // SS220 upstream-missile-radar-vectors
+using Content.Server._Mono.Projectiles.TargetSeeking; // SS220 upstream-missile-radar-vectors
+using Content.Shared._SS220.Nebula.Components; // SS220 nebula-ftl-map
+using Content.Shared._SS220.Shuttles; // SS220 bluespace-map-blips
 using Content.Shared._Mono.Radar;
 using Content.Shared.Projectiles;
 using Content.Shared.Shuttles.Components;
@@ -14,23 +14,23 @@ namespace Content.Server._Mono.Radar;
 
 public sealed partial class RadarBlipSystem : EntitySystem
 {
-    [Dependency] private IMapManager _mapManager = default!; // Exodus nebula-ftl-map
+    [Dependency] private IMapManager _mapManager = default!; // SS220 nebula-ftl-map
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
 
     // Pooled collections to avoid per-request heap churn
     private readonly List<BlipNetData> _tempBlipsCache = new();
-    private readonly List<MissileVectorNetData> _tempMissileCache = new(); // Exodus upstream-missile-radar-vectors
+    private readonly List<MissileVectorNetData> _tempMissileCache = new(); // SS220 upstream-missile-radar-vectors
     private readonly List<HitscanNetData> _tempHitscansCache = new();
     private readonly List<EntityUid> _tempSourcesCache = new();
     private readonly List<BlipConfig> _tempPaletteCache = new();
     private readonly Dictionary<BlipConfig, ushort> _paletteIndex = new();
-    private readonly HashSet<EntityUid> _tempVisibleBlipsCache = new(); // Exodus upstream-missile-radar-vectors
+    private readonly HashSet<EntityUid> _tempVisibleBlipsCache = new(); // SS220 upstream-missile-radar-vectors
 
     public override void Initialize()
     {
         base.Initialize();
-        InitializeMiningBeams(); // Exodus: query mining emitters without requiring client PVS visibility.
+        InitializeMiningBeams(); // SS220: query mining emitters without requiring client PVS visibility.
         SubscribeNetworkEvent<RequestBlipsEvent>(OnBlipsRequested);
         SubscribeLocalEvent<RadarBlipComponent, ComponentShutdown>(OnBlipShutdown);
     }
@@ -42,7 +42,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         )
             return;
 
-        // Exodus-begin nebula-ftl-map
+        // SS220-begin nebula-ftl-map
         if (ev.NebulaOnly && ev.RequestedMapId is { } nebulaMapId)
         {
             AssembleNebulaBlipsReport(new MapId(nebulaMapId));
@@ -50,7 +50,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
             ClearReportCaches();
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         var sourcesEv = new GetRadarSourcesEvent();
         RaiseLocalEvent(radarUid.Value, ref sourcesEv);
@@ -62,20 +62,20 @@ public sealed partial class RadarBlipSystem : EntitySystem
         else
             _tempSourcesCache.Add(radarUid.Value);
 
-        // Exodus-begin nebula-ftl-map
+        // SS220-begin nebula-ftl-map
         AssembleBlipsReport((EntityUid)radarUid, _tempSourcesCache, radar, ev.RequestedMapId, ev.NebulaOnly);
         if (!ev.NebulaOnly)
             AssembleHitscanReport((EntityUid)radarUid, _tempSourcesCache, radar);
 
         // Combine the blips and hitscan lines
         var giveEv = new GiveBlipsEvent(_tempPaletteCache, _tempBlipsCache, _tempMissileCache, _tempHitscansCache, ev.RequestedMapId, ev.NebulaOnly);
-        // Exodus-end
+        // SS220-end
         RaiseNetworkEvent(giveEv, args.SenderSession);
 
         ClearReportCaches();
     }
 
-    // Exodus-begin nebula-ftl-map
+    // SS220-begin nebula-ftl-map
     private void AssembleNebulaBlipsReport(MapId mapId)
     {
         if (!_mapManager.MapExists(mapId))
@@ -103,7 +103,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
             }
         }
 
-        // Exodus-begin bluespace-map-blips
+        // SS220-begin bluespace-map-blips
         var blipQuery = EntityQueryEnumerator<BluespaceMapBlipComponent, TransformComponent>();
         while (blipQuery.MoveNext(out var blipUid, out var blip, out var xform))
         {
@@ -131,7 +131,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
                 null,
                 blip.Label));
         }
-        // Exodus-end
+        // SS220-end
     }
 
     private void ClearReportCaches()
@@ -144,7 +144,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         _paletteIndex.Clear();
         _tempVisibleBlipsCache.Clear();
     }
-    // Exodus-end
+    // SS220-end
 
     private void OnBlipShutdown(EntityUid blipUid, RadarBlipComponent component, ComponentShutdown args)
     {
@@ -153,7 +153,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         RaiseNetworkEvent(removalEv);
     }
 
-    // Exodus-begin nebula-ftl-map
+    // SS220-begin nebula-ftl-map
     private void AssembleBlipsReport(EntityUid uid, List<EntityUid> sources, RadarConsoleComponent? component = null, int? requestedMapId = null, bool nebulaOnly = false)
     {
         if (!Resolve(uid, ref component))
@@ -220,11 +220,11 @@ public sealed partial class RadarBlipSystem : EntitySystem
                             rotation,
                             configIdx,
                             gridConfigIdx,
-                            MiningBeam: GetMiningBeam((blipUid, blipXform)))); // Exodus: transmit grid-relative beam endpoints.
+                            MiningBeam: GetMiningBeam((blipUid, blipXform)))); // SS220: transmit grid-relative beam endpoints.
             _tempVisibleBlipsCache.Add(blipUid);
         }
 
-        // Exodus-begin upstream-missile-radar-vectors
+        // SS220-begin upstream-missile-radar-vectors
         if (nebulaOnly)
             return;
 
@@ -248,9 +248,9 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
             _tempMissileCache.Add(new MissileVectorNetData(GetNetEntity(missileUid), guided.CurrentSpeed * 0.2f, Angle.Zero));
         }
-        // Exodus-end
+        // SS220-end
     }
-    // Exodus-end
+    // SS220-end
 
     /// <summary>
     /// Gets or create palette index for blip config.

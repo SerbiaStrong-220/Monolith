@@ -5,7 +5,7 @@
   description: uplink-pirate-medical-bundle-desc
   productEntity: ClothingBackpackDuffelPDVMedicalBundleFilled
   cost:
-    Doubloon: 165 # Exodus: +10%, rounded up.
+    Doubloon: 165 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -20,7 +20,7 @@
   description: uplink-pirate-interdyne-defibrillator-desc
   productEntity: DefibrillatorSyndicate
   cost:
-    Doubloon: 55 # Exodus: +10%, rounded up.
+    Doubloon: 55 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -36,7 +36,7 @@
   icon: { sprite: /Textures/Objects/Storage/boxicons.rsi, state: vials }
   productEntity: ChemicalSynthesisKit
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -52,7 +52,7 @@
   icon: { sprite: /Textures/Objects/Specific/Chemistry/vial.rsi, state: vial-1 }
   productEntity: VestineChemistryVial
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   - UplinkPdvMaterials
@@ -69,7 +69,7 @@
   productEntity: MedkitCombatFilled
   icon: { sprite: Objects/Specific/Medical/firstaidkits.rsi, state: blackkit }
   cost:
-    Doubloon: 33 # Exodus: +10%, rounded up.
+    Doubloon: 33 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -84,7 +84,7 @@
   description: uplink-pirate-syringe-case-desc
   productEntity: SyringeCaseAltFilled
   cost:
-    Doubloon: 55 # Exodus: +10%, rounded up.
+    Doubloon: 55 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -93,7 +93,7 @@
       tags:
       - PirateUplink
 
-# Exodus-Remove-Jug-Omnizine
+# SS220-Remove-Jug-Omnizine
 
 - type: listing
   id: UplinkPirateMedicalAssembler
@@ -101,7 +101,7 @@
   description: uplink-pirate-medical-assembler-desc
   productEntity: MedicalAssemblerFlatpack
   cost:
-    Doubloon: 7 # Exodus: +10%, rounded up.
+    Doubloon: 7 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -110,7 +110,7 @@
       tags:
       - PirateUplink
 
-# Exodus-Return-Combat-Pen-Start
+# SS220-Return-Combat-Pen-Start
 - type: listing
   id: UplinkPirateCombatPen
   name:  uplink-pirate-combat-pen-name
@@ -118,7 +118,7 @@
   productEntity: CombatMedipen
   icon: { sprite: Objects/Specific/Medical/medipen.rsi, state: morphen }
   cost:
-    Doubloon: 14 # Exodus: +10%, rounded up.
+    Doubloon: 14 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateMedical
   conditions:
@@ -126,7 +126,7 @@
       whitelist:
         tags:
           - PirateUplink
-# Exodus-Return-Combat-Pen-End
+# SS220-Return-Combat-Pen-End
 
 #- type: listing
 #  id: UplinkPirateAntiPoisonPen
@@ -215,7 +215,7 @@
   productEntity: ClothingBackpackDuffelSyndicateFilledMedical
   icon: { sprite: Objects/Specific/Medical/Surgery/saw.rsi, state: advanced }
   cost:
-    Doubloon: 27 # Exodus: +10%, rounded up.
+    Doubloon: 27 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateMedical
   conditions:
@@ -232,7 +232,7 @@
   description: uplink-pirate-wearable-camerapdv-desc
   productEntity: ClothingNeckWearableCameraPDV
   cost:
-    Doubloon: 2 # Exodus: +10%, rounded up.
+    Doubloon: 2 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -247,7 +247,7 @@
   description: uplink-pirate-empty-implanter-desc
   productEntity: Implanter
   cost:
-    Doubloon: 2 # Exodus: +10%, rounded up.
+    Doubloon: 2 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -263,7 +263,7 @@
   icon: { sprite: _Mono/Objects/Misc/module.rsi, state: cpu_rogue }
   productEntity: RogueCommsComputerCircuitboard
   cost:
-    Doubloon: 22 # Exodus: +10%, rounded up.
+    Doubloon: 22 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -281,7 +281,7 @@
   description: uplink-pirate-syndicate-magboots-desc
   productEntity: ClothingShoesBootsMagAshen
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -296,7 +296,7 @@
   description: uplink-pirate-syndicate-jetpack-desc
   productEntity: JetpackBlackFilled
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -312,7 +312,7 @@
   productEntity: HoverbikePirateFlatpack
   icon: { sprite: _NF/Objects/Vehicles/hoverbike.rsi, state: vehicle }
   cost:
-    Doubloon: 28 # Exodus: +10%, rounded up.
+    Doubloon: 28 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateUtility
   conditions:
@@ -328,7 +328,7 @@
   productEntity: TelescopicShield
   icon: { sprite: Objects/Weapons/Melee/teleriot_shield.rsi, state: teleriot-on }
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateUtility
   conditions:
@@ -344,7 +344,7 @@
   icon: { sprite: Objects/Storage/boxes.rsi, state: box}
   productEntity: BoxT3SuperCapacitor
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -359,7 +359,7 @@
   description: uplink-pirate-radio-jammer-desc
   productEntity: RadioJammer
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -374,7 +374,7 @@
   description: uplink-pirate-overwatch-jammer-desc
   productEntity: OverwatchJammer
   cost:
-    Doubloon: 2 # Exodus: +10%, rounded up.
+    Doubloon: 2 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -390,7 +390,7 @@
   productEntity: HypopenBox
   icon: { sprite: Objects/Misc/pens.rsi, state: pen }
   cost:
-    Doubloon: 22 # Exodus: +10%, rounded up.
+    Doubloon: 22 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -406,7 +406,7 @@
   productEntity: Emag
   icon: { sprite: Objects/Tools/emag.rsi, state: icon }
   cost:
-    Doubloon: 33 # Exodus: +10%, rounded up.
+    Doubloon: 33 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -422,7 +422,7 @@
   productEntity: AccessBreaker
   icon: { sprite: Objects/Tools/access_breaker.rsi, state: icon }
   cost:
-    Doubloon: 22 # Exodus: +10%, rounded up.
+    Doubloon: 22 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -438,7 +438,7 @@
   productEntity: SyndicateJawsOfLife
   icon: { sprite: Objects/Tools/jaws_of_life.rsi, state: syn_jaws_pry }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -454,7 +454,7 @@
   icon: { sprite: Objects/Devices/encryption_keys.rsi, state: pirate_label }
   productEntity: RadioImplanterFreelance
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -470,7 +470,7 @@
   icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-weapon-module }
   productEntity: BorgModuleSecurity
   cost:
-    Doubloon: 55 # Exodus: +10%, rounded up.
+    Doubloon: 55 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -486,7 +486,7 @@
   productEntity: SpaceCash10000
   icon: { sprite: Objects/Economy/cash.rsi, state: cash_1000000 }
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -502,7 +502,7 @@
   productEntity: SpaceCash100000
   icon: { sprite: _NF/Objects/Economy/cash.rsi, state: cash_100000 }
   cost:
-    Doubloon: 55 # Exodus: +10%, rounded up.
+    Doubloon: 55 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -517,7 +517,7 @@
   description: uplink-syndicate-applicator-desc
   productEntity: NaniteApplicatorSyndicate
   cost:
-    Doubloon: 39 # Exodus: +10%, rounded up.
+    Doubloon: 39 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -534,7 +534,7 @@
   description: uplink-pirate-box-bulldog-ammo-desc
   productEntity: BoxMagazine12_gauge
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -549,7 +549,7 @@
   description: uplink-pirate-box-bulldog-slug-ammo-desc
   productEntity: BoxMagazine12_gaugeSlug
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -564,7 +564,7 @@
   description: uplink-pirate-box-smg-magazine-desc
   productEntity: BoxMagazine9x19mmSubMachineGunFMJ
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -579,7 +579,7 @@
   description: uplink-pirate-box-5-7x28mm-smg-desc
   productEntity: BoxMagazine57x28mmSubMachineGunFMJ
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -594,7 +594,7 @@
   description: uplink-pirate-6-35x40mm-magazine-desc
   productEntity: Magazine635x40mmCaseless
   cost:
-    Doubloon: 3 # Exodus: +10%, rounded up.
+    Doubloon: 3 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -609,7 +609,7 @@
   description: uplink-pirate-10phz-magazine-desc
   productEntity: Magazine10Phz
   cost:
-    Doubloon: 3 # Exodus: +10%, rounded up.
+    Doubloon: 3 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -625,7 +625,7 @@
   productEntity: AmmoBox12_gaugeBuckshot
   icon: { sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi, state: lethal }
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -640,7 +640,7 @@
   description: uplink-pirate-shell-box-4g-desc
   productEntity: AmmoBox23x75mmBuckshot
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -655,7 +655,7 @@
   description: uplink-pirate-light-rifle-magazine-box-big-desc
   productEntity: AmmoBox762x39mmBigFMJ
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -670,7 +670,7 @@
   description: uplink-pirate-magazine-box-357_magnum-desc
   productEntity: BoxMagazine357_magnumFMJ
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -685,7 +685,7 @@
   description: uplink-pirate-box-magazine-light-rifle-desc
   productEntity: BoxMagazine762x39mmFMJ
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -700,7 +700,7 @@
   description: uplink-subsonic-mag-desc
   productEntity: Magazine762x39mmSubsonic
   cost:
-    Doubloon: 5 # Exodus: +10%, rounded up.
+    Doubloon: 5 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -715,7 +715,7 @@
   description: uplink-subsonic-box-desc
   productEntity: AmmoBox762x39mmSubsonic
   cost:
-    Doubloon: 8 # Exodus: +10%, rounded up.
+    Doubloon: 8 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -730,7 +730,7 @@
   description: uplink-pirate-box-magazine-pistol-desc
   productEntity: BoxMagazine9x19mmFMJ
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -745,7 +745,7 @@
   description: uplink-pirate-box-highcal-desc
   productEntity: AmmoBox127x99mm
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -760,7 +760,7 @@
   description: uplink-pirate-box-highcal-he-desc
   productEntity: AmmoBox127x99mmExplosive
   cost:
-    Doubloon: 33 # Exodus: +10%, rounded up.
+    Doubloon: 33 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -790,7 +790,7 @@
   description: uplink-pirate-sniper-ammo-desc
   productEntity: AmmoBox145x114mm
   cost:
-    Doubloon: 14 # Mono; Exodus: +10%, rounded up.
+    Doubloon: 14 # Mono; SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -805,7 +805,7 @@
   description: uplink-pirate-frag-grenade-desc
   productEntity: 40mmGrenadeFragmentation
   cost:
-    Doubloon: 18 # Exodus: +10%, rounded up.
+    Doubloon: 18 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -820,7 +820,7 @@
   description: uplink-pirate-blast-grenade-desc
   productEntity: 40mmGrenadeThermobaric
   cost:
-    Doubloon: 36 # Exodus: +10%, rounded up.
+    Doubloon: 36 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateAmmo
   conditions:
@@ -837,7 +837,7 @@
   description: uplink-pirate-energy-cutlass-desc
   productEntity: EnergyCutlass
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -852,7 +852,7 @@
   description: uplink-pirate-energy-sword-desc
   productEntity: EnergySword
   cost:
-    Doubloon: 33 # Exodus: +10%, rounded up.
+    Doubloon: 33 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -868,7 +868,7 @@
   productEntity: WeaponVT7
   icon: { sprite: _Mono/Objects/Weapons/Melee/murasama.rsi, state: icon }
   cost:
-     Doubloon: 66 # Exodus: +10%, rounded up.
+     Doubloon: 66 # SS220: +10%, rounded up.
   categories:
    - UplinkPirateWeapons
   conditions:
@@ -884,7 +884,7 @@
   productEntity: ClothingBackpackDuffelPDVFilledSMG
   icon: { sprite: Objects/Weapons/Guns/SMGs/c20r.rsi, state: icon }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -899,7 +899,7 @@
   description: uplink-pirate-vympel-desc
   productEntity: WeaponRifleVympel
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -914,7 +914,7 @@
   description: uplink-pirate-sultan-pulsar-desc
   productEntity: WeaponShotgunSultanPulsar
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -930,7 +930,7 @@
   productEntity: ClothingBackpackDuffelPDVFilledAtreides
   icon: { sprite: Objects/Weapons/Guns/SMGs/atreides.rsi, state: icon }
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -946,7 +946,7 @@
   productEntity: ClothingBackpackDuffelPDVFilledShotgun
   icon: { sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi, state: icon }
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -961,7 +961,7 @@
   description: uplink-pirate-mla73-desc
   productEntity: WeaponSubMachineGunMla73
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -976,7 +976,7 @@
   description: uplink-pirate-m90-desc
   productEntity: WeaponRifleM90
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -992,7 +992,7 @@
   productEntity: WeaponRevolverPython
   icon: { sprite: Objects/Weapons/Guns/Revolvers/python.rsi, state: icon }
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1008,7 +1008,7 @@
   productEntity: WeaponPistolViper
   icon: { sprite: Objects/Weapons/Guns/Pistols/viper.rsi, state: icon }
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1023,7 +1023,7 @@
   description: uplink-pirate-kanabou-desc
   productEntity: Kanabou
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1039,7 +1039,7 @@
   productEntity: WeaponRifleAk
   icon: { sprite: Objects/Weapons/Guns/Rifles/ak.rsi, state: icon }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1055,7 +1055,7 @@
   productEntity: ClothingBackpackDuffelPDVBurner
   icon: { sprite: _Goobstation/Objects/Weapons/Guns/Rifles/burner.rsi, state: icon }
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1071,7 +1071,7 @@
   productEntity: WeaponPistolAnaconda
   icon: { sprite: _Goobstation/Objects/Weapons/Guns/Pistols/anaconda.rsi, state: icon }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1087,7 +1087,7 @@
   productEntity: ClothingBackpackDuffelPDVFilledWSPR
   icon: { sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr.rsi, state: icon }
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1103,7 +1103,7 @@
   productEntity: WeaponLaserGun
   icon: { sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi, state: icon }
   cost:
-    Doubloon: 11 # Exodus: +10%, rounded up.
+    Doubloon: 11 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1134,7 +1134,7 @@
   productEntity: ClothingBackpackDuffelPDVFilledGrenadeLauncher
   icon: { sprite: /Textures/Objects/Weapons/Guns/Launchers/china_lake.rsi, state: icon }
   cost:
-    Doubloon: 165 # Mono #25 Mono Edit; Exodus: +10%, rounded up.
+    Doubloon: 165 # Mono #25 Mono Edit; SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1150,7 +1150,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/LMGs/l6.rsi, state: icon }
   productEntity: ClothingBackpackDuffelPDVFilledLMG
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1166,7 +1166,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Snipers/hristov.rsi, state: base }
   productEntity: BriefcaseSyndieSniperBundleFilled
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1181,7 +1181,7 @@
   description: uplink-pirate-basilisk-desc
   productEntity: WeaponDEWBasilisk
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1197,7 +1197,7 @@
   productEntity: EnergySwordDouble
   icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
   cost:
-    Doubloon: 83 # Exodus: +10%, rounded up.
+    Doubloon: 83 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateWeapons
   conditions:
@@ -1220,7 +1220,7 @@
   productEntity: ClothingOuterHardsuitPirateScaf
   icon: { sprite: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi, state: icon }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1236,7 +1236,7 @@
   productEntity: ClothingOuterVestWeb
   icon: { sprite: Clothing/OuterClothing/Vests/webvest.rsi, state: icon }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1251,7 +1251,7 @@
   description: uplink-pirate-elite-webvest-desc
   productEntity: ClothingOuterVestWebElite
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1267,7 +1267,7 @@
   productEntity: ClothingMaskGasSyndicate
   icon: { sprite: Clothing/Mask/gassyndicate.rsi, state: icon }
   cost:
-    Doubloon: 17 # Exodus: +10%, rounded up.
+    Doubloon: 17 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1282,7 +1282,7 @@
   description: uplink-pirate-cv32-hardsuit-desc
   productEntity: ClothingOuterHardsuitAshen
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1297,7 +1297,7 @@
   description: uplink-pirate-cv53-tacsuit-desc
   productEntity: ClothingOuterHardsuitAshenElite
   cost:
-    Doubloon: 50 # Exodus: +10%, rounded up.
+    Doubloon: 50 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1312,7 +1312,7 @@
   description: uplink-pirate-cv82-tacsuit-desc
   productEntity: ClothingOuterHardsuitPDVMedic
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1327,7 +1327,7 @@
   description: uplink-pirate-juggernaut-hardsuit-desc
   productEntity: ClothingOuterHardsuitJuggernaut
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1342,7 +1342,7 @@
   description: uplink-pirate-stealth-hardsuit-desc
   productEntity: ClothingOuterHardsuitCybersunStealth
   cost:
-    Doubloon: 99 # Exodus: +10%, rounded up.
+    Doubloon: 99 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateEquipment
   conditions:
@@ -1375,7 +1375,7 @@
   productEntity: GrenadeFlashBang
   icon: { sprite: Objects/Weapons/Grenades/flashbang.rsi, state: icon}
   cost:
-    Doubloon: 3 # Exodus: +10%, rounded up.
+    Doubloon: 3 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateExplosives
   conditions:
@@ -1391,7 +1391,7 @@
   productEntity: SmokeGrenade
   icon: { sprite: Objects/Weapons/Grenades/smoke.rsi, state: icon}
   cost:
-    Doubloon: 3 # Exodus: +10%, rounded up.
+    Doubloon: 3 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateExplosives # Moved to Explosives - Mono
   conditions:
@@ -1406,7 +1406,7 @@
   description: uplink-pirate-c4-desc
   productEntity: C4
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateExplosives
   conditions:
@@ -1421,7 +1421,7 @@
   description: uplink-pirate-c4-bundle-desc
   productEntity: ClothingBackpackDuffelPDVC4tBundle
   cost:
-    Doubloon: 66 # Exodus: +10%, rounded up.
+    Doubloon: 66 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateExplosives
   conditions:
@@ -1437,7 +1437,7 @@
   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-imperiroach}
   productEntity: ReinforcementRadioPDVImperiroach
   cost:
-    Doubloon: 33 # Exodus: +10%, rounded up.
+    Doubloon: 33 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateExplosives
 
@@ -1448,7 +1448,7 @@
   productEntity: EmpGrenadeNfsd
   icon: { sprite: Objects/Weapons/Grenades/empgrenade.rsi, state: icon}
   cost:
-    Doubloon: 4 # Exodus: +10%, rounded up.
+    Doubloon: 4 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateExplosives
   conditions:
@@ -1464,7 +1464,7 @@
   productEntity: GrenadeIncendiaryNfsd
   icon: { sprite: Objects/Weapons/Grenades/pyrogrenade.rsi, state: icon}
   cost:
-    Doubloon: 5 # Exodus: +10%, rounded up.
+    Doubloon: 5 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateExplosives
   conditions:
@@ -1480,7 +1480,7 @@
   productEntity: GrenadeShrapnelNfsd
   icon: { sprite: Objects/Weapons/Grenades/shrapnelgrenade.rsi, state: icon}
   cost:
-    Doubloon: 5 # Exodus: +10%, rounded up.
+    Doubloon: 5 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateExplosives
   conditions:
@@ -1496,7 +1496,7 @@
   productEntity: ExGrenadeNfsd
   icon: { sprite: Objects/Weapons/Grenades/grenade.rsi, state: icon}
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
     - UplinkPirateExplosives
   conditions:
@@ -1513,7 +1513,7 @@
   description: uplink-faction-server-desc
   productEntity: RDServerRogueFlatpack
   cost:
-    Doubloon: 110 # Exodus: +10%, rounded up.
+    Doubloon: 110 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -1528,7 +1528,7 @@
   description: uplink-faction-lathe-desc
   productEntity: FactionLatheFlatpack
   cost:
-    Doubloon: 55 # Exodus: +10%, rounded up.
+    Doubloon: 55 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -1592,7 +1592,7 @@
   description: uplink-pdv-t0-voucher-desc
   productEntity: ShipVoucherPdvT0
   cost:
-    Doubloon: 28 # Exodus: +10%, rounded up.
+    Doubloon: 28 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1609,7 +1609,7 @@
   description: uplink-pdv-t1-garm-voucher-desc
   productEntity: ShipVoucherGarm
   cost:
-    Doubloon: 83 # Exodus: +10%, rounded up.
+    Doubloon: 83 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1624,7 +1624,7 @@
   description: uplink-pdv-t1-kalisto-voucher-desc
   productEntity: ShipVoucherKalisto
   cost:
-    Doubloon: 105 # Exodus: +10%, rounded up.
+    Doubloon: 105 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1639,7 +1639,7 @@
   description: uplink-pdv-t1-fenrir-voucher-desc
   productEntity: ShipVoucherFenrir
   cost:
-    Doubloon: 88 # Exodus: +10%, rounded up.
+    Doubloon: 88 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1654,7 +1654,7 @@
   description: uplink-pdv-t1-scorpion-voucher-desc
   productEntity: ShipVoucherScorpion
   cost:
-    Doubloon: 94 # Exodus: +10%, rounded up.
+    Doubloon: 94 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1669,7 +1669,7 @@
   description: uplink-pdv-t1-bastion-voucher-desc
   productEntity: ShipVoucherBastion
   cost:
-    Doubloon: 88 # Exodus: +10%, rounded up.
+    Doubloon: 88 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1684,7 +1684,7 @@
   description: uplink-pdv-t1-neptune-voucher-desc
   productEntity: ShipVoucherNeptune
   cost:
-    Doubloon: 110 # Exodus: +10%, rounded up.
+    Doubloon: 110 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1699,7 +1699,7 @@
   description: uplink-pdv-t1-layak-voucher-desc
   productEntity: ShipVoucherLayak
   cost:
-    Doubloon: 110 # Exodus: +10%, rounded up.
+    Doubloon: 110 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1718,7 +1718,7 @@
   description: uplink-pdv-t2-europa-voucher-desc
   productEntity: ShipVoucherEuropa
   cost:
-    Doubloon: 198 # Exodus: +10%, rounded up.
+    Doubloon: 198 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1733,7 +1733,7 @@
   description: uplink-pdv-t2-ganymede-voucher-desc
   productEntity: ShipVoucherGanymede
   cost:
-    Doubloon: 209 # Exodus: +10%, rounded up.
+    Doubloon: 209 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1748,7 +1748,7 @@
   description: uplink-pdv-t2-vulture-voucher-desc
   productEntity: ShipVoucherVulture
   cost:
-    Doubloon: 160 # Exodus: +10%, rounded up.
+    Doubloon: 160 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1763,7 +1763,7 @@
   description: uplink-pdv-t2-motleyanne-voucher-desc
   productEntity: ShipVoucherMotleyAnne
   cost:
-    Doubloon: 242 # Exodus: +10%, rounded up.
+    Doubloon: 242 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1778,7 +1778,7 @@
   description: uplink-pdv-t2-kortik-voucher-desc
   productEntity: ShipVoucherKortikT2
   cost:
-    Doubloon: 198 # Exodus: +10%, rounded up.
+    Doubloon: 198 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1797,7 +1797,7 @@
   description: uplink-pdv-t3-saintie-voucher-desc
   productEntity: ShipVoucherSaintie
   cost:
-    Doubloon: 440 # Exodus: +10%, rounded up.
+    Doubloon: 440 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1812,7 +1812,7 @@
   description: uplink-pdv-t3-kortik-voucher-desc
   productEntity: ShipVoucherKortik
   cost:
-    Doubloon: 440 # Exodus: +10%, rounded up.
+    Doubloon: 440 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1831,7 +1831,7 @@
   description: uplink-pdv-t4-saturn-voucher-desc
   productEntity: ShipVoucherSaturn
   cost:
-    Doubloon: 825 # Exodus: +10%, rounded up.
+    Doubloon: 825 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1849,7 +1849,7 @@
   productEntity: PDVBomb
   icon: { sprite: _Mono/Structures/Machines/bomb_PDV.rsi, state: syndicate-bomb }
   cost:
-    Doubloon: 83 # Exodus: +10%, rounded up.
+    Doubloon: 83 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateExplosives
   conditions:
@@ -1858,7 +1858,7 @@
       tags:
       - PirateUplink
 
-# Exodus: import material acquisition without moving or repricing existing offers.
+# SS220: import material acquisition without moving or repricing existing offers.
 - type: listing
   id: UplinkPdvComposite5
   name: uplink-pdv-composite5-name
@@ -1866,7 +1866,7 @@
   productEntity: SheetPdvComposite5
   icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: plastitaniumglass }
   cost:
-    Doubloon: 28 # Exodus: +10%, rounded up.
+    Doubloon: 28 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvMaterials
   conditions:
@@ -1882,7 +1882,7 @@
   productEntity: SheetPdvComposite15
   icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: plastitaniumglass_2 }
   cost:
-    Doubloon: 83 # Exodus: +10%, rounded up.
+    Doubloon: 83 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvMaterials
   conditions:
@@ -1898,7 +1898,7 @@
   productEntity: SheetPdvComposite30
   icon: { sprite: Objects/Materials/Sheets/glass.rsi, state: plastitaniumglass_3 }
   cost:
-    Doubloon: 165 # Exodus: +10%, rounded up.
+    Doubloon: 165 # SS220: +10%, rounded up.
   categories:
   - UplinkPdvMaterials
   conditions:
@@ -1907,14 +1907,14 @@
       tags:
       - PirateUplink
 
-# Exodus: selected upstream additions, preserving existing entries.
+# SS220: selected upstream additions, preserving existing entries.
 - type: listing
   id: UplinkPiratePdaChameleon
   name: uplink-pirate-chameleon-pda-name
   description: uplink-pirate-chameleon-pda-desc
   productEntity: ChameleonPDA
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -1929,7 +1929,7 @@
   description: uplink-pirate-chameleon-headset-desc
   productEntity: ClothingHeadsetChameleon
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:
@@ -1944,7 +1944,7 @@
   description: uplink-pirate-chameleon-backpack-desc
   productEntity: ClothingBackpackChameleon
   cost:
-    Doubloon: 6 # Exodus: +10%, rounded up.
+    Doubloon: 6 # SS220: +10%, rounded up.
   categories:
   - UplinkPirateUtility
   conditions:

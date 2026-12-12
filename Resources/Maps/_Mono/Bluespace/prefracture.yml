@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/10/2025 15:41:57
-  entityCount: 641 # Exodus: weapon hardpoints
+  entityCount: 641 # SS220: weapon hardpoints
 maps: []
 grids:
 - 864
@@ -56,7 +56,7 @@ entities:
       parent: invalid
     - type: NpcFactionMember
       factions:
-      - AsakimDefenceForces # Exodus-asakim-faction
+      - AsakimDefenceForces # SS220-asakim-faction
     - type: MapGrid
       chunks:
         0,0:
@@ -2552,7 +2552,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 3.5,-0.5
       parent: 864
-- proto: SpawnMobWeaponTurretLaserAsakim # Exodus-asakim-fix
+- proto: SpawnMobWeaponTurretLaserAsakim # SS220-asakim-fix
   entities:
   - uid: 82
     components:
@@ -3980,7 +3980,7 @@ entities:
       parent: 864
     missingComponents:
     - Anchorable
-- proto: WeaponTurretHeavyAsakim # Exodus-asakim-fix
+- proto: WeaponTurretHeavyAsakim # SS220-asakim-fix
   entities:
   - uid: 1207
     components:
@@ -4152,7 +4152,7 @@ entities:
         1313:
         - - DoorStatus
           - Open
-# Exodus-begin: weapon hardpoints
+# SS220-begin: weapon hardpoints
 - proto: HardpointBallisticMedium
   entities:
   - uid: 1517
@@ -4227,5 +4227,5 @@ entities:
       rot: 1.5707963267948966 rad
       parent: 864
       anchored: true
-# Exodus-end
+# SS220-end
 ...

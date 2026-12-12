@@ -247,7 +247,7 @@
     - names_tajaran_first
     - names_tajaran_last
 
-# Exodus add arachnid cube begin
+# SS220 add arachnid cube begin
 - type: entity
   parent: MobArachnid
   id: MobArachnidRandom
@@ -259,7 +259,7 @@
     nameSegments:
     - NamesArachnidFirst
     - NamesArachnidLast
-# Exodus add arachnid cube end
+# SS220 add arachnid cube end
 # Goob Central Command!
 
 # Navy Officer

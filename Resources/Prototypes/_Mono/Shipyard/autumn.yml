@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Аутум # Ru-Localization
   description: Грузовой шаттл дальнего следования. Грузовой отсек тяжелобронирован внутренним слоем из пластитана, а шаттл оснащён тяжёлым модулем БСС. Вооружение 4×57-мм орудия. # Ru-Localization
-  price: 236453 # Exodus: expected ship and contents value; no additional markup.
+  price: 236453 # SS220: expected ship and contents value; no additional markup.
   category: Large
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -26,7 +26,7 @@
 - type: gameMap
   id: Autumn
   mapName: 'Аутум' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Autumn:

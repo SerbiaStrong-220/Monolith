@@ -1,0 +1,6 @@
+- type: entity
+  id: SS220MarketInventory
+  parent: BaseStationCargoMarket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MarketInventory

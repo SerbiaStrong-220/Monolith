@@ -8,21 +8,21 @@
 
 # Notes:
 # Medical ship garage, medical manager base and medical bounty staging area.
-# Exodus: the Medical Center is superseded by Colossus Central and remains only as a manual gameMap.
+# SS220: the Medical Center is superseded by Colossus Central and remains only as a manual gameMap.
 
 - type: gameMap
   id: Medical
   mapName: 'Госпиталь' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/hospital.yml # Exodus-Change
+  mapPath: /Maps/_SS220/POI/hospital.yml # SS220-Change
   minPlayers: 0
   stations:
     Medical:
       stationProto: RecordsFrontierOutpost
-      # Exodus start - Territory for Medical Center
+      # SS220 start - Territory for Medical Center
       gridComponents:
       - type: GridTerritory
-        defaultLabel: territory-marker-hospital # Exodus territory-hospital-label
-      # Exodus end
+        defaultLabel: territory-marker-hospital # SS220 territory-hospital-label
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Госпиталь' # Ru-Localization
@@ -39,10 +39,10 @@
             MdMedic: [ -1, -1 ] # mono
             Pilot: [ -1, -1 ]
             Mercenary: [ -1, -1 ]
-          # Exodus-begin: fixed total staffing, including occupied positions.
+          # SS220-begin: fixed total staffing, including occupied positions.
           jobLimits:
             DirectorOfCare: { min: 1, max: 1 }
-          # Exodus-end
+          # SS220-end
           tags:
           - HeadOfPersonnel
           - HeadOfSecurity

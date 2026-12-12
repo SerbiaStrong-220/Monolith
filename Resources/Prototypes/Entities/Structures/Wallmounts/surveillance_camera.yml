@@ -75,7 +75,7 @@
         type: WiresBoundUserInterface
   - type: StaticPrice
     price: 200
-  # Exodus-start camera-durability
+  # SS220-start camera-durability
   - type: Destructible
     thresholds:
       - trigger:
@@ -95,7 +95,7 @@
               collection: MetalBreak
               params:
                 volume: -8
-  # Exodus-end camera-durability
+  # SS220-end camera-durability
   # Mono
   - type: ShipRepairable
     repairTime: 2

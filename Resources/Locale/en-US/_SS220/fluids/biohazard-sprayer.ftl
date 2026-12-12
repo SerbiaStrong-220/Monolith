@@ -1,0 +1,10 @@
+ent-SS220BiohazardSprayer = biohazard foam sprayer
+    .desc = A self-replenishing sprayer for clearing chimera biomass and rot vines. Activate it in hand and remain still for 4 seconds to release foam. Its charge regenerates in 60 seconds.
+ent-SS220BiohazardSprayerAbaddon = Abaddon biohazard foam sprayer
+    .desc = A self-replenishing sprayer for the Abaddon squad, designed to clear chimera biomass and rot vines. Instantly releases decontamination foam when activated in hand. Its charge regenerates in 10 seconds.
+ent-SS220BiohazardFoam = decontamination foam
+    .desc = Foam that breaks down chimera biomass and rot vines.
+reagent-name-ss220-biohazard-neutralizer = biohazard neutralizer
+reagent-desc-ss220-biohazard-neutralizer = A compound that breaks down chimera biomass and rot vines.
+ss220-foam-sprayer-recharging = The sprayer is still regenerating its charge.
+ss220-foam-sprayer-needs-floor = You need to stand on a solid floor to release foam.

@@ -87,7 +87,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<ShipyardConsoleComponent, EntRemovedFromContainerMessage>(OnItemSlotChanged);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<StationDeedSpawnerComponent, MapInitEvent>(OnInitDeedSpawner);
-        InitializeRepairSnapshots(); // Exodus: paid SRD snapshot replacement.
+        InitializeRepairSnapshots(); // SS220: paid SRD snapshot replacement.
     }
     public override void Shutdown()
     {
@@ -189,21 +189,21 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     /// <param name="stationUid">The ID of the station that the shuttle is docked to</param>
     /// <param name="shuttleUid">The grid ID of the shuttle to be appraised and sold</param>
     /// <param name="consoleUid">The ID of the console being used to sell the ship</param>
-    public ShipyardSaleResult TrySellShuttle(EntityUid stationUid, EntityUid shuttleUid, EntityUid consoleUid, out int bill, bool paidSale = true) // Exodus: voucher returns do not supply resale stock.
+    public ShipyardSaleResult TrySellShuttle(EntityUid stationUid, EntityUid shuttleUid, EntityUid consoleUid, out int bill, bool paidSale = true) // SS220: voucher returns do not supply resale stock.
     {
         ShipyardSaleResult result = new ShipyardSaleResult();
         bill = 0;
 
-        // Exodus-begin: preserve the complete shuttle and station until saved market state is available.
+        // SS220-begin: preserve the complete shuttle and station until saved market state is available.
         if (paidSale && !_dynamicMarket.Ready)
         {
             result.Error = ShipyardSaleError.MessageOverwritten;
             result.OverwrittenMessage = Loc.GetString("market-sale-unavailable");
             return result;
         }
-        // Exodus-end
+        // SS220-end
 
-        if (TerminatingOrDeleted(shuttleUid) || EntityManager.IsQueuedForDeletion(shuttleUid) // Exodus: a queued sale cannot be paid or stocked twice.
+        if (TerminatingOrDeleted(shuttleUid) || EntityManager.IsQueuedForDeletion(shuttleUid) // SS220: a queued sale cannot be paid or stocked twice.
             || !TryComp<StationDataComponent>(stationUid, out var stationGrid)
             || !HasComp<ShuttleComponent>(shuttleUid)
             || !TryComp(shuttleUid, out TransformComponent? xform)
@@ -258,7 +258,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return result;
         }
 
-        // Exodus-begin: validate reagent appraisal before any station or preservation state changes.
+        // SS220-begin: validate reagent appraisal before any station or preservation state changes.
         double appraisal = 0;
         if (paidSale && !TryAppraiseShuttle(shuttleUid, out appraisal))
         {
@@ -266,7 +266,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             result.OverwrittenMessage = Loc.GetString("market-sale-unavailable");
             return result;
         }
-        // Exodus-end
+        // SS220-end
 
         //just yeet and delete for now. Might want to split it into another function later to send back to the shipyard map first to pause for something
         //also superman 3 moment
@@ -280,13 +280,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             CleanGrid(shuttleUid, consoleUid);
         }
 
-        // Exodus-begin: use the same pure chemical quote as console previews.
+        // SS220-begin: use the same pure chemical quote as console previews.
         bill = paidSale
-            ? Content.Server._Exodus.Economy.DynamicMarketSystem.RoundSellPayout(appraisal)
+            ? Content.Server._SS220.Economy.DynamicMarketSystem.RoundSellPayout(appraisal)
             : (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp);
-        // Exodus-end
+        // SS220-end
 
-        // Exodus: stock only the remaining goods after preservation and appraisal, before deletion.
+        // SS220: stock only the remaining goods after preservation and appraisal, before deletion.
         if (paidSale)
             StockSoldShuttleGoods((shuttleUid, xform), consoleUid);
 

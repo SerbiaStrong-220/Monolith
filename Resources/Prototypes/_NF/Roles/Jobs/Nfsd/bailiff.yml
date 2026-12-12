@@ -4,7 +4,7 @@
   description: job-description-bailiff
   playTimeTracker: JobWarden
   requirements: # mono - lowers all of these tbh
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 72000 # 20 hours
     # - !type:DepartmentTimeRequirement
@@ -16,7 +16,7 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 72000 # 20 hours
-    # Exodus-Rework-Time-Roles-End
+    # SS220-Rework-Time-Roles-End
   startingGear: BailiffGear
   icon: JobIconTSFCaptain
   supervisors: job-supervisors-sheriff

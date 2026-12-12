@@ -13,7 +13,7 @@
     blackboard:
       NavSmash: !type:Bool
         true
-  - type: NPCIgnoreStealth # Exodus
+  - type: NPCIgnoreStealth # SS220
   - type: NpcFactionMember
     factions:
     - Dragon
@@ -87,7 +87,7 @@
     interactFailureSound:
       path: /Audio/Effects/bite.ogg
   - type: Carriable # DeltaV
-  # Exodus | no access to space organs
+  # SS220 | no access to space organs
   # - type: Body # Shitmed: Special carp organs
   #   prototype: Carp
   # - type: SurgeryTarget # Shitmed
@@ -95,9 +95,9 @@
   #   interfaces:
   #     enum.SurgeryUIKey.Key:
   #       type: SurgeryBui
-  - type: NightVision # Exodus upstream PNV Gen 3
+  - type: NightVision # SS220 upstream PNV Gen 3
     relayOverlay: false
-    goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+    goggleEffect: false # SS220: natural night vision without tint or goggle mask.
     viewCircleRadius: 450
     viewCircleCount: 4
     viewCircleSpacing: 280

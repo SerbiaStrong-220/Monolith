@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>SS220</title>
+  <g stroke="#007fb0" stroke-width="2.5" stroke-linejoin="miter">
+    <g fill="#00a0e2">
+      <path d="M98 39H38Q23 39 23 54V87Q23 103 38 103H98V98Q98 81 83 81H51V64H91Z"/>
+      <path d="M177 39H116Q101 39 101 54V87Q101 103 116 103H153Q163 103 163 115V145Q177 143 177 130V96Q177 81 162 81H129V64H170Z"/>
+      <path d="M29 120H39L37 126H43L37 146H23Z"/>
+    </g>
+    <g fill="#fff" paint-order="stroke fill" stroke-width="3.5">
+      <path id="two" d="M47 109H73Q79 109 79 116V133Q79 139 73 139H56V150H79L76 160H44V137Q44 130 51 130H67V120H44Z"/>
+      <use href="#two" x="39"/>
+      <path fill-rule="evenodd" d="M130 109H150Q157 109 157 116V153Q157 160 150 160H130Q122 160 122 153V116Q122 109 130 109ZM136 120Q134 120 134 122V148Q134 150 136 150H144Q146 150 146 148V122Q146 120 144 120Z"/>
+    </g>
+  </g>
+</svg>

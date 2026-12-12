@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: Фемур # Ru-Localization
   description: Фемур - шаттл среднего класса с модулем БСС, созданный Дрейк Индастрис. Спроектирован и оснащён всеми необходимыми средствами для агрессивных абордажных операций. Хотя Дрэйк Индастрис в целом известна своей политикой ненападения в секторе, недавно они начали выпускать этот агрессивный шаттл. Совет директоров не сделал о этом никаких публичных заявлений. # Ru-Localization
-  price: 98025 # Exodus: expected ship and contents value; no additional markup.
+  price: 98025 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Shipyard
   access: Mercenary
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/femur.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/femur.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Femur
   mapName: 'Фемур' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/femur.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/femur.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Femur:

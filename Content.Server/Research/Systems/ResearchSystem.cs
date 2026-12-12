@@ -113,7 +113,7 @@ namespace Content.Server.Research.Systems
                         list.Add(comp.ServerName);
                 }
             }
-            // Exodus-begin
+            // SS220-begin
             else
             {
                 // Fallback for grids without a station (e.g. event shuttles): isolate by GridUid directly.
@@ -125,7 +125,7 @@ namespace Content.Server.Research.Systems
                         list.Add(comp.ServerName);
                 }
             }
-            // Exodus-end
+            // SS220-end
 
             var serverList = list.ToArray();
             return serverList;
@@ -145,7 +145,7 @@ namespace Content.Server.Research.Systems
                         list.Add(comp.Id);
                 }
             }
-            // Exodus-begin
+            // SS220-begin
             else
             {
                 // Fallback for grids without a station (e.g. event shuttles): isolate by GridUid directly.
@@ -157,7 +157,7 @@ namespace Content.Server.Research.Systems
                         list.Add(comp.Id);
                 }
             }
-            // Exodus-end
+            // SS220-end
 
             var serverList = list.ToArray();
             return serverList;

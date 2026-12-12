@@ -77,7 +77,7 @@
 - type: technology
   id: DataFarmingTechnology
   name: research-technology-data-farms
-  entityIcon: DatafarmResearch # Exodus - DataFarmRefactor
+  entityIcon: DatafarmResearch # SS220 - DataFarmRefactor
   discipline: Experimental
   tier: 3
   cost: 25000

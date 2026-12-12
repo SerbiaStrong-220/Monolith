@@ -9,13 +9,13 @@
   parent: BaseVessel
   name: NOV-Rosetta
   description: A science vessel built by the enigmatic "System" the Rosetta model is a heavy duty, yet luxurious xenoarcheological ship. A hulking laboratory with enough firepower to persuade the undesired (and stationary) "customer" to leave.
-  price: 120740 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999080718 # Exodus: expected-price allowance for randomized contents.
+  price: 120740 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999080718 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/rosetta.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/rosetta.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Rosetta
   mapName: 'NOV-Rosetta'
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/rosetta.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/rosetta.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Rosetta:
@@ -41,5 +41,5 @@
         - type: StationJobs
           availableJobs:
             Contractor: [ 0, 0 ]
-            Pilot: [ 0, 0 ] # Exodus: retain main-build vessel roles.
-            Mercenary: [ 0, 0 ] # Exodus: retain main-build vessel roles.
+            Pilot: [ 0, 0 ] # SS220: retain main-build vessel roles.
+            Mercenary: [ 0, 0 ] # SS220: retain main-build vessel roles.

@@ -5,24 +5,24 @@
 # Notes: Wow.
 
 
-# Exodus-begin: enable Stellar Blessing as the TSF civilian automatic POI.
+# SS220-begin: enable Stellar Blessing as the TSF civilian automatic POI.
 - type: pointOfInterest
   id: TSFMCIndustry
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'ТСФ-ГРАЖД «Звёздное благословение»' # Exodus Stellar Blessing localization
-  # Exodus: placement around TSFMCHalcyon is configured by TSFIndustryNearFlagship in _Exodus/PointsOfInterest/relative_placement.yml.
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, ExodusRot, MonoAllAtOnce ] # Exodus: include Rot in normal sector generation.
+  name: 'ТСФ-ГРАЖД «Звёздное благословение»' # SS220 Stellar Blessing localization
+  # SS220: placement around TSFMCHalcyon is configured by TSFIndustryNearFlagship in _SS220/PointsOfInterest/relative_placement.yml.
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, SS220Rot, MonoAllAtOnce ] # SS220: include Rot in normal sector generation.
   spawnGroup: Required
   gridPath: /Maps/_Mono/POI/tsfmc_industry.yml
   addComponents:
-  - type: IffAffiliation # Exodus civilian ownership is established by the mapped banners.
+  - type: IffAffiliation # SS220 civilian ownership is established by the mapped banners.
     mode: CorporateControl
   - type: IFF
     color: "#047abd"
     readOnly: true
   - type: SolarPoweredGrid
     doNotCull: true
-  # Exodus: the territory controller supplies the grid's NPC faction.
+  # SS220: the territory controller supplies the grid's NPC faction.
   - type: WorldGenDistanceCarver
     distanceThresholds:
     # Dead zone
@@ -30,24 +30,24 @@
       prob: 0.0
     - maxDistance: 1500
       prob: 0.3
-# Exodus-end
+# SS220-end
 
 - type: gameMap
   id: TSFMCIndustry
-  mapName: 'ТСФ-ГРАЖД «Звёздное благословение»' # Exodus Stellar Blessing localization
+  mapName: 'ТСФ-ГРАЖД «Звёздное благословение»' # SS220 Stellar Blessing localization
   mapPath: /Maps/_Mono/POI/tsfmc_industry.yml
   minPlayers: 0
   randomRotation: false
   stations:
     TSFMCIndustry:
-      stationProto: RecordsFrontierOutpostCargo # Exodus: provides the cargo order database and station bank for the mapped cargo console.
+      stationProto: RecordsFrontierOutpostCargo # SS220: provides the cargo order database and station bank for the mapped cargo console.
       gridComponents:
       - type: VesselInfo
-        description: "Колониальный корабль Федерации, направленный в радиус Колосса для промышленного освоения. Здесь живут гражданские ТСФ." # Exodus Stellar Blessing localization
-      - type: GridTerritory # Exodus civilian territory uses the PoiSmall profile and mapped banners.
+        description: "Колониальный корабль Федерации, направленный в радиус Колосса для промышленного освоения. Здесь живут гражданские ТСФ." # SS220 Stellar Blessing localization
+      - type: GridTerritory # SS220 civilian territory uses the PoiSmall profile and mapped banners.
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'ТСФ-ГРАЖД «Звёздное благословение»' # Exodus Stellar Blessing localization
+          mapNameTemplate: 'ТСФ-ГРАЖД «Звёздное благословение»' # SS220 Stellar Blessing localization
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi

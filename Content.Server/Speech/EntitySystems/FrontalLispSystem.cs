@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 using Content.Server.Speech.Components;
-using Robust.Shared.Random; // Exodus-Localization
+using Robust.Shared.Random; // SS220-Localization
 
 namespace Content.Server.Speech.EntitySystems;
 
@@ -12,7 +12,7 @@ public sealed partial class FrontalLispSystem : EntitySystem
     private static readonly Regex RegexUpperEcks = new(@"[E]+[Xx]+[Cc]*|[X]+");
     private static readonly Regex RegexLowerEcks = new(@"[e]+[x]+[c]*|[x]+");
 
-    // Exodus-Localization-Start
+    // SS220-Localization-Start
     private static readonly Regex RegexUpperSs = new(@"С");
     private static readonly Regex RegexLowerSs = new(@"с");
     private static readonly Regex RegexUpperChs = new(@"Ч");
@@ -23,10 +23,10 @@ public sealed partial class FrontalLispSystem : EntitySystem
     private static readonly Regex RegexLowerTs = new(@"\B[т](?![АЕЁИОУЫЭЮЯаеёиоуыэюя])");
     private static readonly Regex RegexUpperZs = new(@"З");
     private static readonly Regex RegexLowerZs = new(@"з");
-    // Exodus-Localization-End
+    // SS220-Localization-End
     // @formatter:on
 
-    [Dependency] private IRobustRandom _random = default!; // Exodus-Localization
+    [Dependency] private IRobustRandom _random = default!; // SS220-Localization
 
     public override void Initialize()
     {
@@ -45,7 +45,7 @@ public sealed partial class FrontalLispSystem : EntitySystem
         message = RegexUpperEcks.Replace(message, "Ekth");
         message = RegexLowerEcks.Replace(message, "ekth");
 
-        // Exodus-Localization-Start
+        // SS220-Localization-Start
         // с - ш
         message = RegexUpperSs.Replace(message, _random.Prob(0.9f) ? "Ш" : "С");
         message = RegexLowerSs.Replace(message, _random.Prob(0.9f) ? "ш" : "с");
@@ -61,7 +61,7 @@ public sealed partial class FrontalLispSystem : EntitySystem
         // з - ж
         message = RegexUpperZs.Replace(message, _random.Prob(0.90f) ? "Ж" : "З");
         message = RegexLowerZs.Replace(message, _random.Prob(0.90f) ? "ж" : "з");
-        // Exodus-Localization-End
+        // SS220-Localization-End
 
         args.Message = message;
     }

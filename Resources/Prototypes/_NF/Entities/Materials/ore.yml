@@ -20,9 +20,9 @@
 # Ore vein
 - type: ore
   id: NFOreScrap
-  oreEntity: ScrapOre1 # Exodus-mining-expansion
+  oreEntity: ScrapOre1 # SS220-mining-expansion
   minOreYield: 0
-  maxOreYield: 3 # Exodus-mining-expansion
+  maxOreYield: 3 # SS220-mining-expansion
 
 # Stacks
 - type: stack

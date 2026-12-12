@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Input;
+using Content.Shared._SS220.Input;
 using Content.Shared.Input;
 using Robust.Shared.Input;
 
@@ -46,10 +46,10 @@ namespace Content.Client.Input
             // Not in engine, because engine cannot check for sanbox/admin status before starting placement.
             common.AddFunction(ContentKeyFunctions.EditorCopyObject);
 
-            // Exodus-Start copy decal(s) under the cursor, only act while the decal spawn window is open.
+            // SS220-Start copy decal(s) under the cursor, only act while the decal spawn window is open.
             common.AddFunction(ContentKeyFunctions.EditorCopyDecal);
             common.AddFunction(ContentKeyFunctions.EditorCopyDecalStack);
-            // Exodus-End
+            // SS220-End
 
             // Not in engine because the engine doesn't understand what a flipped object is
             common.AddFunction(ContentKeyFunctions.EditorFlipObject);
@@ -130,7 +130,7 @@ namespace Content.Client.Input
             human.AddFunction(ContentKeyFunctions.TargetRightFoot);
             // Shitmed Change End
             human.AddFunction(ContentKeyFunctions.OfferItem); // CorvaxGoob-OfferItem
-            human.AddCalculatorKeys(); // Exodus Calculator
+            human.AddCalculatorKeys(); // SS220 Calculator
 
             // actions should be common (for ghosts, mobs, etc)
             common.AddFunction(ContentKeyFunctions.OpenActionsMenu);

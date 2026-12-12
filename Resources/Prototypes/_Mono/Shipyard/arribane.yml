@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Аррибан # Ru-Localization
   description: Шаттл, специально построенный Горизонт Энерджи для атмосферных работ и добычи газа. Жилые отсеки тесные, но удобные. # Ru-Localization
-  price: 101622 # Exodus: expected ship and contents value; no additional markup.
+  price: 101622 # SS220: expected ship and contents value; no additional markup.
   category: Large
   group: Shipyard
-  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/arribane.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/arribane.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -26,7 +26,7 @@
 - type: gameMap
   id: Arribane
   mapName: 'Аррибан' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/arribane.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/arribane.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Arribane:

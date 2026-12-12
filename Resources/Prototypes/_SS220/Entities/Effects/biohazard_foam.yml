@@ -1,0 +1,14 @@
+- type: edgeSpreader
+  id: SS220BiohazardFoam
+  updatesPerSecond: 16
+
+- type: entity
+  id: SS220BiohazardFoam
+  parent: Foam
+  name: decontamination foam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EdgeSpreader
+    id: SS220BiohazardFoam
+  - type: StepTrigger
+    active: false

@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Client.Parallax;
-using Content.Client._Exodus.Nebula.Rendering; // Exodus
+using Content.Client._SS220.Nebula.Rendering; // SS220
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
@@ -13,21 +13,21 @@ public sealed class PlanetOverlay : Overlay
 {
     private readonly IEntityManager _entMan;
     private readonly IPrototypeManager _protoMan;
-    private readonly StarSystemNebulaVisibility _nebulaVisibility; // Exodus
+    private readonly StarSystemNebulaVisibility _nebulaVisibility; // SS220
     private readonly List<(Planet Planet, ShaderInstance Shader)> _shaders = new(); // what do you mean, this isn't No Man's Sky?
     private List<Planet>? _planets;
-    private float _visibility = 1f; // Exodus
+    private float _visibility = 1f; // SS220
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
     public PlanetOverlay(
         IEntityManager entMan,
         IPrototypeManager protoMan,
-        StarSystemNebulaVisibility nebulaVisibility) // Exodus
+        StarSystemNebulaVisibility nebulaVisibility) // SS220
     {
         ZIndex = ParallaxSystem.ParallaxZIndex + 1;
         _entMan = entMan;
         _protoMan = protoMan;
-        _nebulaVisibility = nebulaVisibility; // Exodus
+        _nebulaVisibility = nebulaVisibility; // SS220
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -52,7 +52,7 @@ public sealed class PlanetOverlay : Overlay
             }
         }
 
-        _visibility = _nebulaVisibility.GetVisibility(args); // Exodus
+        _visibility = _nebulaVisibility.GetVisibility(args); // SS220
         if (_visibility <= 0f)
             return false;
 
@@ -74,7 +74,7 @@ public sealed class PlanetOverlay : Overlay
             shader.SetParameter("viewportMin", viewportBounds.BottomLeft);
             shader.SetParameter("viewportSize", viewportBounds.Size);
             shader.SetParameter("parallaxCenter", parallaxCenter);
-            shader.SetParameter("visibility", _visibility); // Exodus
+            shader.SetParameter("visibility", _visibility); // SS220
 
             handle.UseShader(shader);
             handle.DrawRect(viewportBounds, Color.White);

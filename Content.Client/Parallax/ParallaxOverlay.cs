@@ -40,7 +40,7 @@ public sealed partial class ParallaxOverlay : Overlay
         if (args.MapId == MapId.Nullspace)
             return false;
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return true;
 
         //CrystallEdge draw parallax only for lowest zlevel
@@ -70,7 +70,7 @@ public sealed partial class ParallaxOverlay : Overlay
         var layers = _parallax.GetParallaxLayers(args.MapId);
         var realTime = (float) _timing.RealTime.TotalSeconds;
 
-        // Exodus-begin parallax-overrides
+        // SS220-begin parallax-overrides
         var hasOverride = _parallax.TryGetHighestParallaxOverride(out var parallaxOverride);
         var skipBase = hasOverride && parallaxOverride.Replace && parallaxOverride.Alpha >= 1f;
 
@@ -79,12 +79,12 @@ public sealed partial class ParallaxOverlay : Overlay
 
         if (hasOverride)
             DrawLayers(args, parallaxOverride.Layers, position, realTime, parallaxOverride.Alpha);
-        // Exodus-end
+        // SS220-end
 
         worldHandle.UseShader(null);
     }
 
-    // Exodus-begin parallax-overrides
+    // SS220-begin parallax-overrides
     private void DrawLayers(
         in OverlayDrawArgs args,
         ParallaxLayerPrepared[] layers,
@@ -162,5 +162,5 @@ public sealed partial class ParallaxOverlay : Overlay
             }
         }
     }
-    // Exodus-end
+    // SS220-end
 }

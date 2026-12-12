@@ -9,9 +9,9 @@
   description: mono-standard-description
   showInVote: false # For admin usage really. Not that boring, but I'd rather just let players choose their main threat instead of choosing no threat.
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -19,8 +19,8 @@
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoRogueTSF
@@ -28,9 +28,9 @@
   description: mono-roguetsf-description
   showInVote: false # For admin usage really. General player opinion is that this was pretty boring.
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -38,8 +38,8 @@
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoRogueUSSP
@@ -47,9 +47,9 @@
   description: mono-rogueussp-description
   showInVote: false # For admin usage really. General player opinion is that this was pretty boring.
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -57,8 +57,8 @@
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoTSFUSSP
@@ -66,9 +66,9 @@
   description: mono-tsfussp-description
   showInVote: false # For admin usage really. General player opinion is that this was pretty boring.
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -76,28 +76,28 @@
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoADS
   name: mono-ads-title
   description: mono-ads-description
-  showInVote: false # Exodus
+  showInVote: false # SS220
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
-  # Exodus: ADS and Asakim shuttle event schedulers replaced by manual emergency beacons.
+  # SS220: ADS and Asakim shuttle event schedulers replaced by manual emergency beacons.
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoChimera
@@ -105,9 +105,9 @@
   description: mono-chimera-description
   showInVote: true
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -116,8 +116,8 @@
   - FrontierRoundstartVariation
   - MonoChimeraSTCShuttleSpawnerScheduler
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoMixed
@@ -125,9 +125,9 @@
   description: mono-mixed-description
   showInVote: true
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -135,25 +135,25 @@
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
   - MonoChimeraSTCShuttleSpawnerSchedulerSlow
-  # Exodus: ADS and Asakim shuttle event schedulers replaced by manual emergency beacons.
-  # - MonoAISTCShuttleSpawnerSchedulerSlow # Exodus-disable-mixed-ads
-  # - MonoAISTCShuttleSpawnerSchedulerTier2Slow # Exodus-disable-mixed-ads
-  # - MonoAsakimSTCShuttleSpawnerSchedulerSlow # Exodus-disable-mixed-asakim
-  - ExodusSyndicateScheduler # Exodus-syndicate-ships
+  # SS220: ADS and Asakim shuttle event schedulers replaced by manual emergency beacons.
+  # - MonoAISTCShuttleSpawnerSchedulerSlow # SS220-disable-mixed-ads
+  # - MonoAISTCShuttleSpawnerSchedulerTier2Slow # SS220-disable-mixed-ads
+  # - MonoAsakimSTCShuttleSpawnerSchedulerSlow # SS220-disable-mixed-asakim
+  - SS220SyndicateScheduler # SS220-syndicate-ships
   - MonoMonolithicEventsScheduler
-  # - PortstrikeAnnounceRuleHour2 # Exodus-NoPortstrikeAnnounce
-  # - RoundEndRuleHour8 # Exodus: round timing is managed externally.
+  # - PortstrikeAnnounceRuleHour2 # SS220-NoPortstrikeAnnounce
+  # - RoundEndRuleHour8 # SS220: round timing is managed externally.
 
 - type: gamePreset
   id: MonoAllAtOnce
   name: mono-allatonce-title
   description: mono-allatonce-description
-  showInVote: false # Exodus
+  showInVote: false # SS220
   weight: 0.25 # requires 80% votes
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
-  - SpecialWreckSpawnScheduler # Exodus: one Special wreck spawn attempt per round.
+  - SpecialWreckSpawnScheduler # SS220: one Special wreck spawn attempt per round.
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler
@@ -161,10 +161,10 @@
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
   - MonoChimeraSTCShuttleSpawnerSchedulerApocalypse
-  # Exodus: ADS and Asakim shuttle event schedulers replaced by manual emergency beacons.
+  # SS220: ADS and Asakim shuttle event schedulers replaced by manual emergency beacons.
   - MonoMonolithicEventsScheduler
   - RoundEndRuleHour3
-  # - PortstrikeAnnounceRuleHour1 # Exodus-NoPortstrikeAnnounce
+  # - PortstrikeAnnounceRuleHour1 # SS220-NoPortstrikeAnnounce
 
 - type: gamePreset
   id: MonoRogueTSFHyperwar
@@ -172,8 +172,8 @@
   description: mono-roguetsf-hyperwar-description
   showInVote: false # AO
   rules:
-  # Exodus: the main star system is generated globally before preset rules.
+  # SS220: the main star system is generated globally before preset rules.
   - NFAdventure
   - Hyperwar
   - RoundEndRuleHour3
-  # - PortstrikeAnnounceRuleMinute90 # Exodus: use only Exodus portstrike configuration.
+  # - PortstrikeAnnounceRuleMinute90 # SS220: use only SS220 portstrike configuration.

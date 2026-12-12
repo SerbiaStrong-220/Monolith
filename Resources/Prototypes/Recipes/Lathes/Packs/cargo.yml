@@ -28,7 +28,7 @@
   id: CargoBoards
   recipes:
   - OreProcessorIndustrialMachineCircuitboard
-  # - OreMagnetMachineCircuitboard # Exodus disable ore-magnet
+  # - OreMagnetMachineCircuitboard # SS220 disable ore-magnet
   - MaterialSiloMachineCircuitboard
   # - CargoTelepadMachineCircuitboard # Frontier
   - ShuttleGunKineticCircuitboard

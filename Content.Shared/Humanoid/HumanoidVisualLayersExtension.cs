@@ -77,7 +77,7 @@ namespace Content.Shared.Humanoid
                 case HumanoidVisualLayers.RFoot:
                     yield return HumanoidVisualLayers.RFoot;
                     break;
-                // Exodus-begin: chitinid lower limbs
+                // SS220-begin: chitinid lower limbs
                 case HumanoidVisualLayers.LArmExtension:
                     yield return HumanoidVisualLayers.LArmExtension;
                     yield return HumanoidVisualLayers.LHandExtension;
@@ -92,7 +92,7 @@ namespace Content.Shared.Humanoid
                 case HumanoidVisualLayers.RHandExtension:
                     yield return HumanoidVisualLayers.RHandExtension;
                     break;
-                // Exodus-end
+                // SS220-end
                 // Shitmed Change End
                 default:
                     yield break;
@@ -101,10 +101,10 @@ namespace Content.Shared.Humanoid
 
         public static HumanoidVisualLayers? ToHumanoidLayers(this BodyPartComponent part)
         {
-            // Exodus-begin: chitinid four arms
+            // SS220-begin: chitinid four arms
             if (part.VisualLayerOverride is { } layerOverride)
                 return layerOverride;
-            // Exodus-end
+            // SS220-end
 
             switch (part.PartType)
             {

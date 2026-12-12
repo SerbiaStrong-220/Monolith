@@ -48,7 +48,7 @@ public abstract partial class SharedClawsSystem : EntitySystem
         SubscribeLocalEvent<ClawsComponent, ExaminedEvent>(OnExamine);
 
         InitializeNailClippers();
-        InitializeClawLifecycle(); // Exodus: reversible genetic claws.
+        InitializeClawLifecycle(); // SS220: reversible genetic claws.
     }
 
     private void OnMeleeAttack(Entity<ClawsComponent> ent, ref GetMeleeDamageEvent args)
@@ -58,7 +58,7 @@ public abstract partial class SharedClawsSystem : EntitySystem
             return;
 
         if (args.User == args.Weapon)
-            args.Damage += stage.Damage * _damage.UniversalMeleeDamageModifier; // Exodus: use the same scaling as the genetically supplied base attack.
+            args.Damage += stage.Damage * _damage.UniversalMeleeDamageModifier; // SS220: use the same scaling as the genetically supplied base attack.
         else
             args.Modifiers.Add(stage.MeleeDamageModifiers);
     }
@@ -99,7 +99,7 @@ public abstract partial class SharedClawsSystem : EntitySystem
             return;
 
         var gunAccuracyComp = EnsureComp<PlayerAccuracyModifierComponent>(uid);
-        component.AppliedAccuracy = gunAccuracyComp; // Exodus: track ownership for removal.
+        component.AppliedAccuracy = gunAccuracyComp; // SS220: track ownership for removal.
 
         melee.CanWideSwing = stage.CanWideSwing;
         melee.AltDisarm = !stage.CanWideSwing;
@@ -113,7 +113,7 @@ public abstract partial class SharedClawsSystem : EntitySystem
 
     protected bool TryGetStage<T>(ClawsComponent comp, [NotNullWhen(true)] out T? stage) where T : ClawType
     {
-        if (string.IsNullOrEmpty(comp.ClawStage.Id) || // Exodus: dynamic client components start before receiving their stage.
+        if (string.IsNullOrEmpty(comp.ClawStage.Id) || // SS220: dynamic client components start before receiving their stage.
             !_protoMan.TryIndex(comp.ClawStage, out var clawProto) ||
             clawProto.ClawType.GetType().Name !=  typeof(T).Name)
         {
@@ -127,7 +127,7 @@ public abstract partial class SharedClawsSystem : EntitySystem
 
     protected bool TryGetStage(ClawsComponent comp, [NotNullWhen(true)] out ClawType? stage)
     {
-        if (string.IsNullOrEmpty(comp.ClawStage.Id) || // Exodus: no stage is available before the initial network state.
+        if (string.IsNullOrEmpty(comp.ClawStage.Id) || // SS220: no stage is available before the initial network state.
             !_protoMan.TryIndex(comp.ClawStage, out var clawProto))
         {
             stage = null;

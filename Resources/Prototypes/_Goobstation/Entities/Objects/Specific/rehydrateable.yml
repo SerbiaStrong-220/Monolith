@@ -161,7 +161,7 @@
     possibleSpawns:
     - MobTajaranRandom
 
-# Exodus add arachnid cube begin
+# SS220 add arachnid cube begin
 - type: entity
   parent: MonkeyCube
   id: ArachnidCube
@@ -170,7 +170,7 @@
   - type: Rehydratable
     possibleSpawns:
     - MobArachnidRandom
-# Exodus add arachnid cube end
+# SS220 add arachnid cube end
 
 - type: entity
   parent: MonkeyCube

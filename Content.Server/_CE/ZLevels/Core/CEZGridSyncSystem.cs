@@ -48,7 +48,7 @@ public sealed partial class CEZGridSyncSystem : VirtualController
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         SubscribeLocalEvent<CEZGridComponent, CEGridAddedIntoZNetworkEvent>(OnGridLinked);
@@ -383,7 +383,7 @@ public sealed partial class CEZGridSyncSystem : VirtualController
 
     public override void UpdateBeforeSolve(bool prediction, float frameTime)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         _inPhysicsTick = true;
@@ -418,7 +418,7 @@ public sealed partial class CEZGridSyncSystem : VirtualController
 
     public override void UpdateAfterSolve(bool prediction, float frameTime)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         _inPhysicsTick = false;

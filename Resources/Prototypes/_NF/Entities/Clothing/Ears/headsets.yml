@@ -132,4 +132,4 @@
     containers:
       key_slots:
       - EncryptionKeyDoc
-      - EncryptionKeyCommon # Exodus doc-common-radio
+      - EncryptionKeyCommon # SS220 doc-common-radio

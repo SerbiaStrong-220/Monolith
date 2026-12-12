@@ -1021,7 +1021,7 @@ entities:
     - type: Transform
       pos: 1.5,-0.5
       parent: 1
-# Exodus-begin: faction and civilian claims in the unobstructed central corridor.
+# SS220-begin: faction and civilian claims in the unobstructed central corridor.
 - proto: BannerNGC
   entities:
   - uid: 1295
@@ -1040,7 +1040,7 @@ entities:
       anchored: true
     - type: CompanyTerritoryBanner
       territoryFaction: TSFMC
-# Exodus-end
+# SS220-end
 - proto: BlastDoor
   entities:
   - uid: 115

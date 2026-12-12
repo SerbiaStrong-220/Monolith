@@ -7,12 +7,12 @@
   parent: BaseVessel
   name: Дерви # Ru-Localization
   description: Медицинский шаттл необычной формы с двумя защитными элементами. Оснащён базовым медотсеком, химической лабораторией и установкой для клонирования. # Ru-Localization
-  price: 94430 # Exodus: expected ship and contents value; no additional markup.
+  price: 94430 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/dervi.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null

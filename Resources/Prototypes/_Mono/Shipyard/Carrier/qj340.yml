@@ -1,22 +1,22 @@
 #Author: Mrrpip on Github, Skye on Discord
 
-# Exodus: retain main-build ship configuration during upstream merge
+# SS220: retain main-build ship configuration during upstream merge
 - type: vessel
   id: QJ340
   parent: BaseVesselAntag
   name: КД-340 # Ru-Localization
   description: Шаттл с усиленным носовым вооружением две Л-1 Фаланга, АСМ-302 Ванек и М220 Рубикон. # Ru-Localization
-  price: 48496 # Exodus: expected ship and contents value; no additional markup.
+  price: 48496 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Custom
   mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj340.yml # Exodus: upstream remap, existing vessel settings retained.
-  # Exodus-begin: faction-owned fighter from the TSF carrier shipyard.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj340.yml # SS220: upstream remap, existing vessel settings retained.
+  # SS220-begin: faction-owned fighter from the TSF carrier shipyard.
   addComponents:
   - type: NpcFactionMember
     factions:
     - TSFMC
-  # Exodus-end
+  # SS220-end
   guidebookPage: Null
   class:
   - Pursuit
@@ -27,7 +27,7 @@
 - type: gameMap
   id: QJ340
   mapName: 'КД-340' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj340.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj340.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     QJ340:

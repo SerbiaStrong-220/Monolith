@@ -7,7 +7,7 @@
   description: A short-ranged missile pod firing 150mm unguided rockets with devastating fire rate.
   suffix: Large, T4
   components:
-  - type: ExodusHardpointWeapon # Exodus hardpoint compatibility
+  - type: ExodusHardpointWeapon # SS220 hardpoint compatibility
     class: Missile
     size: Heavy
   - type: StaticPrice
@@ -23,7 +23,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
-    selectedMode: Burst # Exodus: retain main-build damage outside M25/Scylla.
+    selectedMode: Burst # SS220: retain main-build damage outside M25/Scylla.
     availableModes: Burst
     burstCooldown: 15
     burstFireRate: 14

@@ -9,7 +9,7 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.NodeContainer;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Utility;
-using Content.Server._Exodus.NodeContainer; // Exodus: offset pipe ports.
+using Content.Server._SS220.NodeContainer; // SS220: offset pipe ports.
 
 namespace Content.Server.NodeContainer.Nodes
 {
@@ -190,10 +190,10 @@ namespace Content.Server.NodeContainer.Nodes
                 yield break;
 
             var mapSystem = entMan.System<SharedMapSystem>();
-            // Exodus-begin: resolve ports at their configured tile rather than the machine's center.
+            // SS220-begin: resolve ports at their configured tile rather than the machine's center.
             var pos = GetConnectionTile(xform, gridEnt, mapSystem);
             entMan.TryGetComponent(gridEnt, out OffsetPipeNodeGridComponent? offsetPorts);
-            // Exodus-end
+            // SS220-end
 
             for (var i = 0; i < PipeDirectionHelpers.PipeDirections; i++)
             {
@@ -202,7 +202,7 @@ namespace Content.Server.NodeContainer.Nodes
                 if (!CurrentPipeDirection.HasDirection(pipeDir))
                     continue;
 
-                foreach (var pipe in LinkableNodesInDirection(pos, pipeDir, gridEnt, nodeQuery, mapSystem, offsetPorts)) // Exodus
+                foreach (var pipe in LinkableNodesInDirection(pos, pipeDir, gridEnt, nodeQuery, mapSystem, offsetPorts)) // SS220
                 {
                     yield return pipe;
                 }
@@ -218,9 +218,9 @@ namespace Content.Server.NodeContainer.Nodes
             Entity<MapGridComponent> grid,
             EntityQuery<NodeContainerComponent> nodeQuery,
             SharedMapSystem mapSystem,
-            OffsetPipeNodeGridComponent? offsetPorts) // Exodus
+            OffsetPipeNodeGridComponent? offsetPorts) // SS220
         {
-            foreach (var pipe in PipesInDirection(pos, pipeDir, grid, nodeQuery, mapSystem, offsetPorts)) // Exodus
+            foreach (var pipe in PipesInDirection(pos, pipeDir, grid, nodeQuery, mapSystem, offsetPorts)) // SS220
             {
                 if (pipe.NodeGroupID == NodeGroupID
                     && pipe.CurrentPipeLayer == CurrentPipeLayer
@@ -240,7 +240,7 @@ namespace Content.Server.NodeContainer.Nodes
             Entity<MapGridComponent> grid,
             EntityQuery<NodeContainerComponent> nodeQuery,
             SharedMapSystem mapSystem,
-            OffsetPipeNodeGridComponent? offsetPorts) // Exodus
+            OffsetPipeNodeGridComponent? offsetPorts) // SS220
         {
             var offsetPos = pos.Offset(pipeDir.ToDirection());
 
@@ -251,18 +251,18 @@ namespace Content.Server.NodeContainer.Nodes
 
                 foreach (var node in container.Nodes.Values)
                 {
-                    if (node is PipeNode pipe && pipe.ConnectionOffset == Vector2i.Zero) // Exodus: offset ports use the index below.
+                    if (node is PipeNode pipe && pipe.ConnectionOffset == Vector2i.Zero) // SS220: offset ports use the index below.
                         yield return pipe;
                 }
             }
 
-            // Exodus-begin
+            // SS220-begin
             if (offsetPorts != null && offsetPorts.Ports.TryGetValue(offsetPos, out var ports))
             {
                 foreach (var pipe in ports)
                     yield return pipe;
             }
-            // Exodus-end
+            // SS220-end
         }
     }
 }

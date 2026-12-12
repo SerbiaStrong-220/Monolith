@@ -42,7 +42,7 @@ public sealed partial class CartridgeAmmoComponent : AmmoComponent
     /// <summary>
     /// Monolith - overrides the firing sound of the gun for this cartridge.
     /// </summary>
-    [DataField, AutoNetworkedField] // Exodus: synchronize the predicted cartridge sound override.
+    [DataField, AutoNetworkedField] // SS220: synchronize the predicted cartridge sound override.
     public SoundSpecifier? SoundGunshot;
 
     // Mono start

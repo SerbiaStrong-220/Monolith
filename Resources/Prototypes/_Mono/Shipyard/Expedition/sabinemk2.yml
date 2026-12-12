@@ -13,9 +13,9 @@
   category: Large
   group: Expedition
   access: Mercenary
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/sabinemk2.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/sabinemk2.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null
@@ -28,7 +28,7 @@
 - type: gameMap
   id: Sabinemk2
   mapName: 'Сабина М2' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/sabinemk2.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/sabinemk2.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Sabinemk2:

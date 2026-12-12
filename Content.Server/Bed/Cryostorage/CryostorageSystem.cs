@@ -315,7 +315,7 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
         var enumerator = _inventory.GetSlotEnumerator(uid);
         while (enumerator.NextItem(out var item, out var slotDef))
         {
-            data.ItemSlots.Add(Loc.GetString(slotDef.DisplayName), Name(item)); // Exodus-Localization
+            data.ItemSlots.Add(Loc.GetString(slotDef.DisplayName), Name(item)); // SS220-Localization
         }
 
         foreach (var hand in _hands.EnumerateHands(uid))

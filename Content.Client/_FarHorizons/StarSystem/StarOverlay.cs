@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Client.Parallax;
-using Content.Client._Exodus.Nebula.Rendering; // Exodus
+using Content.Client._SS220.Nebula.Rendering; // SS220
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
@@ -13,23 +13,23 @@ public sealed class StarOverlay : Overlay
 {
     private readonly IEntityManager _entMan;
     private readonly IPrototypeManager _protoMan;
-    private readonly StarSystemNebulaVisibility _nebulaVisibility; // Exodus
+    private readonly StarSystemNebulaVisibility _nebulaVisibility; // SS220
 
     private Star? _star = null;
     private ShaderInstance? _shaderInstance = null;
-    private float _visibility = 1f; // Exodus
+    private float _visibility = 1f; // SS220
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
     public StarOverlay(
         IEntityManager entMan,
         IPrototypeManager protoMan,
-        StarSystemNebulaVisibility nebulaVisibility) // Exodus
+        StarSystemNebulaVisibility nebulaVisibility) // SS220
     {
         ZIndex = ParallaxSystem.ParallaxZIndex + 1;
         _entMan = entMan;
         _protoMan = protoMan;
-        _nebulaVisibility = nebulaVisibility; // Exodus
+        _nebulaVisibility = nebulaVisibility; // SS220
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -43,7 +43,7 @@ public sealed class StarOverlay : Overlay
         }
 
         var star = starSystem.StarSystem.Star;
-        _visibility = _nebulaVisibility.GetVisibility(args); // Exodus
+        _visibility = _nebulaVisibility.GetVisibility(args); // SS220
 
         if (_star == star)
             return _visibility > 0f;
@@ -63,7 +63,7 @@ public sealed class StarOverlay : Overlay
         _shaderInstance.SetParameter("viewportMin", viewportBounds.BottomLeft);
         _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
         _shaderInstance.SetParameter("parallaxCenter", args.Viewport.Eye?.Position.Position ?? viewportBounds.Center);
-        _shaderInstance.SetParameter("visibility", _visibility); // Exodus
+        _shaderInstance.SetParameter("visibility", _visibility); // SS220
         
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);

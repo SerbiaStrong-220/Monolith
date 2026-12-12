@@ -327,7 +327,7 @@
   name: insulated gloves
   description: These gloves will protect the wearer from electric shocks.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusProtection
     vectors: Contact
     blockChance: 0.9

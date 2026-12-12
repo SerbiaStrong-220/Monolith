@@ -11,7 +11,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Clothing.EntitySystems;
 
-public abstract partial class SharedChameleonClothingSystem : EntitySystem // Exodus: generated dependency injection.
+public abstract partial class SharedChameleonClothingSystem : EntitySystem // SS220: generated dependency injection.
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ClothingSystem _clothingSystem = default!;

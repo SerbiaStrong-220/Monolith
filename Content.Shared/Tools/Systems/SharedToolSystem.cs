@@ -51,7 +51,7 @@ public abstract partial class SharedToolSystem : EntitySystem
 
     private void OnDoAfter(EntityUid uid, ToolComponent tool, ToolDoAfterEvent args)
     {
-        // Exodus-begin: server-only interactions must also send completion sounds to their actor.
+        // SS220-begin: server-only interactions must also send completion sounds to their actor.
         if (!args.Cancelled)
         {
             if (args.Args.PredictSound)
@@ -59,7 +59,7 @@ public abstract partial class SharedToolSystem : EntitySystem
             else
                 _audioSystem.PlayPvs(tool.UseSound, uid);
         }
-        // Exodus-end
+        // SS220-end
 
         var ev = args.WrappedEvent;
         ev.DoAfter = args.DoAfter;

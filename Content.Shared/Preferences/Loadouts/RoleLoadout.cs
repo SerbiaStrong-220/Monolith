@@ -93,6 +93,13 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
         // In some instances we might not have picked up a new group for existing data.
         foreach (var groupProto in roleProto.Groups)
         {
+            // SS220: move saved selections to renamed groups before filling missing defaults.
+            if (groupProto.Id.StartsWith("SS220", StringComparison.Ordinal) &&
+                SelectedLoadouts.Remove("Exodus" + groupProto.Id[5..], out var legacyLoadouts))
+            {
+                SelectedLoadouts.TryAdd(groupProto, legacyLoadouts);
+            }
+
             if (SelectedLoadouts.ContainsKey(groupProto))
                 continue;
 
@@ -125,6 +132,14 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             for (var i = loadouts.Count - 1; i >= 0; i--)
             {
                 var loadout = loadouts[i];
+
+                // SS220: accept the renamed selection only when the current group offers it.
+                if (loadout.Prototype.Id is { } id && id.StartsWith("Exodus", StringComparison.Ordinal))
+                {
+                    ProtoId<LoadoutPrototype> renamed = "SS220" + id[6..];
+                    if (groupProto.Loadouts.Contains(renamed))
+                        loadouts[i] = loadout = new Loadout { Prototype = renamed };
+                }
 
                 // Old prototype or otherwise invalid.
                 if (!protoManager.TryIndex(loadout.Prototype, out var loadoutProto))

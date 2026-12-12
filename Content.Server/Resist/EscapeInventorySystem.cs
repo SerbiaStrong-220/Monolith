@@ -110,21 +110,21 @@ public sealed partial class EscapeInventorySystem : EntitySystem
     {
         component.DoAfter = null;
 
-        RemoveCancelAction(uid, component); // Exodus always clear the cancel action when the escape do-after ends, even on cancellation.
+        RemoveCancelAction(uid, component); // SS220 always clear the cancel action when the escape do-after ends, even on cancellation.
 
         if (args.Handled || args.Cancelled)
             return;
 
         if (TryComp<BeingCarriedComponent>(uid, out var carried)) // Start of carrying system of nyanotrasen.
         {
-            // Exodus-begin: multi-carry
+            // SS220-begin: multi-carry
             if (!TerminatingOrDeleted(carried.Carrier))
                 _carryingSystem.DropCarried(carried.Carrier, uid);
             else
                 _carryingSystem.CleanupCarriedVictim(uid);
 
             args.Handled = true;
-            // Exodus-end
+            // SS220-end
             return;
         } // End of carrying system of nyanotrasen.
 

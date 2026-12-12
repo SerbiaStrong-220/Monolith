@@ -7,10 +7,10 @@
 # Discord: _starch_
 
 # Notes:
-# Exodus nebula-poi-migration:
+# SS220 nebula-poi-migration:
 # The original `pointOfInterest` entry was removed so this POI no longer participates in the
 # upstream NF round-start POI roulette. It now spawns only inside Blue / Purple / Green nebulas
-# via NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml.
+# via NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml.
 # The `gameMap` prototype is kept for station registration / map validation tests.
 
 - type: gameMap

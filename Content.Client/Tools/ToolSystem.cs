@@ -7,7 +7,7 @@ using SharedToolSystem = Content.Shared.Tools.Systems.SharedToolSystem;
 
 namespace Content.Client.Tools
 {
-    public sealed partial class ToolSystem : SharedToolSystem // Exodus: generated dependency injection.
+    public sealed partial class ToolSystem : SharedToolSystem // SS220: generated dependency injection.
     {
         [Dependency] private SpriteSystem _sprite = default!;
 

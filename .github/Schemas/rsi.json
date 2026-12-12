@@ -85,7 +85,8 @@
                 "CC-BY-NC-SA-4.0",
                 "CC0-1.0",
                 "Mixed",
-                "EXDS-RL"
+                "MPL-2.0",
+                "MPL-2.0 OR AGPL-3.0-or-later"
             ],
             "examples": [
                 "CC-BY-SA-3.0"

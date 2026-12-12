@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: КараКара # Ru-Localization
   description: Утилизаторский фрегат, оснащённый Аполлоном. Носовая рубка обеспечивает отличный обзор места раскопок. Включает сверхэффективный z-пинч реактор, базовый модуль БСС и компактный камбуз для долгих смен в поясе астероидов. В паре с Аполлоном три 20-мм орудия обеспечивают адекватную оборонительную мощь. # Ru-Localization
-  price: 89922 # Exodus: expected ship and contents value; no additional markup.
+  price: 89922 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Shipyard
-  shuttlePath: /SharedMaps/_Exodus/Shuttles/caracara.yml # Exodus
+  shuttlePath: /SharedMaps/_SS220/Shuttles/caracara.yml # SS220
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: caracara
   mapName: 'КараКара' # Ru-Localization
-  mapPath: /SharedMaps/_Exodus/Shuttles/caracara.yml #  Exodus
+  mapPath: /SharedMaps/_SS220/Shuttles/caracara.yml #  SS220
   minPlayers: 0
   stations:
     caracara:

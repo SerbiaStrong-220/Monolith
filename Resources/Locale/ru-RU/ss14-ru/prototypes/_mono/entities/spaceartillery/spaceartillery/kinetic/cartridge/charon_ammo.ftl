@@ -1,4 +1,4 @@
-# Exodus: item translations and ammo-loader attributes are defined in _Lua/prototypes/shipgun-ammo-loader.ftl.
+# SS220: item translations and ammo-loader attributes are defined in _Lua/prototypes/shipgun-ammo-loader.ftl.
 ent-ShipRailgunProjectile = M381 CHARON 280mm 26.5 kg slug
     .desc = { ent-BaseBulletTrigger.desc }
 ent-ShipRailgunProjectileSubnuclear = M381 CHARON 280mm 1.5kt nuclear slug

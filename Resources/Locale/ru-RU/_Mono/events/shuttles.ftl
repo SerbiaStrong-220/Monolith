@@ -13,10 +13,10 @@ station-event-chimera-shuttle-detected = Внимание, в сектор пр�
 # asakim ship spawns
 station-event-asakim-shuttle-detected = Внимание, в сектор прибыл не идентифицированный шаттл древнего образца. Рекомендуем соблюдать осторожность и избегать контакта с ним для вашей же безопасности.
 
-# Exodus-syndicate-ships-begin
+# SS220-syndicate-ships-begin
 station-event-syndicate-infiltrator-detected = В секторе зафиксирован сигнатурный след корабля Синдиката класса "Инфильтратор". Рекомендуем соблюдать осторожность и избегать прямого контакта.
 station-event-syndicate-klesh-detected = В секторе зафиксирован малый корабль Синдиката класса "Клещ". Рекомендуем соблюдать осторожность и избегать прямого контакта.
-# Exodus-syndicate-ships-end
+# SS220-syndicate-ships-end
 
 # redacted AI ship borg stuff
 

@@ -1,22 +1,22 @@
 #Author: Starch(!)
 
-# Exodus: retain main-build ship configuration during upstream merge
+# SS220: retain main-build ship configuration during upstream merge
 - type: vessel
   id: QJ270
   parent: BaseVesselAntag
   name: КД-270 # Ru-Localization
   description: Оснащён двумя 57-мм орудиями и двумя малыми малыми боевыми отсеками вооружения. В отличие от других шаттлов, его корпус выполнен из пластитана вместо пластали, что обеспечивает гораздо большую защиту. # Ru-Localization
-  price: 69162 # Exodus: expected ship and contents value; no additional markup.
+  price: 69162 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Custom
   mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj270.yml # Exodus: upstream remap, existing vessel settings retained.
-  # Exodus-begin: faction-owned fighter from the TSF carrier shipyard.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj270.yml # SS220: upstream remap, existing vessel settings retained.
+  # SS220-begin: faction-owned fighter from the TSF carrier shipyard.
   addComponents:
   - type: NpcFactionMember
     factions:
     - TSFMC
-  # Exodus-end
+  # SS220-end
   guidebookPage: Null
   class:
   - Pursuit
@@ -27,7 +27,7 @@
 - type: gameMap
   id: QJ270
   mapName: 'КД-270' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj270.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/qj270.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     QJ270:

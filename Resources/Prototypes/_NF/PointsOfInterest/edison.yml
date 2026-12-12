@@ -7,8 +7,8 @@
 # Discord: ???
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Blue nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Blue nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: Edison
@@ -18,10 +18,10 @@
   stations:
     Edison:
       stationProto: RecordsFrontierOutpost
-      # Exodus start - Territory for Edison Power Station
+      # SS220 start - Territory for Edison Power Station
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Электростанция Эдисона' # Ru-Localization

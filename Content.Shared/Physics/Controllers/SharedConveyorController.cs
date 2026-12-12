@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Shared.Conveyor;
-using Content.Shared._Exodus.Conveyor;
+using Content.Shared._SS220.Conveyor;
 using Content.Shared.Gravity;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
@@ -26,7 +26,7 @@ public abstract partial class SharedConveyorController : VirtualController
     [Dependency] private   FixtureSystem _fixtures = default!;
     [Dependency] private   SharedGravitySystem _gravity = default!;
     [Dependency] private   SharedMoverController _mover = default!;
-    [Dependency] private   SharedUserInterfaceSystem _ui = default!; // Exodus-Conveyor-Speed
+    [Dependency] private   SharedUserInterfaceSystem _ui = default!; // SS220-Conveyor-Speed
 
     protected const string ConveyorFixture = "conveyor";
 
@@ -54,17 +54,17 @@ public abstract partial class SharedConveyorController : VirtualController
         SubscribeLocalEvent<ConveyedComponent, ComponentShutdown>(OnConveyedShutdown);
 
         SubscribeLocalEvent<ConveyorComponent, StartCollideEvent>(OnConveyorStartCollide);
-        SubscribeLocalEvent<ConveyorComponent, EndCollideEvent>(OnConveyorEndCollide); // Exodus-OptimizeConveyors
+        SubscribeLocalEvent<ConveyorComponent, EndCollideEvent>(OnConveyorEndCollide); // SS220-OptimizeConveyors
         SubscribeLocalEvent<ConveyorComponent, ComponentStartup>(OnConveyorStartup);
-        // Exodus-conveyor-speed-begin
+        // SS220-conveyor-speed-begin
         SubscribeLocalEvent<ConveyorComponent, GetVerbsEvent<AlternativeVerb>>(OnGetSpeedVerb);
         SubscribeLocalEvent<ConveyorComponent, ConveyorSetSpeedMessage>(OnSetSpeed);
-        // Exodus-conveyor-speed-end
+        // SS220-conveyor-speed-end
 
         base.Initialize();
     }
 
-    // Exodus-conveyor-speed-begin
+    // SS220-conveyor-speed-begin
     private void OnGetSpeedVerb(Entity<ConveyorComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
@@ -93,7 +93,7 @@ public abstract partial class SharedConveyorController : VirtualController
         WakeConveyed(ent.Owner);
         _ui.CloseUi(ent.Owner, ConveyorUiKey.Key, args.Actor);
     }
-    // Exodus-conveyor-speed-end
+    // SS220-conveyor-speed-end
 
     private void OnConveyedFriction(Entity<ConveyedComponent> ent, ref TileFrictionEvent args)
     {
@@ -137,8 +137,8 @@ public abstract partial class SharedConveyorController : VirtualController
 
             if (contact.OtherFixture(conveyorUid).Item2.Hard && contact.OtherBody(conveyorUid).BodyType != BodyType.Static)
             {
-                var conveyed = EnsureComp<ConveyedComponent>(other); // Exodus-OptimizeConveyors
-                conveyed.CurrentConveyors.Add(conveyorUid); // Exodus-OptimizeConveyors
+                var conveyed = EnsureComp<ConveyedComponent>(other); // SS220-OptimizeConveyors
+                conveyed.CurrentConveyors.Add(conveyorUid); // SS220-OptimizeConveyors
             }
 
             if (_conveyedQuery.HasComp(other))
@@ -155,13 +155,13 @@ public abstract partial class SharedConveyorController : VirtualController
         if (!args.OtherFixture.Hard || args.OtherBody.BodyType == BodyType.Static)
             return;
 
-        // Exodus-OptimizeConveyors-Start
+        // SS220-OptimizeConveyors-Start
         var conveyed = EnsureComp<ConveyedComponent>(otherUid);
         conveyed.CurrentConveyors.Add(conveyor.Owner);
-        // Exodus-OptimizeConveyors-End
+        // SS220-OptimizeConveyors-End
     }
 
-    // Exodus-OptimizeConveyors-Start
+    // SS220-OptimizeConveyors-Start
     private void OnConveyorEndCollide(Entity<ConveyorComponent> conveyor, ref EndCollideEvent args)
     {
         var otherUid = args.OtherEntity;
@@ -179,7 +179,7 @@ public abstract partial class SharedConveyorController : VirtualController
             }
         }
     }
-    // Exodus-OptimizeConveyors-End
+    // SS220-OptimizeConveyors-End
 
     public override void UpdateBeforeSolve(bool prediction, float frameTime)
     {
@@ -286,7 +286,7 @@ public abstract partial class SharedConveyorController : VirtualController
 
         Entity<ConveyorComponent> bestConveyor = default;
         var bestSpeed = 0f;
-        // Exodus-OptimizeConveyors-Start: Eliminate costly _fixtures.TestPoint check, eliminate extra contacts check
+        // SS220-OptimizeConveyors-Start: Eliminate costly _fixtures.TestPoint check, eliminate extra contacts check
         var transform = PhysicsSystem.GetPhysicsTransform(entity.Owner);
 
         var conveyed = entity.Comp1;
@@ -310,7 +310,7 @@ public abstract partial class SharedConveyorController : VirtualController
                 bestConveyor = (other, conveyor);
             }
         }
-        // Exodus-OptimizeConveyors-End
+        // SS220-OptimizeConveyors-End
 
         // If we have no touching contacts we shouldn't be using conveyed anyway so nuke it.
         if (!anyConveyors)
@@ -323,12 +323,12 @@ public abstract partial class SharedConveyorController : VirtualController
         var conveyorXform = XformQuery.GetComponent(bestConveyor.Owner);
         var (conveyorPos, conveyorRot) = TransformSystem.GetWorldPositionRotation(conveyorXform);
 
-        // Exodus-conveyor-angle-begin
+        // SS220-conveyor-angle-begin
         if (comp.State != ConveyorState.Reverse)
             conveyorRot += bestConveyor.Comp!.Angle;
         else
             conveyorRot += bestConveyor.Comp!.ReverseAngle;
-        // Exodus-conveyor-angle-end
+        // SS220-conveyor-angle-end
 
         var conveyorDirection = conveyorRot.ToWorldVec();
         direction = conveyorDirection;
@@ -337,7 +337,7 @@ public abstract partial class SharedConveyorController : VirtualController
         direction = Convey(direction, bestSpeed, itemRelative);
 
         // Do a final check for hard contacts so if we're conveying into a wall then NOOP.
-        var contacts = PhysicsSystem.GetContacts((entity.Owner, fixtures)); // Exodus-OptimizeConveyors
+        var contacts = PhysicsSystem.GetContacts((entity.Owner, fixtures)); // SS220-OptimizeConveyors
 
         while (contacts.MoveNext(out var contact))
         {
@@ -443,7 +443,7 @@ public abstract partial class SharedConveyorController : VirtualController
         if (!Resolve(ent.Owner, ref ent.Comp))
             return false;
 
-        // Exodus-OptimizeConveyors-Start: Reference-counter check instead of contacts iteration
+        // SS220-OptimizeConveyors-Start: Reference-counter check instead of contacts iteration
         if (!_conveyedQuery.TryComp(ent.Owner, out var conveyed))
             return false;
 
@@ -452,7 +452,7 @@ public abstract partial class SharedConveyorController : VirtualController
             if (_conveyorQuery.TryComp(other, out var comp) && CanRun(comp))
                 return true;
         }
-        // Exodus-OptimizeConveyors-End
+        // SS220-OptimizeConveyors-End
 
         return false;
     }

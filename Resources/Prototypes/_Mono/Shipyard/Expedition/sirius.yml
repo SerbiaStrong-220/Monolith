@@ -12,9 +12,9 @@
   price: 80750
   category: Medium
   group: Expedition
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/sirius.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/sirius.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -27,7 +27,7 @@
 - type: gameMap
   id: Sirius
   mapName: 'Сириус' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/sirius.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/sirius.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Sirius:

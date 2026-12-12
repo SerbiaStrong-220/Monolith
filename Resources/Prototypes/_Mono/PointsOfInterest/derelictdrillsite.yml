@@ -11,27 +11,27 @@
   id: Mining
   parent: [BasePOI, BaseRepairablePOI]
   name: 'Брошенный Буровой Комплекс' # Ru-Localization
-  minimumDistance: 10000 # Exodus-nebula-update
-  maximumDistance: 35000 # Exodus-nebula-update
+  minimumDistance: 10000 # SS220-nebula-update
+  maximumDistance: 35000 # SS220-nebula-update
   spawnGroup: Required
-  gridPath: /Maps/_Exodus/POI/derelictdrillsite.yml # Exodus derelict drill site map relocation
+  gridPath: /Maps/_SS220/POI/derelictdrillsite.yml # SS220 derelict drill site map relocation
   addComponents:
   - type: IFF
     color: "#ccaa55"
-  # Exodus: WorldGenDistanceCarver remains available in code, but is intentionally not attached to POIs.
+  # SS220: WorldGenDistanceCarver remains available in code, but is intentionally not attached to POIs.
 
 - type: gameMap
   id: Mining
   mapName: 'Брошенный Буровой Комплекс' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/derelictdrillsite.yml # Exodus derelict drill site map relocation
+  mapPath: /Maps/_SS220/POI/derelictdrillsite.yml # SS220 derelict drill site map relocation
   minPlayers: 0
   stations:
     Mining:
       stationProto: RecordsFrontierOutpost
-      # Exodus start 
+      # SS220 start
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Брошенный Буровой Комплекс' # Ru-Localization

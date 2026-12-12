@@ -24,7 +24,7 @@ public sealed class SecretStartsTest
         {
             // this mimics roundflow:
             // rules added, then round starts
-            gameTicker.ForceAddGameRule("Secret"); // Exodus
+            gameTicker.ForceAddGameRule("Secret"); // SS220
             gameTicker.StartGamePresetRules();
         });
 

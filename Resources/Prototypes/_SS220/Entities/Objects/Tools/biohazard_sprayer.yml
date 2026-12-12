@@ -1,0 +1,41 @@
+- type: entity
+  id: SS220BiohazardSprayer
+  parent: BaseItem
+  name: biohazard foam sprayer
+  description: A self-replenishing foam sprayer for clearing chimera biomass and rot vines. Activate it in hand and remain still while it prepares a discharge.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/Hydroponics/sprays.rsi
+    state: nolabelspray
+    color: "#80d8c8"
+  - type: Item
+    sprite: Objects/Tools/Hydroponics/sprays.rsi
+    size: Normal
+  - type: FoamSprayer
+    delay: 4
+    foamPrototype: SS220BiohazardFoam
+    foamDuration: 15
+    spreadAmount: 100
+    solution:
+      reagents:
+      - ReagentId: SS220BiohazardNeutralizer
+        Quantity: 1
+  - type: LimitedCharges
+    maxCharges: 1
+    charges: 1
+  - type: AutoRecharge
+    rechargeDuration: 60
+  - type: Tag
+    tags:
+    - Spray
+
+- type: entity
+  id: SS220BiohazardSprayerAbaddon
+  parent: SS220BiohazardSprayer
+  name: Abaddon biohazard foam sprayer
+  description: A self-replenishing foam sprayer for the Abaddon squad. Instantly releases decontamination foam when activated in hand and regenerates its charge in 10 seconds.
+  components:
+  - type: FoamSprayer
+    delay: 0
+  - type: AutoRecharge
+    rechargeDuration: 10

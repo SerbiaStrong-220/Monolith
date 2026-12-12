@@ -1,4 +1,4 @@
-using Content.Shared.Database._Exodus.Chat; // SS220 chat bans
+using Content.Shared.Database._SS220.Chat; // SS220 chat bans
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
@@ -188,10 +188,10 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     private void KickMatchingConnectedPlayers(BanDef def, string source)
     {
-        // Exodus-begin chat and role bans must never disconnect matching players.
+        // SS220-begin chat and role bans must never disconnect matching players.
         if (def.Type != BanType.Server)
             return;
-        // Exodus-end
+        // SS220-end
         foreach (var player in _playerManager.Sessions)
         {
             if (BanMatchesPlayer(player, def))

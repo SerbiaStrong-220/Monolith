@@ -6,8 +6,8 @@
   children:
   - CorticalBorerGuide
   - Letoferol
-  - Asakim # Exodus: keep guide entry enabled.
-  - LeviathanGuide # Exodus leviathan guidebook entry
+  - Asakim # SS220: keep guide entry enabled.
+  - LeviathanGuide # SS220 leviathan guidebook entry
   - Xenoborgs
 
 - type: guideEntry
@@ -28,16 +28,16 @@
 #  text: "/ServerInfo/_Mono/Guidebook/Creatures/Asakim.xml"
 #  priority: 1
 
-- type: guideEntry # Exodus: keep Asakim guide entry enabled.
+- type: guideEntry # SS220: keep Asakim guide entry enabled.
   id: Asakim
   name: guide-entry-asakim
   text: "/ServerInfo/_Mono/Guidebook/Creatures/Asakim.xml"
   priority: 1
 
-- type: guideEntry # Exodus leviathan guidebook entry
+- type: guideEntry # SS220 leviathan guidebook entry
   id: LeviathanGuide
   name: guide-entry-leviathan
-  text: "/ServerInfo/_Exodus/Guidebook/Creatures/Leviathan.xml"
+  text: "/ServerInfo/_SS220/Guidebook/Creatures/Leviathan.xml"
   priority: 2
 
 - type: guideEntry

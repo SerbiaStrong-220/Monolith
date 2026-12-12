@@ -7,12 +7,12 @@ using Content.Server.Body.Systems;
 
 namespace Content.Shared.Sound.Systems;
 
-public sealed partial class InternalsNoiseSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class InternalsNoiseSystem : EntitySystem // SS220: generated dependency injection.
 {
 
-    [Dependency] private InternalsSystem _internals = default!; // Exodus: generated dependency injection.
+    [Dependency] private InternalsSystem _internals = default!; // SS220: generated dependency injection.
 
-    [Dependency] private SharedAudioSystem _audio = default!; // Exodus: generated dependency injection.
+    [Dependency] private SharedAudioSystem _audio = default!; // SS220: generated dependency injection.
 
 
     public override void Initialize()

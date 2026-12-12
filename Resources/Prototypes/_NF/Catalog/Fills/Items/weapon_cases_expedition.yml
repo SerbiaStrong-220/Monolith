@@ -15,7 +15,7 @@
 - type: entity
   parent: WeaponCaseShort
   id: WeaponCaseShortViper
-  suffix: Подземелье, «Гадюка» # Exodus Viper localization
+  suffix: Подземелье, «Гадюка» # SS220 Viper localization
   components:
   - type: StorageFill
     contents:
@@ -447,7 +447,7 @@
     contents:
     - id: WeaponSniperMosinExpedition
       amount: 1
-    - id: AmmoBox762x54mmRFMJ # Exodus: match Mosin ammunition.
+    - id: AmmoBox762x54mmRFMJ # SS220: match Mosin ammunition.
       amount: 2
 
 - type: entity

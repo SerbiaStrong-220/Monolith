@@ -15,7 +15,7 @@
       tags:
         - AsakimBrain
     whitelistCheckOrgans: true
-  # Exodus-asakim-suit-radio-start
+  # SS220-asakim-suit-radio-start
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:Container {}
@@ -33,7 +33,7 @@
     keysUnlocked: false
     keySlots: 1
     examineWhileLocked: false
-  # Exodus-asakim-suit-radio-end
+  # SS220-asakim-suit-radio-end
   - type: SelfUnremovableClothing
   - type: PressureProtection
     highPressureMultiplier: 0.1
@@ -55,17 +55,17 @@
     modifiers:
       coefficients:
         Blunt: 0.35
-        Slash: 0.5 # Exodus-asakim-slash-resist
-        Piercing: 0.35 # Exodus-asakim-kasatura-piercing-nerf
+        Slash: 0.5 # SS220-asakim-slash-resist
+        Piercing: 0.35 # SS220-asakim-kasatura-piercing-nerf
         Heat: 0.4
         Radiation: 0
         Shock: 0.8
         Poison: 0.4
         Caustic: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # Exodus-asakim-hardsuit-slowdown
-    sprintModifier: 0.85 # Exodus-asakim-hardsuit-slowdown
-  # Exodus-asakim-suit-biocheck-start
+    walkModifier: 0.85 # SS220-asakim-hardsuit-slowdown
+    sprintModifier: 0.85 # SS220-asakim-hardsuit-slowdown
+  # SS220-asakim-suit-biocheck-start
   - type: Biocode
     blockInteraction: false
     triggerOnReject: true
@@ -75,7 +75,7 @@
       mindRoles: [ AsakimRole ]
   - type: GibOnBiocodeReject
     deleteItems: true
-  # Exodus-asakim-suit-biocheck-end
+  # SS220-asakim-suit-biocheck-end
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

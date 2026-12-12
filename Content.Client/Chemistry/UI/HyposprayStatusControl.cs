@@ -18,7 +18,7 @@ public sealed class HyposprayStatusControl : Control
     private FixedPoint2 PrevVolume;
     private FixedPoint2 PrevMaxVolume;
     private bool PrevOnlyAffectsMobs;
-    private bool PrevInjectOnly; // Exodus borg-paramedic-hypo
+    private bool PrevInjectOnly; // SS220 borg-paramedic-hypo
 
     public HyposprayStatusControl(Entity<HyposprayComponent> parent, SharedSolutionContainerSystem solutionContainers)
     {
@@ -39,15 +39,15 @@ public sealed class HyposprayStatusControl : Control
         if (PrevVolume == solution.Volume
             && PrevMaxVolume == solution.MaxVolume
             && PrevOnlyAffectsMobs == _parent.Comp.OnlyAffectsMobs
-            && PrevInjectOnly == _parent.Comp.InjectOnly) // Exodus borg-paramedic-hypo
+            && PrevInjectOnly == _parent.Comp.InjectOnly) // SS220 borg-paramedic-hypo
             return;
 
         PrevVolume = solution.Volume;
         PrevMaxVolume = solution.MaxVolume;
         PrevOnlyAffectsMobs = _parent.Comp.OnlyAffectsMobs;
-        PrevInjectOnly = _parent.Comp.InjectOnly; // Exodus borg-paramedic-hypo
+        PrevInjectOnly = _parent.Comp.InjectOnly; // SS220 borg-paramedic-hypo
 
-        // Exodus-begin borg-paramedic-hypo
+        // SS220-begin borg-paramedic-hypo
         var modeStringLocalized = Loc.GetString((_parent.Comp.InjectOnly, _parent.Comp.OnlyAffectsMobs) switch
         {
             (true, true) => "hypospray-mobs-only-inject-only-mode-text",
@@ -55,7 +55,7 @@ public sealed class HyposprayStatusControl : Control
             (false, true) => "hypospray-mobs-only-mode-text",
             (false, false) => "hypospray-all-mode-text",
         });
-        // Exodus-end
+        // SS220-end
 
         _label.SetMarkup(Loc.GetString("hypospray-volume-label",
             ("currentVolume", solution.Volume),

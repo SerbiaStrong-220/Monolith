@@ -53,7 +53,7 @@ namespace Content.IntegrationTests.Tests
                 config.SetCVar(CCVars.RoundRestartTime, 1f);
 
                 roundEndSystem.DefaultCooldownDuration = TimeSpan.FromMilliseconds(100);
-                roundEndSystem.CountdownDuration = TimeSpan.FromMilliseconds(300); // Exodus
+                roundEndSystem.CountdownDuration = TimeSpan.FromMilliseconds(300); // SS220
             });
 
             await server.WaitAssertion(() =>
@@ -145,7 +145,7 @@ namespace Content.IntegrationTests.Tests
                 config.SetCVar(CCVars.RoundRestartTime, CCVars.RoundRestartTime.DefaultValue);
 
                 roundEndSystem.DefaultCooldownDuration = TimeSpan.FromSeconds(30);
-                roundEndSystem.CountdownDuration = TimeSpan.FromMinutes(25); // Exodus
+                roundEndSystem.CountdownDuration = TimeSpan.FromMinutes(25); // SS220
                 ticker.RestartRound();
             });
             await pair.CleanReturnAsync();

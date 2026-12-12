@@ -7,7 +7,7 @@
   - type: AccessReader
     access: [["Security"]]
   - type: DeployableTurret
-    enabled: true # Exodus - base defenses start armed.
+    enabled: true # SS220 - base defenses start armed.
     retractedDamageModifierSetId: Metallic
     deployedDamageModifierSetId: Metallic
     deploymentSound:
@@ -20,7 +20,7 @@
     - Borg
     - BasicSilicon
   - type: ProjectileBatteryAmmoProvider
-    proto: Bullet762x51mmAntiMaterial # Exodus - match the initial lethal fire mode.
+    proto: Bullet762x51mmAntiMaterial # SS220 - match the initial lethal fire mode.
     fireCost: 100
   - type: DeviceNetworkRequiresPower
   - type: WiredNetworkConnection
@@ -38,7 +38,7 @@
     unlockOnClick: false
   - type: LockedWiresPanel
   - type: BatteryWeaponFireModes
-    currentFireMode: 1 # Exodus - lethal by default, still switchable from the panel.
+    currentFireMode: 1 # SS220 - lethal by default, still switchable from the panel.
     fireModes:
     - proto: Bullet762x51mmRubber
       fireCost: 100
@@ -52,14 +52,14 @@
     receiveFrequencyId: TurretControlAI
     transmitFrequencyId: TurretAI
   - type: HTN
-    enabled: true # Exodus - target acquisition must match DeployableTurret.enabled.
+    enabled: true # SS220 - target acquisition must match DeployableTurret.enabled.
   - type: StationAiWhitelist
   - type: NpcFactionMember
     factions:
     - AllHostile
 
 - type: entity
-  parent: BaseExodusHeavyTurretControlPanel # Exodus - match the turrets' initial lethal mode.
+  parent: BaseSS220HeavyTurretControlPanel # SS220 - match the turrets' initial lethal mode.
   id: WeaponEnergyTurretTSFControlPanel
   name: TSF sentry turret control panel
   suffix: TSF Engineer access
@@ -110,7 +110,7 @@
   frequency: 1682
 
 - type: entity
-  parent: BaseExodusHeavyTurretControlPanel # Exodus - match the turrets' initial lethal mode.
+  parent: BaseSS220HeavyTurretControlPanel # SS220 - match the turrets' initial lethal mode.
   id: WeaponEnergyTurretPDVControlPanel
   name: PDV sentry turret control panel
   suffix: PDV Command access
@@ -155,7 +155,7 @@
   frequency: 1684
 
 - type: entity
-  parent: BaseExodusHeavyTurretControlPanel # Exodus - match the turrets' initial lethal mode.
+  parent: BaseSS220HeavyTurretControlPanel # SS220 - match the turrets' initial lethal mode.
   id: WeaponEnergyTurretUSSPControlPanel
   name: USSP sentry turret control panel
   suffix: USSP Secure access
@@ -200,7 +200,7 @@
   frequency: 1686
 
 - type: entity
-  parent: BaseExodusHeavyTurretControlPanel # Exodus - match the turrets' initial lethal mode.
+  parent: BaseSS220HeavyTurretControlPanel # SS220 - match the turrets' initial lethal mode.
   id: WeaponEnergyTurretFreeportControlPanel
   name: freeport sentry turret control panel
   suffix: USSP Commissar access
@@ -253,10 +253,10 @@
   frequency: 1688
 
 - type: entity
-  parent: BaseExodusHeavyTurretControlPanel # Exodus - match the turrets' initial lethal mode.
+  parent: BaseSS220HeavyTurretControlPanel # SS220 - match the turrets' initial lethal mode.
   id: WeaponEnergyTurretViperControlPanel
   name: VG sentry turret control panel
-  suffix: Доступ командования Вайперов # Exodus Viper localization
+  suffix: Доступ командования Вайперов # SS220 Viper localization
   description: A wall-mounted interface that allows a local artifical intelligence to adjust the operational parameters of linked sentry turrets.
   components:
   - type: AccessReader
@@ -273,7 +273,7 @@
   parent: BallisticTurretHeavyAIBase
   id: BallisticTurretHeavyAIVG
   name: VG heavy remote sentry turret
-  suffix: Вайперы # Exodus Viper localization
+  suffix: Вайперы # SS220 Viper localization
   components:
   - type: AccessReader
     access: [["ViperCommand"]]
@@ -296,10 +296,10 @@
   frequency: 1690
 
 - type: entity
-  parent: BaseExodusHeavyTurretControlPanel # Exodus - match the turrets' initial lethal mode.
+  parent: BaseSS220HeavyTurretControlPanel # SS220 - match the turrets' initial lethal mode.
   id: WeaponEnergyTurretMieyoControlPanel
   name: mieyo sentry turret control panel
-  suffix: Доступ безопасности ММС # Exodus MMC localization
+  suffix: Доступ безопасности ММС # SS220 MMC localization
   description: A wall-mounted interface that allows a local artifical intelligence to adjust the operational parameters of linked sentry turrets.
   components:
   - type: AccessReader
@@ -317,7 +317,7 @@
   parent: BallisticTurretHeavyAIBase
   id: BallisticTurretHeavyAIMieyo
   name: mieyo heavy remote sentry turret
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   components:
   - type: AccessReader
     access: [["MieyoSecurity"]]

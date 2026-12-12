@@ -44,7 +44,7 @@
 
 - type: starType
   id: StarKyphrus
-  name: guide-entry-kyphrus # Exodus: localized stellar name.
+  name: guide-entry-kyphrus # SS220: localized stellar name.
   shader: MainSequenceStar
   solarMass: 0.62
   color: '#FFD2A1'

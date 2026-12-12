@@ -200,7 +200,7 @@
     sound:
       path: /Audio/Items/multitool_drop.ogg
   - type: Sprite
-    sprite: Objects/Tools/multitool.rsi # Exodus-Resprite-Delete
+    sprite: Objects/Tools/multitool.rsi # SS220-Resprite-Delete
     layers:
     - state: icon
     - state: green-unlit
@@ -208,7 +208,7 @@
   - type: Item
     size: Small
   - type: Clothing
-    sprite: Objects/Tools/multitool.rsi # Exodus-Resprite-Delete
+    sprite: Objects/Tools/multitool.rsi # SS220-Resprite-Delete
     quickEquip: false
     slots:
     - Belt
@@ -377,7 +377,7 @@
     - MVCable
     - HVCable
     - CableTerminal
-    - SurveillanceCameraConstructed # Exodus RCD additions
+    - SurveillanceCameraConstructed # SS220 RCD additions
     - Deconstruct
     # mono start
     - WallReinforced
@@ -388,7 +388,7 @@
     - BaseAPC
     - MachineFrame
     - Plating # Not mono, taken in for prettiness
-    - FloorHullReinforced # Exodus RCD additions
+    - FloorHullReinforced # SS220 RCD additions
     - PlatingCornerNE
     - PlatingCornerNW
     - PlatingCornerSE

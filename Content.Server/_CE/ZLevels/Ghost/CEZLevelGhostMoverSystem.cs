@@ -17,7 +17,7 @@ public sealed partial class CEZLevelGhostMoverSystem : CESharedZLevelGhostMoverS
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         SubscribeLocalEvent<CEZLevelGhostMoverComponent, MapInitEvent>(OnMapInit);
@@ -26,10 +26,10 @@ public sealed partial class CEZLevelGhostMoverSystem : CESharedZLevelGhostMoverS
 
     private void OnMapInit(Entity<CEZLevelGhostMoverComponent> ent, ref MapInitEvent args)
     {
-        // Exodus-begin Temporarily disable ghost Z-level movement actions while Z-level maps are unused.
+        // SS220-begin Temporarily disable ghost Z-level movement actions while Z-level maps are unused.
         // _actions.AddAction(ent, ref ent.Comp.ZLevelUpActionEntity, ent.Comp.UpActionProto);
         // _actions.AddAction(ent, ref ent.Comp.ZLevelDownActionEntity, ent.Comp.DownActionProto);
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnRemove(Entity<CEZLevelGhostMoverComponent> ent, ref ComponentRemove args)

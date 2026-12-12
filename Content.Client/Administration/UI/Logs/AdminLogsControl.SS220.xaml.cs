@@ -1,7 +1,7 @@
-// (c) Space Exodus Team - EXDS-RL with CLA
+// (c) SS220 Team - MPL-2.0 or AGPL-3.0-or-later
 
 using Content.Client.Administration.UI.CustomControls;
-using Content.Client.SS220.UserInterface.Utility;
+using Content.Client._SS220.UserInterface.Utility;
 using Content.Client.Stylesheets;
 using Content.Shared.Administration.Logs;
 using Robust.Client.Animations;

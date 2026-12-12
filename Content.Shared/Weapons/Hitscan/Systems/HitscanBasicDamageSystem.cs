@@ -26,14 +26,14 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
         {
             var damageDealt = _damage.TryChangeDamage(hitEntity,
                 dmg,
-                origin: args.Shooter, // Exodus: preserve shooter attribution for every upstream multi-hit target.
-                tool: args.Gun, // Exodus: preserve the firing weapon as the damage tool.
-                damageSource: ent.Owner, // Exodus: the beam supplies shield-breaking properties, separately from the gun.
+                origin: args.Shooter, // SS220: preserve shooter attribution for every upstream multi-hit target.
+                tool: args.Gun, // SS220: preserve the firing weapon as the damage tool.
+                damageSource: ent.Owner, // SS220: the beam supplies shield-breaking properties, separately from the gun.
                 armorPenetration: ent.Comp.ArmorPenetration,
                 ignoreResistances: ent.Comp.IgnoreResistances); // Mono - AP
 
             if (damageDealt == null)
-                continue; // Exodus: one invalid multi-hit target must not suppress later hits.
+                continue; // SS220: one invalid multi-hit target must not suppress later hits.
 
             var damageEvent = new HitscanDamageDealtEvent
             {

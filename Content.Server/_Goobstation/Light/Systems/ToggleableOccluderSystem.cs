@@ -7,10 +7,10 @@ namespace Content.Server._Goobstation.Light.Systems;
 /// <summary>
 ///     Handles the logic between signals and toggling OccluderComponent, early upstream merge of #30743
 /// </summary>
-public sealed partial class ToggleableOccluderSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class ToggleableOccluderSystem : EntitySystem // SS220: generated dependency injection.
 {
-    [Dependency] private DeviceLinkSystem _signalSystem = default!; // Exodus: generated dependency injection.
-    [Dependency] private OccluderSystem _occluder = default!; // Exodus: generated dependency injection.
+    [Dependency] private DeviceLinkSystem _signalSystem = default!; // SS220: generated dependency injection.
+    [Dependency] private OccluderSystem _occluder = default!; // SS220: generated dependency injection.
 
     public override void Initialize()
     {

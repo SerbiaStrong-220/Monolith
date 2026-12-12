@@ -6,7 +6,7 @@ using Robust.Client.UserInterface;
 namespace Content.Client.Lathe.UI
 {
     [UsedImplicitly]
-    public class LatheBoundUserInterface : BoundUserInterface // Exodus: specialized lathes can add status controls.
+    public class LatheBoundUserInterface : BoundUserInterface // SS220: specialized lathes can add status controls.
     {
         [ViewVariables]
         private LatheMenu? _menu;
@@ -20,7 +20,7 @@ namespace Content.Client.Lathe.UI
 
             _menu = this.CreateWindowCenteredRight<LatheMenu>();
             _menu.SetEntity(Owner);
-            ConfigureMenu(_menu); // Exodus
+            ConfigureMenu(_menu); // SS220
 
             _menu.OnServerListButtonPressed += _ =>
             {
@@ -39,7 +39,7 @@ namespace Content.Client.Lathe.UI
             // </Mono>
         }
 
-        // Exodus: reuse the normal recipe, queue and research controls in specialized machines.
+        // SS220: reuse the normal recipe, queue and research controls in specialized machines.
         protected virtual void ConfigureMenu(LatheMenu menu)
         {
         }

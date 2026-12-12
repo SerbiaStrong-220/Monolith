@@ -6,7 +6,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
 /// <summary>
 /// System for xeno artifact trigger that requires some entity/entities with certain component on them nearby.
 /// </summary>
-public sealed partial class XATCompNearbySystem : BaseQueryUpdateXATSystem<XATCompNearbyComponent> // Exodus: generated dependency injection.
+public sealed partial class XATCompNearbySystem : BaseQueryUpdateXATSystem<XATCompNearbyComponent> // SS220: generated dependency injection.
 {
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;

@@ -3,13 +3,13 @@
   parent: BaseVessel
   name: Комета # Ru-Localization
   description: Демилитаризованный универсальный вспомогательный шаттл с экспедиционным функционалом. # Ru-Localization
-  price: 146223 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.740169764 # Exodus: expected-price allowance for randomized contents.
+  price: 146223 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.740169764 # SS220: expected-price allowance for randomized contents.
   category: Large
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/Expedition/comet.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null

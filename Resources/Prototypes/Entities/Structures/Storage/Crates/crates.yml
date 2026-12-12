@@ -665,9 +665,9 @@
   id: InvisibleCrate
   suffix: Stealth
   components:
-#Exodus-RefactorStealthSystem-Begin
+#SS220-RefactorStealthSystem-Begin
   - type: InstantStealth
     stealth:
       passiveVisibilityRate: -0.10
       movementVisibilityRate: 0.10
-#Exodus-RefactorStealthSystem-End
+#SS220-RefactorStealthSystem-End

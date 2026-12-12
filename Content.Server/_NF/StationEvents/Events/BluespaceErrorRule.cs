@@ -265,7 +265,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                 }
 
                 var gridValue = _pricing.AppraiseGrid(gridUid, null);
-                RewardPreservedBluespaceGrid((uid, component), gridUid, gridValue); // Exodus: validate all required entities before deleting the grid.
+                RewardPreservedBluespaceGrid((uid, component), gridUid, gridValue); // SS220: validate all required entities before deleting the grid.
 
                 // Deletion has to happen before grid traversal re-parents players.
                 Del(gridUid);

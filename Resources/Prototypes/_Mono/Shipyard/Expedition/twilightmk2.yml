@@ -9,14 +9,14 @@
   parent: BaseVessel
   name: Сумрак М2 # Ru-Localization
   description: Шаттл, переоборудованный сомнительными методами в боеспособный корабль. В основном используется отчаявшимися или экономными. # Ru-Localization
-  price: 70675 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999898553 # Exodus: expected-price allowance for randomized contents.
+  price: 70675 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999898553 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Expedition
   access: Mercenary
   shuttlePath: /SharedMaps/_Mono/Shuttles/Expedition/twilightmk2.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null

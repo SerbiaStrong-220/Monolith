@@ -15,7 +15,7 @@ namespace Content.Server.Spawners.EntitySystems
         [Dependency] private IRobustRandom _robustRandom = default!;
         [Dependency] private GameTicker _ticker = default!;
         [Dependency] private EntityTableSystem _entityTable = default!;
-        [Dependency] private SharedTransformSystem _transform = default!; // Exodus
+        [Dependency] private SharedTransformSystem _transform = default!; // SS220
 
         public override void Initialize()
         {
@@ -90,14 +90,14 @@ namespace Content.Server.Spawners.EntitySystems
             }
 
             if (!Deleted(uid))
-                EntityManager.SpawnEntity(_robustRandom.Pick(component.Prototypes), _transform.GetMapCoordinates(uid)); // Exodus
+                EntityManager.SpawnEntity(_robustRandom.Pick(component.Prototypes), _transform.GetMapCoordinates(uid)); // SS220
         }
 
         private void Spawn(EntityUid uid, RandomSpawnerComponent component)
         {
             if (component.RarePrototypes.Count > 0 && (component.RareChance == 1.0f || _robustRandom.Prob(component.RareChance)))
             {
-                EntityManager.SpawnEntity(_robustRandom.Pick(component.RarePrototypes), _transform.GetMapCoordinates(uid)); // Exodus
+                EntityManager.SpawnEntity(_robustRandom.Pick(component.RarePrototypes), _transform.GetMapCoordinates(uid)); // SS220
                 return;
             }
 
@@ -127,7 +127,7 @@ namespace Content.Server.Spawners.EntitySystems
             if (TerminatingOrDeleted(ent) || !Exists(ent))
                 return;
 
-            var coords = _transform.GetMapCoordinates(ent); // Exodus
+            var coords = _transform.GetMapCoordinates(ent); // SS220
 
             var spawns = _entityTable.GetSpawns(ent.Comp.Table);
             foreach (var proto in spawns)

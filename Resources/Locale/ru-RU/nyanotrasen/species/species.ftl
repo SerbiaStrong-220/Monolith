@@ -1,4 +1,4 @@
 ## Species Names
 
-# Exodus-restore: species-name-felinid -> _Exodus/species/species.ftl
+# SS220-restore: species-name-felinid -> _SS220/species/species.ftl
 species-name-oni = Oni

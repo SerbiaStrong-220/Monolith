@@ -6,7 +6,7 @@ namespace Content.Shared.StationAi;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(SharedStationAiSystem))]
 public sealed partial class StationAiVisionComponent : Component
 {
-    // Exodus: independent organic camera networks never grant station AI access.
+    // SS220: independent organic camera networks never grant station AI access.
     [DataField, AutoNetworkedField]
     public EntityUid? Network;
 

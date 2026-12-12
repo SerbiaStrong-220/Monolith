@@ -7,5 +7,5 @@ namespace Content.Server._Mono.AlertLevel;
 public sealed partial class WarLevelComponent : Component
 {
     [ViewVariables(VVAccess.ReadOnly)]
-    public bool PostWar => Declarations.Count != 0; // Exodus: aggregate of active pairwise declarations.
+    public bool PostWar => Declarations.Count != 0; // SS220: aggregate of active pairwise declarations.
 }

@@ -8,13 +8,13 @@
   parent: BaseVessel
   name: МакЧикен # Ru-Localization
   description: Дешёвый фастфуд шаттл-ресторан. Для тех, кто любит немыслимое количество калорий - теперь прямо на лету! # Ru-Localization
-  price: 38984 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.980894387 # Exodus: expected-price allowance for randomized contents.
+  price: 38984 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.980894387 # SS220: expected-price allowance for randomized contents.
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/mcchicken.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

@@ -1,4 +1,0 @@
-- type: shader
-  id: DnaProgressBar
-  kind: source
-  path: "/Textures/_Exodus/Shaders/dna_progress.swsl"

@@ -9,12 +9,12 @@
   parent: BaseVessel
   name: Лист # Ru-Localization
   description: Списанный военный шаттл, большая часть обшивки которого убрана, чтобы он доживал свои дни в качестве ботанического и химического судна. # Ru-Localization
-  price: 100048 # Exodus: expected ship and contents value; no additional markup.
+  price: 100048 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/leaf.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null

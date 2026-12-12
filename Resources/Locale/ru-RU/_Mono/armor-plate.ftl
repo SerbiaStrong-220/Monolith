@@ -1,4 +1,4 @@
-# Exodus: updated armor plate mechanics and Fluent arguments.
+# SS220: updated armor plate mechanics and Fluent arguments.
 armor-plate-break = Ваша бронепластина { $plateName } разрушилась!
 armor-plate-examine-with-plate = Установлена [color=yellow]{ $plateName }[/color]. Прочность: [color={ $durabilityColor }]{ $percent }%[/color]
 armor-plate-examine-with-plate-simple = Установлена [color=yellow]{ $plateName }[/color].

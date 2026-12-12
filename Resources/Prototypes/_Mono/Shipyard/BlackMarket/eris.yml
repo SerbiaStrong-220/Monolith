@@ -6,14 +6,14 @@
   parent: BaseVesselAntag
   name: PDV Eris
   description: A small, run down vessel designed for material aquisition and cargo hauling around the sector.
-  price: 132740 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.998721838 # Exodus: expected-price allowance for randomized contents.
+  price: 132740 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.998721838 # SS220: expected-price allowance for randomized contents.
   category: Small
   hyperwarTimelock: 0
   group: BlackMarket
   access: Pirate
   shuttlePath: /SharedMaps/_Mono/Shuttles/BlackMarket/eris.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - PirateNF

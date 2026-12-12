@@ -2,7 +2,7 @@
   parent: BaseStationAdminBankATM
   id: StationAdminBankATMMMC
   description: Used to transfer funds to and from the local MMC account.
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   components:
   - type: StationBankATM
     account: Mieyo

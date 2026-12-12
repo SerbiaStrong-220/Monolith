@@ -7,7 +7,7 @@
   - type: Tag
     tags:
     - AsakimBrain
-  - type: AsakimBrain # Exodus-asakim-brain-marker
+  - type: AsakimBrain # SS220-asakim-brain-marker
 
 - type: entity
   id: OrganAsakimEyes
@@ -17,15 +17,15 @@
   components:
   - type: Organ
     onAdd:
-    - type: NightVision # Gen 4 wide-quadtube # Exodus PNV tint
+    - type: NightVision # Gen 4 wide-quadtube # SS220 PNV tint
       relayOverlay: false
-      goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+      goggleEffect: false # SS220: natural night vision without tint or goggle mask.
       viewCircleRadius: 450
       viewCircleCount: 4
       viewCircleSpacing: 280
       action: ActionToggleNightVision
-      phosphorColor: "#FF3DB1" # Exodus-asakim-pnv-tint
-      lightingColor: "#FFFFFF32" # Exodus-asakim-pnv-tint
+      phosphorColor: "#FF3DB1" # SS220-asakim-pnv-tint
+      lightingColor: "#FFFFFF32" # SS220-asakim-pnv-tint
 
 - type: entity
   id: OrganAsakimHeart

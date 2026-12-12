@@ -1,6 +1,6 @@
 # 1 Cost
 
-# Exodus-Accent-Remove-Start
+# SS220-Accent-Remove-Start
 # - type: trait
 #   id: ScottishAccent
 #   name: trait-scottish-accent-name
@@ -10,4 +10,4 @@
 #   traitGear: BagpipeInstrument
 #   components:
 #     - type: ScottishAccent
-# Exodus-Accent-Remove-End
+# SS220-Accent-Remove-End

@@ -11,13 +11,13 @@
   parent: BaseVessel
   name: Антракт # Ru-Localization
   description: Большой медицинский шаттл с холлом, баром, едой и медицинскими примочками. Способен спасать жизни и утолять аппетиты - всё здесь и сразу. # Ru-Localization
-  price: 147414 # Exodus: expected ship and contents value; no additional markup.
-  minPriceMarkup: 0.999962687 # Exodus: expected-price allowance for randomized contents.
+  price: 147414 # SS220: expected ship and contents value; no additional markup.
+  minPriceMarkup: 0.999962687 # SS220: expected-price allowance for randomized contents.
   category: Large
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/intermission.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null

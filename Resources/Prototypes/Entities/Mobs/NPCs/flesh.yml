@@ -13,7 +13,7 @@
         true
       NavSmash: !type:Bool
         true
-  - type: NPCIgnoreStealth # Exodus
+  - type: NPCIgnoreStealth # SS220
   - type: NPCImprintingOnSpawnBehaviour
     spawnFriendsSearchRadius: 10
     whitelist:

@@ -361,12 +361,12 @@
       amount: 1
     Water:
       amount: 1
-#Exodus ChemicalEffects start
+#SS220 ChemicalEffects start
   effects:
   - !type:CreateGas
     gas: WaterVapor
     multiplier: 3
-#Exodus ChemicalEffects end
+#SS220 ChemicalEffects end
   products:
     ChloralHydrate: 1
 

@@ -7,14 +7,14 @@
   parent: BaseVesselAntag
   name: TSF-SKR Spekter # I would've liked to make this weakly armored & stealthy to fit the name, but there isn't really anything for that.
   description: An averagely armored corvette with an armament focused on it's 3 torpedo mounts on both sides.
-  price: 243800 # Exodus: appraised minimum + 5%, rounded up to 100.
+  price: 243800 # SS220: appraised minimum + 5%, rounded up to 100.
   hyperwarTimelock: 1800
   purchasable: false # voucher only
   category: Medium
   group: Security
   access: Security
-  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/spekter.yml # Exodus: upstream remap, existing vessel settings retained.
-  addComponents: # Exodus faction-owned shuttle target filtering
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/spekter.yml # SS220: upstream remap, existing vessel settings retained.
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC
@@ -28,7 +28,7 @@
 - type: gameMap
   id: Spekter
   mapName: 'Spekter'
-  mapPath: /SharedMaps/_Mono/Shuttles/TSF/spekter.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/spekter.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Spekter:

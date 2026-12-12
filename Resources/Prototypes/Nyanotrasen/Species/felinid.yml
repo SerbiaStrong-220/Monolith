@@ -1,16 +1,16 @@
 - type: species
   id: Felinid
   name: species-name-felinid
-  roundStart: true # Exodus-restore
+  roundStart: true # SS220-restore
   prototype: MobFelinid
   sprites: MobHumanSprites
   markingLimits: MobFelinidMarkingLimits
   dollPrototype: MobFelinidDummy
   skinColoration: HumanToned
-  maleFirstNames: NamesFelinidFirstMale # Exodus-felinid-names
-  femaleFirstNames: NamesFelinidFirstFemale # Exodus-felinid-names
-  lastNames: NamesFelinidLast # Exodus-felinid-names
-  naming: FirstLast # Exodus-felinid-names
+  maleFirstNames: NamesFelinidFirstMale # SS220-felinid-names
+  femaleFirstNames: NamesFelinidFirstFemale # SS220-felinid-names
+  lastNames: NamesFelinidLast # SS220-felinid-names
+  naming: FirstLast # SS220-felinid-names
 
 - type: markingPoints
   id: MobFelinidMarkingLimits

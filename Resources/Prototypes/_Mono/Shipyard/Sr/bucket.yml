@@ -3,13 +3,13 @@
   parent: BaseVessel
   name: Бакет # Ru-Localization
   description: Шаттл, используемый уборщиками для выполнения их работы. # Ru-Localization
-  price: 24443 # Exodus: expected ship and contents value; no additional markup.
+  price: 24443 # SS220: expected ship and contents value; no additional markup.
   category: Micro
   group: Sr
   access: Janitor
   shuttlePath: /SharedMaps/_Mono/Shuttles/bucket.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

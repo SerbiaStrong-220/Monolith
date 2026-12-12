@@ -14,7 +14,7 @@ namespace Content.Client._Rat.Overwatch;
 /// <summary>
 /// Клиентская система для ретрансляции звуков при наблюдении через камеру Overwatch.
 /// </summary>
-public sealed partial class OverwatchConsoleSystem : EntitySystem // Exodus: generated dependency injection.
+public sealed partial class OverwatchConsoleSystem : EntitySystem // SS220: generated dependency injection.
 {
     /// <summary>
     /// Максимальное расстояние для проверки звуков (оптимизация производительности).

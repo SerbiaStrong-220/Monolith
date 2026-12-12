@@ -61,7 +61,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
         if (UIManager.GetActiveUIWidgetOrNull<InventoryGui>() is { } inventoryGui)
             RegisterInventoryButton(inventoryGui.InventoryButton);
-        RefreshGeneticFormVisibility(); // Exodus
+        RefreshGeneticFormVisibility(); // SS220
     }
 
     public void OnStateEntered(GameplayState state)
@@ -230,7 +230,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
     public void ToggleStrippingMenu()
     {
-        if (InGeneticForm) // Exodus
+        if (InGeneticForm) // SS220
             return;
         UpdateStrippingWindow(_playerInventory);
         if (_strippingWindow!.IsOpen)
@@ -244,7 +244,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
     public void ToggleInventoryBar()
     {
-        if (InGeneticForm) // Exodus
+        if (InGeneticForm) // SS220
             return;
         if (_inventoryHotbar == null)
         {
@@ -411,7 +411,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
         }
 
         UpdateInventoryHotbar(_playerInventory);
-        RefreshGeneticFormVisibility(); // Exodus
+        RefreshGeneticFormVisibility(); // SS220
     }
 
     private void UnloadSlots()
@@ -427,7 +427,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
         }
 
         UpdateInventoryHotbar(null);
-        RefreshGeneticFormVisibility(); // Exodus: restore normal HUD when leaving the body.
+        RefreshGeneticFormVisibility(); // SS220: restore normal HUD when leaving the body.
     }
 
     private void SpriteUpdated(SlotSpriteUpdate update)

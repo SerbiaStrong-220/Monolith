@@ -5,12 +5,12 @@
   parent: BaseVesselAntag
   name: TSF-SKR Jaguar
   description: A support fighter to assist other ships in combat, armed with TARYNX EMP cannon for disabling ships and 4 L-1 phalanxes to shred anything that gets too close.
-  price: 76984 # Exodus: expected ship and contents value; no additional markup.
+  price: 76984 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Security
   access: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/Nfsd/jaguar.yml
-  addComponents: # Exodus faction-owned shuttle target filtering
+  addComponents: # SS220 faction-owned shuttle target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC

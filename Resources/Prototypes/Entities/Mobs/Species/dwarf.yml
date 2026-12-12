@@ -56,10 +56,10 @@
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:
     - TauCetiBasic
-    - ElDwarf # Exodus
+    - ElDwarf # SS220
     understands:
     - TauCetiBasic
-    - ElDwarf # Exodus
+    - ElDwarf # SS220
   - type: HumanoidAppearance
     species: Human
     hideLayersOnEquip:
@@ -72,8 +72,8 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-  - type: Genome # Exodus: ore sense is a transferable native gene.
-    initialMutations: [GeneticOreSense] # Exodus
+  - type: Genome # SS220: ore sense is a transferable native gene.
+    initialMutations: [GeneticOreSense] # SS220
 
 - type: entity
   parent: BaseSpeciesDummy

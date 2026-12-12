@@ -44,12 +44,12 @@ using Robust.Shared.Serialization.Manager;
 using Content.Shared._NF.Cloning; // Frontier
 using Content.Shared._NF.Bank.Components; // Frontier
 using Content.Server._NF.Traits.Assorted; // Frontier
-using Content.Server.Traits; // Exodus
-using Content.Shared.Preferences; // Exodus
-using Content.Shared._Mono.Company; // Exodus
-using Content.Shared.Humanoid.Prototypes; // Exodus
-using Robust.Shared.Map; // Exodus
-using Robust.Shared.Utility; // Exodus
+using Content.Server.Traits; // SS220
+using Content.Shared.Preferences; // SS220
+using Content.Shared._Mono.Company; // SS220
+using Content.Shared.Humanoid.Prototypes; // SS220
+using Robust.Shared.Map; // SS220
+using Robust.Shared.Utility; // SS220
 
 namespace Content.Server.Cloning
 {
@@ -79,7 +79,7 @@ namespace Content.Server.Cloning
         [Dependency] private SharedJobSystem _jobs = default!;
         [Dependency] private EmagSystem _emag = default!;
         [Dependency] private ISerializationManager _serialization = default!; // Frontier
-        [Dependency] private TraitSystem _traits = default!; // Exodus
+        [Dependency] private TraitSystem _traits = default!; // SS220
 
         public readonly Dictionary<MindComponent, EntityUid> ClonesWaitingForMind = new();
         public const float EasyModeCloningCost = 0.7f;
@@ -277,7 +277,7 @@ namespace Content.Server.Cloning
             }
             // end of genetic damage checks
 
-            var mob = SpawnClone(Transform(uid).Coordinates, mindEnt, sourceBody: bodyToClone, species: speciesPrototype); // Exodus
+            var mob = SpawnClone(Transform(uid).Coordinates, mindEnt, sourceBody: bodyToClone, species: speciesPrototype); // SS220
 
             var cloneMindReturn = EntityManager.AddComponent<BeingClonedComponent>(mob);
             cloneMindReturn.Mind = mind;
@@ -292,7 +292,7 @@ namespace Content.Server.Cloning
             return true;
         }
 
-        // Exodus-Start
+        // SS220-Start
         // Universal clone-body creation method
         public EntityUid SpawnClone(
             EntityCoordinates coords,
@@ -305,7 +305,7 @@ namespace Content.Server.Cloning
             DebugTools.Assert(sourceBody != null ^ profile != null,
                 "SpawnClone requires exactly one of sourceBody/profile.");
 
-            // Exodus: let body-owned disguises supply the original biological species.
+            // SS220: let body-owned disguises supply the original biological species.
             if (sourceBody is { } original && TryComp<HumanoidAppearanceComponent>(original, out var bodyAppearance))
             {
                 var speciesEvent = new CloningSpeciesEvent(species?.ID ?? bodyAppearance.Species);
@@ -319,7 +319,7 @@ namespace Content.Server.Cloning
 
             if (sourceBody is { } bodyToClone)
             {
-                // Exodus-End
+                // SS220-End
                 _humanoidSystem.CloneAppearance(bodyToClone, mob);
 
                 // Frontier: bank account transfer
@@ -336,7 +336,7 @@ namespace Content.Server.Cloning
                     {
                         var copy = _serialization.CreateCopy(comp, notNullableOverride: true);
                         copy.Owner = mob;
-                        AddComp(mob, copy, overwrite: true); // Exodus
+                        AddComp(mob, copy, overwrite: true); // SS220
                     }
                 }
 
@@ -345,7 +345,7 @@ namespace Content.Server.Cloning
 
                 if (!ev.NameHandled)
                     _metaSystem.SetEntityName(mob, MetaData(bodyToClone).EntityName);
-                // Exodus-Start
+                // SS220-Start
                 if (TryComp<CompanyComponent>(bodyToClone, out var sourceCompany))
                     company ??= sourceCompany.CompanyName;
             }
@@ -363,20 +363,20 @@ namespace Content.Server.Cloning
                 companyComp.CompanyName = companyName;
                 Dirty(mob, companyComp);
             }
-            // Exodus-End
+            // SS220-End
 
             // TODO: Ideally, components like this should be components on the mind entity so this isn't necessary.
             // Add on special job components to the mob.
-            if (mind is { } mindId && _jobs.MindTryGetJob(mindId, out var prototype)) // Exodus
+            if (mind is { } mindId && _jobs.MindTryGetJob(mindId, out var prototype)) // SS220
             {
                 foreach (var special in prototype.Special)
                 {
-                    if (special is AddComponentSpecial || (profile != null && special is AddLanguageSpecial)) // Exodus
+                    if (special is AddComponentSpecial || (profile != null && special is AddLanguageSpecial)) // SS220
                         special.AfterEquip(mob);
                 }
             }
 
-            return mob; // Exodus
+            return mob; // SS220
         }
 
         public void UpdateStatus(EntityUid podUid, CloningPodStatus status, CloningPodComponent cloningPod)

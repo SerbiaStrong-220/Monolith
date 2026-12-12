@@ -12,7 +12,7 @@ public sealed partial class ShipNpcTargetComponent : Component
     [DataField]
     public NpcTargetGridMode NeedGrid = NpcTargetGridMode.OnGrid;
 
-    // Exodus-begin faction-aware NPC core targeting
+    // SS220-begin faction-aware NPC core targeting
     [DataField]
     public float Priority = 0.05f;
 
@@ -21,7 +21,7 @@ public sealed partial class ShipNpcTargetComponent : Component
     /// </summary>
     [DataField]
     public bool FactionCoresOnly;
-    // Exodus-end
+    // SS220-end
 }
 
 public enum NpcTargetGridMode

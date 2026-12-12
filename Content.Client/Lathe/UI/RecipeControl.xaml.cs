@@ -14,7 +14,7 @@ public sealed partial class RecipeControl : Control
     public RecipeControl(LatheSystem latheSystem, LatheRecipePrototype recipe, Func<string> tooltipTextSupplier, bool canProduce, Control displayControl)
     {
         RobustXamlLoader.Load(this);
-        Recipe = recipe.ID; // Exodus: identify retained recipe controls.
+        Recipe = recipe.ID; // SS220: identify retained recipe controls.
 
         RecipeName.Text = latheSystem.GetRecipeName(recipe);
         RecipeDisplayContainer.AddChild(displayControl);
@@ -30,6 +30,6 @@ public sealed partial class RecipeControl : Control
 
     private Control? SupplyTooltip(Control sender)
     {
-        return _tooltip = new RecipeTooltip(TooltipTextSupplier()); // Exodus: refresh an open tooltip in place.
+        return _tooltip = new RecipeTooltip(TooltipTextSupplier()); // SS220: refresh an open tooltip in place.
     }
 }

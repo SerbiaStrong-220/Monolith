@@ -20,9 +20,9 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
 using System.Numerics;
-using Content.Server._Crescent.ShipShields; // Exodus
-using Content.Server._Exodus.Territory; // Exodus territory fire logs
-using Content.Shared._Exodus.FireControl; // Exodus fire-control cursor optimization
+using Content.Server._Crescent.ShipShields; // SS220
+using Content.Server._SS220.Territory; // SS220 territory fire logs
+using Content.Shared._SS220.FireControl; // SS220 fire-control cursor optimization
 
 namespace Content.Server._Mono.FireControl;
 
@@ -36,17 +36,17 @@ public sealed partial class FireControlSystem : EntitySystem
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IMapManager _mapMan = default!;
-    [Dependency] private ShipShieldsSystem _shields = default!; // Exodus
-    [Dependency] private GridTerritorySystem _territory = default!; // Exodus territory fire logs
+    [Dependency] private ShipShieldsSystem _shields = default!; // SS220
+    [Dependency] private GridTerritorySystem _territory = default!; // SS220 territory fire logs
 
     private void InitializeConsole()
     {
-        // Exodus: Component lifecycle events replace the previous player-spawn-wide refresh.
+        // SS220: Component lifecycle events replace the previous player-spawn-wide refresh.
         SubscribeLocalEvent<FireControlConsoleComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<FireControlConsoleComponent, ComponentShutdown>(OnComponentShutdown);
         SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleRefreshServerMessage>(OnRefreshServer);
         SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleFireMessage>(OnFire);
-        SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleCursorPositionMessage>(OnCursorPosition); // Exodus fire-control cursor optimization
+        SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleCursorPositionMessage>(OnCursorPosition); // SS220 fire-control cursor optimization
         SubscribeLocalEvent<FireControlConsoleComponent, BoundUIOpenedEvent>(OnUIOpened);
         SubscribeLocalEvent<FireControlConsoleComponent, ActivatableUIOpenAttemptEvent>(OnConsoleUIOpenAttempt);
     }
@@ -58,14 +58,14 @@ public sealed partial class FireControlSystem : EntitySystem
         else
             UnregisterConsole(uid, component);
 
-        QueueConsoleUiUpdate(uid); // Exodus fire-control event-driven UI updates
+        QueueConsoleUiUpdate(uid); // SS220 fire-control event-driven UI updates
     }
 
     private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ComponentShutdown args)
     {
         UnregisterConsole(uid, component);
-        _pendingUiConsoles.Remove(uid); // Exodus fire-control event-driven UI updates
-        _nextUiUpdates.Remove(uid); // Exodus fire-control event-driven UI updates
+        _pendingUiConsoles.Remove(uid); // SS220 fire-control event-driven UI updates
+        _nextUiUpdates.Remove(uid); // SS220 fire-control event-driven UI updates
     }
 
     private void DoRefreshServer(EntityUid uid, FireControlConsoleComponent component)
@@ -81,19 +81,19 @@ public sealed partial class FireControlSystem : EntitySystem
             ForceServerReconnectionOnGrid((EntityUid)consoleGrid);
         }
 
-        TryRegisterConsole(uid, component); // Exodus fire-control event-driven UI updates
+        TryRegisterConsole(uid, component); // SS220 fire-control event-driven UI updates
 
         // Refresh controllables if we have a valid server connection
         if (component.ConnectedServer != null &&
             TryComp<FireControlServerComponent>(component.ConnectedServer, out var server) &&
             server.ConnectedGrid != null)
         {
-            RefreshControllables((EntityUid)server.ConnectedGrid, immediateConsole: uid); // Exodus fire-control event-driven UI updates
+            RefreshControllables((EntityUid)server.ConnectedGrid, immediateConsole: uid); // SS220 fire-control event-driven UI updates
         }
 
         // Always update UI to reflect current state
         UpdateUi(uid, component);
-        MarkConsoleUiUpdated(uid); // Exodus fire-control event-driven UI updates
+        MarkConsoleUiUpdated(uid); // SS220 fire-control event-driven UI updates
     }
 
     private void OnRefreshServer(EntityUid uid, FireControlConsoleComponent component, FireControlConsoleRefreshServerMessage args)
@@ -110,29 +110,29 @@ public sealed partial class FireControlSystem : EntitySystem
 
         var xform = Transform(uid);
         var grid = xform.GridUid;
-        if (grid == null || server.ConnectedGrid != grid) // Exodus fire-control cursor optimization
+        if (grid == null || server.ConnectedGrid != grid) // SS220 fire-control cursor optimization
             return;
 
-        var coordinates = GetCoordinates(args.Coordinates); // Exodus fire-control cursor optimization
-        if (!coordinates.IsValid(EntityManager)) // Exodus fire-control cursor optimization
+        var coordinates = GetCoordinates(args.Coordinates); // SS220 fire-control cursor optimization
+        if (!coordinates.IsValid(EntityManager)) // SS220 fire-control cursor optimization
             return;
 
-        // Exodus-begin fire-control cursor optimization
+        // SS220-begin fire-control cursor optimization
         // Keep legacy empty fire messages lightweight as well as using the dedicated cursor message.
         if (args.Selected.Count == 0)
         {
             RaiseCursorPosition(uid, coordinates);
             return;
         }
-        // Exodus-end
+        // SS220-end
 
         // Fire the actual weapons
-        FireWeapons((EntityUid)component.ConnectedServer, args.Selected, args.Coordinates, args.Actor, server, uid); // Exodus fire-control cursor optimization
+        FireWeapons((EntityUid)component.ConnectedServer, args.Selected, args.Coordinates, args.Actor, server, uid); // SS220 fire-control cursor optimization
 
         if (component.NextLog == null || component.NextLog < _timing.CurTime)
         {
-            var fireCoordinates = _transform.ToMapCoordinates(coordinates); // Exodus territory fire logs
-            var firePos = fireCoordinates.Position; // Exodus territory fire logs
+            var fireCoordinates = _transform.ToMapCoordinates(coordinates); // SS220 territory fire logs
+            var firePos = fireCoordinates.Position; // SS220 territory fire logs
             var ourPos = _transform.GetWorldPosition(grid.Value);
             var grids = new List<Entity<MapGridComponent>>();
             var adjust = new Vector2(component.LogGridLookupRange, component.LogGridLookupRange);
@@ -146,7 +146,7 @@ public sealed partial class FireControlSystem : EntitySystem
                     closest = gridUid;
             }
 
-            // Exodus start - territory info in ship gun logs
+            // SS220 start - territory info in ship gun logs
             if (_territory.TryGetTerritoryAt(fireCoordinates, out var territory))
             {
                 var territoryOwner = territory.Comp.ControllingFaction?.Id ?? "unclaimed";
@@ -159,17 +159,17 @@ public sealed partial class FireControlSystem : EntitySystem
                 _adminLogger.Add(LogType.ShipgunFired, LogImpact.High,
                     $"{ToPrettyString(args.Actor):user} fired weaponry of ship {ToPrettyString(grid):entity} from ({ourPos}) to ({firePos}), closest grid: {ToPrettyString(closest)}");
             }
-            // Exodus end - territory info in ship gun logs
+            // SS220 end - territory info in ship gun logs
 
             component.NextLog = _timing.CurTime + component.LogSpacing;
         }
 
-        // Exodus-begin fire-control cursor optimization
+        // SS220-begin fire-control cursor optimization
         RaiseCursorPosition(uid, coordinates);
-        // Exodus-end
+        // SS220-end
     }
 
-    // Exodus-begin fire-control cursor optimization
+    // SS220-begin fire-control cursor optimization
     private void OnCursorPosition(Entity<FireControlConsoleComponent> ent, ref FireControlConsoleCursorPositionMessage args)
     {
         if (!_consoleMousePositions.ContainsKey(ent))
@@ -197,11 +197,11 @@ public sealed partial class FireControlSystem : EntitySystem
         var cursorEvent = new FireControlConsoleCursorPositionEvent(coordinates);
         RaiseLocalEvent(console, ref cursorEvent);
     }
-    // Exodus-end
+    // SS220-end
 
     public void OnUIOpened(EntityUid uid, FireControlConsoleComponent component, BoundUIOpenedEvent args)
     {
-        DoRefreshServer(uid, component); // Exodus fire-control event-driven UI updates
+        DoRefreshServer(uid, component); // SS220 fire-control event-driven UI updates
     }
 
     private void OnConsoleUIOpenAttempt(
@@ -255,7 +255,7 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!Resolve(console, ref consoleComponent))
             return false;
 
-        // Exodus-begin fire-control event-driven UI updates
+        // SS220-begin fire-control event-driven UI updates
         var canOperate = Transform(console).Anchored && _power.IsPowered(console);
         var gridServer = TryGetGridServer(console);
 
@@ -277,7 +277,7 @@ public sealed partial class FireControlSystem : EntitySystem
 
         if (!canOperate || gridServer.ServerUid == null || gridServer.ServerComponent == null)
             return false;
-        // Exodus-end
+        // SS220-end
 
         var canRegister = CanRegister(gridServer);
 
@@ -295,10 +295,10 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
-        if (!_ui.IsUiOpen(uid, FireControlConsoleUiKey.Key)) // Exodus fire-control event-driven UI updates
+        if (!_ui.IsUiOpen(uid, FireControlConsoleUiKey.Key)) // SS220 fire-control event-driven UI updates
             return;
 
-        NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, _shuttleConsoleSystem.GetAllDocks(), _shuttleConsoleSystem.GetAllGrapLinks()); // Exodus - ShuttleHooks
+        NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, _shuttleConsoleSystem.GetAllDocks(), _shuttleConsoleSystem.GetAllGrapLinks()); // SS220 - ShuttleHooks
 
         List<FireControllableEntry> controllables = new();
         if (component.ConnectedServer != null && TryComp<FireControlServerComponent>(component.ConnectedServer, out var server))
@@ -319,10 +319,10 @@ public sealed partial class FireControlSystem : EntitySystem
                 controlled.AmmoCount = ammoCount;
                 controlled.HasManualReload = hasManualReload;
 
-                // Exodus-Start
+                // SS220-Start
                 if (TryComp<GunComponent>(controllable, out var gun))
                     controlled.NextFire = gun.NextFire;
-                // Exodus-End
+                // SS220-End
 
                 controllables.Add(controlled);
             }
@@ -330,7 +330,7 @@ public sealed partial class FireControlSystem : EntitySystem
 
         var array = controllables.ToArray();
 
-        // Exodus | add shield state
+        // SS220 | add shield state
         var gridUid = Transform(uid).GridUid;
         var shieldState = gridUid == null ? null : _shields.GetShieldState(gridUid.Value);
 
@@ -376,7 +376,7 @@ public sealed partial class FireControlSystem : EntitySystem
             }
         }
 
-        // Exodus-begin: energy ammunition does not imply manual reloading.
+        // SS220-begin: energy ammunition does not imply manual reloading.
         if (HasComp<ProjectileBatteryAmmoProviderComponent>(weaponEntity)
             || HasComp<HitscanBatteryAmmoProviderComponent>(weaponEntity))
         {
@@ -384,7 +384,7 @@ public sealed partial class FireControlSystem : EntitySystem
             RaiseLocalEvent(weaponEntity, ref ammo);
             return (ammo.Count, false);
         }
-        // Exodus-end
+        // SS220-end
 
         return (null, false);
     }

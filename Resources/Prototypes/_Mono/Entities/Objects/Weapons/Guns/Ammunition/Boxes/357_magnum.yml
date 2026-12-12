@@ -1,4 +1,4 @@
-# Exodus: preserve main-build .45 Magnum display names; upstream .357 prototype IDs and mechanics remain.
+# SS220: preserve main-build .45 Magnum display names; upstream .357 prototype IDs and mechanics remain.
 - type: entity
   abstract: true
   parent: [BaseItem, RecyclableItemCardboard] # Frontier: added RecyclableItemCardboard
@@ -29,7 +29,7 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/_Goobstation/Items/handling/ammobox_drop.ogg
-  - type: StaticPrice # Exodus-Price-Rebalance
+  - type: StaticPrice # SS220-Price-Rebalance
     price: 30
 
 #small ammo boxes

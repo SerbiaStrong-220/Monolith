@@ -21,7 +21,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private IResourceManager _resMan = default!;
 
-    private static readonly string[] MigrationFiles = { "/migration.yml", "/nf_migration.yml", "/mono_migration.yml", "/exds_migration.yml" }; // Exodus: custom migration file
+    private static readonly string[] MigrationFiles = { "/migration.yml", "/nf_migration.yml", "/mono_migration.yml", "/ss220_migration.yml" }; // SS220: custom migration file
 
     public override void Initialize()
     {

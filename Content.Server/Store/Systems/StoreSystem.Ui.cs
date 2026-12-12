@@ -94,7 +94,7 @@ public sealed partial class StoreSystem
                 .ToHashSet();
         }
 
-        UpdateLimitedStockState(component.LastAvailableListings); // Exodus
+        UpdateLimitedStockState(component.LastAvailableListings); // SS220
 
         //dictionary for all currencies, including 0 values for currencies on the whitelist
         Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> allCurrency = new();
@@ -112,7 +112,7 @@ public sealed partial class StoreSystem
         // only tell operatives to lock their uplink if it can be locked
         var showFooter = HasComp<RingerUplinkComponent>(store);
 
-        // Exodus
+        // SS220
         var uiData = new GetStoreUiDataEvent();
         RaiseLocalEvent(store, ref uiData);
 
@@ -126,7 +126,7 @@ public sealed partial class StoreSystem
             uiData.PriceMultiplier,
             uiData.SummoningPriceMultiplier,
             uiData.ActiveSummoning,
-            uiData.StoredSummoningTime); // Exodus summoning time reserve
+            uiData.StoredSummoningTime); // SS220 summoning time reserve
         _ui.SetUiState(store, StoreUiKey.Key, state);
     }
 
@@ -169,7 +169,7 @@ public sealed partial class StoreSystem
                 return;
         }
 
-        // Exodus
+        // SS220
         var beforeBuy = new BeforeStoreBuyAttemptEvent(uid, buyer, component, listing);
         RaiseLocalEvent(uid, ref beforeBuy);
         if (beforeBuy.Handled || beforeBuy.Cancelled)
@@ -291,7 +291,7 @@ public sealed partial class StoreSystem
             LogImpact.Low,
             $"{ToPrettyString(buyer):player} purchased listing \"{ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, _proto)}\" from {ToPrettyString(uid)}");
 
-        MarkListingPurchased(listing); // Exodus
+        MarkListingPurchased(listing); // SS220
         _audio.PlayEntity(component.BuySuccessSound, msg.Actor, uid); //cha-ching!
 
         var buyFinished = new StoreBuyFinishedEvent
@@ -433,7 +433,7 @@ public readonly record struct StoreBuyFinishedEvent(
     ListingDataWithCostModifiers PurchasedItem
 );
 
-// Exodus
+// SS220
 [ByRefEvent]
 public record struct BeforeStoreBuyAttemptEvent(
     EntityUid StoreUid,
@@ -450,7 +450,7 @@ public record struct BeforeStoreBuyAttemptEvent(
     }
 }
 
-// Exodus
+// SS220
 [ByRefEvent]
 public record struct GetStoreUiDataEvent
 {
@@ -459,7 +459,7 @@ public record struct GetStoreUiDataEvent
     public float PriceMultiplier { get; set; }
     public float SummoningPriceMultiplier { get; set; }
     public StoreSummoningUiData? ActiveSummoning { get; set; }
-    public TimeSpan StoredSummoningTime { get; set; } // Exodus summoning time reserve
+    public TimeSpan StoredSummoningTime { get; set; } // SS220 summoning time reserve
 
     public GetStoreUiDataEvent()
     {
@@ -468,6 +468,6 @@ public record struct GetStoreUiDataEvent
         PriceMultiplier = 0f;
         SummoningPriceMultiplier = 1f;
         ActiveSummoning = null;
-        StoredSummoningTime = TimeSpan.Zero; // Exodus summoning time reserve
+        StoredSummoningTime = TimeSpan.Zero; // SS220 summoning time reserve
     }
 }

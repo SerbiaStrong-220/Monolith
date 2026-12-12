@@ -419,7 +419,7 @@ public sealed partial class AtmosMonitorSystem : EntitySystem
                 monitor.TemperatureThreshold = threshold;
                 break;
             case AtmosMonitorThresholdType.Gas:
-                if (gas == null || !Enum.IsDefined(gas.Value) || monitor.GasThresholds == null) // Exodus: reject invalid gas indices.
+                if (gas == null || !Enum.IsDefined(gas.Value) || monitor.GasThresholds == null) // SS220: reject invalid gas indices.
                     return;
 
                 logPrefix = ((Gas) gas).ToString();
@@ -475,7 +475,7 @@ public sealed partial class AtmosMonitorSystem : EntitySystem
     /// <param name="allThresholdData">An AtmosSensorData object from which the thresholds will be loaded.</param>
     public void SetAllThresholds(EntityUid uid, AtmosSensorData allThresholdData)
     {
-        // Exodus-begin: partial settings leave unspecified thresholds unchanged.
+        // SS220-begin: partial settings leave unspecified thresholds unchanged.
         if (!TryComp<AtmosMonitorComponent>(uid, out var monitor))
             return;
 
@@ -486,6 +486,6 @@ public sealed partial class AtmosMonitorSystem : EntitySystem
             if (allThresholdData.GasThresholds.TryGetValue(gas, out var threshold) && threshold != null)
                 SetThreshold(uid, AtmosMonitorThresholdType.Gas, new(threshold), gas, monitor);
         }
-        // Exodus-end
+        // SS220-end
     }
 }

@@ -2,7 +2,7 @@ using Content.Client.Inventory;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Ensnaring.Components;
 using Content.Shared.Hands;
-using Content.Shared.Inventory; // Exodus: dynamic inventory slots.
+using Content.Shared.Inventory; // SS220: dynamic inventory slots.
 using Content.Shared.Inventory.Events;
 using Content.Shared.Strip;
 using Content.Shared.Strip.Components;
@@ -24,10 +24,10 @@ public sealed class StrippableSystem : SharedStrippableSystem
         SubscribeLocalEvent<StrippableComponent, DidEquipHandEvent>(UpdateUi);
         SubscribeLocalEvent<StrippableComponent, DidUnequipHandEvent>(UpdateUi);
         SubscribeLocalEvent<StrippableComponent, EnsnaredChangedEvent>(UpdateUi);
-        // Exodus-begin: reflect added and removed inventory slots in an open strip menu.
+        // SS220-begin: reflect added and removed inventory slots in an open strip menu.
         SubscribeLocalEvent<StrippableComponent, InventoryTemplateUpdated>(
             (Entity<StrippableComponent> ent, ref InventoryTemplateUpdated args) => UpdateUi(ent.Owner, ent.Comp));
-        // Exodus-end
+        // SS220-end
     }
 
     private void OnCuffStateChange(EntityUid uid, StrippableComponent component, ref CuffedStateChangeEvent args)

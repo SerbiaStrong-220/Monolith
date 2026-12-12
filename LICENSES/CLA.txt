@@ -26,10 +26,10 @@ By submitting code or other content ("Contribution") to this Project, you ("Cont
 1.1. "Project" means the software project maintained at https://github.com/SerbiaStrong-220/Monolith.
 1.2. "Project Maintainers" means the individuals or entities that manage the Project.
 1.3. "Contribution" means any original work of authorship, including modifications or additions to existing work, that is intentionally submitted by Contributor for inclusion in the Project.
-1.4. "Current Project License" means the license under which new Contributions
-     are accepted, which is Exodus Restrictive License (EXDS-RL, LICENSES/EXDS-RESTRICTIVE.txt).
-     Note: Due to inherited AGPLv3 code, the Project as a whole is currently
-     distributed under AGPLv3, but new Contributions are licensed under EXDS-RL.
+1.4. "Current Project License" means MPL-2.0 (LICENSES/MPL-2.0.txt),
+     without the Exhibit B notice, and AGPL-3.0-or-later
+     (LICENSES/AGPL-3.0-or-later.txt). New Contributions are available
+     under both licenses.
 
 2. CONTRIBUTION LICENSE GRANT
 
@@ -56,9 +56,8 @@ By submitting code or other content ("Contribution") to this Project, you ("Cont
 5. PROJECT LICENSING STATUS
 
 5.1. Current Licensing. Contributor acknowledges that:
-     a) The Project currently contains code licensed under multiple licenses including MIT, AGPLv3, MPL-2.0 and EXDS-RL.
-     b) Due to the presence of AGPLv3 code, current distributions of the Project must be licensed under AGPLv3.
-     c) Project Maintainers are actively working to remove AGPLv3 dependencies.
+     a) The Project contains material under multiple licenses including MIT, MPL-2.0 and AGPL-3.0-or-later.
+     b) The combined Project is distributed under AGPL-3.0-or-later due to inherited code.
 
 5.2. Future Licensing. Contributor acknowledges and agrees that Project Maintainers may, at their discretion:
      a) Change the licensing of future versions of the Project.

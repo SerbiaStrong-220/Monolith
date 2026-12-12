@@ -1,6 +1,6 @@
 - type: stack
   id: CopperOre
-  name: materials-raw-copper # Exodus-FixYAML
+  name: materials-raw-copper # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: malachite }
   spawn: CopperOre1
   maxCount: 100
@@ -15,7 +15,7 @@
 
 - type: stack
   id: LithiumOre
-  name: materials-raw-lithium # Exodus-FixYAML
+  name: materials-raw-lithium # SS220-FixYAML
   icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: lithium }
   spawn: LithiumOre1
   maxCount: 100

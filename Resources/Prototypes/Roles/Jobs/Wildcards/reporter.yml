@@ -4,12 +4,12 @@
   description: job-description-reporter
   playTimeTracker: JobReporter
   setPreference: false # Frontier
-  requirements: # Exodus preserve existing role settings
+  requirements: # SS220 preserve existing role settings
     - !type:OverallPlaytimeRequirement
       time: 10800
   startingGear: ReporterGear
   icon: "JobIconReporter"
-  supervisors: job-supervisors-hire # Exodus preserve existing role settings
+  supervisors: job-supervisors-hire # SS220 preserve existing role settings
 #  access: # Frontier
 #  - Service # Frontier
 #  - Maintenance # Frontier

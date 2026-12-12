@@ -3,12 +3,12 @@
   name: job-name-vg-lieutenant
   description: job-description-vg-lieutenant
   playTimeTracker: JobVGLieutenant
-  # Exodus-begin enable-viper-group
+  # SS220-begin enable-viper-group
   whitelisted: false
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 126000 # 35 hrs
-  # Exodus-end
+  # SS220-end
   startingGear: ViperRadioGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

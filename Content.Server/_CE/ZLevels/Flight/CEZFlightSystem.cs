@@ -25,7 +25,7 @@ public sealed partial class CEZFlightSystem : CESharedZFlightSystem
     {
         base.Initialize();
 
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         SubscribeLocalEvent<CEControllableFlightComponent, MapInitEvent>(OnMapInit);
@@ -34,7 +34,7 @@ public sealed partial class CEZFlightSystem : CESharedZFlightSystem
 
     public override void Update(float frameTime)
     {
-        if (!CESharedZLevelsSystem.ZLevelsEnabled) // Exodus-disable-z-levels
+        if (!CESharedZLevelsSystem.ZLevelsEnabled) // SS220-disable-z-levels
             return;
 
         base.Update(frameTime);
@@ -72,7 +72,7 @@ public sealed partial class CEZFlightSystem : CESharedZFlightSystem
 
         SetTargetHeight(ent.Owner, zPhys.CurrentZLevel);
 
-        // Exodus-begin controllable-flight-action-flags
+        // SS220-begin controllable-flight-action-flags
         if (ent.Comp.AddUpAction)
             _actions.AddAction(ent, ref ent.Comp.ZLevelUpActionEntity, ent.Comp.UpActionProto);
 
@@ -81,6 +81,6 @@ public sealed partial class CEZFlightSystem : CESharedZFlightSystem
 
         if (ent.Comp.AddToggleAction)
             _actions.AddAction(ent, ref ent.Comp.ZLevelToggleActionEntity, ent.Comp.ToggleActionProto);
-        // Exodus-end
+        // SS220-end
     }
 }

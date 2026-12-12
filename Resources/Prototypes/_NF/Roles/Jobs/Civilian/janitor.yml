@@ -11,7 +11,7 @@
   icon: "JobIconJanitor"
   supervisors: job-supervisors-sr
   weight: 100
-  salary: 5000 # Exodus-Salary
+  salary: 5000 # SS220-Salary
   displayWeight: 40
   assignedCompany: Colonial
   canBeAntag: false
@@ -26,7 +26,7 @@
     holiday: GarbageDay
     prototype: WeaponRevolverInspector
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, MedicalTrackingImplantGold ] # Exodus medical service coverage
+    implants: [ MindShieldImplant, MedicalTrackingImplantGold ] # SS220 medical service coverage
   - !type:GiveItemOnHolidaySpecial
     holiday: FrontierBirthday
     prototype: FrontierBirthdayGift

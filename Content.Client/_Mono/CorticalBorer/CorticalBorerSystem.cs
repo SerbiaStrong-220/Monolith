@@ -25,10 +25,10 @@ public sealed class CorticalBorerSystem : SharedCorticalBorerSystem
         args.Amount = ent.Comp.ChemicalPoints;
     }
 
-    // Exodus-Begin: Make server-side EndControl callable from Shared
+    // SS220-Begin: Make server-side EndControl callable from Shared
     public override void EndControl(Entity<CorticalBorerComponent> worm)
     {
         // empty implementation for client side
     }
-    // Exodus-End
+    // SS220-End
 }

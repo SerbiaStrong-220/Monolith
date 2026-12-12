@@ -49,7 +49,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             shield.Runtime.Charge <= 0f || !_inventory.InSlotWithFlags(ent.Owner, shield.Shield.RequiredSlot))
             return;
 
-        var forceShatter = (args.DamageSource ?? args.Tool) is { } source && HasComp<PersonalShieldBreakerComponent>(source); // Exodus: beam properties are separate from weapon attribution.
+        var forceShatter = (args.DamageSource ?? args.Tool) is { } source && HasComp<PersonalShieldBreakerComponent>(source); // SS220: beam properties are separate from weapon attribution.
         var incoming = DamageSpecifier.ApplyModifierSet(args.Damage, shield.Shield.BlockDamageModifier)
             .GetTotal().Float();
         if (incoming <= 0f && !forceShatter)

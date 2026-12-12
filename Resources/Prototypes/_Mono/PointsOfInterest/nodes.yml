@@ -1,4 +1,4 @@
-# Exodus-begin: keep the map for manual review without registering it as a normal POI.
+# SS220-begin: keep the map for manual review without registering it as a normal POI.
 # - type: pointOfInterest
 #   id: ZetaNode
 #   parent: [BasePOI, BaseRepairablePOI]
@@ -13,7 +13,7 @@
 #     color: "#37946e"
 #   - type: VesselInfo
 #     description: "Even the air has a thin coat of dust."
-# Exodus-end
+# SS220-end
 
 - type: gameMap
   id: ZetaNode

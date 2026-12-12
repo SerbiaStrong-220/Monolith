@@ -129,7 +129,7 @@ public sealed partial class FlatpackCreatorMenu : FancyWindow
 
             var sheetVolume = _materialStorage.GetSheetVolume(matProto);
             var sheets = (float)-amount / sheetVolume;
-            // Exodus - Inflect material units by amount.
+            // SS220 - Inflect material units by amount.
             var amountText = Loc.GetString("lathe-menu-material-amount",
                 ("amount", sheets),
                 ("unit", Loc.GetString(matProto.Unit, ("amount", sheets))));

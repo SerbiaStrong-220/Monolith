@@ -8,8 +8,8 @@ namespace Content.Server.Radio.Components;
 [RegisterComponent]
 public sealed partial class WearingHeadsetComponent : Component
 {
-    // Exodus-begin: support multiple active headsets
+    // SS220-begin: support multiple active headsets
     [DataField("headsets")]
     public List<EntityUid> Headsets = new();
-    // Exodus-end
+    // SS220-end
 }

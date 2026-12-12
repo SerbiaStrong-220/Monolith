@@ -54,9 +54,9 @@
   parent: BaseFactionBorgChassis
   abstract: true
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for faction cyborg players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for faction cyborg players.
     salary: Silicon
-  - type: GameRuleDepartmentMember # Exodus: include player-controlled faction borgs in event requirements.
+  - type: GameRuleDepartmentMember # SS220: include player-controlled faction borgs in event requirements.
     departments: [Combatant]
   - type: NpcFactionMember
     factions:
@@ -124,9 +124,9 @@
   parent: BaseFactionBorgChassis
   abstract: true
   components:
-  - type: PlaytimeSalary # Exodus: OOC savings rewards for faction cyborg players.
+  - type: PlaytimeSalary # SS220: OOC savings rewards for faction cyborg players.
     salary: Silicon
-  - type: GameRuleDepartmentMember # Exodus: include player-controlled faction borgs in event requirements.
+  - type: GameRuleDepartmentMember # SS220: include player-controlled faction borgs in event requirements.
     departments: [Combatant]
   - type: NpcFactionMember
     factions:
@@ -210,7 +210,7 @@
             volume: 5
     - trigger:
         !type:DamageTrigger
-        damage: 400 # Exodus: fix upstream indentation.
+        damage: 400 # SS220: fix upstream indentation.
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -307,4 +307,4 @@
     laws: XenoborgLawset
   - type: FootstepModifier # it flies instead of walking
     footstepSoundCollection:
-      path: /Audio/_Mono/Effects/Footsteps/borgwalk3.ogg # Exodus: retain xenoborg flight footsteps.
+      path: /Audio/_Mono/Effects/Footsteps/borgwalk3.ogg # SS220: retain xenoborg flight footsteps.

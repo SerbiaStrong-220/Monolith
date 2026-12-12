@@ -41,7 +41,7 @@
   - type: TrayScanReveal
   - type: Kudzu
     growthTickChance: 0.2
-    spreadChance: 0.175 # Exodus: halve the chance to spread each attempt.
+    spreadChance: 0.175 # SS220: halve the chance to spread each attempt.
     # Heals each time it manages to do a growth tick:
     damageRecovery:
       types:
@@ -105,4 +105,4 @@
     - ChimeraFloor
     - Meat
   - type: ChimeraCleanable
-  - type: Tower7GTarget # Exodus-Adminbus
+  - type: Tower7GTarget # SS220-Adminbus

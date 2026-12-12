@@ -11,8 +11,8 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 3600 # 1 hours
-    # Exodus-Delete-Command-Start
+    # SS220-Delete-Command-Start
     # - !type:DepartmentTimeRequirement
     #   department: Command
     #   time: 3600 # 1 hour
-    # Exodus-Delete-Command-End
+    # SS220-Delete-Command-End

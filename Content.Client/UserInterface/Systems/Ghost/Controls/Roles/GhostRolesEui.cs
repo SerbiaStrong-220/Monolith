@@ -51,11 +51,11 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
 
             _window.OnRoleFollow += info =>
             {
-                // Exodus-begin ghost-role-follow-toggle
+                // SS220-begin ghost-role-follow-toggle
                 var cfg = IoCManager.Resolve<IConfigurationManager>();
                 if (!cfg.GetCVar(CCVars.GhostRoleFollowEnabled) || !info.AllowFollow)
                     return;
-                // Exodus-end
+                // SS220-end
 
                 SendMessage(new FollowGhostRoleMessage(info.Identifier));
             };

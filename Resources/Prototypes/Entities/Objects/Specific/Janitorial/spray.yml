@@ -130,7 +130,7 @@
         mask:
         - FullTileMask
         - Opaque
-        - GasImpassable # Exodus-Kidans
+        - GasImpassable # SS220-Kidans
         layer:
         - ItemMask
   - type: Appearance

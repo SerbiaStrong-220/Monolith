@@ -1,4 +1,4 @@
-# Exodus disable ore-magnet
+# SS220 disable ore-magnet
 #- type: entity
 #  id: OreMagnetMachineCircuitboard
 #  parent: BaseMachineCircuitboard

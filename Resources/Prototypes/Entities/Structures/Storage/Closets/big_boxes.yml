@@ -37,7 +37,7 @@
       damageContainer: Box
     - type: Sprite
       noRot: true
-      sprite: _Exodus/Structures/Storage/closet.rsi # Exodus-Resprite
+      sprite: _SS220/Structures/Storage/closet.rsi # SS220-Resprite
       layers:
       - state: cardboard
         map: ["enum.StorageVisualLayers.Base"]
@@ -66,11 +66,11 @@
       damageModifierSet: FlimsyMetallic #Syndicate boxes should have a bit of protection
     - type: CardboardBox
       quiet: true
-#Exodus-RefactorStealthSystem-Begin
+#SS220-RefactorStealthSystem-Begin
       stealth:
         passiveVisibilityRate: -0.37
         movementVisibilityRate: 0.20
-#Exodus-RefactorStealthSystem-End
+#SS220-RefactorStealthSystem-End
 
 - type: entity
   id: BigBox

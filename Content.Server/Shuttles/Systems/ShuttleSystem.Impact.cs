@@ -27,8 +27,8 @@ using System.Numerics;
 
 using Content.Server._Mono.Cleanup;
 using Content.Shared._Mono.CCVar;
-using Content.Shared._Exodus.ShipArmor; // Exodus dynamic armor tile protection
-using Content.Server._Exodus.ShipShields; // Exodus shield impact notifications
+using Content.Shared._SS220.ShipArmor; // SS220 dynamic armor tile protection
+using Content.Server._SS220.ShipShields; // SS220 shield impact notifications
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -174,11 +174,11 @@ public sealed partial class ShuttleSystem
 
 
             // Check if either grid has GridGodMode or ForceAnchor protection
-            // Exodus: a released station no longer gets immovable-station collision immunity.
+            // SS220: a released station no longer gets immovable-station collision immunity.
             var ourProtected = HasComp<GridGodModeComponent>(args.OurEntity) || HasComp<ForceAnchorComponent>(args.OurEntity)
-                && !HasComp<Content.Shared._Exodus.Shuttles.GridAnchorReleasedComponent>(args.OurEntity);
+                && !HasComp<Content.Shared._SS220.Shuttles.GridAnchorReleasedComponent>(args.OurEntity);
             var otherProtected = HasComp<GridGodModeComponent>(args.OtherEntity) || HasComp<ForceAnchorComponent>(args.OtherEntity)
-                && !HasComp<Content.Shared._Exodus.Shuttles.GridAnchorReleasedComponent>(args.OtherEntity);
+                && !HasComp<Content.Shared._SS220.Shuttles.GridAnchorReleasedComponent>(args.OtherEntity);
 
             // Check if the grids are docked together to prevent impact
             var areGridsDocked = _dockSystem.AreGridsDocked(args.OurEntity, args.OtherEntity);
@@ -232,7 +232,7 @@ public sealed partial class ShuttleSystem
             // Mono Edit - partial credit to https://github.com/Sector-Crescent/Hullrot/pull/692
             //ShipShieldedComp is removed when shields are broken, reduces both energies when shields are active. ShipShieldsSystem ln 256.
             float shieldFactor = 1f;
-            // Exodus-begin notify shield emitters that participate in a damaging collision
+            // SS220-begin notify shield emitters that participate in a damaging collision
             if (TryComp<ShipShieldedComponent>(args.OurEntity, out var ourShield)
                 && ourShield.Source is { } ourSource
                 && TryComp<ShipShieldEmitterComponent>(ourSource, out var ourEmitter))
@@ -250,7 +250,7 @@ public sealed partial class ShuttleSystem
                 var hit = new ShipShieldHitEvent();
                 RaiseLocalEvent(otherSource, ref hit);
             }
-            // Exodus-end
+            // SS220-end
             toUsEnergy *= shieldFactor;
             toOtherEnergy *= shieldFactor;
             // Mono Edit end
@@ -497,7 +497,7 @@ public sealed partial class ShuttleSystem
             if (tileData.Energy > def.Mass * _tileBreakEnergyMultiplier)
             {
                 var tileDamage = new ShipArmorTileDamageEvent(uid, tileData.Tile, tileData.Energy);
-                RaiseLocalEvent(uid, ref tileDamage); // Exodus dynamic armor tile protection
+                RaiseLocalEvent(uid, ref tileDamage); // SS220 dynamic armor tile protection
                 if (!tileDamage.Cancelled)
                     brokenTiles.Add((tileData.Tile, Tile.Empty));
             }

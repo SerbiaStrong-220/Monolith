@@ -75,7 +75,7 @@ namespace Content.Server.VendingMachines
             SubscribeLocalEvent<VendingMachineComponent, EntRemovedFromContainerMessage>(OnEntityRemoved); // Frontier
 
             SubscribeLocalEvent<VendingMachineComponent, ActivatableUIOpenAttemptEvent>(OnActivatableUIOpenAttempt);
-            SubscribeLocalEvent<VendingMachineComponent, BoundUIOpenedEvent>(OnMarketUiOpened); // Exodus: quote on open.
+            SubscribeLocalEvent<VendingMachineComponent, BoundUIOpenedEvent>(OnMarketUiOpened); // SS220: quote on open.
 
             Subs.BuiEvents<VendingMachineComponent>(VendingMachineUiKey.Key, subs =>
             {
@@ -134,7 +134,7 @@ namespace Content.Server.VendingMachines
             if (component.Ejecting)
                 return;
 
-            // Exodus-begin: clients must acknowledge the price they were shown.
+            // SS220-begin: clients must acknowledge the price they were shown.
             if (component.RequiresCash && args.ExpectedPrice == null)
             {
                 RejectMarketPurchase((uid, component), entity, "market-purchase-price-changed");
@@ -142,7 +142,7 @@ namespace Content.Server.VendingMachines
             }
 
             AuthorizedVend(uid, entity, args.Type, args.ID, component, args.ExpectedPrice);
-            // Exodus-end
+            // SS220-end
         }
 
         private void OnPowerChanged(EntityUid uid, VendingMachineComponent component, ref PowerChangedEvent args)
@@ -280,14 +280,14 @@ namespace Content.Server.VendingMachines
         /// <param name="vendComponent"></param>
         public bool TryEjectVendorItem(EntityUid uid, InventoryType type, string itemId, bool throwItem, VendingMachineComponent? vendComponent = null)
         {
-            // Exodus-begin: share preflight with paid vending, without consuming anything on failure.
+            // SS220-begin: share preflight with paid vending, without consuming anything on failure.
             if (!Resolve(uid, ref vendComponent) ||
                 !TryPrepareMarketVend((uid, vendComponent), type, itemId, out var entry))
                 return false;
 
             BeginMarketVend((uid, vendComponent), entry, throwItem);
             return true;
-            // Exodus-end
+            // SS220-end
         }
 
         // Frontier: custom vending check
@@ -299,10 +299,10 @@ namespace Content.Server.VendingMachines
         /// <param name="type">The type of inventory the item is from</param>
         /// <param name="itemId">The prototype ID of the item</param>
         /// <param name="component"></param>
-        /// <param name="expectedPrice">Exodus: optional for server grants; paid UI requests must confirm their quote.</param>
+        /// <param name="expectedPrice">SS220: optional for server grants; paid UI requests must confirm their quote.</param>
         public void AuthorizedVend(EntityUid uid, EntityUid sender, InventoryType type, string itemId, VendingMachineComponent component, int? expectedPrice = null)
         {
-            PurchaseVendorItem((uid, component), sender, type, itemId, expectedPrice); // Exodus: quote, pay, reserve, commit.
+            PurchaseVendorItem((uid, component), sender, type, itemId, expectedPrice); // SS220: quote, pay, reserve, commit.
         }
 
         /// <summary>
@@ -469,7 +469,7 @@ namespace Content.Server.VendingMachines
         public override void Update(float frameTime)
         {
             base.Update(frameTime);
-            UpdateMarketPrices(); // Exodus: refresh quotes only for machines with an open UI.
+            UpdateMarketPrices(); // SS220: refresh quotes only for machines with an open UI.
 
             var query = EntityQueryEnumerator<VendingMachineComponent>();
             while (query.MoveNext(out var uid, out var comp))

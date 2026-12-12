@@ -29,7 +29,7 @@
         Healium: stationNO #
         Nitrium: danger  #Funky/Goob
         Pluoxium: ignore #Funky/Goob
-        ChlorineTrifluoride: danger # Exodus: monitor refinery exhaust.
+        ChlorineTrifluoride: danger # SS220: monitor refinery exhaust.
     - type: Tag
       tags:
         - AirSensor
@@ -102,10 +102,10 @@
   name: air sensor assembly
   description: Air sensor assembly. An assembly of air sensors?
   components:
-    # Exodus-begin: retain the value of the two steel sheets in the assembly.
+    # SS220-begin: retain the value of the two steel sheets in the assembly.
     - type: StaticPrice
       price: 11.8
-    # Exodus-end
+    # SS220-end
     - type: Item
       size: Small
     - type: Anchorable

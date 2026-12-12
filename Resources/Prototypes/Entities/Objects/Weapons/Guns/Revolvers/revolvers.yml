@@ -85,7 +85,7 @@
   # Mono end
 
 - type: entity
-  # Exodus: preserve main-build player-facing weapon names; upstream mechanics and .357 IDs remain.
+  # SS220: preserve main-build player-facing weapon names; upstream mechanics and .357 IDs remain.
   name: Inspector (.45 magnum)
   parent: BaseWeaponRevolver
   id: WeaponRevolverInspector
@@ -101,7 +101,7 @@
     ammoSlots: [ null, null, null, null, null, null ]
 
 - type: entity
-  name: NT Mateba (.45 magnum) # Exodus: preserve main-build display name.
+  name: NT Mateba (.45 magnum) # SS220: preserve main-build display name.
   parent: [ BaseWeaponRevolver, BaseFactionGearTSFT1 ]
   id: WeaponRevolverMateba
   description: A legendary sidearm from the Corporate Era, once used by corporate kill-teams, it now belongs to TSF Officers across the galaxy. Uses .45 magnum ammo. On the handle is a label that says 'for authorized use only.'
@@ -114,7 +114,7 @@
     fireRate: 0.5
     soundGunshot:
       path: /Audio/_Mono/Weapons/Guns/Gunshots/bigshot.ogg
-    damageModifier: 2 #Exodus_mateba_dmg_nerf
+    damageModifier: 2 #SS220_mateba_dmg_nerf
 
 - type: entity
   parent: WeaponRevolverMateba
@@ -125,7 +125,7 @@
     proto: Cartridge357_magnumAP
 
 - type: entity
-  name: LWC Python (.45 magnum) # Exodus: preserve main-build display name.
+  name: LWC Python (.45 magnum) # SS220: preserve main-build display name.
   parent: [ BaseWeaponRevolver, BaseFactionGearPDVT1 ]
   id: WeaponRevolverPython
   description: A revolver that is commonly found around Phaethon Dynasty space, it's typically used by high-ranking imperials. Uses .45 magnum ammo.
@@ -147,13 +147,13 @@
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/python_fire.ogg
       params:
         volume: 2.25
-    damageModifier: 1.0 # Exodus
+    damageModifier: 1.0 # SS220
   - type: StaticPrice
     price: 1
 
 # Mono: Gatfruit revolver variant, little FMC worth
 - type: entity
-  name: LWC Python (.45 magnum) # Exodus: preserve main-build display name.
+  name: LWC Python (.45 magnum) # SS220: preserve main-build display name.
   parent: [ BaseFactionGearPDVT1, WeaponRevolverPython ]
   id: WeaponRevolverPythonGatfruit
   suffix: Low Value

@@ -4,7 +4,7 @@
   description: job-description-senior-officer
   playTimeTracker: JobSeniorOfficer
   requirements:
-    # Exodus-Rework-Time-Roles-Start
+    # SS220-Rework-Time-Roles-Start
     # - !type:OverallPlaytimeRequirement
     #   time: 72000 # 20 hours # mono
     # - !type:DepartmentTimeRequirement
@@ -13,7 +13,7 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 72000 # 20 hours
-    # Exodus-Rework-Time-Roles-End
+    # SS220-Rework-Time-Roles-End
   startingGear: SeniorOfficerGear
   icon: JobIconSergeant
   supervisors: job-supervisors-sheriff

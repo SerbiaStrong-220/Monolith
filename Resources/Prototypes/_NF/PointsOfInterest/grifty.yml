@@ -7,8 +7,8 @@
 # Discord: ???
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Blue / Purple nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Blue / Purple nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: Grifty
@@ -18,10 +18,10 @@
   stations:
     Grifty:
       stationProto: DeadDropRecordsFrontierOutpost
-      # Exodus start - Territory for Grifty's Gas & Grub
+      # SS220 start - Territory for Grifty's Gas & Grub
       gridComponents:
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: "Бензин и жратва Грифти" # Ru-Localization

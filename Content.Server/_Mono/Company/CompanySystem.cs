@@ -48,7 +48,7 @@ public sealed partial class CompanySystem : EntitySystem
         var companyComp = EnsureComp<CompanyComponent>(args.Mob);
 
         var playerId = args.Player.UserId.ToString();
-        var profileCompany = Content.Shared._Exodus.Company.CompanyConsolidation.Normalize(args.Profile.Company, _prototypeManager); // Exodus concern migration
+        var profileCompany = Content.Shared._SS220.Company.CompanyConsolidation.Normalize(args.Profile.Company, _prototypeManager); // SS220 concern migration
 
         // Store the player's original company preference if not already stored
         if (!_playerOriginalCompanies.ContainsKey(playerId))
@@ -101,7 +101,7 @@ public sealed partial class CompanySystem : EntitySystem
         // Update the player's ID card with the company information
         UpdateIdCardCompany(args.Mob, companyComp.CompanyName);
 
-        ApplyNpcFaction(args.Mob, companyComp.CompanyName); // Exodus - company NPC faction
+        ApplyNpcFaction(args.Mob, companyComp.CompanyName); // SS220 - company NPC faction
     }
 
     /// <summary>

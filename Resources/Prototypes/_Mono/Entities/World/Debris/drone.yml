@@ -10,11 +10,11 @@
     - type: IFF
       flags: AlwaysShowColor
       color: "#9a2020"
-    # Exodus-begin drone IFF affiliation
+    # SS220-begin drone IFF affiliation
     - type: IffAffiliation
       mode: FixedLabel
-      label: exodus-iff-drone-malfunction
-    # Exodus-end drone IFF affiliation
+      label: ss220-iff-drone-malfunction
+    # SS220-end drone IFF affiliation
     - type: GridCleanupGrid
       cleanupAcceleration: 3
       ignorePowered: true
@@ -25,7 +25,7 @@
       nameSeparator: ""
       nameSegments:
       - DroneTitle
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -68,7 +68,7 @@
     - SpawnDroneCrown
     - SpawnDroneGust
     - SpawnDronePiercer
-    - SpawnDroneReaper # Exodus drone-reaper
+    - SpawnDroneReaper # SS220 drone-reaper
 
 - type: entity
   id: MonoDroneSpawnerT2Middle
@@ -104,9 +104,9 @@
       weight: 10
     - id: SpawnDronePiercer
       weight: 10
-    - id: SpawnDroneFlashbang # Exodus drone-flashbang
+    - id: SpawnDroneFlashbang # SS220 drone-flashbang
       weight: 10
-    - id: SpawnDroneReaper # Exodus drone-reaper
+    - id: SpawnDroneReaper # SS220 drone-reaper
       weight: 10
 
 - type: entityTable
@@ -119,7 +119,7 @@
       weight: 10
     - id: SpawnDroneBracket
       weight: 10
-    - id: SpawnDroneReaper # Exodus drone-reaper
+    - id: SpawnDroneReaper # SS220 drone-reaper
       weight: 10
 
 - type: entityTable
@@ -130,7 +130,7 @@
       weight: 10
     - id: SpawnDroneQuake
       weight: 10
-    - id: SpawnDroneDeflector # Exodus drone-deflector
+    - id: SpawnDroneDeflector # SS220 drone-deflector
       weight: 10
   
 - type: entityTable
@@ -174,7 +174,7 @@
       nameSeparator: ""
       nameSegments:
       - "ИГЛА" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -194,7 +194,7 @@
       nameSeparator: ""
       nameSegments:
       - "КЛИН" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -272,7 +272,7 @@
       nameSeparator: ""
       nameSegments:
       - "ПУЛЬСАР" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -292,7 +292,7 @@
       nameSeparator: ""
       nameSegments:
       - "КОПЬЁ" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -314,7 +314,7 @@
       nameSeparator: ""
       nameSegments:
       - "ГАСТ" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -334,7 +334,7 @@
       nameSeparator: ""
       nameSegments:
       - "ОСА" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -354,7 +354,7 @@
       nameSeparator: ""
       nameSegments:
       - "КОРОНА" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -374,7 +374,7 @@
       nameSeparator: ""
       nameSegments:
       - "ПРОБОЙНИК" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -396,7 +396,7 @@
       nameSeparator: ""
       nameSegments:
       - "МЕДУЗА" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -416,7 +416,7 @@
       nameSeparator: ""
       nameSegments:
       - "АССЕМБЛЕР" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -436,7 +436,7 @@
       nameSeparator: ""
       nameSegments:
       - "КРОНШТЕЙН" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex
@@ -458,7 +458,7 @@
       nameSeparator: ""
       nameSegments:
       - "МАУЛЕР" # Ru-Localization
-      - DroneAltHex # Exodus-Tweak
+      - DroneAltHex # SS220-Tweak
       - DroneHex
       - DroneHex
       - DroneHex

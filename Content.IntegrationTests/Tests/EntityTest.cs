@@ -16,14 +16,14 @@ namespace Content.IntegrationTests.Tests
 {
     [TestFixture]
     [TestOf(typeof(EntityUid))]
-    public sealed partial class EntityTest // Exodus: bounded map-spawning test batches.
+    public sealed partial class EntityTest // SS220: bounded map-spawning test batches.
     {
         private static readonly ProtoId<EntityCategoryPrototype> SpawnerCategory = "Spawner";
 
         [Test]
         public async Task SpawnAndDeleteAllEntitiesOnDifferentMaps()
         {
-            await SpawnAndDeleteEntitiesInMapBatches(); // Exodus: retain coverage without keeping every prototype's map alive at once.
+            await SpawnAndDeleteEntitiesInMapBatches(); // SS220: retain coverage without keeping every prototype's map alive at once.
         }
 
         [Test]
@@ -49,8 +49,8 @@ namespace Content.IntegrationTests.Tests
                     .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
                     .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
                     .Where(p => !p.Components.ContainsKey("GridSpawner")) // Mono - We shouldn't spawn grids.
-                    .Where(p => !p.Components.ContainsKey("TailedEntity")) // Exodus | Honestly I don't know what is broking test, call stack doesn't gives anything usefull, the error is outside of any changed code for TailedEntitySystem
-                    .Where(p => !p.Components.ContainsKey("Meteor")) // Exodus: upstream meteor prototype requires map setup.
+                    .Where(p => !p.Components.ContainsKey("TailedEntity")) // SS220 | Honestly I don't know what is broking test, call stack doesn't gives anything usefull, the error is outside of any changed code for TailedEntitySystem
+                    .Where(p => !p.Components.ContainsKey("Meteor")) // SS220: upstream meteor prototype requires map setup.
                     .Where(p => p.Categories.All(x => x.ID != SpawnerCategory)) // mono
                     .Select(p => p.ID)
                     .ToList();

@@ -11,7 +11,7 @@
     maximumEntitiesSpawned: 1
 
 - type: entity
-  id: MobPunkBaseT1 # Exodus-Exp-Balance
+  id: MobPunkBaseT1 # SS220-Exp-Balance
   name: punk
   abstract: true
   parent:
@@ -22,7 +22,7 @@
   description: |-
    "Criminally-inclined individuals", as NT Security documents call them, these are armed with a variety of weapons. These weapons range from makeshift shivs and machined truncheons to rusty pistols and shotguns. Some may be armored, so plan appropriately.
   components:
-  # Exodus-Exp-Balance-start
+  # SS220-Exp-Balance-start
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -32,7 +32,7 @@
     speedModifierThresholds:
       90: 0.7
       110: 0.5
-  # Exodus-Exp-Balance-end
+  # SS220-Exp-Balance-end
   - type: RandomHumanoidAppearance
     randomizeName: true
   - type: NpcFactionMember
@@ -68,7 +68,7 @@
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
 
-# Exodus-Exp-Balance-start
+# SS220-Exp-Balance-start
 - type: entity
   id: MobPunkBaseT2
   name: punk
@@ -125,14 +125,14 @@
     speedModifierThresholds:
       200: 0.7
       225: 0.5
-# Exodus-Exp-Balance end
+# SS220-Exp-Balance end
 
 # Humans
 ## Tier 1
 - type: entity
   id: MobPunkGangerMeleeT1
   parent:
-  - MobPunkBaseT1 # Exodus-Exp-Balance
+  - MobPunkBaseT1 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   categories: [ HideSpawnMenu ]
   components:
@@ -143,7 +143,7 @@
 - type: entity
   id: MobPunkGangerPistol
   parent:
-  - MobPunkBaseT1 # Exodus-Exp-Balance
+  - MobPunkBaseT1 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   categories: [ HideSpawnMenu ]
   components:
@@ -169,7 +169,7 @@
 - type: entity
   id: MobPunkGangerMeleeT2
   parent:
-  - MobPunkBaseT2 # Exodus-Exp-Balance
+  - MobPunkBaseT2 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   categories: [ HideSpawnMenu ]
   components:
@@ -185,7 +185,7 @@
 - type: entity
   id: MobPunkGangerShotgun
   parent:
-  - MobPunkBaseT2 # Exodus-Exp-Balance
+  - MobPunkBaseT2 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   categories: [ HideSpawnMenu ]
   components:
@@ -211,7 +211,7 @@
 - type: entity
   id: MobPunkGangerMeleeT3
   parent:
-  - MobPunkBaseT3 # Exodus-Exp-Balance
+  - MobPunkBaseT3 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleMelee
   categories: [ HideSpawnMenu ]
   components:
@@ -226,7 +226,7 @@
 
 - type: entity
   parent:
-  - MobPunkBaseT3 # Exodus-Exp-Balance
+  - MobPunkBaseT3 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   id: MobPunkGangerSmg
   categories: [ HideSpawnMenu ]
@@ -258,7 +258,7 @@
   id: MobPunkGangerLeader
   parent:
   - MobHostileBossBase
-  - MobPunkBaseT4 # Exodus-Exp-Balance
+  - MobPunkBaseT4 # SS220-Exp-Balance
   - MobHumanoidHostileAISimpleRanged
   - NFMobBossRestrictions
   name: punk gang leader
@@ -290,7 +290,7 @@
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   - type: Jittering
-  # Exodus-Exp-Balance-start
+  # SS220-Exp-Balance-start
   # - type: GhostRole
   #  allowMovement: true
   #  name: ghost-role-information-punk-boss-dungeon-name
@@ -301,7 +301,7 @@
   #  mindRoles:
   #  - MindRoleGhostRoleTeamAntagonist
   #- type: GhostTakeoverAvailable
-  # Exodus-Exp-Balance-end
+  # SS220-Exp-Balance-end
   - type: ActionGun
     action: ActionThrowPartyNade
     gunProto: PartyNadeGun

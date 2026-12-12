@@ -1,4 +1,4 @@
-# Exodus: item translations and ammo-loader attributes are defined in _Lua/prototypes/shipgun-ammo-loader.ftl.
+# SS220: item translations and ammo-loader attributes are defined in _Lua/prototypes/shipgun-ammo-loader.ftl.
 ent-BaseTorpedo = BaseTorpedo
     .desc = If you can see this you're probably dead!
 ent-ShipMissileASM220HE = ASM-220 torpedo (HE)

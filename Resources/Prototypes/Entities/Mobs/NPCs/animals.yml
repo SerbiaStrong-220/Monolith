@@ -70,7 +70,7 @@
     - VimPilot
   - type: NightVision # Gen 3 wide-quadtube
     relayOverlay: false
-    goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+    goggleEffect: false # SS220: natural night vision without tint or goggle mask.
     viewCircleRadius: 450
     viewCircleCount: 4
     viewCircleSpacing: 280
@@ -1531,7 +1531,7 @@
   parent: MobBaseAncestor
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusSusceptible # SS220
   - type: NameIdentifier
     group: Monkey
@@ -1750,7 +1750,7 @@
   parent: MobBaseKobold
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
-  # SS220 / Exodus: virology.
+  # SS220: virology.
   - type: VirusSusceptible # SS220
   - type: Clumsy
     gunShootFailDamage:
@@ -1987,7 +1987,7 @@
       Skewer: RatSkewer
   - type: NightVision # Gen 3 wide-quadtube
     relayOverlay: false
-    goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+    goggleEffect: false # SS220: natural night vision without tint or goggle mask.
     viewCircleRadius: 450
     viewCircleCount: 4
     viewCircleSpacing: 280
@@ -2692,7 +2692,7 @@
         Burn: -0.07
   - type: NightVision # Gen 3 wide-quadtube
     relayOverlay: false
-    goggleEffect: false # Exodus: natural night vision without tint or goggle mask.
+    goggleEffect: false # SS220: natural night vision without tint or goggle mask.
     viewCircleRadius: 450
     viewCircleCount: 4
     viewCircleSpacing: 280
@@ -3865,7 +3865,7 @@
     tags:
     - DoorBumpOpener
     - VimPilot
-    - DionaNymph # Exodus-Kidans
+    - DionaNymph # SS220-Kidans
   - type: Emoting
   - type: BodyEmotes
     soundsId: Nymph

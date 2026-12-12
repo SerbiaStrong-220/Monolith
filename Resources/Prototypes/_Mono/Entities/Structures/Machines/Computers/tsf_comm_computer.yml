@@ -18,14 +18,14 @@
       state: generic_panel_open
   - type: AccessReader
     access: [["HeadOfPersonnel"], ["HeadOfSecurity"]]
-  # Exodus-begin: pairwise faction war declarations
+  # SS220-begin: pairwise faction war declarations
   - type: WarDeclarationConsole
     faction: TSFMC
     requiredAccess: [Bailiff]
-  # Exodus-end
+  # SS220-end
   - type: CommunicationsConsole
     title: comms-console-announcement-title-station
-    # canShuttle: false # Exodus
+    # canShuttle: false # SS220
     global: true #SR WILL NOT BE IGNORED
   - type: DeviceNetwork
     deviceNetId: Wireless # Frontier
@@ -39,7 +39,7 @@
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: Computer
-    board: TSFCommsComputerCircuitboard # Exodus: preserve the faction console when rebuilt.
+    board: TSFCommsComputerCircuitboard # SS220: preserve the faction console when rebuilt.
   - type: PointLight
     radius: 1.5
     energy: 1.6

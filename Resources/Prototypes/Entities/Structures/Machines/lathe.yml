@@ -174,12 +174,12 @@
     - NFLights # Frontier
     - NFServiceStatic # Frontier
     - MonoRestraintsStatic # Mono
-    - DeviceCalculatorStatic # Exodus
+    - DeviceCalculatorStatic # SS220
     - ReportingStatic # DeltaV
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     dynamicPacks:
     - CompanyShmDynamic
-    # Exodus-end
+    # SS220-end
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StaticAmmoRecipePack
@@ -273,18 +273,18 @@
     - UpgradeKits # Mono
     - UpgradeKits_Goob # Mono
     - SMSurgery # Shitmed Change
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyBlackhawkDynamic
-    - CompanyDrakeMiningDynamic # Exodus: Drake industrial equipment
+    - CompanyDrakeMiningDynamic # SS220: Drake industrial equipment
     - CompanyHorizonDynamic
     - CompanyHmeMedicalDynamic
     - CompanyHiveGeneticsDynamic
     - CompanyBratvaDynamic
     - CompanyUllmanDynamic
     - CompanyCdmDynamic
-    - CompanyConcernKeysDynamic # Exodus: concern encryption keys
-    - CompanyAugokDynamic # Exodus: Aegis-Arsenal hardpoints
-    # Exodus-end
+    - CompanyConcernKeysDynamic # SS220: concern encryption keys
+    - CompanyAugokDynamic # SS220: Aegis-Arsenal hardpoints
+    # SS220-end
     # WD EDIT START
     - VisionGoggles
     # WD EDIT END
@@ -360,7 +360,7 @@
     - NFEngineeringBoards # Frontier
     - NFMedicalBoards # Frontier + Shitmed Change
     - NFServiceBoards # Frontier
-    - ExodusMiningBoards #Exodus-mining-expansion
+    - SS220MiningBoards #SS220-mining-expansion
     - MonoAdvancedShuttleComponents # Mono
     - CarpCaller # Mono
     - MechBoardsPlus
@@ -368,17 +368,17 @@
     - S2MechBoards
     - EngineeringBoardsGoob #Goob Factorio port
     - ReactorCircuitboards # FH edit
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyHorizonBoardsDynamic
     - CompanyHiveBoardsDynamic
-    - CompanyDrakeBoardsDynamic # Exodus: Drake mining boards
+    - CompanyDrakeBoardsDynamic # SS220: Drake mining boards
     - CompanyNosskeDynamic
     - CompanyBratvaBoardsDynamic
     - CompanyCdmBoardsDynamic
     - CompanyAetherionDynamic
     - CompanyUnsaDynamic
-    - ShipRepairDronesBoardsDynamic # Exodus
-    # Exodus-end
+    - ShipRepairDronesBoardsDynamic # SS220
+    # SS220-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -428,9 +428,9 @@
     dynamicPacks:
     - Robotics
     - BorgModules
-    - ColossusBorgModules # Exodus colossus-borg-modules
-    - ColossusBorgEndoskeletons # Exodus colossus-security-borg-endoskeleton
-    - FactionBorgEndoskeletons # Exodus faction-borg-endoskeletons
+    - ColossusBorgModules # SS220 colossus-borg-modules
+    - ColossusBorgEndoskeletons # SS220 colossus-security-borg-endoskeleton
+    - FactionBorgEndoskeletons # SS220 faction-borg-endoskeletons
     - MechParts
     - MechEquipment
     # Shitmed Change
@@ -449,7 +449,7 @@
     - S2Mechs
     - SpaceMechaWeapons
     - SpaceMechaIFF
-    - ShipRepairDronesDynamic # Exodus
+    - ShipRepairDronesDynamic # SS220
   - type: MaterialStorage
     whitelist:
       tags:
@@ -556,10 +556,10 @@
     - SmartGun #Smart SMG
     - NFMercenaryTechfabDeprecated
     # Mono end
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoDynamic
     - CompanyDrakeDynamic
-    # Exodus-end
+    # SS220-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -606,9 +606,9 @@
     - UniversalShellAmmo
     - UniversalOrdinance
     # Mono end
-    # Exodus-begin company-fleet
+    # SS220-begin company-fleet
     - CompanyMacoAmmoDynamic
-    # Exodus-end
+    # SS220-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -930,16 +930,16 @@
       tags:
       - Sheet
       - RawMaterial
-      - Ingot # Exodus company-fleet
+      - Ingot # SS220 company-fleet
   - type: Lathe
     idleState: limbgrower_idleoff
     runningState: limbgrower_idleon
     productValueModifier: 0.05
     staticPacks:
     - MedicalSynthLimbsStatic
-    dynamicPacks: # Exodus company-fleet
-    - CompanyHmeOrgansDynamic # Exodus company-fleet
-    - CompanyHiveDynamic # Exodus company-fleet
+    dynamicPacks: # SS220 company-fleet
+    - CompanyHmeOrgansDynamic # SS220 company-fleet
+    - CompanyHiveDynamic # SS220 company-fleet
   - type: EmagLatheRecipes
     emagStaticPacks:
     - MedicalPizzaLimbsStatic

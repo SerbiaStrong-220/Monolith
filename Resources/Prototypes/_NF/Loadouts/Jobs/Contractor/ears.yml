@@ -28,7 +28,7 @@
   equipment:
     ears: ClothingHeadsetEngineeringCommon
 
-# - type: loadout # Exodus: for medics only
+# - type: loadout # SS220: for medics only
 #   id: ContractorClothingHeadsetMedicalCommon
 #   price: 0 # Mono
 #   equipment:

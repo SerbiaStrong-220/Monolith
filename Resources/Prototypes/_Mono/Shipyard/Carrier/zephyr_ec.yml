@@ -7,12 +7,12 @@
   description: A Zephyr w/ an TSFN-EC overhaul package, converting it into a light unmanned drone.
   limit: 8
   hyperwarLimit: 12
-  price: 23297 # Exodus: expected ship and contents value; no additional markup.
+  price: 23297 # SS220: expected ship and contents value; no additional markup.
   category: Small
   group: Custom
   mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
-  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/Fujian/zephyr_ec.yml # Exodus: upstream remap, existing vessel settings retained.
-  addComponents: # Exodus TSF faction-owned drone target filtering
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/Fujian/zephyr_ec.yml # SS220: upstream remap, existing vessel settings retained.
+  addComponents: # SS220 TSF faction-owned drone target filtering
   - type: NpcFactionMember
     factions:
     - TSFMC
@@ -26,7 +26,7 @@
 - type: gameMap
   id: ZephyrEC
   mapName: 'Zephyr-EC'
-  mapPath: /SharedMaps/_Mono/Shuttles/TSF/Fujian/zephyr_ec.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/Fujian/zephyr_ec.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     ZephyrEC:

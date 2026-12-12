@@ -25,7 +25,7 @@
       - MachineUpgrading
     - type: Stack
       count: 1
-    # Exodus: base stock parts used to sell for 0 — floor price per unit
+    # SS220: base stock parts used to sell for 0 — floor price per unit
     - type: StackPrice
       price: 150
 
@@ -48,7 +48,7 @@
       rating: 1 # Frontier
     - type: Stack
       stackType: Capacitor
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 150
 
 - type: entity
@@ -65,7 +65,7 @@
       rating: 1 # Frontier
     - type: Stack
       stackType: Manipulator
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 150
 
 - type: entity
@@ -82,5 +82,5 @@
       rating: 1 # Frontier
     - type: Stack
       stackType: MatterBin
-    - type: StackPrice # Exodus
+    - type: StackPrice # SS220
       price: 150

@@ -37,7 +37,7 @@
 - type: entity
   parent: AirlockSyndicate
   id: AirlockViper
-  suffix: Вайперы, Закрыто # Exodus Viper localization
+  suffix: Вайперы, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -46,7 +46,7 @@
 - type: entity
   parent: AirlockSyndicate
   id: AirlockViperCommand
-  suffix: Командование Вайперов, Закрыто # Exodus Viper localization
+  suffix: Командование Вайперов, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -57,7 +57,7 @@
 - type: entity
   parent: Airlock
   id: AirlockMieyo
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   components:
   - type: Sprite
     sprite: _Mono/Structures/Doors/Airlocks/Standard/mieyo.rsi

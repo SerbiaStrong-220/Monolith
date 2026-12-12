@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ClothingHeadHardsuitBaseNoNightVision, ShowMedicalIcons] # Exodus-asakim-no-helmet-pnv
+  parent: [ClothingHeadHardsuitBaseNoNightVision, ShowMedicalIcons] # SS220-asakim-no-helmet-pnv
   id: ClothingHelmetHardsuitAsakim
   name: kasature-pattern combat harness helmet
   description: Part of an advanced pre-fracture combat harness.
@@ -22,12 +22,12 @@
   - type: FlashImmunity
   - type: EyeProtection
     protectionTime: 15
-  # Exodus-asakim-pulse-thermal-vision-start
+  # SS220-asakim-pulse-thermal-vision-start
   - type: ThermalVision
     pulseTime: 3
     isEquipment: true
     toggleAction: PulseThermalVision
-  # Exodus-asakim-pulse-thermal-vision-end
+  # SS220-asakim-pulse-thermal-vision-end
   - type: RadarConsole
     followEntity: true
     noRotate: true

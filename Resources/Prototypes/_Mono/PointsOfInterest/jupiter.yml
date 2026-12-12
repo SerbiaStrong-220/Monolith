@@ -12,38 +12,38 @@
   id: Jupiter
   parent: [BaseMobilePOI, BaseRepairablePOI]
   name: 'ДФ | Авианосец Класса Юпитер' # Ru-Localization
-  minimumDistance: 20000 # Exodus-nebula-update
-  maximumDistance: 37500 # Exodus-nebula-update
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, ExodusRot, MonoAllAtOnce ] # Exodus: include Rot in normal sector generation.
+  minimumDistance: 20000 # SS220-nebula-update
+  maximumDistance: 37500 # SS220-nebula-update
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, SS220Rot, MonoAllAtOnce ] # SS220: include Rot in normal sector generation.
   spawnGroup: Required
-  gridPath: /Maps/_Exodus/Supercapitals/jupiter.yml # Exodus upstream map at owned path
+  gridPath: /Maps/_SS220/Supercapitals/jupiter.yml # SS220 upstream map at owned path
   addComponents:
-  # Exodus-begin military affiliation without adding a capture territory.
+  # SS220-begin military affiliation without adding a capture territory.
   - type: IffAffiliation
     mode: Faction
     faction: PDV
-  # Exodus-end
+  # SS220-end
   - type: IFF
     color: "#d1bf58"
     flags: [HideLabel]
     readOnly: false
-  - type: NpcFactionMember # Exodus faction-owned POI target filtering
+  - type: NpcFactionMember # SS220 faction-owned POI target filtering
     factions:
     - PirateNF
 
 - type: gameMap
   id: Jupiter
   mapName: 'ДФ | Авианосец Класса Юпитер' # Ru-Localization
-  mapPath: /Maps/_Exodus/Supercapitals/jupiter.yml # Exodus upstream map at owned path
+  mapPath: /Maps/_SS220/Supercapitals/jupiter.yml # SS220 upstream map at owned path
   minPlayers: 0
   stations:
     Jupiter:
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
-      - type: NpcFactionMember # Exodus faction-owned POI target filtering
+      - type: NpcFactionMember # SS220 faction-owned POI target filtering
         factions:
         - PirateNF
-      # Exodus: Jupiter is a mobile carrier, not a capturable territory.
+      # SS220: Jupiter is a mobile carrier, not a capturable territory.
       components:
         - type: StationNameSetup
           mapNameTemplate: 'ДФ | Авианосец Класса Юпитер' # Ru-Localization
@@ -57,12 +57,12 @@
             PirateFirstMate: [ 1, 1 ] # Mono
             PDVDenasvar: [ 2, 2 ]
             Pirate: [ 8, 8 ] # Mono
-          # Exodus-begin: preserve the existing total staffing through records consoles.
+          # SS220-begin: preserve the existing total staffing through records consoles.
           jobLimits:
             PirateFirstMate: { min: 1 }
             PDVDenasvar: { min: 2 }
             Pirate: { min: 8 }
-          # Exodus-end
+          # SS220-end
           tags:
           - PDVCommand
         - type: StationDeadDropReporting

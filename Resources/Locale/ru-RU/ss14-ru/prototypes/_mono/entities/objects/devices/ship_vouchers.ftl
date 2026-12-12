@@ -1,6 +1,6 @@
 ent-BaseShipLPC = ship LPC
     .desc = Contains the necessary data for a shipyard console to produce a certain design.
-# Exodus: the voucher retains Baeg and Framework and also accepts Guppy.
+# SS220: the voucher retains Baeg and Framework and also accepts Guppy.
 ent-ShipVoucherFrontierIronMan = ваучер Железного человека
     .desc = Позволяет бесплатно приобрести один корабль «Бэг», «Фреймворк» или «Гуппи». Уничтожается после использования.
 ent-ShipVoucherUSSPBasic = ваучер базового шаттла СССП

@@ -8,7 +8,7 @@ ent-LampGold = настольная лампа
     .desc = Светоизлучающее устройство, которое будет отлично смотреться на столе.
 ent-LampInterrogator = лампа дознавателя
     .desc = Сверхъяркая лампа для плохого копа.
-# Exodus: description follows the approved upstream power change.
+# SS220: description follows the approved upstream power change.
 ent-Floodlight = прожектор
     .desc = Столб с установленными на него мощными фонарями. Не расходует заряд, но требует установленной батареи.
 ent-FloodlightBroken = сломанный прожектор

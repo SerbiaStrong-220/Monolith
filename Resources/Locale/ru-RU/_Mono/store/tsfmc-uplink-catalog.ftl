@@ -70,12 +70,12 @@ uplink-security-hardsuit-m82c-name = M82c Hardsuit
 uplink-security-hardsuit-m82c-desc = A basic protective system for dangerous environments (such as space). Takes the role of an armor vest in the average TSF marine's gear.
 uplink-security-pulserifle-name = Pulse Rifle
 uplink-security-pulserifle-desc = A large, automatic pulse weapon. Larger cell, and high powered, perfect for chewing through groups of foes.
-# Exodus-faction-ai-core
+# SS220-faction-ai-core
 uplink-security-faction-ai-core-name = Боевое ядро ТСФ
 uplink-security-faction-ai-core-desc = Скручиваемое фракционное ядро дрона с уничтожение всех целей не являющихся представителями ТСФ. ПРИКРУЧЕНО ПРИ ПОКУПКЕ!!!
-# Exodus: TSF engineer exclusive equipment
+# SS220: TSF engineer exclusive equipment
 uplink-security-bluespace-rped-name = Блюспейс РПЕД
 uplink-security-bluespace-rped-desc = Продвинутое устройство быстрой замены деталей, способное улучшать оборудование на расстоянии.
-# Exodus-territory-banner
+# SS220-territory-banner
 uplink-security-banner-tsf-name = знамя ТСФ
 uplink-security-banner-tsf-desc = Знамя Транс-Солнечной Федерации. Закрепите на станции, чтобы заявить контроль над территорией.

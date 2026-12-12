@@ -7,22 +7,22 @@
 # Discord: ???
 
 # Notes:
-# Exodus nebula-poi-migration: pointOfInterest removed, spawns inside Purple nebulas via
-# NebulaPoiSpawnSystem; see Resources/Prototypes/_Exodus/Nebula/pois.yml. gameMap kept.
+# SS220 nebula-poi-migration: pointOfInterest removed, spawns inside Purple nebulas via
+# NebulaPoiSpawnSystem; see Resources/Prototypes/_SS220/Nebula/pois.yml. gameMap kept.
 
 - type: gameMap
   id: AnomalousLab
   mapName: 'Лаборатория Аномалий' # Ru-Localization
-  mapPath: /Maps/_Exodus/POI/anomalouslab.yml # Exodus upstream map at owned path
+  mapPath: /Maps/_SS220/POI/anomalouslab.yml # SS220 upstream map at owned path
   minPlayers: 0
   stations:
     AnomalousLab:
       stationProto: StandardFrontierOutpost
-      # Exodus start - Territory for Anomaly Laboratory
+      # SS220 start - Territory for Anomaly Laboratory
       gridComponents:
-      - type: InitRepairSnapshot # Exodus anomalous-lab-srd-snapshot
+      - type: InitRepairSnapshot # SS220 anomalous-lab-srd-snapshot
       - type: GridTerritory
-      # Exodus end
+      # SS220 end
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Лаборатория Аномалий' # Ru-Localization

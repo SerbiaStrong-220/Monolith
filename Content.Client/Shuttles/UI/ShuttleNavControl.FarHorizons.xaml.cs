@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Shared._Exodus.StarSystem; // Exodus
+using Content.Shared._SS220.StarSystem; // SS220
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Content.Shared.Shuttles.Components;
@@ -22,11 +22,11 @@ public partial class ShuttleNavControl
         var worldToView = worldToShuttle * shuttleToView;
         var viewScale = MathF.Sqrt((worldToView.M11 * worldToView.M11) + (worldToView.M12 * worldToView.M12));
 
-        // Exodus: omit the stellar disc on navigation displays so it does not cover central stations.
+        // SS220: omit the stellar disc on navigation displays so it does not cover central stations.
 
         foreach (var planet in starSystem.StarSystem.Planets)
         {
-            // Exodus: hide distant planetary discs together with their ordinary radar markers.
+            // SS220: hide distant planetary discs together with their ordinary radar markers.
             if (Vector2.Transform(planet.Position, worldToShuttle).LengthSquared() > planet.RadarRange * planet.RadarRange)
                 continue;
 
@@ -48,7 +48,7 @@ public partial class ShuttleNavControl
         var uiYCentre = (int)Height / 2;
         var blipSize = RadarBlipSize * 0.7f;
 
-        var planetQuery = EntManager.GetEntityQuery<PlanetMarkerComponent>(); // Exodus
+        var planetQuery = EntManager.GetEntityQuery<PlanetMarkerComponent>(); // SS220
         var query = EntManager.AllEntityQueryEnumerator<IFFComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var iff, out var xform))
         {
@@ -57,7 +57,7 @@ public partial class ShuttleNavControl
                 (iff.Flags & IFFFlags.Hide) != 0x0)
                 continue;
 
-            // Exodus: planet range is independent of the ordinary shuttle IFF limit.
+            // SS220: planet range is independent of the ordinary shuttle IFF limit.
             var worldPos = _transform.GetWorldPosition(xform);
             var distanceSquared = Vector2.DistanceSquared(worldPos, mapPos.Position);
             if (planetQuery.TryGetComponent(uid, out var planet) && distanceSquared > planet.RadarRange * planet.RadarRange)
@@ -86,7 +86,7 @@ public partial class ShuttleNavControl
 
             NfAddBlipToList(_beaconBlips, isOutsideRadarCircle, uiPosition, uiXCentre, uiYCentre, color);
 
-            var distance = MathF.Sqrt(distanceSquared); // Exodus reuse the planet range check.
+            var distance = MathF.Sqrt(distanceSquared); // SS220 reuse the planet range check.
             var displayedDistance = distance < 50f ? $"{distance:0.0}" : distance < 1000 ? $"{distance:0}" : $"{distance / 1000:0.0}k";
 
             var lines = Loc.GetString("shuttle-console-iff-label", ("name", label), ("distance", displayedDistance)).Split('\n');

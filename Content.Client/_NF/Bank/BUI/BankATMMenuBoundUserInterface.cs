@@ -56,6 +56,6 @@ public sealed class BankATMMenuBoundUserInterface : BoundUserInterface
             bankState.SectorDeposit,
             bankState.SavingsDeposit,
             bankState.AtmFee,
-            bankState.CompanyCommission); // Exodus corporate ATM commission display
+            bankState.CompanyCommission); // SS220 corporate ATM commission display
     }
 }

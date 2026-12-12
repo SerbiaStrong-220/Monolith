@@ -37,7 +37,7 @@
 - type: entity
   parent: AirlockSyndicateGlass
   id: AirlockViperGlass
-  suffix: Вайперы, Закрыто # Exodus Viper localization
+  suffix: Вайперы, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -46,7 +46,7 @@
 - type: entity
   parent: AirlockSyndicateGlass
   id: AirlockViperCommandGlass
-  suffix: Командование Вайперов, Закрыто # Exodus Viper localization
+  suffix: Командование Вайперов, Закрыто # SS220 Viper localization
   components:
   - type: ContainerFill
     containers:
@@ -57,7 +57,7 @@
 - type: entity
   parent: AirlockGlass
   id: AirlockMieyoGlass
-  suffix: ММС # Exodus MMC localization
+  suffix: ММС # SS220 MMC localization
   components:
   - type: Sprite
     sprite: _Mono/Structures/Doors/Airlocks/Glass/mieyo.rsi
@@ -69,7 +69,7 @@
 - type: entity
   parent: AirlockMieyoGlass
   id: AirlockMieyoGlassLocked
-  suffix: ММС, Закрыто # Exodus MMC localization
+  suffix: ММС, Закрыто # SS220 MMC localization
   components:
   - type: ContainerFill
     containers:
@@ -78,7 +78,7 @@
 - type: entity
   parent: AirlockMieyoGlass
   id: AirlockMieyoGlassLockedSecurity
-  suffix: Безопасность ММС, Закрыто # Exodus MMC localization
+  suffix: Безопасность ММС, Закрыто # SS220 MMC localization
   components:
   - type: ContainerFill
     containers:
@@ -87,7 +87,7 @@
 - type: entity
   parent: AirlockMieyoGlass
   id: AirlockMieyoGlassLockedLiason
-  suffix: Руководство ММС, Закрыто # Exodus MMC localization
+  suffix: Руководство ММС, Закрыто # SS220 MMC localization
   components:
   - type: ContainerFill
     containers:

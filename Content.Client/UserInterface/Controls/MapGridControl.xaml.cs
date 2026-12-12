@@ -79,13 +79,13 @@ public partial class MapGridControl : LayoutContainer
 
     public Vector2 MaxRadarRangeVector => new Vector2(MaxRadarRange, MaxRadarRange);
 
-    // Exodus-Start: updated calculations for more size flexibility
+    // SS220-Start: updated calculations for more size flexibility
     protected Vector2 MidPointVector => (Vector2)PixelSize / 2f;
 
     protected float MidPoint => MathF.Max(0, MathF.Min(PixelSize.X, PixelSize.Y)) / 2f;
     protected float SizeFull => MathF.Max(0, MathF.Min(PixelSize.X, PixelSize.Y));
     protected float ScaledMinimapRadius => MathF.Max(0, MidPoint - (MinimapMargin * UIScale));
-    // Exodus-End
+    // SS220-End
     protected float MinimapScale => WorldRange != 0 ? ScaledMinimapRadius / WorldRange : 0f;
 
     public event Action<float>? WorldRangeChanged;
@@ -98,11 +98,11 @@ public partial class MapGridControl : LayoutContainer
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        MinSize = new Vector2(UIDisplayRadius, UIDisplayRadius); // Exodus
+        MinSize = new Vector2(UIDisplayRadius, UIDisplayRadius); // SS220
         RectClipContent = true;
         MouseFilter = MouseFilterMode.Stop;
-        HorizontalAlignment = HAlignment.Center; // Exodus
-        VerticalAlignment = VAlignment.Center; // Exodus
+        HorizontalAlignment = HAlignment.Center; // SS220
+        VerticalAlignment = VAlignment.Center; // SS220
         ActualRadarRange = WorldRange;
         WorldMinRange = minRange;
         WorldMaxRange = maxRange;
@@ -119,7 +119,7 @@ public partial class MapGridControl : LayoutContainer
     {
         Recentering = true;
     }
-    // Exodus-Start
+    // SS220-Start
     protected override Vector2 MeasureOverride(Vector2 availableSize)
     {
         var size = base.MeasureOverride(availableSize);
@@ -130,7 +130,7 @@ public partial class MapGridControl : LayoutContainer
         var min = MathF.Min(x, y);
         return new Vector2(min, min);
     }
-    // Exodus-End
+    // SS220-End
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
@@ -263,7 +263,7 @@ public partial class MapGridControl : LayoutContainer
         for (var i = 0; i < lineCount; i++)
         {
             var angle = Angle.FromDegrees(45 + i * 360f / lineCount);
-            var distance = SizeFull / 2f; // Exodus
+            var distance = SizeFull / 2f; // SS220
             var start = MidPointVector + angle.RotateVec(new Vector2(0f, 2.5f * distance / 4f));
             var end = MidPointVector + angle.RotateVec(new Vector2(0f, 4f * distance / 4f));
             handle.DrawLine(start, end, greyColor);

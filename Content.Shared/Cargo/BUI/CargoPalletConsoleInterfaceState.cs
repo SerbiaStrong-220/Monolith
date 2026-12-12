@@ -1,4 +1,4 @@
-using Content.Shared._Exodus.Economy; // Exodus pallet appraisal list
+using Content.Shared._SS220.Economy; // SS220 pallet appraisal list
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Cargo.BUI;
@@ -32,9 +32,9 @@ public sealed class CargoPalletConsoleInterfaceState : BoundUserInterfaceState
     public double OtherMultiplier;
 
     /// <summary>
-    /// Exodus: per-entity appraisal lines for the sell console scroll list.
+    /// SS220: per-entity appraisal lines for the sell console scroll list.
     /// </summary>
-    public List<CargoPalletAppraisalEntry>? Items; // Exodus
+    public List<CargoPalletAppraisalEntry>? Items; // SS220
 
     public CargoPalletConsoleInterfaceState(
         int appraisal,
@@ -42,13 +42,13 @@ public sealed class CargoPalletConsoleInterfaceState : BoundUserInterfaceState
         bool enabled,
         double tradeCrateMultiplier = 1,
         double otherMultiplier = 1,
-        List<CargoPalletAppraisalEntry>? items = null) // Exodus items
+        List<CargoPalletAppraisalEntry>? items = null) // SS220 items
     {
         Appraisal = appraisal;
         Count = count;
         Enabled = enabled;
         TradeCrateMultiplier = tradeCrateMultiplier;
         OtherMultiplier = otherMultiplier;
-        Items = items; // Exodus
+        Items = items; // SS220
     }
 }

@@ -22,7 +22,7 @@ uplink-faction-materials-basic-name = Basic Materials Crate
 uplink-faction-materials-basic-desc = A crate containing 50 sheets of steel, plastic, glass and cloth.
 
 uplink-faction-materials-industrial-name = Industrial Materials Crate
-# Exodus: describe the actual crate contents.
+# SS220: describe the actual crate contents.
 uplink-faction-materials-industrial-desc = A crate containing 50 sheets of plasteel, uranium, plasma and durathread.
 
 uplink-faction-materials-advanced-name = Advanced Materials Crate

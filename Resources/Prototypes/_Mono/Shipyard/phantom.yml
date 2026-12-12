@@ -16,7 +16,7 @@
   limit: 2
   shuttlePath: /SharedMaps/_Mono/Shuttles/phantom.yml
   addComponents:
-  - type: NpcFactionMember # Exodus MD faction
+  - type: NpcFactionMember # SS220 MD faction
     factions:
     - MD
   guidebookPage: null

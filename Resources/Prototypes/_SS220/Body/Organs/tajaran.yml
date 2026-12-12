@@ -1,0 +1,15 @@
+- type: entity
+  id: OrganTajaranEyes
+  parent: BaseAnimalOrgan
+  name: tajaran eyes
+  description: "Looks like this cat has one less life."
+  components:
+  - type: Sprite
+    sprite: _SS220/Mobs/Species/Tajaran/organs.rsi
+    layers:
+    - state: eyeball-l
+    - state: eyeball-r
+  - type: Organ
+    # SS220: BaseMobTajaran owns the Gen 3 PNV component.
+    slotId: eyes
+  - type: Eyes

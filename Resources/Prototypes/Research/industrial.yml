@@ -12,7 +12,7 @@
   - WeaponGrapplingGun # Frontier
   - MineralScannerEmpty
   - OreProcessorIndustrialMachineCircuitboard
-  # - OreMagnetMachineCircuitboard # Exodus disable ore-magnet
+  # - OreMagnetMachineCircuitboard # SS220 disable ore-magnet
   - ClothingMaskWeldingGas
   - ClothingShoesBootsJump
   - MechEquipmentDrill # Goobstation
@@ -246,7 +246,7 @@
   - NFBlueprintAdvancedMineralScannerEmpty # Frontier
   - BorgModuleAdvancedMining # Frontier
   - MechEquipmentDrillDiamond
-  - OreCatcherMachineCircuitboard # Exodus-mining-expansion
+  - OreCatcherMachineCircuitboard # SS220-mining-expansion
   technologyPrerequisites:
   - SalvageEquipment
   - AdvancedParts

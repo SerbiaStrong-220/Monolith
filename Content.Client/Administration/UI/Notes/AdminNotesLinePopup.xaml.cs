@@ -44,7 +44,7 @@ public sealed partial class AdminNotesLinePopup : Popup
             : Loc.GetString("admin-notes-expires", ("expires", note.ExpiryTime.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")));
         NoteTextEdit.InsertAtCursor(note.Message);
 
-        InitializeChatUnban(note); // Exodus chat ban QoL
+        InitializeChatUnban(note); // SS220 chat ban QoL
         if (note.NoteType is NoteType.ServerBan or NoteType.RoleBan or NoteType.ChatBan) // SS220 chat bans
         {
             DeleteButton.Text = Loc.GetString("admin-notes-hide");

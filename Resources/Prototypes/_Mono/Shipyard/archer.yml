@@ -15,7 +15,7 @@
   access: Mercenary
   shuttlePath: /SharedMaps/_Mono/Shuttles/archer.yml
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: Null

@@ -25,10 +25,10 @@
   - type: MaterialStorage
   - type: Appearance
   - type: Climbable
-  # Exodus-Fix-Start
+  # SS220-Fix-Start
   - type: ExitContainerOnMove
     containerId: body_container
-  # Exodus-Fix-End
+  # SS220-Fix-End
   - type: CryoSleep
   - type: ContainerContainer
     containers:

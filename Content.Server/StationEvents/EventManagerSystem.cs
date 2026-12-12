@@ -50,7 +50,7 @@ public sealed partial class EventManagerSystem : EntitySystem
             return;
         }
 
-        GameTicker.TryAddGameRule(randomEvent); // Exodus
+        GameTicker.TryAddGameRule(randomEvent); // SS220
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ public sealed partial class EventManagerSystem : EntitySystem
             return;
         }
 
-        GameTicker.TryAddGameRule(randomLimitedEvent); // Exodus
+        GameTicker.TryAddGameRule(randomLimitedEvent); // SS220
     }
 
     /// <summary>

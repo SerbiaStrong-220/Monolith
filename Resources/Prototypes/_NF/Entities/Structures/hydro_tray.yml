@@ -6,10 +6,10 @@
   components:
   - type: Sprite
     layers:
-      # Exodus-Sprite-Start
+      # SS220-Sprite-Start
       - sprite: Structures/Hydroponics/containers.rsi
         state: hydrotray3
-      # Exodus-Sprite-End
+      # SS220-Sprite-End
       - sprite: Structures/Hydroponics/overlays.rsi
         state: lowhealth3
         map: [ "health_alert" ]
@@ -31,6 +31,6 @@
         map: [ "harvest_alert" ]
         visible: false
   - type: Machine
-    board: HydroponicsTrayMachineCircuitboard # Exodus-Sprite-End
+    board: HydroponicsTrayMachineCircuitboard # SS220-Sprite-End
   - type: TTS # Corvax-TTS
     voice: adventure_core

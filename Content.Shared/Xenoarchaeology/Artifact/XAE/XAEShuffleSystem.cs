@@ -8,7 +8,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System that handles mob entities spacial shuffling effect.
 /// </summary>
-public sealed partial class XAEShuffleSystem : BaseXAESystem<XAEShuffleComponent> // Exodus: generated dependency injection.
+public sealed partial class XAEShuffleSystem : BaseXAESystem<XAEShuffleComponent> // SS220: generated dependency injection.
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IRobustRandom _random = default!;

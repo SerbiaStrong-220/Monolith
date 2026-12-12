@@ -7,12 +7,12 @@
   parent: BaseVessel
   name: Дюран # Ru-Localization
   description: Экспедиционный шаттл общего назначения с дополнительным камбузом. Дешёвый, медленный, а по прочности корпуса — как хрустящий осенний лист. Но, боже, он шикарен. # Ru-Localization
-  price: 55430 # Exodus: expected ship and contents value; no additional markup.
+  price: 55430 # SS220: expected ship and contents value; no additional markup.
   category: Medium
   group: Expedition
-  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/duran.yml # Exodus: upstream remap, existing vessel settings retained.
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/duran.yml # SS220: upstream remap, existing vessel settings retained.
   addComponents:
-  - type: NpcFactionMember # Exodus NanoTrasen faction
+  - type: NpcFactionMember # SS220 NanoTrasen faction
     factions:
     - NanoTrasen
   guidebookPage: null
@@ -24,7 +24,7 @@
 - type: gameMap
   id: Duran
   mapName: 'Дюран' # Ru-Localization
-  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/duran.yml # Exodus: upstream remap, existing vessel settings retained.
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/duran.yml # SS220: upstream remap, existing vessel settings retained.
   minPlayers: 0
   stations:
     Duran:

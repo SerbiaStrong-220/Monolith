@@ -12,7 +12,7 @@
   supervisors: job-supervisors-sr
   assignedCompany: Colonial
   weight: 80
-  salary: 8000 # Exodus-Salary
+  salary: 8000 # SS220-Salary
   displayWeight: 20 # Second from the bottom
   canBeAntag: false
   access:
@@ -30,10 +30,10 @@
     - type: ChatRank
       rank: cc-judge
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, MedicalTrackingImplantGold ] # Exodus medical service coverage; Mono - remove TSFMC implant
+    implants: [ MindShieldImplant, MedicalTrackingImplantGold ] # SS220 medical service coverage; Mono - remove TSFMC implant
   - !type:AddComponentSpecial
     components:
-    - type: NpcFactionMember # Exodus SecColossus faction
+    - type: NpcFactionMember # SS220 SecColossus faction
       factions:
       - SecColossus
   - !type:GiveItemOnHolidaySpecial
@@ -49,7 +49,7 @@
   id: SecurityGuardGear
   equipment:
     pocket1: WeaponEnergyGunLawbringer
-    neck: ClothingNeckWearableCamera # Exodus-add
+    neck: ClothingNeckWearableCamera # SS220-add
   storage:
     back:
     - EncryptionKeyService

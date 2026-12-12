@@ -110,7 +110,7 @@
   - type: WiresPanelSecurity
     securityLevel: medSecurity
   - type: PaintableAirlock
-    department: Security # Exodus-Delete-Command-Department 
+    department: Security # SS220-Delete-Command-Department
   - type: Wires
     layoutId: AirlockCommand
 
@@ -334,7 +334,7 @@
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Glass/command-base.rsi
   - type: PaintableAirlock
-    department: Security # Exodus-Delete-Command-Department
+    department: Security # SS220-Delete-Command-Department
   - type: WiresPanelSecurity
     securityLevel: medSecurity
   - type: Wires
